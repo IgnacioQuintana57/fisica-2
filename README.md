@@ -15,9 +15,9 @@ Repo de estudio para rendir Física II libre. Plan 2005, 12 unidades.
 | `00-programa/` | Programa oficial |
 | `01-guias-problemas/` | Cuadernillo 2025 de la cátedra y prácticos del intensivo |
 | `02-solucionarios/` | Resoluciones de la guía |
-| `03-parciales/` | Parciales prácticos y teóricos de años anteriores |
+| `03-parciales/` | Parciales prácticos y teóricos de años anteriores, y finales 2020 (incluido uno libre) |
 | `04-coloquio/` | Modelos de coloquio, "salidores", pregunteros |
-| `05-teoria/` | Apunte de Chiappero, filminas, fórmulas |
+| `05-teoria/` | Apuntes de Chiappero y de Pérez Lucero-Lazarte, filminas, fórmulas |
 | `06-laboratorio/` | Consignas e informes de laboratorio |
 | `07-clases-grabadas/` | Índice de videos (los videos quedan en Drive) |
 | `08-otros/` | Material suelto |
