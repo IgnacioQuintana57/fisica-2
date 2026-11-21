@@ -3,7 +3,9 @@
 *.mp4
 *.mov
 *.webm
-# Zips de descarga
+# Zips y descargas crudas
+*.zip
+archivos-pendientes/
 # SO
 .DS_Store
 Thumbs.db
