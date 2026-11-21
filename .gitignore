@@ -1,0 +1,11 @@
+# Videos: quedan en Drive (ver 07-clases-grabadas/INDICE-VIDEOS.md)
+*.mkv
+*.mp4
+*.mov
+*.webm
+# Zips de descarga
+*.zip
+# SO
+.DS_Store
+Thumbs.db
+desktop.ini
