@@ -8,6 +8,8 @@ Los videos **no están en el repo** (pesan 40–60 MB cada uno). Quedan en Drive
 
 Fuente: `Clases Gustavo Lazarte .xlsx` en la carpeta "Fisica 2" de Pablo Condori. Verificado: los videos abren con la cuenta de la facu.
 
+📝 **Transcriptas:** [`transcripciones/`](transcripciones/README.md), un `.md` por clase con marcas de tiempo.
+
 | Unidad | Clase | Video |
 |---|---|---|
 | I | Campo Eléctrico 1 | [01_CampoEléctrico_1.mkv](https://drive.google.com/file/d/1AqTNdJXbbGLfzI5Ai8g6uXLSqXPLxmDq/view) |
