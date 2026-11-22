@@ -1,5 +1,6 @@
 # Plan de estudio: 13 días
-\n> La versión interactiva y actualizada (programa vigente, frecuencias corregidas y avance tildable) está en https://claude.ai/artifact/U9pu4Yqp9a8m7gC88vTd6c.
+
+> La versión interactiva y actualizada (programa vigente, frecuencias corregidas y avance tildable) está en https://claude.ai/artifact/U9pu4Yqp9a8m7gC88vTd6c.
 
 **Supuesto:** el examen es alrededor del **viernes 4 o sábado 5 de diciembre**, con laboratorio y práctico primero y el coloquio después. Si la fecha es otra, se corren los días.
 
