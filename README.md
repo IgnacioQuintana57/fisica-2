@@ -28,6 +28,7 @@ Repo de estudio para rendir Física II libre. Plan 2005, 12 unidades.
 - [`INDICE-ARCHIVOS.md`](INDICE-ARCHIVOS.md): cada archivo, qué es y de qué Drive salió.
 - [`07-clases-grabadas/INDICE-VIDEOS.md`](07-clases-grabadas/INDICE-VIDEOS.md): videos por unidad.
 - `INDICE-POR-UNIDAD.md`: *(próximo)* el programa desarmado, con dónde estudiar cada punto.
+- [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md): calendario de 13 días para lab, práctico y coloquio.
 - [`PENDIENTES.md`](PENDIENTES.md): lo que falta traer.
 
 ## Unidades del programa
