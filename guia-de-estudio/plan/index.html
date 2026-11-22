@@ -109,6 +109,36 @@ main section { padding-block: 22px 40px; }
 .day ul li span.k { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: inline-block; width: 100px; white-space: nowrap; }
 @media (max-width: 560px) { .day { grid-template-columns: 52px minmax(0, 1fr); } .day .ck { grid-column: 1 / -1; justify-self: start; } .day ul li span.k { display: block; width: auto; } }
 
+.rstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+@media (max-width: 640px) { .rstats { grid-template-columns: 1fr; } }
+.rstats h4 { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.sbar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 6px; }
+.sbar .tr { height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+.sbar .tr i { display: block; height: 100%; border-radius: 999px; }
+.sbar .v { font-family: var(--f-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.rtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.rtabs button { font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.rtabs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.rtabs button .sc { margin-left: 6px; color: var(--muted); }
+.qcard { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+.qhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.qhead .ty { padding: 2px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+.qtext { font-size: 16px; margin-bottom: 10px; }
+.qopts { display: grid; gap: 6px; }
+.qopts button, .qbtn { text-align: left; font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.qopts button:hover:not(:disabled), .qbtn:hover:not(:disabled) { border-color: var(--accent); }
+.qopts button.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.qopts button.wrong { background: var(--hot-soft); border-color: var(--hot); color: var(--hot); }
+.qopts.vf { grid-template-columns: repeat(2, minmax(0, 140px)); }
+.qrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.qrow input[type="text"] { font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 200px; max-width: 100%; }
+.qcard textarea { width: 100%; min-height: 120px; font: inherit; font-size: 15px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); resize: vertical; margin-bottom: 8px; }
+.qbtn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.qfb { margin-top: 10px; font-size: 14.5px; border-radius: 8px; padding: 10px 12px; background: var(--accent-soft); }
+.qfb.ok { background: var(--ok-soft); }
+.qfb.bad { background: var(--hot-soft); }
+.qfb b { font-family: var(--f-mono); font-size: 13px; }
+.rsum { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
 .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 14px 0; }
 .empty { font-size: 14px; color: var(--muted); }
 footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
@@ -142,6 +172,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
     <button role="tab" data-tab="mas" aria-selected="false">Lo que más sale</button>
     <button role="tab" data-tab="practico" aria-selected="false">Práctico</button>
     <button role="tab" data-tab="lab" aria-selected="false">Laboratorio</button>
+    <button role="tab" data-tab="repaso" aria-selected="false">Repaso diario</button>
   </div>
 </nav>
 
@@ -177,6 +208,16 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 <section id="lab" hidden>
   <div class="head"><div><h2>Laboratorio: las 12 experiencias</h2><p class="muted">Para cada una: objetivo, materiales, procedimiento, gráfico, interpretación y fórmulas. Tildá cuando tengas la ficha lista y la puedas escribir de memoria.</p></div></div>
   <div class="unit" id="labs"></div>
+</section>
+
+<section id="repaso" hidden>
+  <div class="head"><div><h2>Repaso diario</h2><p class="muted">Al terminar cada día, unos 15 minutos. Mezcla el tema del día con días anteriores. Las de verdadero/falso, opción múltiple y número se corrigen solas; las de "explicá" las corrige Claude.</p></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Cómo vamos</h3>
+    <div class="rstats" id="rstats"><p class="empty">Todavía no hiciste ningún repaso.</p></div>
+  </div>
+  <div class="rtabs" id="rlist"></div>
+  <div id="rbody"><p class="empty">Cargando repasos…</p></div>
 </section>
 
 </main>
@@ -427,5 +468,158 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
   } else {
     clearTimeout(timer); goLocal("Vista local: lo que tildes queda solo en este navegador.");
   }
+})();
+
+/* ---------- Repaso diario ---------- */
+(function () {
+  var repasos = [], answers = {}, current = null, sample = null, rdb = null;
+  var listEl = document.getElementById("rlist"), bodyEl = document.getElementById("rbody"), statsEl = document.getElementById("rstats");
+  var TYPE = { vf: "Verdadero o falso", mc: "Opción múltiple", num: "Problema", explicar: "Explicá" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function aid(r, q) { return r + "__" + q; }
+  function pctColor(p) { return p >= 0.7 ? "var(--ok)" : p >= 0.4 ? "var(--warm)" : "var(--hot)"; }
+
+  function repScore(r) {
+    var got = 0, n = 0;
+    r.preguntas.forEach(function (q) { var a = answers[aid(r.id, q.id)]; if (a && typeof a.puntaje === "number") { got += a.puntaje; n++; } });
+    return { got: got, n: n, total: r.preguntas.length };
+  }
+
+  function renderStats() {
+    var byU = {}, rows = [];
+    repasos.forEach(function (r) {
+      r.preguntas.forEach(function (q) {
+        var a = answers[aid(r.id, q.id)];
+        if (!a || typeof a.puntaje !== "number") return;
+        var u = q.unidad || "?"; byU[u] = byU[u] || { s: 0, n: 0 }; byU[u].s += a.puntaje; byU[u].n++;
+      });
+      var sc = repScore(r); if (sc.n) rows.push([r, sc]);
+    });
+    if (!rows.length) { statsEl.innerHTML = '<p class="empty">Todavía no respondiste ningún repaso. El resultado de cada uno aparece acá.</p>'; return; }
+    var us = Object.keys(byU).sort(function (a, b) { return (parseFloat(a) || 99) - (parseFloat(b) || 99); });
+    var h = '<div><h4>Por unidad</h4>' + us.map(function (u) {
+      var p = byU[u].s / byU[u].n;
+      return '<div class="sbar"><span>Unidad ' + esc(u) + '</span><span class="tr"><i style="width:' + Math.round(p * 100) + '%;background:' + pctColor(p) + '"></i></span><span class="v">' + Math.round(p * 100) + '%</span></div>';
+    }).join("") + '</div>';
+    h += '<div><h4>Por repaso</h4>' + rows.map(function (x) {
+      var p = x[1].got / x[1].n;
+      return '<div class="sbar"><span>Día ' + esc(x[0].dia) + '</span><span class="tr"><i style="width:' + Math.round(p * 100) + '%;background:' + pctColor(p) + '"></i></span><span class="v">' + Math.round(p * 100) + '%</span></div>';
+    }).join("") + '</div>';
+    statsEl.innerHTML = h;
+  }
+
+  function renderList() {
+    if (!repasos.length) { listEl.innerHTML = ""; bodyEl.innerHTML = '<p class="empty">Todavía no hay repasos cargados. Claude carga uno al final de cada día.</p>'; return; }
+    if (!current || !repasos.some(function (r) { return r.id === current; })) current = repasos[repasos.length - 1].id;
+    listEl.innerHTML = repasos.map(function (r) {
+      var sc = repScore(r);
+      return '<button type="button" data-r="' + esc(r.id) + '" aria-pressed="' + (r.id === current) + '">Día ' + esc(r.dia) + '<span class="sc">' + sc.n + '/' + sc.total + '</span></button>';
+    }).join("");
+    listEl.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { current = b.dataset.r; renderList(); renderBody(); }); });
+  }
+
+  function fbHtml(q, a) {
+    if (!a) return "";
+    if (typeof a.puntaje !== "number") return '<div class="qfb"><b>Pendiente.</b> ' + esc(a.devolucion || "Claude la corrige en el chat.") + '</div>';
+    var p = a.puntaje, cls = p >= 0.7 ? "ok" : p >= 0.4 ? "" : "bad";
+    var head = q.tipo === "explicar" ? "<b>Nota " + Math.round(p * 10) + "/10.</b> " : (p >= 1 ? "<b>Bien.</b> " : "<b>No.</b> ");
+    var extra = a.devolucion ? '<div style="margin-top:6px">' + esc(a.devolucion) + '</div>' : "";
+    var model = q.explicacion ? '<div style="margin-top:6px">' + esc(q.explicacion) + '</div>' : "";
+    return '<div class="qfb ' + cls + '">' + head + (q.tipo === "num" && a.respuesta ? "Pusiste " + esc(a.respuesta) + ". " : "") + extra + model + '</div>';
+  }
+
+  function renderBody() {
+    var r = repasos.filter(function (x) { return x.id === current; })[0];
+    if (!r) return;
+    var sc = repScore(r);
+    var h = '<h3>' + esc(r.titulo || ("Repaso día " + r.dia)) + '</h3><div class="rsum">' + sc.n + ' de ' + sc.total + ' respondidas' + (sc.n ? ' · ' + Math.round(sc.got / sc.n * 100) + '% hasta ahora' : '') + '</div>';
+    r.preguntas.forEach(function (q, i) {
+      var a = answers[aid(r.id, q.id)], done = !!a;
+      h += '<div class="qcard" data-q="' + esc(q.id) + '"><div class="qhead"><span class="ty">' + (TYPE[q.tipo] || q.tipo) + '</span><span>' + (i + 1) + ' · Unidad ' + esc(q.unidad) + '</span></div><div class="qtext">' + esc(q.texto) + '</div>';
+      if (q.tipo === "vf" || q.tipo === "mc") {
+        var opts = q.tipo === "vf" ? ["Verdadero", "Falso"] : q.opciones;
+        var right = q.tipo === "vf" ? (q.correcta ? 0 : 1) : q.correcta;
+        h += '<div class="qopts' + (q.tipo === "vf" ? " vf" : "") + '">' + opts.map(function (o, k) {
+          var c = done ? (k === right ? "right" : (a.respuesta === String(k) ? "wrong" : "")) : "";
+          return '<button type="button" data-k="' + k + '" class="' + c + '"' + (done ? " disabled" : "") + '>' + esc(o) + '</button>';
+        }).join("") + '</div>';
+      } else if (q.tipo === "num") {
+        h += '<div class="qrow"><input type="text" inputmode="decimal" id="in-' + esc(r.id + q.id) + '" placeholder="Resultado" ' + (done ? "disabled value=\"" + esc(a.respuesta) + "\"" : "") + '><span class="muted">' + esc(q.unidad_medida || "") + '</span>' + (done ? "" : '<button type="button" class="qbtn primary" data-act="num">Corregir</button>') + '</div><div class="muted" style="font-size:13px;margin-top:4px">Podés usar coma y notación como 9,2e4.</div>';
+      } else {
+        h += '<textarea id="tx-' + esc(r.id + q.id) + '" placeholder="Escribí o dictá tu explicación, como si estuvieras en el coloquio."' + (done ? " disabled" : "") + '>' + (done ? esc(a.respuesta) : "") + '</textarea>' + (done ? "" : '<div class="qrow"><button type="button" class="qbtn primary" data-act="exp">Corregir con Claude</button><span class="muted" data-st></span></div>');
+      }
+      h += fbHtml(q, a) + '</div>';
+    });
+    bodyEl.innerHTML = h;
+    bodyEl.querySelectorAll(".qcard").forEach(function (card) {
+      var q = r.preguntas.filter(function (x) { return x.id === card.dataset.q; })[0];
+      card.querySelectorAll(".qopts button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = +b.dataset.k, right = q.tipo === "vf" ? (q.correcta ? 0 : 1) : q.correcta;
+          save(r, q, { respuesta: String(k), puntaje: k === right ? 1 : 0 });
+        });
+      });
+      var nb = card.querySelector('[data-act="num"]');
+      if (nb) nb.addEventListener("click", function () {
+        var raw = card.querySelector("input").value.trim(); if (!raw) return;
+        var v = parseFloat(raw.replace(/\s/g, "").replace(",", ".").replace(/[x×·*]10\^?/i, "e"));
+        if (isNaN(v)) { card.querySelector("input").setCustomValidity("Escribí un número"); card.querySelector("input").reportValidity(); return; }
+        var ok = Math.abs(v - q.valor) <= Math.abs(q.valor) * (q.tol || 0.03);
+        save(r, q, { respuesta: raw, puntaje: ok ? 1 : 0 });
+      });
+      var eb = card.querySelector('[data-act="exp"]');
+      if (eb) eb.addEventListener("click", function () { gradeExplain(r, q, card, eb); });
+    });
+  }
+
+  function gradeExplain(r, q, card, btn) {
+    var txt = card.querySelector("textarea").value.trim(), st = card.querySelector("[data-st]");
+    if (txt.length < 15) { st.textContent = "Escribí un poco más."; return; }
+    if (!sample) {
+      st.textContent = "La corrección automática no está disponible acá. Quedó guardada y Claude la corrige en el chat.";
+      save(r, q, { respuesta: txt, puntaje: null, devolucion: "Pendiente de corrección por Claude." }); return;
+    }
+    btn.disabled = true; st.textContent = "Corrigiendo…";
+    var prompt = "Sos profesor de Física II (electromagnetismo, FCEFyN UNC) y corregís un repaso de un alumno que rinde libre. " +
+      "Pregunta: " + q.texto + "\nPuntos que una buena respuesta debe cubrir: " + (q.claves || []).join("; ") +
+      "\nRespuesta del alumno: \"\"\"" + txt + "\"\"\"\n" +
+      "Devolvé solo JSON: {\"nota\": entero de 0 a 10, \"devolucion\": \"2 o 3 oraciones en español rioplatense: qué estuvo bien y qué faltó o está mal, concreto\"}. " +
+      "Sé exigente como en un coloquio, pero justo. No inventes errores.";
+    sample.json(prompt, { modelTier: "default" }).then(function (res) {
+      var n = Math.max(0, Math.min(10, Math.round(+res.nota || 0)));
+      save(r, q, { respuesta: txt, puntaje: n / 10, devolucion: String(res.devolucion || "") });
+    }).catch(function (e) {
+      btn.disabled = false;
+      st.textContent = e && e.code === "not_granted" ? "Sin permiso para corregir con Claude: queda guardada para corregir en el chat." : "No se pudo corregir ahora. Probá de nuevo en un rato.";
+      if (e && e.code === "not_granted") save(r, q, { respuesta: txt, puntaje: null, devolucion: "Pendiente de corrección por Claude." });
+    });
+  }
+
+  function save(r, q, a) {
+    a.repaso = r.id; a.pregunta = q.id; a.unidad = q.unidad; a.tipo = q.tipo; a.at = new Date().toISOString();
+    answers[aid(r.id, q.id)] = a; renderAll();
+    if (rdb) rdb.collection("respuestas").doc(aid(r.id, q.id)).set(a).catch(function () {
+      bodyEl.insertAdjacentHTML("afterbegin", '<p class="note">No se pudo guardar la última respuesta. Recargá la página.</p>');
+    });
+  }
+
+  function renderAll() { renderList(); renderBody(); renderStats(); }
+
+  if (!(window.claude && window.claude.use)) { bodyEl.innerHTML = '<p class="empty">Los repasos se cargan en la versión publicada de esta página.</p>'; return; }
+  window.claude.use("sample").then(function (s) { sample = s; }).catch(function () {});
+  var t = setTimeout(function () { if (!rdb) bodyEl.innerHTML = '<p class="empty">No se pudieron cargar los repasos. Recargá la página.</p>'; }, 10000);
+  window.claude.use("db").then(function (d) {
+    if (!d) { clearTimeout(t); bodyEl.innerHTML = '<p class="empty">Los repasos necesitan el guardado en línea, que no está disponible en esta vista.</p>'; return; }
+    rdb = d;
+    d.collection("repasos").onSnapshot(function (snap) {
+      clearTimeout(t);
+      repasos = snap.docs.map(function (doc) { var v = doc.data() || {}; v.id = doc.id; v.preguntas = v.preguntas || []; return v; })
+        .sort(function (a, b) { return (a.dia || 0) - (b.dia || 0); });
+      renderAll();
+    }, function () { clearTimeout(t); bodyEl.innerHTML = '<p class="empty">No se pudieron leer los repasos.</p>'; });
+    d.collection("respuestas").onSnapshot(function (snap) {
+      var m = {}; snap.docs.forEach(function (doc) { m[doc.id] = doc.data(); }); answers = m; renderAll();
+    }, function () {});
+  }).catch(function () { clearTimeout(t); });
 })();
 </script>

@@ -153,6 +153,20 @@ ol.steps li { margin-bottom: 6px; }
 .lab-grid dd { margin: 0; }
 @media (max-width: 560px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid dd { margin-bottom: 8px; } }
 
+.prog { padding: 6px 0; }
+.pitem { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.pitem:last-child { border-bottom: 0; }
+.pitem:hover { background: var(--accent-soft); }
+.pitem .pc { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.pitem .pt { font-size: 15.5px; }
+.pitem .pf { font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); white-space: nowrap; }
+.pitem .pf.hot { background: var(--hot-soft); color: var(--hot); }
+.pitem .pf.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 560px) { .pitem { grid-template-columns: 38px minmax(0, 1fr); } .pitem .pf { grid-column: 2; justify-self: start; } }
+.deriv { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.deriv > b:first-child { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); display: block; margin-bottom: 6px; }
+[id^="t-"] { scroll-margin-top: 64px; }
+
 footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
@@ -169,6 +183,7 @@ html { scroll-behavior: smooth; }
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap">
     <a href="#mapa">Qué se toma</a>
+    <a href="#programa">Programa</a>
     <a href="#teoria">1 · Teoría</a>
     <a href="#lab">2 · Laboratorio</a>
     <a href="#practico">3 · Práctico</a>
@@ -209,19 +224,42 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
+<section class="block" id="programa">
+  <div class="sec-head"><h2>Programa de estas unidades</h2><span class="tag">texto oficial · tocá un punto para ir a su teoría</span></div>
+  <div class="sheet prog">
+    <a class="pitem" href="#t-coulomb"><span class="pc">1.1</span><span class="pt">Carga eléctrica. Ley de Coulomb.</span><span class="pf none">no salió</span></a>
+    <a class="pitem" href="#t-campo"><span class="pc">1.2</span><span class="pt">Campo eléctrico. Cálculos de campos de cargas puntuales, dipolos, hilos, anillos, discos y placas cargadas. Líneas de campo. Dipolos eléctricos.</span><span class="pf">2/42</span></a>
+    <a class="pitem" href="#t-gauss"><span class="pc">1.3</span><span class="pt">Flujo del campo eléctrico. Ley integral de Gauss. Aplicaciones al cálculo de campos producidos por: esfera conductora, carga lineal, plano aislante, plano conductor, entre láminas conductoras paralelas, esfera con carga volumétrica distribuida. Forma diferencial de la ley de Gauss.</span><span class="pf hot">6/42</span></a>
+    <a class="pitem" href="#t-potencial"><span class="pc">2.1</span><span class="pt">Trabajo y diferencia de potencial en el campo eléctrico. Cálculo del potencial en distribuciones: a) discretas: cargas puntuales y dipolo; b) continuas: esfera conductora, línea de carga, anillo de carga, planos cargados.</span><span class="pf none">no salió</span></a>
+    <a class="pitem" href="#t-equi"><span class="pc">2.2</span><span class="pt">Superficies equipotenciales. Superficies equipotenciales y líneas de campo. Representación del campo y de superficies equipotenciales en diversas configuraciones.</span><span class="pf none">no salió</span></a>
+    <a class="pitem" href="#t-gradiente"><span class="pc">2.3</span><span class="pt">Gradiente de potencial. Derivada direccional y operador nabla como herramientas para el gradiente de potencial. Aplicaciones para el cálculo del campo en: carga puntual, anillo de carga, línea de carga y planos cargados.</span><span class="pf">3/42</span></a>
+  </div>
+  <p class="note">Texto del programa vigente (el de los modelos de coloquio 2025). "No salió" quiere decir que no apareció en los 42 coloquios de 2022-23, pero igual puede tocar: en el coloquio te piden desarrollar el punto completo.</p>
+</section>
+
 <section class="block" id="teoria">
   <div class="sec-head"><h2>1 · Teoría</h2><span class="tag">clases 01a · 01b · 02a · 02b de Lazarte</span></div>
 
-  <div class="sheet">
-    <h3>Carga y ley de Coulomb</h3>
+  <div class="sheet" id="t-coulomb">
+    <h3>Carga y ley de Coulomb <span class="src">· 1.1</span></h3>
     <p>La carga se <b>conserva</b> (en un sistema cerrado la suma algebraica es constante) y está <b>cuantizada</b>: siempre es un múltiplo entero de \(e = 1{,}6\times10^{-19}\,\text{C}\). Un cuerpo se carga por <b>frotamiento</b>, por <b>contacto</b> o por <b>inducción</b> (acercar un cuerpo cargado, conectar a tierra, cortar tierra y alejar).</p>
     <div class="formula">\[ F = k\,\frac{|q_1\,q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9\times10^{9}\ \tfrac{\text{N m}^2}{\text{C}^2}, \qquad \varepsilon_0 = 8{,}85\times10^{-12}\ \tfrac{\text{C}^2}{\text{N m}^2} \]</div>
     <p class="key">La fuerza es un <b>vector</b>: con varias cargas se suman los vectores (<b>superposición</b>), componente por componente. Igual signo se repelen, distinto signo se atraen.</p>
+    <div class="formula">\[ \vec F_{1\to 2} = k\,\frac{q_1 q_2}{r_{12}^2}\,\hat r_{12} \qquad\qquad \vec F_{\text{sobre }q} = \sum_i k\,\frac{q\,q_i}{r_i^2}\,\hat r_i \]</div>
+    <p>Datos que conviene tener a mano: protón \(m_p = 1{,}67\times10^{-27}\) kg, electrón \(m_e = 9{,}11\times10^{-31}\) kg, ambos con carga de módulo \(e\). Átomo neutro: igual cantidad de protones y electrones; ion positivo: le faltan electrones.</p>
+    <div class="deriv"><b>Cómo explicarlo en el coloquio</b>
+      <ol class="steps">
+        <li>Propiedades de la carga: dos signos, se conserva, está cuantizada.</li>
+        <li>Conductores (electrones libres) y aislantes. Carga por frotamiento, contacto e inducción (con la secuencia de la puesta a tierra).</li>
+        <li>Coulomb (1784) con la balanza de torsión: proporcional al producto de las cargas, inversa al cuadrado de la distancia, sobre la recta que las une.</li>
+        <li>Forma vectorial y principio de superposición, con un ejemplo de tres cargas.</li>
+      </ol>
+    </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">01a · 05:22 Ley de Coulomb y balanza de torsión</a><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">01a · 08:37 Superposición, ejemplo</a></div>
   </div>
 
-  <div class="sheet">
-    <h3>Campo eléctrico</h3>
+  <div class="sheet" id="t-campo">
+    <h3>Campo eléctrico <span class="src">· 1.2</span></h3>
     <p>Es la fuerza por unidad de carga que sentiría una <b>carga de prueba positiva</b> \(q_0\) en ese punto. Se mide en N/C (= V/m). Si la carga generadora es positiva el campo sale de ella; si es negativa, entra.</p>
     <div class="formula">\[ \vec E = \frac{\vec F_0}{q_0} \qquad\qquad \vec E = k\,\frac{q}{r^2}\,\hat r = k\,q\,\frac{\vec r}{|\vec r\,|^{3}} \]</div>
     <p>Para el práctico: \(\vec r\) va <b>desde la carga hasta el punto</b>, en coordenadas. El signo de \(q\) da vuelta el vector solo. Sobre cualquier carga: \(\vec F = q\,\vec E\).</p>
@@ -233,7 +271,20 @@ html { scroll-behavior: smooth; }
     <h3>Dipolo eléctrico</h3>
     <p>Dos cargas iguales y opuestas separadas \(d\). Momento dipolar \(\vec p = q\,\vec d\), de la carga − a la +. En un campo uniforme la fuerza neta es cero pero aparece un torque que lo alinea con \(\vec E\):</p>
     <div class="formula">\[ \vec\tau = \vec p\times\vec E,\quad |\tau| = pE\sin\varphi \qquad\qquad U = -\vec p\cdot\vec E = -pE\cos\varphi \]</div>
-    <p class="note">\(U\) es mínima (equilibrio estable) con \(\vec p \parallel \vec E\) y máxima con \(\vec p\) antiparalelo. Ejemplo: la molécula de agua.</p>
+    <p class="note">\(U\) es mínima (equilibrio estable) con \(\vec p \parallel \vec E\) y máxima con \(\vec p\) antiparalelo. Ejemplo: la molécula de agua, \(p = 6{,}13\times10^{-30}\) C·m.</p>
+    <div class="deriv"><b>Demostración · torque y energía del dipolo</b>
+      <ol class="steps">
+        <li>En un campo uniforme, sobre \(+q\) actúa \(q\vec E\) y sobre \(-q\) actúa \(-q\vec E\): la fuerza neta es cero.</li>
+        <li>Las dos fuerzas forman un par con brazo \(d\sin\varphi\): \(\tau = qE\,d\sin\varphi = pE\sin\varphi\), es decir \(\vec\tau = \vec p\times\vec E\).</li>
+        <li>Trabajo del par al girar \(d\varphi\): \(dW = -\tau\,d\varphi = -pE\sin\varphi\,d\varphi\) (el signo porque el par tiende a disminuir \(\varphi\)).</li>
+        <li>Integrando de \(\varphi_1\) a \(\varphi_2\): \(W = pE\cos\varphi_2 - pE\cos\varphi_1 = -\Delta U\), entonces \(U = -pE\cos\varphi = -\vec p\cdot\vec E\).</li>
+      </ol>
+    </div>
+    <div class="deriv"><b>Demostración · campo del dipolo sobre su eje</b>
+      <p>Punto a distancia \(x\) del centro, sobre la línea que une las cargas (la \(+q\) más cerca):</p>
+      <div class="formula">\[ E = kq\left[\frac{1}{(x-\frac d2)^2} - \frac{1}{(x+\frac d2)^2}\right] = \frac{kq\,2xd}{(x^2-\frac{d^2}{4})^2}\ \xrightarrow{\ x\gg d\ }\ E \approx \frac{2kp}{x^3} \]</div>
+      <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
+    </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">01a · 17:19 Dipolo, torque y energía</a></div>
 
     <h3>Distribuciones continuas</h3>
@@ -252,11 +303,34 @@ html { scroll-behavior: smooth; }
       <video src="media/plano-y-dos-placas.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01b 09:40 a 11:05 · Del disco al plano infinito, y dos placas por superposición: σ/ε₀ adentro, 0 afuera.</figcaption>
     </figure>
-    <p class="note">Líneas de campo: salen de las + y llegan a las −, son tangentes a \(\vec E\) y nunca se cruzan. Su densidad indica la intensidad.</p>
+    <div class="deriv"><b>Demostración · anillo (radio a, carga Q) en un punto del eje</b>
+      <ol class="steps">
+        <li>Un \(dq\) del anillo está a \(r = \sqrt{x^2+a^2}\) de P y crea \(dE = k\,dq/r^2\).</li>
+        <li>Por simetría, el \(dq\) diametralmente opuesto cancela la componente perpendicular al eje: solo queda \(dE_x = dE\cos\alpha\), con \(\cos\alpha = x/r\).</li>
+        <li>\(E_x = \int k\,\dfrac{dq}{r^2}\,\dfrac{x}{r} = \dfrac{kx}{(x^2+a^2)^{3/2}}\int dq = \dfrac{kQx}{(x^2+a^2)^{3/2}}\) (\(x\) y \(r\) son iguales para todos los \(dq\)).</li>
+        <li>Control: en el centro (\(x=0\)) da 0, y lejos (\(x\gg a\)) da \(kQ/x^2\), como una carga puntual.</li>
+      </ol>
+    </div>
+    <div class="deriv"><b>Demostración · hilo (largo 2a, densidad λ) en la mediatriz</b>
+      <ol class="steps">
+        <li>\(dq = \lambda\,dy\) a distancia \(r = \sqrt{x^2+y^2}\). Las componentes en \(y\) se cancelan de a pares.</li>
+        <li>\(E_x = \displaystyle\int_{-a}^{a} \frac{k\lambda\,dy}{x^2+y^2}\,\frac{x}{\sqrt{x^2+y^2}} = \frac{2k\lambda a}{x\sqrt{x^2+a^2}}\) (integral de tabla).</li>
+        <li>Hilo infinito (\(a\to\infty\)): \(E = \dfrac{2k\lambda}{x} = \dfrac{\lambda}{2\pi\varepsilon_0\,x}\). Cae como \(1/x\).</li>
+      </ol>
+    </div>
+    <div class="deriv"><b>Demostración · disco (radio R, densidad σ) y plano infinito</b>
+      <ol class="steps">
+        <li>Se arma el disco con anillos de radio \(r\) y ancho \(dr\): \(dq = \sigma\,2\pi r\,dr\).</li>
+        <li>Cada anillo aporta \(dE_x = \dfrac{k\,x\,dq}{(x^2+r^2)^{3/2}}\). Integrando de 0 a \(R\): \(E_x = \dfrac{\sigma}{2\varepsilon_0}\left[1 - \dfrac{x}{\sqrt{x^2+R^2}}\right]\).</li>
+        <li>Plano infinito (\(R\to\infty\)): \(E = \dfrac{\sigma}{2\varepsilon_0}\), constante: no depende de la distancia.</li>
+        <li>Dos planos con \(+\sigma\) y \(-\sigma\): afuera los campos se cancelan, entre ellos se suman: \(E = \sigma/\varepsilon_0\). Es el capacitor plano.</li>
+      </ol>
+    </div>
+    <p class="note">Líneas de campo: salen de las + y llegan a las −, son tangentes a \(\vec E\) y nunca se cruzan. Su densidad indica la intensidad. Configuraciones para saber dibujar: carga + y −, dipolo, dos cargas iguales, placas paralelas.</p>
   </div>
 
-  <div class="sheet">
-    <h3>Flujo y ley de Gauss</h3>
+  <div class="sheet" id="t-gauss">
+    <h3>Flujo y ley de Gauss <span class="src">· 1.3</span></h3>
     <p>El <b>flujo</b> mide cuántas líneas de campo atraviesan una superficie: es el producto escalar del campo con el vector área (perpendicular a la superficie, de módulo igual al área).</p>
     <div class="formula">\[ \Phi_E = \oint_S \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0} \]</div>
     <p class="key">El flujo a través de una superficie cerrada depende <b>solo de la carga encerrada</b>: no importa el radio ni la forma de la superficie gaussiana. Se elige una superficie donde \(E\) sea constante y paralelo a \(d\vec A\), y así la integral sale como \(E\cdot A\).</p>
@@ -293,6 +367,36 @@ html { scroll-behavior: smooth; }
       <figcaption>Lazarte, 01b 20:25 a 22:40 · Esfera conductora: E = 0 adentro, afuera como carga puntual, gráfico E(r).</figcaption>
     </figure>
     <div class="watch"><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1356" target="_blank" rel="noopener">01b · 22:36 Esfera no conductora</a><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1490" target="_blank" rel="noopener">01b · 24:50 Hilo y lámina por Gauss</a></div>
+
+    <div class="deriv"><b>Demostración · esfera no conductora con carga en volumen</b>
+      <ol class="steps">
+        <li>Densidad \(\rho = \dfrac{Q}{\frac43\pi R^3}\). Gaussiana: esfera concéntrica de radio \(r\); por simetría \(\vec E\) es radial y de módulo constante sobre ella.</li>
+        <li>Adentro (\(r&lt;R\)): \(Q_{\text{enc}} = \rho\,\tfrac43\pi r^3 = Q\,\dfrac{r^3}{R^3}\). Gauss: \(E\,4\pi r^2 = \dfrac{Q r^3}{\varepsilon_0 R^3}\ \Rightarrow\ E = \dfrac{kQ}{R^3}\,r = \dfrac{\rho\,r}{3\varepsilon_0}\).</li>
+        <li>Afuera (\(r&gt;R\)): \(Q_{\text{enc}} = Q\ \Rightarrow\ E = kQ/r^2\).</li>
+        <li>En \(r = R\) las dos dan \(kQ/R^2\): el campo es continuo (a diferencia de la esfera conductora, que salta de 0 al máximo).</li>
+      </ol>
+    </div>
+
+    <h3>Plano aislante, plano conductor y láminas paralelas</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Caso</th><th>Gaussiana</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Plano <b>aislante</b> con \(\sigma\)</td><td>cilindro que atraviesa el plano: el flujo sale por las <b>dos</b> tapas</td><td>\(2EA = \dfrac{\sigma A}{\varepsilon_0}\Rightarrow E = \dfrac{\sigma}{2\varepsilon_0}\)</td></tr>
+        <tr><td>Plano <b>conductor</b> con \(\sigma\) en su superficie</td><td>cilindro con una tapa adentro del conductor (\(E=0\)): el flujo sale por <b>una</b> tapa</td><td>\(EA = \dfrac{\sigma A}{\varepsilon_0}\Rightarrow E = \dfrac{\sigma}{\varepsilon_0}\)</td></tr>
+        <tr><td>Dos láminas conductoras paralelas, \(\pm\sigma\)</td><td>la carga se va a las caras enfrentadas</td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\) entre ellas, \(0\) afuera</td></tr>
+      </tbody>
+    </table></div>
+    <p class="key">Pregunta típica: ¿por qué el conductor da el doble que el aislante con el mismo \(\sigma\)? Porque adentro del conductor el campo es cero y todo el flujo sale para un solo lado.</p>
+
+    <div class="deriv"><b>Forma diferencial de la ley de Gauss</b>
+      <ol class="steps">
+        <li>La carga encerrada se escribe con la densidad: \(Q_{\text{enc}} = \iiint_V \rho\,dV\).</li>
+        <li>Teorema de la divergencia (Gauss-Ostrogradski): \(\oint_S \vec E\cdot d\vec A = \iiint_V \nabla\cdot\vec E\,dV\).</li>
+        <li>Igualando para cualquier volumen: \(\iiint_V \big(\nabla\cdot\vec E - \rho/\varepsilon_0\big)\,dV = 0\ \Rightarrow\ \nabla\cdot\vec E = \dfrac{\rho}{\varepsilon_0}\).</li>
+        <li>Lectura: donde hay carga positiva el campo "diverge" (nacen líneas); donde no hay carga, la divergencia es cero. Es la primera ecuación de Maxwell en forma diferencial: vale en cada punto, no en una superficie.</li>
+      </ol>
+      <div class="formula">\[ \nabla\cdot\vec E = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} = \frac{\rho}{\varepsilon_0} \]</div>
+    </div>
   </div>
 
   <div class="sheet">
@@ -303,7 +407,15 @@ html { scroll-behavior: smooth; }
     <p class="note">\(U_{\text{sist}}\) es la "energía de formación": el trabajo para traer las cargas desde el infinito, contando cada par una sola vez.</p>
     <div class="watch"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=260" target="_blank" rel="noopener">02a · 04:20 Campo uniforme y signos del trabajo</a><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=575" target="_blank" rel="noopener">02a · 09:35 Sistema de cargas</a></div>
 
-    <h3>Potencial eléctrico</h3>
+    <div class="deriv"><b>Demostración · energía potencial de dos cargas</b>
+      <ol class="steps">
+        <li>\(q_0\) se mueve de \(r_a\) a \(r_b\) en el campo de \(q\). Solo cuenta el desplazamiento radial: \(\vec F\cdot d\vec l = F\cos\varphi\,dl = F\,dr\).</li>
+        <li>\(W_{a\to b} = \displaystyle\int_{r_a}^{r_b} \frac{kqq_0}{r^2}\,dr = kqq_0\Big(\frac{1}{r_a}-\frac{1}{r_b}\Big)\): no depende del camino, solo de los extremos.</li>
+        <li>Como \(W = U_a - U_b\), se define \(U = \dfrac{kqq_0}{r}\) con \(U(\infty) = 0\). Signos iguales: \(U&gt;0\) (hay que hacer trabajo para acercarlas). Distintos: \(U&lt;0\).</li>
+      </ol>
+    </div>
+
+    <h3 id="t-potencial">Potencial eléctrico <span class="src">· 2.1</span></h3>
     <p>Es la energía potencial por unidad de carga. Es un <b>escalar</b> y se mide en volts (1 V = 1 J/C).</p>
     <div class="formula">\[ V = \frac{U}{q_0} \qquad V_{\text{puntual}} = k\,\frac{q}{r} \qquad V_P = k\sum_i \frac{q_i}{r_i} \qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div>
     <p class="key">En el práctico: el potencial se suma <b>con signo</b> y sin vectores. Con campo uniforme, \(|\Delta V| = E\,d\). Una partícula que parte del reposo: \(\tfrac12 m v^2 = |q\,\Delta V|\).</p>
@@ -313,23 +425,68 @@ html { scroll-behavior: smooth; }
         <tr><td>Esfera conductora</td><td>\(V = kQ/R\) constante adentro, \(kQ/r\) afuera</td></tr>
         <tr><td>Esfera no conductora</td><td>adentro \(V = \dfrac{kQ\,(3R^2 - r^2)}{2R^3}\), afuera \(kQ/r\)</td></tr>
         <tr><td>Hilo infinito</td><td>\(V_A - V_B = \dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac{r_B}{r_A}\) (el cero se elige: no hay V absoluto)</td></tr>
-        <tr><td>Anillo, en el eje</td><td>\(V = \dfrac{kQ}{\sqrt{x^2+a^2}}\)</td></tr>
+        <tr><td>Anillo, en el eje</td><td>\(V = \dfrac{kQ}{\sqrt{x^2+a^2}}\) (todos los \(dq\) están a la misma distancia)</td></tr>
+        <tr><td>Dipolo, lejos (\(r\gg d\))</td><td>\(V = \dfrac{kp\cos\theta}{r^2}\) (\(\theta\) medido desde \(\vec p\)); cero sobre la mediatriz</td></tr>
+        <tr><td>Plano infinito \(\sigma\)</td><td>\(V(x) = V_0 - \dfrac{\sigma}{2\varepsilon_0}\,x\) (lineal con la distancia)</td></tr>
+        <tr><td>Placas paralelas \(\pm\sigma\), separación \(d\)</td><td>\(\Delta V = E\,d = \dfrac{\sigma d}{\varepsilon_0}\)</td></tr>
       </tbody>
     </table></div>
+    <div class="deriv"><b>Demostración · potencial de la esfera conductora</b>
+      <ol class="steps">
+        <li>Afuera: \(V(r) = -\displaystyle\int_\infty^r \frac{kQ}{r'^2}\,dr' = \frac{kQ}{r}\).</li>
+        <li>Adentro \(E = 0\), entonces no hay diferencia de potencial entre dos puntos internos: \(V\) es constante e igual al de la superficie, \(kQ/R\).</li>
+        <li>Gráficos: \(V\) plano hasta \(R\) y después cae como \(1/r\); \(E\) es cero hasta \(R\), salta a \(kQ/R^2\) y cae como \(1/r^2\). Observación: \(V_{\text{sup}} = E_{\text{sup}}\,R\).</li>
+      </ol>
+    </div>
+    <div class="deriv"><b>Demostración · potencial del dipolo</b>
+      <ol class="steps">
+        <li>Superposición de dos puntuales: \(V = kq\Big(\dfrac{1}{r_+} - \dfrac{1}{r_-}\Big) = kq\,\dfrac{r_- - r_+}{r_+ r_-}\).</li>
+        <li>Lejos: \(r_- - r_+ \approx d\cos\theta\) y \(r_+ r_- \approx r^2\), entonces \(V \approx \dfrac{kqd\cos\theta}{r^2} = \dfrac{kp\cos\theta}{r^2}\).</li>
+      </ol>
+    </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1" target="_blank" rel="noopener">02b · 00:01 Definición de potencial</a><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=579" target="_blank" rel="noopener">02b · 09:39 Esfera conductora y gráficos V(r)</a></div>
 
-    <h3>Superficies equipotenciales y conductores</h3>
+    <h3 id="t-equi">Superficies equipotenciales y conductores <span class="src">· 2.2</span></h3>
     <p>Todos sus puntos tienen el mismo \(V\): mover una carga sobre ellas no cuesta trabajo, por eso las líneas de campo son <b>siempre perpendiculares</b> a las equipotenciales.</p>
     <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
     <figure class="clip">
       <video src="media/equipotenciales.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 02b 13:56 a 15:35 · Equipotenciales y por qué son perpendiculares al campo.</figcaption>
     </figure>
+    <div class="tbl"><table>
+      <thead><tr><th>Configuración</th><th>Líneas de campo</th><th>Equipotenciales</th></tr></thead>
+      <tbody>
+        <tr><td>Carga puntual</td><td>radiales</td><td>esferas concéntricas (más juntas cerca de la carga)</td></tr>
+        <tr><td>Dipolo</td><td>de + a −, curvas</td><td>superficies cerradas alrededor de cada carga; la mediatriz es la equipotencial \(V = 0\)</td></tr>
+        <tr><td>Dos cargas iguales +</td><td>se separan, zona sin campo en el medio</td><td>alrededor de cada una y, lejos, una sola superficie que envuelve a las dos</td></tr>
+        <tr><td>Placas paralelas</td><td>rectas y paralelas (campo uniforme)</td><td>planos paralelos a las placas, equiespaciados</td></tr>
+        <tr><td>Conductor en equilibrio</td><td>perpendiculares a la superficie</td><td>todo el conductor es una equipotencial</td></tr>
+      </tbody>
+    </table></div>
+    <div class="deriv"><b>Por qué E es perpendicular a la equipotencial (y a un conductor)</b>
+      <p>Si una carga se mueve \(d\vec l\) sobre la superficie, \(dV = -\vec E\cdot d\vec l = 0\) para cualquier \(d\vec l\) tangente, entonces \(\vec E\perp d\vec l\). En un conductor, una componente tangencial movería las cargas y no habría equilibrio. En una cavidad sin carga dentro del conductor, si hubiera dos potenciales distintos habría flujo sin carga encerrada: contradicción con Gauss. Por eso adentro \(E = 0\) (jaula de Faraday).</p>
+    </div>
 
-    <h3>Gradiente de potencial</h3>
+    <h3 id="t-gradiente">Gradiente de potencial <span class="src">· 2.3</span></h3>
     <p>Es el camino inverso a la integral: el campo se obtiene derivando el potencial.</p>
     <div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\,\hat\imath + \frac{\partial V}{\partial y}\,\hat\jmath + \frac{\partial V}{\partial z}\,\hat k\right) \]</div>
-    <p>Ejemplo (anillo): \(E_x = -\dfrac{dV}{dx} = -\dfrac{d}{dx}\dfrac{kQ}{\sqrt{x^2+a^2}} = \dfrac{kQx}{(x^2+a^2)^{3/2}}\), igual que integrando.</p>
+    <div class="deriv"><b>Demostración · de dV a E = −∇V</b>
+      <ol class="steps">
+        <li>De la definición: \(dV = -\vec E\cdot d\vec l\).</li>
+        <li>En componentes: \(\vec E = E_x\hat\imath + E_y\hat\jmath + E_z\hat k\), \(d\vec l = dx\,\hat\imath + dy\,\hat\jmath + dz\,\hat k\), así que \(dV = -(E_x\,dx + E_y\,dy + E_z\,dz)\).</li>
+        <li>Moviéndose solo en \(x\): \(E_x = -\dfrac{\partial V}{\partial x}\) (derivada parcial: \(y\), \(z\) quietos). Igual para \(y\) y \(z\).</li>
+        <li>Juntando: \(\vec E = -\nabla V\). La <b>derivada direccional</b> \(dV/dl = \nabla V\cdot\hat u\) es máxima en la dirección de \(\nabla V\): el campo apunta hacia donde el potencial <b>baja</b> más rápido.</li>
+      </ol>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Aplicación</th><th>Potencial</th><th>Campo = −derivada</th></tr></thead>
+      <tbody>
+        <tr><td>Carga puntual</td><td>\(V = kq/r\)</td><td>\(E_r = -\dfrac{dV}{dr} = \dfrac{kq}{r^2}\)</td></tr>
+        <tr><td>Anillo (en el eje)</td><td>\(V = \dfrac{kQ}{\sqrt{x^2+a^2}}\)</td><td>\(E_x = \dfrac{kQx}{(x^2+a^2)^{3/2}}\), igual que integrando</td></tr>
+        <tr><td>Línea de carga</td><td>\(V = -\dfrac{\lambda}{2\pi\varepsilon_0}\ln r + C\)</td><td>\(E_r = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td></tr>
+        <tr><td>Plano cargado</td><td>\(V = V_0 - \dfrac{\sigma}{2\varepsilon_0}x\)</td><td>\(E_x = \dfrac{\sigma}{2\varepsilon_0}\), constante</td></tr>
+      </tbody>
+    </table></div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">02b · 19:24 Gradiente y operador nabla</a></div>
   </div>
   <p class="note">Si el link no salta solo al minuto, adelantá el video a mano. Las transcripciones completas están en el repo, en <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/07-clases-grabadas/transcripciones" target="_blank" rel="noopener">07-clases-grabadas/transcripciones</a>.</p>
@@ -429,11 +586,65 @@ html { scroll-behavior: smooth; }
     </div></details>
   </div>
 
+  <div class="sheet problem">
+    <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
+    <p>En dos vértices de un triángulo equilátero de lado \(l = 10\) cm hay cargas \(+q\) y \(-q\), con \(q = 1\ \mu\)C. Calcular y dibujar el campo en el tercer vértice P.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Poné \(+q\) en el origen, \(-q\) en \((l, 0)\) y P arriba en \((l/2,\ l\sin60°)\). Los dos módulos son iguales; mirá qué componentes se cancelan.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Módulo de cada campo: \(E = kq/l^2 = 9\times10^9\cdot10^{-6}/0{,}01 = 9\times10^5\) N/C.</li>
+        <li>\(\vec E_+\) se aleja de \(+q\): dirección \((\cos60°, \sin60°)\). \(\vec E_-\) va hacia \(-q\): de P a \((l,0)\), dirección \((\cos60°, -\sin60°)\).</li>
+        <li>Las componentes \(y\) se cancelan y las \(x\) se suman: \(\vec E_P = 2\cdot9\times10^5\cdot\cos60°\ \hat\imath = 9\times10^5\,\hat\imath\) N/C.</li>
+      </ol>
+      <div class="answer">E_P = 9·10⁵ î N/C, paralelo a la base, de +q hacia −q</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
+    <p>Tres cargas iguales \(q = 1\ \mu\)C en los vértices de un triángulo equilátero de lado \(a = 20\) cm. ¿Cuál es la energía potencial del sistema?</p>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Hay 3 pares, todos a distancia \(a\): \(U = 3\,\dfrac{kq^2}{a}\).</li>
+        <li>\(U = 3\cdot\dfrac{9\times10^9\cdot(10^{-6})^2}{0{,}2} = 0{,}135\) J. Positiva: hubo que hacer trabajo para juntarlas.</li>
+      </ol>
+      <div class="answer">U = 0,135 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
+    <p>Una carga \(q = 50\ \mu\)C está en \(P = (0;\ 10;\ 0)\) cm. Hallar el potencial en \(A = (0;\ 10;\ 10)\) cm y en \(B = (10;\ -10;\ 20)\) cm. ¿Cuánta energía se intercambia al llevar \(q' = 1\ \mu\)C de A a B?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Distancias: \(|\vec r_A - \vec r_P|\) y \(|\vec r_B - \vec r_P|\). El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\vec r_{PA} = (0;\ 0;\ 0{,}1)\) m, \(r_{PA} = 0{,}1\) m, entonces \(V_A = kq/r_{PA} = 4{,}5\times10^6\) V.</li>
+        <li>\(\vec r_{PB} = (0{,}1;\ -0{,}2;\ 0{,}2)\) m, \(r_{PB} = \sqrt{0{,}09} = 0{,}3\) m, entonces \(V_B = 1{,}5\times10^6\) V.</li>
+        <li>\(W_{\text{campo}} = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J. Es positivo: el campo hace el trabajo y la energía potencial de \(q'\) baja 3 J (se aleja de una carga del mismo signo).</li>
+      </ol>
+      <div class="answer">V_A = 4,5 MV · V_B = 1,5 MV · el campo entrega 3 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Problema G · Gauss con esfera aislante <span class="src">(de práctica, estilo guía)</span></h3>
+    <p>Una esfera aislante de radio \(R = 10\) cm tiene \(Q = +8\) nC distribuida uniformemente en su volumen. Calcular \(E\) a 5 cm y a 20 cm del centro, y dibujar \(E(r)\).</p>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Adentro: \(E = \dfrac{kQ\,r}{R^3} = \dfrac{9\times10^9\cdot8\times10^{-9}\cdot0{,}05}{0{,}001} = 3600\) N/C.</li>
+        <li>Afuera: \(E = \dfrac{kQ}{r^2} = \dfrac{72}{0{,}04} = 1800\) N/C.</li>
+        <li>Máximo en la superficie: \(kQ/R^2 = 7200\) N/C. Recta desde 0 hasta \(R\), después \(1/r^2\).</li>
+      </ol>
+      <div class="answer">E(5 cm) = 3600 N/C · E(20 cm) = 1800 N/C · E máx = 7200 N/C</div>
+    </div></details>
+  </div>
+
   <div class="sheet">
     <h3>Para seguir practicando</h3>
     <ul>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: 1.3 (fuerza resultante sobre q₁) y 2.2 (campo en el vértice de un triángulo equilátero). Vienen resueltos.</li>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: 4.2 (energía de formación de 3 cargas) y 4.3 (potencial en 3D y trabajo para mover q').</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: 1.3 (fuerza resultante sobre q₁, con figura). Viene resuelto.</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: el resto de los ejercicios, con resolución.</li>
+      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025 de la cátedra</a>: guías de campo eléctrico y potencial.</li>
       <li>Resoluciones de Calvo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">guías 1–3</a> y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">4–6</a>.</li>
     </ul>
   </div>
@@ -455,7 +666,8 @@ html { scroll-behavior: smooth; }
       <li>Generalizá a superficie cualquiera: \(\Phi = \iint \vec E\cdot d\vec A\).</li>
       <li>Carga puntual dentro de una esfera de radio \(r\): \(\Phi = \frac{kQ}{r^2}\cdot4\pi r^2 = Q/\varepsilon_0\). No depende de \(r\) ni de la forma (dibujá una superficie irregular).</li>
       <li>Enunciado: \(\oint \vec E\cdot d\vec A = Q_{\text{enc}}/\varepsilon_0\). Signo del flujo según el signo de la carga. Es una de las ecuaciones de Maxwell.</li>
-      <li>Aplicaciones con dibujo de la gaussiana: esfera conductora, esfera no conductora (con el gráfico E(r)), hilo infinito, lámina y dos láminas.</li>
+      <li>Aplicaciones con dibujo de la gaussiana: esfera conductora, esfera no conductora (con el gráfico E(r)), hilo infinito, plano aislante (\(\sigma/2\varepsilon_0\)), plano conductor (\(\sigma/\varepsilon_0\)) y láminas paralelas.</li>
+      <li>Forma diferencial con el teorema de la divergencia: \(\nabla\cdot\vec E = \rho/\varepsilon_0\).</li>
       <li>Cerrá con la consecuencia: en un conductor en equilibrio \(E = 0\) adentro y la carga queda en la superficie.</li>
     </ol>
   </div>
