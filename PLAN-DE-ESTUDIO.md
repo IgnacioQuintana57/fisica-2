@@ -8,7 +8,13 @@ Cada día trabaja **una unidad en las tres instancias a la vez**, porque los tem
 - 📐 **Práctico**: el tipo de problema que viene tomándose.
 - 🎓 **Coloquio**: los puntos del programa y cuántas veces se tomaron. La cifra entre paréntesis sale de los salidores 22-23 (`04-coloquio/salidores-fisica.pdf`, 42 coloquios).
 
-Por día: ver la clase de Lazarte (o leer su transcripción) → hacer los problemas → escribir la ficha de lab → repasar los puntos de coloquio en voz alta.
+**Orden dentro de cada día** (teoría → lab → práctico):
+
+1. **Teoría** (~40 %): clase de Lazarte o su transcripción, más el apunte. Cerrar explicando en voz alta los puntos de coloquio de la unidad.
+2. **Laboratorio** (~20 %): con la teoría fresca, armar la ficha de las experiencias de esa unidad.
+3. **Práctico** (~40 %): 2 o 3 ejercicios del tipo que se toma, sin mirar la resolución hasta terminar.
+
+¿Por qué no toda la teoría primero y el práctico al final? El práctico es lo primero que se rinde y es eliminatorio. Si queda para los últimos 4 días no da el tiempo para practicar las 12 unidades, y además la teoría del principio se olvida antes del coloquio. Ver la teoría y aplicarla el mismo día también hace que se fije mejor.
 
 ---
 
