@@ -1,0 +1,431 @@
+<title>Plan Física II libre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: tablero de seguimiento sobre papel cuadriculado — resumen de avance arriba, pestañas por vista, filas tildables */
+:root {
+  --bg: #f6f8fb; --grid: #e3e9f2; --paper: #ffffff; --ink: #17233a; --muted: #5a6780; --line: #d4dcea;
+  --accent: #1f5fd6; --accent-soft: #e4ecfc;
+  --ok: #1d7a46; --ok-soft: #e3f4ea;
+  --hot: #c2410c; --hot-soft: #fdebdc; --warm: #b45309; --warm-soft: #fdf3e1; --cool: #0e7490; --cool-soft: #e0f3f7;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+    --accent: #7aa7ff; --accent-soft: #1b2a4a; --ok: #6fd39b; --ok-soft: #15301f;
+    --hot: #ff9b6a; --hot-soft: #3d2116; --warm: #f5b25c; --warm-soft: #3a2a12; --cool: #5cc8dd; --cool-soft: #12303a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+  --accent: #7aa7ff; --accent-soft: #1b2a4a; --ok: #6fd39b; --ok-soft: #15301f;
+  --hot: #ff9b6a; --hot-soft: #3d2116; --warm: #f5b25c; --warm-soft: #3a2a12; --cool: #5cc8dd; --cool-soft: #12303a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 32px 18px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.05; margin: 8px 0 10px; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: 22px; margin: 0 0 4px; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 17px; margin: 0; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.summary { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.big { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 6px; }
+.bar { height: 8px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .3s; }
+.bar.ok > i { background: var(--ok); }
+@media (max-width: 760px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .summary .card:first-child { grid-column: 1 / -1; } }
+.sync { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
+.sync b { color: var(--ok); font-weight: 600; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); margin-top: 20px; }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs button { flex: none; font-family: var(--f-mono); font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+nav.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+main section { padding-block: 22px 40px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.toggle { font-family: var(--f-mono); font-size: 13px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+
+.unit { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+.unit-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.unit-n { font-family: var(--f-mono); font-weight: 600; font-size: 13px; width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.unit-h .meta { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.unit-h .prog { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.unit-h a.guide { font-family: var(--f-mono); font-size: 12px; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .code { font-family: var(--f-mono); font-size: 13px; font-weight: 600; padding-top: 2px; }
+.row .txt { font-size: 15px; min-width: 0; }
+.row .txt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.checks { display: flex; gap: 6px; }
+.ck { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; cursor: pointer; user-select: none; white-space: nowrap; background: var(--paper); }
+.ck input { accent-color: var(--ok); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.ck.on { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+@media (max-width: 560px) { .row { grid-template-columns: 48px minmax(0, 1fr); } .row .checks { grid-column: 1 / -1; } }
+
+.freq { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-mono); font-size: 11.5px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.f-hot { background: var(--hot-soft); color: var(--hot); }
+.f-warm { background: var(--warm-soft); color: var(--warm); }
+.f-cool { background: var(--cool-soft); color: var(--cool); }
+.f-none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+.tagnew { font-family: var(--f-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+.row.dim { display: none; }
+
+.ranking { display: grid; gap: 6px; }
+.rk { display: grid; grid-template-columns: 52px minmax(0, 1fr) 150px 36px; gap: 10px; align-items: center; font-size: 15px; }
+.rk .code { font-family: var(--f-mono); font-weight: 600; font-size: 13px; }
+.rk .track { height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+.rk .track i { display: block; height: 100%; background: var(--hot); border-radius: 999px; }
+.rk .n { font-family: var(--f-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.rk.done .txt { text-decoration: line-through; color: var(--muted); }
+@media (max-width: 560px) { .rk { grid-template-columns: 44px minmax(0, 1fr) 30px; } .rk .track { display: none; } }
+
+.days { display: grid; gap: 10px; }
+.day { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.day .d { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.day .d b { display: block; font-family: var(--f-display); font-size: 22px; color: var(--ink); }
+.day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.day.sim { background: var(--warm-soft); }
+.day ul { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 14.5px; display: grid; gap: 3px; }
+.day ul li span.k { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: inline-block; width: 100px; white-space: nowrap; }
+@media (max-width: 560px) { .day { grid-template-columns: 52px minmax(0, 1fr); } .day .ck { grid-column: 1 / -1; justify-self: start; } .day ul li span.k { display: block; width: auto; } }
+
+.note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 14px 0; }
+.empty { font-size: 14px; color: var(--muted); }
+footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">FCEFyN · UNC · Examen libre</div>
+    <h1>Física II: plan de estudio y avance</h1>
+    <p class="muted">Todos los temas del programa, cuánto se toman y qué te falta. Lo que tildes queda guardado y yo también lo veo, así sabemos dónde estás parado.</p>
+
+    <div class="summary" aria-live="polite">
+      <div class="card">
+        <div class="big" id="pctAll">0%</div>
+        <div class="lbl">Avance total · <span id="cntAll">0/0</span></div>
+        <div class="bar ok"><i id="barAll"></i></div>
+      </div>
+      <div class="card"><div class="big" id="pctT">0%</div><div class="lbl">Teoría estudiada</div><div class="bar"><i id="barT"></i></div></div>
+      <div class="card"><div class="big" id="pctC">0%</div><div class="lbl">Coloquio: lo explico</div><div class="bar"><i id="barC"></i></div></div>
+      <div class="card"><div class="big" id="pctP">0%</div><div class="lbl">Práctico: me sale</div><div class="bar"><i id="barP"></i></div></div>
+      <div class="card"><div class="big" id="pctL">0%</div><div class="lbl">Lab: ficha lista</div><div class="bar"><i id="barL"></i></div></div>
+    </div>
+    <div class="sync" id="sync">Conectando…</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Vistas">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="calendario" aria-selected="true">Calendario</button>
+    <button role="tab" data-tab="programa" aria-selected="false">Programa</button>
+    <button role="tab" data-tab="mas" aria-selected="false">Lo que más sale</button>
+    <button role="tab" data-tab="practico" aria-selected="false">Práctico</button>
+    <button role="tab" data-tab="lab" aria-selected="false">Laboratorio</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="calendario">
+  <div class="head">
+    <div><h2>Calendario</h2><p class="muted">13 días hasta el examen, estimado para el <b>viernes 4 de diciembre</b> (a confirmar). Cada día: teoría → lab → práctico de la unidad.</p></div>
+    <div class="muted" id="countdown"></div>
+  </div>
+  <div class="days" id="days"></div>
+</section>
+
+<section id="programa" hidden>
+  <div class="head">
+    <div><h2>Programa completo</h2><p class="muted">Programa vigente (el de los modelos de coloquio 2025). La etiqueta dice cuántas veces salió el punto en 42 coloquios (salidores 2022-23).</p></div>
+    <label class="toggle"><input type="checkbox" id="onlyHot"> Solo lo que salió 3+ veces</label>
+  </div>
+  <div id="units"></div>
+  <p class="note">Ojo: el programa que tenés en PDF (plan 2005) numera distinto y tiene Acústica en vez de Óptica geométrica. Al final de la lista están los puntos de Acústica por si entran. Confirmá con la cátedra qué programa rige para tu fecha.</p>
+</section>
+
+<section id="mas" hidden>
+  <div class="head"><div><h2>Lo que más sale en el coloquio</h2><p class="muted">42 coloquios (2022-23). En el coloquio se sortean 3 temas, uno de cada bloque: B1 = unidades 1–4 · B2 = 5–8 · B3 = 9–12.</p></div></div>
+  <div class="card"><div class="ranking" id="ranking"></div></div>
+</section>
+
+<section id="practico" hidden>
+  <div class="head"><div><h2>Práctico: los tipos de problema que se repiten</h2><p class="muted">Sacados de los parciales 2023–2026 y los finales libre y regular 2020. Son 5 problemas: tildá cuando puedas resolver uno de cada tipo sin mirar.</p></div></div>
+  <div class="unit" id="ptypes"></div>
+</section>
+
+<section id="lab" hidden>
+  <div class="head"><div><h2>Laboratorio: las 12 experiencias</h2><p class="muted">Para cada una: objetivo, materiales, procedimiento, gráfico, interpretación y fórmulas. Tildá cuando tengas la ficha lista y la puedas escribir de memoria.</p></div></div>
+  <div class="unit" id="labs"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Fuentes: programa y modelos de coloquio 2025, salidores 22-23, parciales y finales del repo <a href="https://github.com/IgnacioQuintana57/fisica-2" target="_blank" rel="noopener">fisica-2</a>. Guías por unidad: <a href="https://claude.ai/artifact/2Uw864kJm1JG8JjA85okxH" target="_blank" rel="noopener">Unidades I y II</a>.</div></footer>
+
+<script>
+(function () {
+  var GUIDES = { "1": "https://claude.ai/artifact/2Uw864kJm1JG8JjA85okxH", "2": "https://claude.ai/artifact/2Uw864kJm1JG8JjA85okxH" };
+  // [codigo, tema, veces en salidores, nota]
+  var UNITS = [
+    ["1", "Campo eléctrico y ley de Gauss", 1, [
+      ["1.1", "Carga eléctrica. Ley de Coulomb.", 0],
+      ["1.2", "Campo eléctrico de cargas puntuales, dipolos, hilos, anillos, discos y placas. Líneas de campo.", 2],
+      ["1.3", "Flujo eléctrico. Ley de Gauss y sus aplicaciones (esferas, hilo, planos, láminas).", 6]]],
+    ["2", "Potencial y energía del campo eléctrico", 1, [
+      ["2.1", "Trabajo y diferencia de potencial. Potencial de distribuciones discretas y continuas.", 0],
+      ["2.2", "Superficies equipotenciales y líneas de campo.", 0],
+      ["2.3", "Gradiente de potencial. Operador nabla. Aplicaciones.", 3]]],
+    ["3", "Propiedades eléctricas de la materia y capacitores", 1, [
+      ["3.1", "Conductores en campos eléctricos. Inducción electrostática. Generador electrostático.", 1],
+      ["3.2", "Dieléctricos. Polarización, susceptibilidad, campo de ruptura. Vectores E, P y D. Gauss para D.", 9],
+      ["3.3", "Capacidad. Capacitores plano, esférico y cilíndrico. Conexión de capacitores.", 0],
+      ["3.4", "Energía en un capacitor. Densidad de energía. Fuerza entre placas.", 5]]],
+    ["4", "Corriente eléctrica", 1, [
+      ["4.1", "Intensidad de corriente. Modelo clásico de conducción. Resistividad, Ohm, variación con la temperatura.", 1],
+      ["4.2", "Fuerza electromotriz y ley de Ohm generalizada. Diagrama de potencial en un circuito.", 3],
+      ["4.3", "Energía y potencia en corriente continua. Efecto Joule.", 0]]],
+    ["5", "Circuitos eléctricos", 2, [
+      ["5.1", "Serie y paralelo. Reglas de Kirchhoff. Redes por el método de Kirchhoff.", 1],
+      ["5.2", "Instrumentos: galvanómetro de d'Arsonval, amperímetro, voltímetro, ampliación de escala. Óhmetro, potenciómetro, puente de Wheatstone.", 6],
+      ["5.3", "Circuito RC: carga y descarga, constante de tiempo.", 0, "Se toma en el práctico"]]],
+    ["6", "Campo magnético", 2, [
+      ["6.1", "Campo de una carga en movimiento. Ley de Biot-Savart. Conductor recto, espira, eje de bobina.", 3, "3 más por las aplicaciones"],
+      ["6.2", "Campo de un solenoide por la ley elemental. Solenoide corto.", 3],
+      ["6.3", "Ley de Ampère. Interior de un conductor, solenoide largo, toroide.", 3]]],
+    ["7", "Interacción magnética", 2, [
+      ["7.1", "Fuerza de Lorentz. Flujo magnético. Partículas en E y B: selector de velocidad, Thomson, espectrómetro, efecto Hall.", 10],
+      ["7.2", "Fuerza sobre un conductor. Fuerza entre conductores paralelos. Definición del ampere.", 1],
+      ["7.3", "Torque sobre una espira. Momento magnético. Galvanómetro, motor de continua.", 3]]],
+    ["8", "Inducción electromagnética", 2, [
+      ["8.1", "Ley de Faraday-Lenz. fem inducida en espira fija y rotante.", 2],
+      ["8.2", "fem por movimiento: conductor en traslación y rotación, disco de Faraday.", 3],
+      ["8.3", "Campos eléctricos inducidos (no electrostáticos). Corrientes de Foucault.", 2],
+      ["8.4", "Inducción mutua y autoinducción. Solenoide, toroide.", 3],
+      ["8.5", "Energía y densidad de energía del campo magnético.", 1],
+      ["8.6", "Circuito RL: cierre, apertura, constante de tiempo.", 1]]],
+    ["9", "Propiedades magnéticas de la materia", 3, [
+      ["9.1", "Campo en medios materiales. M, H, B. Susceptibilidad y permeabilidad. Dia, para y ferromagnetismo.", 7],
+      ["9.2", "Ferromagnéticos. Curvas, ciclo de histéresis, energía del ciclo.", 2],
+      ["9.3", "Circuitos magnéticos. Ley de Hopkinson. Serie y paralelo.", 2],
+      ["9.4", "Cuerpos magnetizados. B, H y M en un imán. Polos. Campo desmagnetizante.", 0]]],
+    ["10", "Corriente alterna", 3, [
+      ["10.1", "Números complejos y fasores. Fuente de alterna y sus representaciones.", 0],
+      ["10.2", "Circuitos resistivo, inductivo y capacitivo. Reactancias.", 5],
+      ["10.3", "RLC serie y paralelo. Impedancia, admitancia, diagramas fasoriales. Resonancia.", 3],
+      ["10.4", "Potencia y energía en alterna.", 1]]],
+    ["11", "Ondas, ecuaciones de Maxwell y ondas EM", 3, [
+      ["11.1", "Movimiento ondulatorio. Ondas armónicas. Ecuación de onda (D'Alembert). Velocidad de propagación.", 4],
+      ["11.2", "Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral.", 10],
+      ["11.3", "Maxwell en forma diferencial (y por qué se pasa a diferencial). Ondas EM, velocidad, índice de refracción.", 7, "Más 3 de ondas EM"],
+      ["11.4", "Energía de las ondas EM. Vector de Poynting.", 5]]],
+    ["12", "Óptica", 3, [
+      ["12.1", "Naturaleza de la luz. Reflexión, refracción, Snell, reflexión total, dispersión.", 0, "nuevo"],
+      ["12.2", "Reflexión y refracción en superficies planas y esféricas.", 0, "nuevo"],
+      ["12.3", "Lentes delgadas. Ecuación del fabricante. Métodos gráficos.", 0, "nuevo"],
+      ["12.4", "Interferencia. Young, películas delgadas, anillos de Newton, Michelson.", 3],
+      ["12.5", "Difracción. Una ranura, varias ranuras, red de difracción.", 1],
+      ["12.6", "Polarización. Polarizadores, analizadores, fotoelasticidad.", 1]]],
+    ["A", "Acústica (programa viejo, confirmar si entra)", 3, [
+      ["A.1", "Sonido. Ondas sonoras, energía transportada.", 3],
+      ["A.2", "Niveles de intensidad: decibel. Campo de audición. Espectro sonoro.", 3],
+      ["A.3", "Efecto Doppler.", 4]]]
+  ];
+  var PTYPES = [
+    ["P1", "Campo E vectorial (y potencial) de 2 cargas puntuales en coordenadas, con dibujo y módulo", "U1–2", "1er parcial 2025, finales 2020"],
+    ["P2", "Capacitor plano: C, Q, ΔV, se agrega dieléctrico; partícula acelerada entre placas", "U2–3", "1er parcial 2025, finales 2020"],
+    ["P3", "Alambre de cobre: R desde masa o largo, R(T) = R₀[1 + α(T − T₀)]", "U4", "1er parcial 2025, finales 2020"],
+    ["P4", "Circuito RC: carga, descarga, Q(t)", "U5", "1er parcial 2025"],
+    ["P5", "Kirchhoff con 2 o 3 fuentes y energía disipada", "U5", "1er parcial 2025"],
+    ["P6", "B de conductores rectos paralelos, punto donde se anula", "U6", "2º parcial 2025"],
+    ["P7", "Partícula en E y B: ΔV que la acelera, selector de velocidad", "U7", "2º parcial 2025, final 09/2020"],
+    ["P8", "Faraday con B(t): fem, corriente y sentido por Lenz", "U8", "2º parcial 2025"],
+    ["P9", "Fuerza entre conductores por unidad de longitud", "U7", "2º parcial 2025"],
+    ["P10", "Momento magnético y torque sobre espira o bobina", "U7", "2º parcial 2025, finales 2020"],
+    ["P11", "Corriente alterna: impedancia y corriente en R, L, C", "U10", "final libre 2020"]
+  ];
+  var LABS = [
+    ["I", "Video de campo eléctrico", "U1"], ["II", "Electrostática", "U1–3"], ["III", "Ley de Ohm", "U4"],
+    ["IV", "Reglas de Kirchhoff", "U5"], ["V", "Puente de Wheatstone", "U5"], ["VI", "Circuito potenciométrico", "U5"],
+    ["VII", "Circuito RC", "U5"], ["VIII", "Galvanómetro de tangentes", "U6"], ["IX", "Ley de Faraday", "U8"],
+    ["X", "Interferencia y difracción", "U12"], ["XI", "Ondas", "U11"], ["XII", "Acústica: tubo de Kundt", "A"]
+  ];
+  // día, fecha ISO, unidad, lab, práctico, coloquio, simulacro
+  var DAYS = [
+    [1, "2026-11-22", "U1–2 · Campo, Gauss, potencial", "I y II", "P1", "1.3 Gauss · 2.3 gradiente", false],
+    [2, "2026-11-23", "U3 · Conductores, dieléctricos, capacitores", "—", "P2", "3.2 dieléctricos · 3.4 energía", false],
+    [3, "2026-11-24", "U4 · Corriente", "III", "P3", "4.2 Ohm generalizada · 4.1", false],
+    [4, "2026-11-25", "U5 · Circuitos", "IV, V, VI y VII", "P4 · P5", "5.2 instrumentos · 5.1", false],
+    [5, "2026-11-26", "Simulacro 1er parcial", "Fichas I–VII de memoria", "1er parcial 2025 + 2023 con reloj", "Repaso bloque 1", true],
+    [6, "2026-11-27", "U6 · Campo magnético", "VIII", "P6", "6.1 · 6.2 · 6.3", false],
+    [7, "2026-11-28", "U7 · Interacción magnética", "—", "P7 · P9 · P10", "7.1 Lorentz · 7.3 torque", false],
+    [8, "2026-11-29", "U8 · Inducción", "IX", "P8", "8.2 · 8.4 · 8.1 · 8.3", false],
+    [9, "2026-11-30", "U9 · Materiales magnéticos + simulacro 2º parcial", "Fichas VIII–IX", "2º parcial 2025 con reloj", "9.1 · 9.2 · 9.3", true],
+    [10, "2026-12-01", "U11 · Ondas, Maxwell, Poynting", "XI", "—", "11.2 Maxwell · 11.3 · 11.4 Poynting · 11.1", false],
+    [11, "2026-12-02", "U10 · Corriente alterna", "—", "P11", "10.2 · 10.3 · 10.4", false],
+    [12, "2026-12-03", "U12 · Óptica (y acústica si entra)", "X y XII", "—", "12.4 · 12.5 · 12.6 · A.3 Doppler", false],
+    [13, "2026-12-04", "Simulacro final", "3 labs al azar en 1 h", "Finales libre y regular 2020", "3 temas sorteados, uno por bloque", true]
+  ];
+
+  var state = {}; // key -> true
+  var db = null, col = null, useLocal = false;
+  var LS = "fisica2-progreso";
+
+  function freqTag(n, note) {
+    if (note === "nuevo") return '<span class="tagnew">nuevo en el programa</span>';
+    if (!n) return '<span class="freq f-none">no salió</span>';
+    var c = n >= 6 ? "f-hot" : n >= 3 ? "f-warm" : "f-cool";
+    return '<span class="freq ' + c + '">' + n + '/42</span>';
+  }
+  function ck(key, label) {
+    return '<label class="ck" data-key="' + key + '"><input type="checkbox" id="ck-' + key + '" aria-label="' + label + '"> ' + label + '</label>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function build() {
+    var u = document.getElementById("units"), h = "";
+    UNITS.forEach(function (un) {
+      var g = GUIDES[un[0]] ? ' · <a class="guide" href="' + GUIDES[un[0]] + '" target="_blank" rel="noopener">abrir guía</a>' : "";
+      h += '<div class="unit"><div class="unit-h"><div class="unit-n">' + un[0] + '</div><div><h3>' + esc(un[1]) + '</h3><div class="meta">Bloque ' + un[2] + g + '</div></div><div class="prog" data-uprog="' + un[0] + '"></div></div>';
+      un[3].forEach(function (it) {
+        var note = it[3] && it[3] !== "nuevo" ? '<small>' + esc(it[3]) + '</small>' : "";
+        h += '<div class="row" data-freq="' + it[2] + '"><div class="code">' + it[0] + '</div><div class="txt">' + esc(it[1]) + freqTag(it[2], it[3]) + note + '</div><div class="checks">' + ck("t-" + it[0], "Estudiado") + ck("c-" + it[0], "Lo explico") + '</div></div>';
+      });
+      h += '</div>';
+    });
+    u.innerHTML = h;
+
+    var all = [];
+    UNITS.forEach(function (un) { un[3].forEach(function (it) { if (it[2] > 0) all.push(it); }); });
+    all.sort(function (a, b) { return b[2] - a[2]; });
+    document.getElementById("ranking").innerHTML = all.map(function (it) {
+      return '<div class="rk" data-rk="' + it[0] + '"><div class="code">' + it[0] + '</div><div class="txt">' + esc(it[1].split(". ")[0]) + '</div><div class="track"><i style="width:' + (it[2] / 10 * 100) + '%"></i></div><div class="n">' + it[2] + '</div></div>';
+    }).join("");
+
+    document.getElementById("ptypes").innerHTML = PTYPES.map(function (p) {
+      return '<div class="row"><div class="code">' + p[0] + '</div><div class="txt">' + esc(p[1]) + '<small>' + p[2] + ' · salió en: ' + esc(p[3]) + '</small></div><div class="checks">' + ck("p-" + p[0], "Me sale") + '</div></div>';
+    }).join("");
+
+    document.getElementById("labs").innerHTML = LABS.map(function (l) {
+      return '<div class="row"><div class="code">' + l[0] + '</div><div class="txt">' + esc(l[1]) + '<small>' + l[2] + '</small></div><div class="checks">' + ck("l-" + l[0], "Ficha lista") + '</div></div>';
+    }).join("");
+
+    var today = new Date(), todayIso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var DN = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+    document.getElementById("days").innerHTML = DAYS.map(function (d) {
+      var dt = new Date(d[1] + "T12:00:00");
+      var cls = "day" + (d[6] ? " sim" : "") + (d[1] === todayIso ? " today" : "");
+      return '<div class="' + cls + '"><div class="d">' + DN[dt.getDay()] + ' ' + dt.getDate() + '/' + (dt.getMonth() + 1) + '<b>Día ' + d[0] + '</b></div><div><h3>' + esc(d[2]) + '</h3><ul><li><span class="k">🔬 Lab</span>' + esc(d[3]) + '</li><li><span class="k">📐 Práctico</span>' + esc(d[4]) + '</li><li><span class="k">🎓 Coloquio</span>' + esc(d[5]) + '</li></ul></div>' + ck("d-" + d[0], "Hecho") + '</div>';
+    }).join("");
+
+    var exam = new Date("2026-12-04T09:00:00"), left = Math.ceil((exam - today) / 86400000);
+    document.getElementById("countdown").textContent = left > 0 ? "Faltan " + left + " días" : "";
+
+    document.querySelectorAll(".ck input").forEach(function (inp) {
+      inp.addEventListener("change", function () { setKey(inp.closest(".ck").dataset.key, inp.checked); });
+    });
+    document.getElementById("onlyHot").addEventListener("change", function (e) {
+      document.querySelectorAll("#units .row").forEach(function (r) { r.classList.toggle("dim", e.target.checked && +r.dataset.freq < 3); });
+    });
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      b.addEventListener("click", function () { showTab(b.dataset.tab); try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (e) {} });
+    });
+    var h0 = location.hash.replace("#", "");
+    if (h0 && document.getElementById(h0)) showTab(h0);
+  }
+
+  function showTab(id) {
+    document.querySelectorAll("nav.tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === id)); });
+    document.querySelectorAll("main section").forEach(function (s) { s.hidden = s.id !== id; });
+  }
+
+  function render() {
+    document.querySelectorAll(".ck").forEach(function (l) {
+      var on = !!state[l.dataset.key]; l.classList.toggle("on", on); l.querySelector("input").checked = on;
+    });
+    function pct(prefix) {
+      var keys = Array.prototype.map.call(document.querySelectorAll('.ck[data-key^="' + prefix + '"]'), function (l) { return l.dataset.key; });
+      var done = keys.filter(function (k) { return state[k]; }).length;
+      return [done, keys.length];
+    }
+    var parts = { T: pct("t-"), C: pct("c-"), P: pct("p-"), L: pct("l-") };
+    var d = 0, t = 0;
+    Object.keys(parts).forEach(function (k) {
+      var p = parts[k], v = p[1] ? Math.round(p[0] / p[1] * 100) : 0;
+      document.getElementById("pct" + k).textContent = v + "%";
+      document.getElementById("bar" + k).style.width = v + "%";
+      d += p[0]; t += p[1];
+    });
+    var all = t ? Math.round(d / t * 100) : 0;
+    document.getElementById("pctAll").textContent = all + "%";
+    document.getElementById("barAll").style.width = all + "%";
+    document.getElementById("cntAll").textContent = d + "/" + t;
+    UNITS.forEach(function (un) {
+      var tot = un[3].length * 2, done = 0;
+      un[3].forEach(function (it) { if (state["t-" + it[0]]) done++; if (state["c-" + it[0]]) done++; });
+      var el = document.querySelector('[data-uprog="' + un[0] + '"]'); if (el) el.textContent = done + "/" + tot;
+    });
+    document.querySelectorAll("[data-rk]").forEach(function (r) { r.classList.toggle("done", !!state["c-" + r.dataset.rk]); });
+  }
+
+  function setKey(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    render();
+    if (col) {
+      var ref = col.doc(key);
+      (on ? ref.set({ done: true, at: new Date().toISOString() }) : ref.delete()).catch(function (e) {
+        document.getElementById("sync").textContent = "No se pudo guardar (" + (e && e.code || "error") + "). Recargá la página.";
+      });
+    } else if (useLocal) {
+      try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+    }
+  }
+
+  function goLocal(msg) {
+    useLocal = true;
+    try { state = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { state = {}; }
+    document.getElementById("sync").textContent = msg;
+    render();
+  }
+
+  build();
+  render();
+
+  var timer = setTimeout(function () { if (!col) goLocal("Sin conexión con el guardado compartido: lo que tildes queda solo en este navegador."); }, 10000);
+  if (window.claude && window.claude.use) {
+    window.claude.use("db").then(function (d) {
+      if (!d) { clearTimeout(timer); goLocal("Guardado compartido no disponible acá: lo que tildes queda solo en este navegador."); return; }
+      db = d; col = db.collection("progreso");
+      col.onSnapshot(function (snap) {
+        clearTimeout(timer);
+        var s = {}; snap.docs.forEach(function (doc) { var v = doc.data(); if (v && v.done) s[doc.id] = true; });
+        state = s; useLocal = false;
+        document.getElementById("sync").innerHTML = "<b>●</b> Guardado en línea · se sincroniza entre tus dispositivos";
+        render();
+      }, function (e) { clearTimeout(timer); col = null; goLocal("No se pudo leer el avance guardado (" + (e && e.code || "error") + "). Por ahora queda en este navegador."); });
+    }).catch(function () { clearTimeout(timer); goLocal("Guardado compartido no disponible: lo que tildes queda en este navegador."); });
+  } else {
+    clearTimeout(timer); goLocal("Vista local: lo que tildes queda solo en este navegador.");
+  }
+})();
+</script>
