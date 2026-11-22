@@ -170,6 +170,21 @@ ol.steps li { margin-bottom: 6px; }
 footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
+
+/* checks de avance */
+.seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
+.seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
+.seen input:checked { background: var(--ok); border-color: var(--ok); }
+.seen input:checked::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.seen:has(input:checked) { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.seen:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seen-row { margin: 10px 0 0; }
+.done-mark { color: var(--ok); font-weight: 700; margin-left: 4px; }
+#avance { flex: none; margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 6px 4px 6px 10px; white-space: nowrap; }
+#avance b { color: var(--ok); }
+#avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+#avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
+#avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
 </style>
 
 <header class="top">
@@ -189,6 +204,7 @@ html { scroll-behavior: smooth; }
     <a href="#practico">3 · Práctico</a>
     <a href="#vf">Autoevaluación</a>
     <a href="#coloquio">Coloquio</a>
+    <span id="avance" aria-live="polite"></span>
   </div>
 </nav>
 
@@ -742,3 +758,117 @@ html { scroll-behavior: smooth; }
   scoreEl.textContent = "0 de " + items.length;
 })();
 </script>
+<script>
+/* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
+(function () {
+  const LS = "fisica2-u1-2-visto";
+  const state = {};            // key -> true
+  let db = null, col = null;
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const items = [];             // {key, input, label}
+  const used = {};
+  function makeCheck(key, text, title) {
+    if (used[key]) key += "-" + (++used[key]); else used[key] = 1;
+    const lab = document.createElement("label");
+    lab.className = "seen";
+    const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("aria-label", text + ": " + title);
+    lab.appendChild(inp); lab.appendChild(document.createTextNode(text));
+    inp.addEventListener("change", () => toggle(key, inp.checked));
+    items.push({ key, input: inp, title });
+    return lab;
+  }
+  const headText = el => (el.cloneNode(true).textContent || "").replace(/\s+/g, " ").trim();
+
+  // h3 de teoría, lab, práctico y coloquio
+  const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  Object.entries(sect).forEach(([id, [pre, txt]]) => {
+    document.querySelectorAll("#" + id + " h3").forEach(h => {
+      const t = headText(h);
+      if (/^para seguir practicando/i.test(t)) return;
+      h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
+    });
+  });
+  // demostraciones
+  document.querySelectorAll(".deriv").forEach(d => {
+    const b = d.querySelector("b"); const t = b ? headText(b) : "demostracion";
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("d-" + slug(t), "Lo entendí", t));
+    d.appendChild(row);
+  });
+  // fragmentos de video
+  document.querySelectorAll("figure.clip").forEach(f => {
+    const v = f.querySelector("video source, video"); const src = v && (v.getAttribute("src") || "");
+    const name = (src.split("/").pop() || "clip").replace(/\.\w+$/, "");
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
+    f.appendChild(row);
+  });
+
+  // marca ✓ en el programa (cuando el tema destino está tildado)
+  const progLinks = [...document.querySelectorAll("#programa a.pitem")];
+  function keyForTarget(id) {
+    const el = document.getElementById(id); if (!el) return null;
+    const h = el.tagName === "H3" ? el : el.querySelector("h3");
+    const inp = h && h.querySelector(".seen input");
+    const it = items.find(i => i.input === inp); return it ? it.key : null;
+  }
+
+  // caja de avance arriba de la teoría
+  const box = document.createElement("div");
+  box.className = "sheet"; box.id = "avance-box";
+  box.innerHTML = '<b style="color:var(--ink)">Tu avance en esta guía</b><div class="bar"><i></i></div><span class="txt"></span>';
+  const prog = document.getElementById("programa"); prog && prog.after(box);
+
+  function render() {
+    items.forEach(i => { i.input.checked = !!state[i.key]; });
+    const n = items.filter(i => state[i.key]).length;
+    const pct = items.length ? Math.round(100 * n / items.length) : 0;
+    document.getElementById("avance").innerHTML = "<b>" + n + "</b>/" + items.length + " ✓";
+    box.querySelector(".bar i").style.width = pct + "%";
+    const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
+    box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
+      " · videos " + by("v-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") +
+      (db ? "" : " · (guardado solo en este navegador)");
+    progLinks.forEach(a => {
+      const k = keyForTarget((a.getAttribute("href") || "").slice(1));
+      let m = a.querySelector(".done-mark");
+      if (k && state[k]) { if (!m) { m = document.createElement("span"); m.className = "done-mark"; m.textContent = "✓"; (a.querySelector(".pt") || a).appendChild(m); } }
+      else if (m) m.remove();
+    });
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+  render();
+
+  async function toggle(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    saveLocal(); render();
+    if (!col) return;
+    try {
+      if (on) await col.doc(key).set({ done: true, at: new Date().toISOString() });
+      else await col.doc(key).delete();
+    } catch (e) { console.warn("no se pudo guardar", e); }
+  }
+
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use("db");
+      if (!db) { render(); return; }
+      col = db.collection("visto");
+      const timer = setTimeout(() => {}, 10000);
+      col.onSnapshot(snap => {
+        clearTimeout(timer);
+        const docs = snap.docs || snap;
+        Object.keys(state).forEach(k => delete state[k]);
+        docs.forEach(d => { const v = typeof d.data === "function" ? d.data() : d.data; if (v && v.done) state[d.id] = true; });
+        saveLocal(); render();
+      }, err => { clearTimeout(timer); console.warn(err); });
+    } catch (e) { console.warn(e); db = null; col = null; render(); }
+  })();
+})();
+</script>
+
