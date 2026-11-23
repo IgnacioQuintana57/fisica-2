@@ -180,6 +180,20 @@ html { scroll-behavior: smooth; }
 .vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
 .vlist .moms a:hover { border-color: var(--accent); }
 .vlist .moms a.tr { border-style: dashed; }
+.slides { margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.slides figcaption { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.slides .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.slides .sl { flex: none; width: 200px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; position: relative; scroll-snap-align: start; overflow: hidden; }
+.slides .sl:hover, .slides .sl:focus-visible { border-color: var(--accent); }
+.slides .sl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.slides .sl span { position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.slides .seen-row { margin-top: 8px; }
+#lb { position: fixed; inset: 0; background: rgba(10,12,20,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+#lb.open { display: flex; }
+#lb img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
+#lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
+#lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+#lb .x { position: absolute; top: 12px; right: 12px; }
 /* checks de avance */
 .seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
 .seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
@@ -282,6 +296,10 @@ html { scroll-behavior: smooth; }
       </ol>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">01a · 05:22 Ley de Coulomb y balanza de torsión</a><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">01a · 08:37 Superposición, ejemplo</a></div>
+      <figure class="slides" data-k="coulomb">
+      <figcaption><b>Filminas de la cátedra</b> · Átomo y carga cuantizada (18–20) · conductores, aislantes y carga por contacto (21–23) · <b>carga por inducción paso a paso</b>, con la puesta a tierra (24–25) · Coulomb y balanza de torsión (26–28) · superposición de fuerzas (29).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="18" aria-label="Filmina 18"><img src="media/filminas/f018.webp" alt="Filmina 18 de Pérez Lucero y Lazarte" loading="lazy"><span>18</span></button><button type="button" class="sl" data-n="19" aria-label="Filmina 19"><img src="media/filminas/f019.webp" alt="Filmina 19 de Pérez Lucero y Lazarte" loading="lazy"><span>19</span></button><button type="button" class="sl" data-n="20" aria-label="Filmina 20"><img src="media/filminas/f020.webp" alt="Filmina 20 de Pérez Lucero y Lazarte" loading="lazy"><span>20</span></button><button type="button" class="sl" data-n="21" aria-label="Filmina 21"><img src="media/filminas/f021.webp" alt="Filmina 21 de Pérez Lucero y Lazarte" loading="lazy"><span>21</span></button><button type="button" class="sl" data-n="22" aria-label="Filmina 22"><img src="media/filminas/f022.webp" alt="Filmina 22 de Pérez Lucero y Lazarte" loading="lazy"><span>22</span></button><button type="button" class="sl" data-n="23" aria-label="Filmina 23"><img src="media/filminas/f023.webp" alt="Filmina 23 de Pérez Lucero y Lazarte" loading="lazy"><span>23</span></button><button type="button" class="sl" data-n="24" aria-label="Filmina 24"><img src="media/filminas/f024.webp" alt="Filmina 24 de Pérez Lucero y Lazarte" loading="lazy"><span>24</span></button><button type="button" class="sl" data-n="25" aria-label="Filmina 25"><img src="media/filminas/f025.webp" alt="Filmina 25 de Pérez Lucero y Lazarte" loading="lazy"><span>25</span></button><button type="button" class="sl" data-n="26" aria-label="Filmina 26"><img src="media/filminas/f026.webp" alt="Filmina 26 de Pérez Lucero y Lazarte" loading="lazy"><span>26</span></button><button type="button" class="sl" data-n="27" aria-label="Filmina 27"><img src="media/filminas/f027.webp" alt="Filmina 27 de Pérez Lucero y Lazarte" loading="lazy"><span>27</span></button><button type="button" class="sl" data-n="28" aria-label="Filmina 28"><img src="media/filminas/f028.webp" alt="Filmina 28 de Pérez Lucero y Lazarte" loading="lazy"><span>28</span></button><button type="button" class="sl" data-n="29" aria-label="Filmina 29"><img src="media/filminas/f029.webp" alt="Filmina 29 de Pérez Lucero y Lazarte" loading="lazy"><span>29</span></button></div>
+    </figure>
   </div>
 
   <div class="sheet" id="t-campo">
@@ -292,6 +310,11 @@ html { scroll-behavior: smooth; }
     <figure class="clip">
       <video src="media/campo-vectorial-carga-puntual.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01a 14:03 a 16:12 · Cálculo vectorial del campo con versor y superposición. Es exactamente el problema 1 del parcial.</figcaption>
+    </figure>
+
+        <figure class="slides" data-k="campo">
+      <figcaption><b>Filminas de la cátedra</b> · Definición con carga de prueba (30–31) · campo de una carga + y − (32–37) · ejemplo resuelto (38) · superposición (39–40) · <b>líneas de campo</b>: definición y dibujos típicos (56–58).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="30" aria-label="Filmina 30"><img src="media/filminas/f030.webp" alt="Filmina 30 de Pérez Lucero y Lazarte" loading="lazy"><span>30</span></button><button type="button" class="sl" data-n="31" aria-label="Filmina 31"><img src="media/filminas/f031.webp" alt="Filmina 31 de Pérez Lucero y Lazarte" loading="lazy"><span>31</span></button><button type="button" class="sl" data-n="32" aria-label="Filmina 32"><img src="media/filminas/f032.webp" alt="Filmina 32 de Pérez Lucero y Lazarte" loading="lazy"><span>32</span></button><button type="button" class="sl" data-n="33" aria-label="Filmina 33"><img src="media/filminas/f033.webp" alt="Filmina 33 de Pérez Lucero y Lazarte" loading="lazy"><span>33</span></button><button type="button" class="sl" data-n="34" aria-label="Filmina 34"><img src="media/filminas/f034.webp" alt="Filmina 34 de Pérez Lucero y Lazarte" loading="lazy"><span>34</span></button><button type="button" class="sl" data-n="35" aria-label="Filmina 35"><img src="media/filminas/f035.webp" alt="Filmina 35 de Pérez Lucero y Lazarte" loading="lazy"><span>35</span></button><button type="button" class="sl" data-n="36" aria-label="Filmina 36"><img src="media/filminas/f036.webp" alt="Filmina 36 de Pérez Lucero y Lazarte" loading="lazy"><span>36</span></button><button type="button" class="sl" data-n="37" aria-label="Filmina 37"><img src="media/filminas/f037.webp" alt="Filmina 37 de Pérez Lucero y Lazarte" loading="lazy"><span>37</span></button><button type="button" class="sl" data-n="38" aria-label="Filmina 38"><img src="media/filminas/f038.webp" alt="Filmina 38 de Pérez Lucero y Lazarte" loading="lazy"><span>38</span></button><button type="button" class="sl" data-n="39" aria-label="Filmina 39"><img src="media/filminas/f039.webp" alt="Filmina 39 de Pérez Lucero y Lazarte" loading="lazy"><span>39</span></button><button type="button" class="sl" data-n="40" aria-label="Filmina 40"><img src="media/filminas/f040.webp" alt="Filmina 40 de Pérez Lucero y Lazarte" loading="lazy"><span>40</span></button><button type="button" class="sl" data-n="56" aria-label="Filmina 56"><img src="media/filminas/f056.webp" alt="Filmina 56 de Pérez Lucero y Lazarte" loading="lazy"><span>56</span></button><button type="button" class="sl" data-n="57" aria-label="Filmina 57"><img src="media/filminas/f057.webp" alt="Filmina 57 de Pérez Lucero y Lazarte" loading="lazy"><span>57</span></button><button type="button" class="sl" data-n="58" aria-label="Filmina 58"><img src="media/filminas/f058.webp" alt="Filmina 58 de Pérez Lucero y Lazarte" loading="lazy"><span>58</span></button></div>
     </figure>
 
     <h3>Dipolo eléctrico</h3>
@@ -312,6 +335,11 @@ html { scroll-behavior: smooth; }
       <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">01a · 17:19 Dipolo, torque y energía</a></div>
+
+        <figure class="slides" data-k="dipolo">
+      <figcaption><b>Filminas de la cátedra</b> · Ejemplo numérico de campo de un dipolo en tres puntos (41) · molécula de agua (42) · torque (43) · deducción de \(U=-\vec p\cdot\vec E\) integrando el trabajo del torque (44–45).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="41" aria-label="Filmina 41"><img src="media/filminas/f041.webp" alt="Filmina 41 de Pérez Lucero y Lazarte" loading="lazy"><span>41</span></button><button type="button" class="sl" data-n="42" aria-label="Filmina 42"><img src="media/filminas/f042.webp" alt="Filmina 42 de Pérez Lucero y Lazarte" loading="lazy"><span>42</span></button><button type="button" class="sl" data-n="43" aria-label="Filmina 43"><img src="media/filminas/f043.webp" alt="Filmina 43 de Pérez Lucero y Lazarte" loading="lazy"><span>43</span></button><button type="button" class="sl" data-n="44" aria-label="Filmina 44"><img src="media/filminas/f044.webp" alt="Filmina 44 de Pérez Lucero y Lazarte" loading="lazy"><span>44</span></button><button type="button" class="sl" data-n="45" aria-label="Filmina 45"><img src="media/filminas/f045.webp" alt="Filmina 45 de Pérez Lucero y Lazarte" loading="lazy"><span>45</span></button></div>
+    </figure>
 
     <h3>Distribuciones continuas</h3>
     <p>Se parte la carga en \(dq\) puntuales y se integra. Por simetría casi siempre sobrevive una sola componente.</p>
@@ -353,6 +381,10 @@ html { scroll-behavior: smooth; }
       </ol>
     </div>
     <p class="note">Líneas de campo: salen de las + y llegan a las −, son tangentes a \(\vec E\) y nunca se cruzan. Su densidad indica la intensidad. Configuraciones para saber dibujar: carga + y −, dipolo, dos cargas iguales, placas paralelas.</p>
+      <figure class="slides" data-k="distrib">
+      <figcaption><b>Filminas de la cátedra</b> · Anillo (47–48) · línea finita con la tabla de integrales y el límite a línea infinita (49–52) · disco y plano (53–54) · dos planos con cargas opuestas (55). Son las demostraciones que se piden en el punto 1.2.</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="47" aria-label="Filmina 47"><img src="media/filminas/f047.webp" alt="Filmina 47 de Pérez Lucero y Lazarte" loading="lazy"><span>47</span></button><button type="button" class="sl" data-n="48" aria-label="Filmina 48"><img src="media/filminas/f048.webp" alt="Filmina 48 de Pérez Lucero y Lazarte" loading="lazy"><span>48</span></button><button type="button" class="sl" data-n="49" aria-label="Filmina 49"><img src="media/filminas/f049.webp" alt="Filmina 49 de Pérez Lucero y Lazarte" loading="lazy"><span>49</span></button><button type="button" class="sl" data-n="50" aria-label="Filmina 50"><img src="media/filminas/f050.webp" alt="Filmina 50 de Pérez Lucero y Lazarte" loading="lazy"><span>50</span></button><button type="button" class="sl" data-n="51" aria-label="Filmina 51"><img src="media/filminas/f051.webp" alt="Filmina 51 de Pérez Lucero y Lazarte" loading="lazy"><span>51</span></button><button type="button" class="sl" data-n="52" aria-label="Filmina 52"><img src="media/filminas/f052.webp" alt="Filmina 52 de Pérez Lucero y Lazarte" loading="lazy"><span>52</span></button><button type="button" class="sl" data-n="53" aria-label="Filmina 53"><img src="media/filminas/f053.webp" alt="Filmina 53 de Pérez Lucero y Lazarte" loading="lazy"><span>53</span></button><button type="button" class="sl" data-n="54" aria-label="Filmina 54"><img src="media/filminas/f054.webp" alt="Filmina 54 de Pérez Lucero y Lazarte" loading="lazy"><span>54</span></button><button type="button" class="sl" data-n="55" aria-label="Filmina 55"><img src="media/filminas/f055.webp" alt="Filmina 55 de Pérez Lucero y Lazarte" loading="lazy"><span>55</span></button></div>
+    </figure>
   </div>
 
   <div class="sheet" id="t-gauss">
@@ -363,6 +395,11 @@ html { scroll-behavior: smooth; }
     <figure class="clip">
       <video src="media/ley-de-gauss.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01b 16:03 a 18:52 · Gaussianas de radio R y 2R: el flujo da lo mismo. Enunciado de Gauss (1835).</figcaption>
+    </figure>
+
+        <figure class="slides" data-k="flujo">
+      <figcaption><b>Filminas de la cátedra</b> · Flujo de un campo uniforme a través de un plano (59–60) · caso general como integral de superficie (61) · superficie cerrada alrededor de una carga: <b>el flujo no depende del radio ni de la forma</b> (62–63) · enunciado de Gauss (64–65).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="59" aria-label="Filmina 59"><img src="media/filminas/f059.webp" alt="Filmina 59 de Pérez Lucero y Lazarte" loading="lazy"><span>59</span></button><button type="button" class="sl" data-n="60" aria-label="Filmina 60"><img src="media/filminas/f060.webp" alt="Filmina 60 de Pérez Lucero y Lazarte" loading="lazy"><span>60</span></button><button type="button" class="sl" data-n="61" aria-label="Filmina 61"><img src="media/filminas/f061.webp" alt="Filmina 61 de Pérez Lucero y Lazarte" loading="lazy"><span>61</span></button><button type="button" class="sl" data-n="62" aria-label="Filmina 62"><img src="media/filminas/f062.webp" alt="Filmina 62 de Pérez Lucero y Lazarte" loading="lazy"><span>62</span></button><button type="button" class="sl" data-n="63" aria-label="Filmina 63"><img src="media/filminas/f063.webp" alt="Filmina 63 de Pérez Lucero y Lazarte" loading="lazy"><span>63</span></button><button type="button" class="sl" data-n="64" aria-label="Filmina 64"><img src="media/filminas/f064.webp" alt="Filmina 64 de Pérez Lucero y Lazarte" loading="lazy"><span>64</span></button><button type="button" class="sl" data-n="65" aria-label="Filmina 65"><img src="media/filminas/f065.webp" alt="Filmina 65 de Pérez Lucero y Lazarte" loading="lazy"><span>65</span></button></div>
     </figure>
 
     <h3>Aplicaciones (lo que se pide en el coloquio)</h3>
@@ -403,6 +440,11 @@ html { scroll-behavior: smooth; }
       </ol>
     </div>
 
+        <figure class="slides" data-k="aplic">
+      <figcaption><b>Filminas de la cátedra</b> · Las cinco aplicaciones de la cátedra con sus gráficos: esfera conductora (66), esfera no conductora (67), línea (68), lámina (69) y placas opuestas (70).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="66" aria-label="Filmina 66"><img src="media/filminas/f066.webp" alt="Filmina 66 de Pérez Lucero y Lazarte" loading="lazy"><span>66</span></button><button type="button" class="sl" data-n="67" aria-label="Filmina 67"><img src="media/filminas/f067.webp" alt="Filmina 67 de Pérez Lucero y Lazarte" loading="lazy"><span>67</span></button><button type="button" class="sl" data-n="68" aria-label="Filmina 68"><img src="media/filminas/f068.webp" alt="Filmina 68 de Pérez Lucero y Lazarte" loading="lazy"><span>68</span></button><button type="button" class="sl" data-n="69" aria-label="Filmina 69"><img src="media/filminas/f069.webp" alt="Filmina 69 de Pérez Lucero y Lazarte" loading="lazy"><span>69</span></button><button type="button" class="sl" data-n="70" aria-label="Filmina 70"><img src="media/filminas/f070.webp" alt="Filmina 70 de Pérez Lucero y Lazarte" loading="lazy"><span>70</span></button></div>
+    </figure>
+
     <h3>Plano aislante, plano conductor y láminas paralelas</h3>
     <div class="tbl"><table>
       <thead><tr><th>Caso</th><th>Gaussiana</th><th>Resultado</th></tr></thead>
@@ -441,6 +483,11 @@ html { scroll-behavior: smooth; }
       </ol>
     </div>
 
+        <figure class="slides" data-k="energia">
+      <figcaption><b>Filminas de la cátedra</b> · Analogía con la gravitatoria (73–76) · <b>los cuatro casos en campo uniforme</b> (carga + o −, a favor o en contra de E) y la regla general (77–82) · dos cargas puntuales, radial y por cualquier camino (83–84) · gráficos U(r) según los signos (85–86) · varias cargas (87).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="73" aria-label="Filmina 73"><img src="media/filminas/f073.webp" alt="Filmina 73 de Pérez Lucero y Lazarte" loading="lazy"><span>73</span></button><button type="button" class="sl" data-n="74" aria-label="Filmina 74"><img src="media/filminas/f074.webp" alt="Filmina 74 de Pérez Lucero y Lazarte" loading="lazy"><span>74</span></button><button type="button" class="sl" data-n="75" aria-label="Filmina 75"><img src="media/filminas/f075.webp" alt="Filmina 75 de Pérez Lucero y Lazarte" loading="lazy"><span>75</span></button><button type="button" class="sl" data-n="76" aria-label="Filmina 76"><img src="media/filminas/f076.webp" alt="Filmina 76 de Pérez Lucero y Lazarte" loading="lazy"><span>76</span></button><button type="button" class="sl" data-n="77" aria-label="Filmina 77"><img src="media/filminas/f077.webp" alt="Filmina 77 de Pérez Lucero y Lazarte" loading="lazy"><span>77</span></button><button type="button" class="sl" data-n="78" aria-label="Filmina 78"><img src="media/filminas/f078.webp" alt="Filmina 78 de Pérez Lucero y Lazarte" loading="lazy"><span>78</span></button><button type="button" class="sl" data-n="79" aria-label="Filmina 79"><img src="media/filminas/f079.webp" alt="Filmina 79 de Pérez Lucero y Lazarte" loading="lazy"><span>79</span></button><button type="button" class="sl" data-n="80" aria-label="Filmina 80"><img src="media/filminas/f080.webp" alt="Filmina 80 de Pérez Lucero y Lazarte" loading="lazy"><span>80</span></button><button type="button" class="sl" data-n="81" aria-label="Filmina 81"><img src="media/filminas/f081.webp" alt="Filmina 81 de Pérez Lucero y Lazarte" loading="lazy"><span>81</span></button><button type="button" class="sl" data-n="82" aria-label="Filmina 82"><img src="media/filminas/f082.webp" alt="Filmina 82 de Pérez Lucero y Lazarte" loading="lazy"><span>82</span></button><button type="button" class="sl" data-n="83" aria-label="Filmina 83"><img src="media/filminas/f083.webp" alt="Filmina 83 de Pérez Lucero y Lazarte" loading="lazy"><span>83</span></button><button type="button" class="sl" data-n="84" aria-label="Filmina 84"><img src="media/filminas/f084.webp" alt="Filmina 84 de Pérez Lucero y Lazarte" loading="lazy"><span>84</span></button><button type="button" class="sl" data-n="85" aria-label="Filmina 85"><img src="media/filminas/f085.webp" alt="Filmina 85 de Pérez Lucero y Lazarte" loading="lazy"><span>85</span></button><button type="button" class="sl" data-n="86" aria-label="Filmina 86"><img src="media/filminas/f086.webp" alt="Filmina 86 de Pérez Lucero y Lazarte" loading="lazy"><span>86</span></button><button type="button" class="sl" data-n="87" aria-label="Filmina 87"><img src="media/filminas/f087.webp" alt="Filmina 87 de Pérez Lucero y Lazarte" loading="lazy"><span>87</span></button></div>
+    </figure>
+
     <h3 id="t-potencial">Potencial eléctrico <span class="src">· 2.1</span></h3>
     <p>Es la energía potencial por unidad de carga. Es un <b>escalar</b> y se mide en volts (1 V = 1 J/C).</p>
     <div class="formula">\[ V = \frac{U}{q_0} \qquad V_{\text{puntual}} = k\,\frac{q}{r} \qquad V_P = k\sum_i \frac{q_i}{r_i} \qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div>
@@ -472,6 +519,11 @@ html { scroll-behavior: smooth; }
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1" target="_blank" rel="noopener">02b · 00:01 Definición de potencial</a><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=579" target="_blank" rel="noopener">02b · 09:39 Esfera conductora y gráficos V(r)</a></div>
 
+        <figure class="slides" data-k="potencial">
+      <figcaption><b>Filminas de la cátedra</b> · Definición y unidades (89) · carga puntual (90) · distribuciones continuas (91) · línea infinita o cilindro (92) · línea finita (93) · anillo (94) · <b>esfera conductora y no conductora</b>, con los gráficos V(r) (95–97).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="89" aria-label="Filmina 89"><img src="media/filminas/f089.webp" alt="Filmina 89 de Pérez Lucero y Lazarte" loading="lazy"><span>89</span></button><button type="button" class="sl" data-n="90" aria-label="Filmina 90"><img src="media/filminas/f090.webp" alt="Filmina 90 de Pérez Lucero y Lazarte" loading="lazy"><span>90</span></button><button type="button" class="sl" data-n="91" aria-label="Filmina 91"><img src="media/filminas/f091.webp" alt="Filmina 91 de Pérez Lucero y Lazarte" loading="lazy"><span>91</span></button><button type="button" class="sl" data-n="92" aria-label="Filmina 92"><img src="media/filminas/f092.webp" alt="Filmina 92 de Pérez Lucero y Lazarte" loading="lazy"><span>92</span></button><button type="button" class="sl" data-n="93" aria-label="Filmina 93"><img src="media/filminas/f093.webp" alt="Filmina 93 de Pérez Lucero y Lazarte" loading="lazy"><span>93</span></button><button type="button" class="sl" data-n="94" aria-label="Filmina 94"><img src="media/filminas/f094.webp" alt="Filmina 94 de Pérez Lucero y Lazarte" loading="lazy"><span>94</span></button><button type="button" class="sl" data-n="95" aria-label="Filmina 95"><img src="media/filminas/f095.webp" alt="Filmina 95 de Pérez Lucero y Lazarte" loading="lazy"><span>95</span></button><button type="button" class="sl" data-n="96" aria-label="Filmina 96"><img src="media/filminas/f096.webp" alt="Filmina 96 de Pérez Lucero y Lazarte" loading="lazy"><span>96</span></button><button type="button" class="sl" data-n="97" aria-label="Filmina 97"><img src="media/filminas/f097.webp" alt="Filmina 97 de Pérez Lucero y Lazarte" loading="lazy"><span>97</span></button></div>
+    </figure>
+
     <h3 id="t-equi">Superficies equipotenciales y conductores <span class="src">· 2.2</span></h3>
     <p>Todos sus puntos tienen el mismo \(V\): mover una carga sobre ellas no cuesta trabajo, por eso las líneas de campo son <b>siempre perpendiculares</b> a las equipotenciales.</p>
     <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
@@ -492,6 +544,11 @@ html { scroll-behavior: smooth; }
     <div class="deriv"><b>Por qué E es perpendicular a la equipotencial (y a un conductor)</b>
       <p>Si una carga se mueve \(d\vec l\) sobre la superficie, \(dV = -\vec E\cdot d\vec l = 0\) para cualquier \(d\vec l\) tangente, entonces \(\vec E\perp d\vec l\). En un conductor, una componente tangencial movería las cargas y no habría equilibrio. En una cavidad sin carga dentro del conductor, si hubiera dos potenciales distintos habría flujo sin carga encerrada: contradicción con Gauss. Por eso adentro \(E = 0\) (jaula de Faraday).</p>
     </div>
+
+        <figure class="slides" data-k="equi">
+      <figcaption><b>Filminas de la cátedra</b> · Equipotenciales de carga puntual, dipolo y placas (98–102) · <b>cavidad en un conductor</b>: adentro E = 0 aunque el conductor esté cargado (103).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="98" aria-label="Filmina 98"><img src="media/filminas/f098.webp" alt="Filmina 98 de Pérez Lucero y Lazarte" loading="lazy"><span>98</span></button><button type="button" class="sl" data-n="99" aria-label="Filmina 99"><img src="media/filminas/f099.webp" alt="Filmina 99 de Pérez Lucero y Lazarte" loading="lazy"><span>99</span></button><button type="button" class="sl" data-n="100" aria-label="Filmina 100"><img src="media/filminas/f100.webp" alt="Filmina 100 de Pérez Lucero y Lazarte" loading="lazy"><span>100</span></button><button type="button" class="sl" data-n="101" aria-label="Filmina 101"><img src="media/filminas/f101.webp" alt="Filmina 101 de Pérez Lucero y Lazarte" loading="lazy"><span>101</span></button><button type="button" class="sl" data-n="102" aria-label="Filmina 102"><img src="media/filminas/f102.webp" alt="Filmina 102 de Pérez Lucero y Lazarte" loading="lazy"><span>102</span></button><button type="button" class="sl" data-n="103" aria-label="Filmina 103"><img src="media/filminas/f103.webp" alt="Filmina 103 de Pérez Lucero y Lazarte" loading="lazy"><span>103</span></button></div>
+    </figure>
 
     <h3 id="t-gradiente">Gradiente de potencial <span class="src">· 2.3</span></h3>
     <p>Es el camino inverso a la integral: el campo se obtiene derivando el potencial.</p>
@@ -514,6 +571,10 @@ html { scroll-behavior: smooth; }
       </tbody>
     </table></div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">02b · 19:24 Gradiente y operador nabla</a></div>
+      <figure class="slides" data-k="grad">
+      <figcaption><b>Filminas de la cátedra</b> · Del trabajo a \(\vec E=-\nabla V\) (104–105) · ejemplo: potencial y campo del anillo, calculando E como gradiente (106).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="104" aria-label="Filmina 104"><img src="media/filminas/f104.webp" alt="Filmina 104 de Pérez Lucero y Lazarte" loading="lazy"><span>104</span></button><button type="button" class="sl" data-n="105" aria-label="Filmina 105"><img src="media/filminas/f105.webp" alt="Filmina 105 de Pérez Lucero y Lazarte" loading="lazy"><span>105</span></button><button type="button" class="sl" data-n="106" aria-label="Filmina 106"><img src="media/filminas/f106.webp" alt="Filmina 106 de Pérez Lucero y Lazarte" loading="lazy"><span>106</span></button></div>
+    </figure>
   </div>
   <p class="note">Si el link no salta solo al minuto, adelantá el video a mano. Las transcripciones completas están en el repo, en <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/07-clases-grabadas/transcripciones" target="_blank" rel="noopener">07-clases-grabadas/transcripciones</a>.</p>
 </section>
@@ -773,6 +834,22 @@ html { scroll-behavior: smooth; }
 
 </main>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
+<script>
+(function(){
+  const all=[...new Set([...document.querySelectorAll('.slides .sl')].map(b=>+b.dataset.n))].sort((a,b)=>a-b);
+  const lb=document.getElementById('lb'), img=lb.querySelector('img'), n=lb.querySelector('.n');
+  let cur=0, last=null;
+  const show=i=>{cur=Math.max(0,Math.min(all.length-1,i));const p=all[cur];img.src='media/filminas/f'+String(p).padStart(3,'0')+'.webp';img.alt='Filmina '+p;n.textContent='Filmina '+p+' · '+(cur+1)+'/'+all.length;};
+  document.querySelectorAll('.slides .sl').forEach(b=>b.addEventListener('click',()=>{last=b;show(all.indexOf(+b.dataset.n));lb.classList.add('open');lb.querySelector('.x').focus();}));
+  const close=()=>{lb.classList.remove('open');last&&last.focus();};
+  lb.querySelector('.x').onclick=close; lb.querySelector('.prev').onclick=()=>show(cur-1); lb.querySelector('.next').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  let x0=null; img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+})();
+</script>
 <footer>
   <div class="wrap">Guía armada con el material del repo <a href="https://github.com/IgnacioQuintana57/fisica-2" target="_blank" rel="noopener">fisica-2</a>. Los recortes de video son de las clases del intensivo de Gustavo Lazarte. Próxima página: Unidad III (conductores, dieléctricos y capacitores).</div>
 </footer>
@@ -866,6 +943,13 @@ html { scroll-behavior: smooth; }
     f.appendChild(row);
   });
 
+  // filminas
+  document.querySelectorAll("figure.slides").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("f-" + f.dataset.k, "Filminas vistas", "filminas " + f.dataset.k));
+    f.appendChild(row);
+  });
+
   // clases grabadas
   document.querySelectorAll("#clases li[data-k]").forEach(li => {
     li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
@@ -894,7 +978,7 @@ html { scroll-behavior: smooth; }
     box.querySelector(".bar i").style.width = pct + "%";
     const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
     box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
-      " · videos " + by("v-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
+      " · videos " + by("v-") + " · filminas " + by("f-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
       (db ? "" : " · (guardado solo en este navegador)");
     progLinks.forEach(a => {
       const k = keyForTarget((a.getAttribute("href") || "").slice(1));
