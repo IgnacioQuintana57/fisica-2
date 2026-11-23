@@ -199,6 +199,13 @@ html { scroll-behavior: smooth; }
 .part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
 .part-h span { font-weight: 400; color: var(--muted); }
 .part > .sheet + .sheet { margin-top: 18px; }
+.symbols { margin: -4px 0 14px; font-size: 14px; }
+.symbols summary { cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; display: inline-block; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+.symbols summary::-webkit-details-marker { display: none; }
+.symbols[open] summary { color: var(--accent); border-color: var(--accent); }
+.symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.symbols dt { font-weight: 600; text-align: right; }
+.symbols dd { margin: 0; color: var(--ink); }
 /* checks de avance */
 .seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
 .seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
@@ -291,8 +298,10 @@ html { scroll-behavior: smooth; }
     <h3>Carga y ley de Coulomb <span class="src">· 1.1</span></h3>
     <p>La carga se <b>conserva</b> (en un sistema cerrado la suma algebraica es constante) y está <b>cuantizada</b>: siempre es un múltiplo entero de \(e = 1{,}6\times10^{-19}\,\text{C}\). Un cuerpo se carga por <b>frotamiento</b>, por <b>contacto</b> o por <b>inducción</b> (acercar un cuerpo cargado, conectar a tierra, cortar tierra y alejar).</p>
     <div class="formula">\[ F = k\,\frac{|q_1\,q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9\times10^{9}\ \tfrac{\text{N m}^2}{\text{C}^2}, \qquad \varepsilon_0 = 8{,}85\times10^{-12}\ \tfrac{\text{C}^2}{\text{N m}^2} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F\)</dt><dd>módulo de la fuerza eléctrica entre las dos cargas [N]</dd><dt>\(q_1,\ q_2\)</dt><dd>las dos cargas puntuales [C] (en la fórmula del módulo van en valor absoluto)</dd><dt>\(r\)</dt><dd>distancia entre las cargas [m]</dd><dt>\(k\)</dt><dd>constante de Coulomb, ≈ 9×10⁹ N·m²/C²</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío, 8,85×10⁻¹² C²/(N·m²)</dd></dl></details>
     <p class="key">La fuerza es un <b>vector</b>: con varias cargas se suman los vectores (<b>superposición</b>), componente por componente. Igual signo se repelen, distinto signo se atraen.</p>
     <div class="formula">\[ \vec F_{1\to 2} = k\,\frac{q_1 q_2}{r_{12}^2}\,\hat r_{12} \qquad\qquad \vec F_{\text{sobre }q} = \sum_i k\,\frac{q\,q_i}{r_i^2}\,\hat r_i \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F_{1\to 2}\)</dt><dd>fuerza que hace la carga 1 sobre la carga 2 (vector) [N]</dd><dt>\(q_1 q_2\)</dt><dd>las cargas con su signo: si el producto es negativo, la fuerza se invierte (atracción)</dd><dt>\(r_{12}\)</dt><dd>distancia de la carga 1 a la 2 [m]</dd><dt>\(\hat r_{12}\)</dt><dd>versor (vector de largo 1) que apunta de la carga 1 hacia la 2</dd><dt>\(\sum_i\)</dt><dd>suma sobre todas las cargas \(q_i\) que actúan sobre \(q\) (superposición)</dd><dt>\(r_i,\ \hat r_i\)</dt><dd>distancia y versor desde cada \(q_i\) hasta \(q\)</dd></dl></details>
     <p>Datos que conviene tener a mano: protón \(m_p = 1{,}67\times10^{-27}\) kg, electrón \(m_e = 9{,}11\times10^{-31}\) kg, ambos con carga de módulo \(e\). Átomo neutro: igual cantidad de protones y electrones; ion positivo: le faltan electrones.</p>
     <div class="deriv"><b>Cómo explicarlo en el coloquio</b>
       <ol class="steps">
@@ -364,6 +373,7 @@ html { scroll-behavior: smooth; }
     <h3>Campo eléctrico <span class="src">· 1.2</span></h3>
     <p>Es la fuerza por unidad de carga que sentiría una <b>carga de prueba positiva</b> \(q_0\) en ese punto. Se mide en N/C (= V/m). Si la carga generadora es positiva el campo sale de ella; si es negativa, entra.</p>
     <div class="formula">\[ \vec E = \frac{\vec F_0}{q_0} \qquad\qquad \vec E = k\,\frac{q}{r^2}\,\hat r = k\,q\,\frac{\vec r}{|\vec r\,|^{3}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico en el punto [N/C = V/m]</dd><dt>\(\vec F_0\)</dt><dd>fuerza que sentiría la carga de prueba [N]</dd><dt>\(q_0\)</dt><dd>carga de prueba, chica y positiva [C]</dd><dt>\(q\)</dt><dd>carga que genera el campo [C], con su signo</dd><dt>\(r\)</dt><dd>distancia de la carga al punto [m]</dd><dt>\(\hat r\)</dt><dd>versor que va de la carga hacia el punto</dd><dt>\(\vec r\)</dt><dd>vector posición del punto respecto de la carga: punto − carga [m]</dd></dl></details>
     <p>Para el práctico: \(\vec r\) va <b>desde la carga hasta el punto</b>, en coordenadas. El signo de \(q\) da vuelta el vector solo. Sobre cualquier carga: \(\vec F = q\,\vec E\).</p>
     <figure class="clip">
       <video src="media/campo-vectorial-carga-puntual.mp4" controls preload="metadata" playsinline></video>
@@ -378,6 +388,7 @@ html { scroll-behavior: smooth; }
     <h3>Dipolo eléctrico</h3>
     <p>Dos cargas iguales y opuestas separadas \(d\). Momento dipolar \(\vec p = q\,\vec d\), de la carga − a la +. En un campo uniforme la fuerza neta es cero pero aparece un torque que lo alinea con \(\vec E\):</p>
     <div class="formula">\[ \vec\tau = \vec p\times\vec E,\quad |\tau| = pE\sin\varphi \qquad\qquad U = -\vec p\cdot\vec E = -pE\cos\varphi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec\tau\)</dt><dd>torque (par de torsión) sobre el dipolo [N·m]</dd><dt>\(\vec p\)</dt><dd>momento dipolar \(= q\,\vec d\), apunta de la carga − a la + [C·m]</dd><dt>\(\vec E\)</dt><dd>campo externo uniforme [N/C]</dd><dt>\(\varphi\)</dt><dd>ángulo entre \(\vec p\) y \(\vec E\)</dd><dt>\(U\)</dt><dd>energía potencial del dipolo en el campo [J]</dd></dl></details>
     <p class="note">\(U\) es mínima (equilibrio estable) con \(\vec p \parallel \vec E\) y máxima con \(\vec p\) antiparalelo. Ejemplo: la molécula de agua, \(p = 6{,}13\times10^{-30}\) C·m.</p>
     <div class="deriv"><b>Demostración · torque y energía del dipolo</b>
       <ol class="steps">
@@ -390,6 +401,7 @@ html { scroll-behavior: smooth; }
     <div class="deriv"><b>Demostración · campo del dipolo sobre su eje</b>
       <p>Punto a distancia \(x\) del centro, sobre la línea que une las cargas (la \(+q\) más cerca):</p>
       <div class="formula">\[ E = kq\left[\frac{1}{(x-\frac d2)^2} - \frac{1}{(x+\frac d2)^2}\right] = \frac{kq\,2xd}{(x^2-\frac{d^2}{4})^2}\ \xrightarrow{\ x\gg d\ }\ E \approx \frac{2kp}{x^3} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E\)</dt><dd>campo del dipolo sobre su eje [N/C]</dd><dt>\(q\)</dt><dd>módulo de cada carga del dipolo [C]</dd><dt>\(d\)</dt><dd>distancia entre las dos cargas [m]</dd><dt>\(x\)</dt><dd>distancia del centro del dipolo al punto, sobre el eje [m]</dd><dt>\(p\)</dt><dd>momento dipolar \(= q\,d\) [C·m]</dd><dt>\(x \gg d\)</dt><dd>"x mucho mayor que d": punto lejano al dipolo</dd></dl></details>
       <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">01a · 17:19 Dipolo, torque y energía</a></div>
@@ -410,7 +422,8 @@ html { scroll-behavior: smooth; }
         <tr><td>Plano infinito (\(\sigma\))</td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\) (no depende de la distancia)</td><td>01b · 09:42</td></tr>
         <tr><td>Dos placas \(+\sigma\) y \(-\sigma\)</td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\) entre placas, \(0\) afuera</td><td>01b · 10:49</td></tr>
       </tbody>
-    </table></div>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(k\)</dt><dd>constante de Coulomb ≈ 9×10⁹ N·m²/C²</dd><dt>\(Q\)</dt><dd>carga total del anillo [C]</dd><dt>\(a\)</dt><dd>radio del anillo [m]</dd><dt>\(x\)</dt><dd>distancia del centro al punto, sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>densidad lineal de carga: carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>densidad superficial de carga: carga por m² [C/m²]</dd><dt>\(R\)</dt><dd>radio del disco [m]</dd><dt>\(r\)</dt><dd>distancia perpendicular al hilo [m]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details></div>
     <figure class="clip">
       <video src="media/plano-y-dos-placas.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01b 09:40 a 11:05 · Del disco al plano infinito, y dos placas por superposición: σ/ε₀ adentro, 0 afuera.</figcaption>
@@ -517,6 +530,7 @@ html { scroll-behavior: smooth; }
     <h3>Flujo y ley de Gauss <span class="src">· 1.3</span></h3>
     <p>El <b>flujo</b> mide cuántas líneas de campo atraviesan una superficie: es el producto escalar del campo con el vector área (perpendicular a la superficie, de módulo igual al área).</p>
     <div class="formula">\[ \Phi_E = \oint_S \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi_E\)</dt><dd>flujo eléctrico a través de la superficie [N·m²/C]</dd><dt>\(\oint_S\)</dt><dd>integral sobre una superficie <b>cerrada</b> S (la gaussiana)</dd><dt>\(d\vec A\)</dt><dd>elemento de área: vector perpendicular a la superficie, hacia afuera [m²]</dd><dt>\(Q_{\text{enc}}\)</dt><dd>carga neta encerrada por la superficie [C]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details>
     <p class="key">El flujo a través de una superficie cerrada depende <b>solo de la carga encerrada</b>: no importa el radio ni la forma de la superficie gaussiana. Se elige una superficie donde \(E\) sea constante y paralelo a \(d\vec A\), y así la integral sale como \(E\cdot A\).</p>
     <figure class="clip">
       <video src="media/ley-de-gauss.mp4" controls preload="metadata" playsinline></video>
@@ -537,7 +551,8 @@ html { scroll-behavior: smooth; }
         <tr><td>Hilo infinito \(\lambda\)</td><td>cilindro \(r\), largo \(L\)</td><td colspan="2">\(E\,2\pi r L = \dfrac{\lambda L}{\varepsilon_0}\ \Rightarrow\ E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td></tr>
         <tr><td>Lámina infinita \(\sigma\)</td><td>cilindro que la atraviesa</td><td colspan="2">\(2EA = \dfrac{\sigma A}{\varepsilon_0}\ \Rightarrow\ E = \dfrac{\sigma}{2\varepsilon_0}\)</td></tr>
       </tbody>
-    </table></div>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(Q\)</dt><dd>carga total [C]</dd><dt>\(R\)</dt><dd>radio de la esfera [m]</dd><dt>\(r\)</dt><dd>distancia al centro (o al hilo) donde se calcula E [m]</dd><dt>\(\rho\)</dt><dd>densidad volumétrica de carga [C/m³]</dd><dt>\(\lambda\)</dt><dd>carga por unidad de longitud del hilo [C/m]</dd><dt>\(L\)</dt><dd>largo del cilindro gaussiano [m] (se simplifica)</dd><dt>\(\sigma\)</dt><dd>carga por unidad de área [C/m²]</dd><dt>\(A\)</dt><dd>área de la tapa del cilindro gaussiano [m²] (se simplifica)</dd></dl></details></div>
     <svg class="plot" viewBox="0 0 520 210" role="img" aria-label="Gráfico de E en función de r para esfera conductora y no conductora">
       <line class="ax" x1="40" y1="180" x2="500" y2="180"/>
       <line class="ax" x1="40" y1="180" x2="40" y2="20"/>
@@ -579,7 +594,8 @@ html { scroll-behavior: smooth; }
         <tr><td>Plano <b>conductor</b> con \(\sigma\) en su superficie</td><td>cilindro con una tapa adentro del conductor (\(E=0\)): el flujo sale por <b>una</b> tapa</td><td>\(EA = \dfrac{\sigma A}{\varepsilon_0}\Rightarrow E = \dfrac{\sigma}{\varepsilon_0}\)</td></tr>
         <tr><td>Dos láminas conductoras paralelas, \(\pm\sigma\)</td><td>la carga se va a las caras enfrentadas</td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\) entre ellas, \(0\) afuera</td></tr>
       </tbody>
-    </table></div>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(\sigma\)</dt><dd>carga por unidad de área de la lámina o placa [C/m²]</dd><dt>\(A\)</dt><dd>área de cada tapa del cilindro gaussiano [m²]</dd><dt>\(E\)</dt><dd>módulo del campo [N/C]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details></div>
     <p class="key">Pregunta típica: ¿por qué el conductor da el doble que el aislante con el mismo \(\sigma\)? Porque adentro del conductor el campo es cero y todo el flujo sale para un solo lado.</p>
 
     <div class="deriv"><b>Forma diferencial de la ley de Gauss</b>
@@ -590,6 +606,7 @@ html { scroll-behavior: smooth; }
         <li>Lectura: donde hay carga positiva el campo "diverge" (nacen líneas); donde no hay carga, la divergencia es cero. Es la primera ecuación de Maxwell en forma diferencial: vale en cada punto, no en una superficie.</li>
       </ol>
       <div class="formula">\[ \nabla\cdot\vec E = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} = \frac{\rho}{\varepsilon_0} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\nabla\cdot\vec E\)</dt><dd>divergencia del campo: cuánto "sale" campo de un punto</dd><dt>\(E_x,E_y,E_z\)</dt><dd>componentes del campo [N/C]</dd><dt>\(\partial/\partial x\)</dt><dd>derivada parcial: se deriva respecto de x dejando y, z fijas</dd><dt>\(\rho\)</dt><dd>densidad volumétrica de carga en ese punto [C/m³]</dd></dl></details>
     </div>
   </div>
   </div>
@@ -622,6 +639,7 @@ html { scroll-behavior: smooth; }
     <h3>Energía potencial eléctrica</h3>
     <p>La fuerza eléctrica es <b>conservativa</b>: el trabajo de A a B no depende del camino. Por eso se puede definir una energía potencial.</p>
     <div class="formula">\[ W_{A\to B} = -\Delta U = U_A - U_B \qquad U = k\,\frac{q\,q_0}{r}\ \ (U=0\ \text{en}\ \infty) \qquad U_{\text{sist}} = \sum_{i&lt;j} k\,\frac{q_i\,q_j}{r_{ij}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_{A\to B}\)</dt><dd>trabajo que hace la fuerza eléctrica al llevar la carga de A a B [J]</dd><dt>\(U_A,\ U_B\)</dt><dd>energía potencial en A y en B [J]</dd><dt>\(q,\ q_0\)</dt><dd>las dos cargas, con su signo [C]</dd><dt>\(r\)</dt><dd>distancia entre ellas [m]</dd><dt>\(U_{\text{sist}}\)</dt><dd>energía de todo el sistema: trabajo para armarlo trayendo las cargas desde el infinito</dd><dt>\(\sum_{i<j}\)</dt><dd>suma sobre cada <b>par</b> de cargas una sola vez</dd><dt>\(r_{ij}\)</dt><dd>distancia entre las cargas \(i\) y \(j\) [m]</dd></dl></details>
     <p class="key">Regla práctica: si la carga se mueve <b>a favor</b> de la fuerza eléctrica, el campo hace trabajo positivo y \(U\) <b>baja</b>. En contra de la fuerza, \(U\) sube. Ojo con las cargas negativas: la fuerza es opuesta a \(\vec E\).</p>
     <p class="note">\(U_{\text{sist}}\) es la "energía de formación": el trabajo para traer las cargas desde el infinito, contando cada par una sola vez.</p>
     <div class="watch"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=260" target="_blank" rel="noopener">02a · 04:20 Campo uniforme y signos del trabajo</a><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=575" target="_blank" rel="noopener">02a · 09:35 Sistema de cargas</a></div>
@@ -642,6 +660,7 @@ html { scroll-behavior: smooth; }
     <h3 id="t-potencial">Potencial eléctrico <span class="src">· 2.1</span></h3>
     <p>Es la energía potencial por unidad de carga. Es un <b>escalar</b> y se mide en volts (1 V = 1 J/C).</p>
     <div class="formula">\[ V = \frac{U}{q_0} \qquad V_{\text{puntual}} = k\,\frac{q}{r} \qquad V_P = k\sum_i \frac{q_i}{r_i} \qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V\)</dt><dd>potencial eléctrico: energía por unidad de carga [V = J/C]</dd><dt>\(U\)</dt><dd>energía potencial de la carga de prueba [J]</dd><dt>\(q_0\)</dt><dd>carga de prueba [C]</dd><dt>\(q,\ q_i\)</dt><dd>cargas que generan el potencial, con su signo [C]</dd><dt>\(r,\ r_i\)</dt><dd>distancia de cada carga al punto P [m]</dd><dt>\(V_B - V_A\)</dt><dd>diferencia de potencial entre B y A [V]</dd><dt>\(d\vec l\)</dt><dd>pequeño desplazamiento a lo largo del camino de A a B [m]</dd></dl></details>
     <p class="key">En el práctico: el potencial se suma <b>con signo</b> y sin vectores. Con campo uniforme, \(|\Delta V| = E\,d\). Una partícula que parte del reposo: \(\tfrac12 m v^2 = |q\,\Delta V|\).</p>
     <div class="tbl"><table>
       <thead><tr><th>Caso</th><th>Potencial</th></tr></thead>
@@ -654,7 +673,8 @@ html { scroll-behavior: smooth; }
         <tr><td>Plano infinito \(\sigma\)</td><td>\(V(x) = V_0 - \dfrac{\sigma}{2\varepsilon_0}\,x\) (lineal con la distancia)</td></tr>
         <tr><td>Placas paralelas \(\pm\sigma\), separación \(d\)</td><td>\(\Delta V = E\,d = \dfrac{\sigma d}{\varepsilon_0}\)</td></tr>
       </tbody>
-    </table></div>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(V\)</dt><dd>potencial [V]</dd><dt>\(Q\)</dt><dd>carga total [C]</dd><dt>\(R\)</dt><dd>radio de la esfera [m]</dd><dt>\(r\)</dt><dd>distancia al centro, o al hilo [m]</dd><dt>\(\lambda\)</dt><dd>carga por metro del hilo [C/m]</dd><dt>\(r_A,\ r_B\)</dt><dd>distancias de A y B al hilo [m]</dd><dt>\(a,\ x\)</dt><dd>radio del anillo y distancia sobre su eje [m]</dd><dt>\(p\)</dt><dd>momento dipolar [C·m]</dd><dt>\(\theta\)</dt><dd>ángulo entre \(\vec p\) y la recta al punto</dd><dt>\(\sigma\)</dt><dd>carga por m² del plano [C/m²]</dd><dt>\(V_0\)</dt><dd>potencial sobre el plano (el cero se elige) [V]</dd></dl></details></div>
     <div class="deriv"><b>Demostración · potencial de la esfera conductora</b>
       <ol class="steps">
         <li>Afuera: \(V(r) = -\displaystyle\int_\infty^r \frac{kQ}{r'^2}\,dr' = \frac{kQ}{r}\).</li>
@@ -760,6 +780,7 @@ html { scroll-behavior: smooth; }
     <h3 id="t-gradiente">Gradiente de potencial <span class="src">· 2.3</span></h3>
     <p>Es el camino inverso a la integral: el campo se obtiene derivando el potencial.</p>
     <div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\,\hat\imath + \frac{\partial V}{\partial y}\,\hat\jmath + \frac{\partial V}{\partial z}\,\hat k\right) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico [V/m]</dd><dt>\(\nabla V\)</dt><dd>gradiente de V: vector que apunta hacia donde V crece más rápido</dd><dt>\(\partial V/\partial x\)</dt><dd>cuánto cambia V al moverse en x, con y y z fijas [V/m]</dd><dt>\(\hat\imath,\hat\jmath,\hat k\)</dt><dd>versores de los ejes x, y, z</dd><dt>\(\text{signo } -\)</dt><dd>E apunta hacia donde V <b>disminuye</b></dd></dl></details>
     <div class="deriv"><b>Demostración · de dV a E = −∇V</b>
       <ol class="steps">
         <li>De la definición: \(dV = -\vec E\cdot d\vec l\).</li>
@@ -776,7 +797,8 @@ html { scroll-behavior: smooth; }
         <tr><td>Línea de carga</td><td>\(V = -\dfrac{\lambda}{2\pi\varepsilon_0}\ln r + C\)</td><td>\(E_r = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td></tr>
         <tr><td>Plano cargado</td><td>\(V = V_0 - \dfrac{\sigma}{2\varepsilon_0}x\)</td><td>\(E_x = \dfrac{\sigma}{2\varepsilon_0}\), constante</td></tr>
       </tbody>
-    </table></div>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(V\)</dt><dd>potencial [V]</dd><dt>\(E_r,\ E_x\)</dt><dd>componente del campo según r o según x [V/m]</dd><dt>\(dV/dr\)</dt><dd>derivada de V respecto de la distancia</dd><dt>\(q,\ Q\)</dt><dd>cargas [C]</dd><dt>\(a,\ x\)</dt><dd>radio del anillo y distancia sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>carga por m² [C/m²]</dd><dt>\(C,\ V_0\)</dt><dd>constantes: el cero de potencial que se elige</dd></dl></details></div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">02b · 19:24 Gradiente y operador nabla</a></div>
       <figure class="slides" data-k="grad">
       <figcaption><b>Filminas de la cátedra</b> · Del trabajo a \(\vec E=-\nabla V\) (104–105) · ejemplo: potencial y campo del anillo, calculando E como gradiente (106).</figcaption>
