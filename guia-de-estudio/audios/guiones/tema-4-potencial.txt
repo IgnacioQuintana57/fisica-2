@@ -1,0 +1,43 @@
+A: Episodio cuatro: energía potencial eléctrica y potencial. Es el punto dos punto uno del programa. Este tema aparece en el práctico casi siempre como la segunda parte de un problema: después del campo te piden el potencial en un punto, o la velocidad de una partícula que se acelera entre placas.
+
+B: ¿De dónde sale la energía potencial eléctrica?
+
+A: De que la fuerza eléctrica es conservativa, igual que el peso. El trabajo que hace al llevar una carga de A a B no depende del camino, solo de los puntos inicial y final. Entonces se puede definir una energía potencial U tal que el trabajo de la fuerza eléctrica es menos la variación de U, o sea U en A menos U en B.
+
+B: Me acuerdo de los cuatro casos del campo uniforme.
+
+A: Sí, y la regla general es fácil. Si la carga se mueve a favor de la fuerza eléctrica, el campo hace trabajo positivo y la energía potencial baja. Si se mueve en contra de la fuerza, el campo hace trabajo negativo y la energía potencial sube. Una carga positiva que va en el sentido del campo pierde energía potencial, como una piedra que cae. Una carga negativa, en el mismo movimiento, gana energía potencial, porque la fuerza sobre ella es opuesta al campo.
+
+B: ¿Y entre dos cargas puntuales?
+
+A: La energía potencial es k por q por q cero sobre r, con los signos de las cargas, tomando cero en el infinito. Si las dos cargas tienen el mismo signo, U es positiva: hubo que hacer trabajo para acercarlas. Si tienen signo opuesto, U es negativa. Para un sistema de varias cargas sumás la energía de cada par una sola vez. Por ejemplo, tres cargas de un microcoulomb en un triángulo de veinte centímetros de lado: tres pares iguales, y da cero coma ciento treinta y cinco joule. Es el ejercicio cuatro punto dos del intensivo.
+
+B: Ahora sí, ¿qué es el potencial?
+
+A: El potencial eléctrico es la energía potencial por unidad de carga: V es U sobre q cero. Se mide en volt, que es joule sobre coulomb. La ventaja es que el potencial es una propiedad del punto, no depende de qué carga pongas. Y es un escalar, así que se suma sin vectores. El potencial de una carga puntual es k q sobre r, con su signo. Para varias cargas, sumás k q sobre r de cada una, con signo, y listo.
+
+B: Eso es lo que hace fácil la parte b del parcial.
+
+A: Exacto. El error clásico es tratar el potencial como vector o perder los signos. Si una carga es negativa, su aporte al potencial es negativo. Y las distancias son escalares: de cada carga al punto, con Pitágoras.
+
+B: ¿Cómo se relaciona el potencial con el campo?
+
+A: La diferencia de potencial entre B y A es menos la integral del campo a lo largo de cualquier camino de A a B. En un campo uniforme, como entre dos placas, eso queda delta V igual a E por d. El campo apunta hacia donde el potencial disminuye.
+
+B: Contame el problema del protón entre las placas.
+
+A: Es el cinco punto cinco del intensivo, y se parece mucho al problema de placas del parcial. Dos placas con cien volt de diferencia, y soltás un protón desde la placa positiva. Usás conservación de la energía: lo que pierde de energía potencial lo gana de cinética. q por delta V es un medio de m v cuadrado. Uno coma seis por diez a la menos diecinueve por cien, dividido por la masa del protón, y sale una velocidad de alrededor de uno coma cuatro por diez a la cinco metros por segundo. Ojo con las unidades: el electronvolt es la energía que gana un electrón al atravesar un volt, uno coma seis por diez a la menos diecinueve joule.
+
+B: ¿Qué potenciales de distribuciones hay que saber?
+
+A: La esfera conductora tiene potencial constante adentro, igual al de su superficie, k Q sobre R, y afuera k Q sobre r. La esfera no conductora tiene adentro una parábola: k Q por tres R cuadrado menos r cuadrado, sobre dos R al cubo. Para el hilo infinito no se puede poner el cero en el infinito, porque la integral diverge: solo se calculan diferencias de potencial, con un logaritmo del cociente de las distancias. Ese detalle es una buena pregunta de coloquio.
+
+B: ¿Y en el laboratorio?
+
+A: Este tema no tiene una experiencia propia. Si te lo cruzan, el electróforo sirve de ejemplo: al levantar la placa cargada se hace trabajo contra la atracción eléctrica y aumenta la energía potencial del sistema. Por eso salta una chispa cuando acercás el dedo.
+
+B: Para cerrar, ¿qué tengo que tener claro?
+
+A: Tres cosas. La energía potencial es de un sistema de cargas; el potencial es de un punto del espacio. El trabajo del campo es q por V inicial menos V final. Y el potencial se suma como escalar, con signo. Con eso resolvés el noventa por ciento de lo que te tomen de este tema.
+
+B: Último episodio de estas unidades: equipotenciales y gradiente.

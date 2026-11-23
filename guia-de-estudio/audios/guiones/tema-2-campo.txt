@@ -1,0 +1,39 @@
+A: Episodio dos: el campo eléctrico. Es el punto uno punto dos del programa, y es el tema que más aparece en el práctico. En todos los parciales y finales que tenemos hay un problema de campo de cargas puntuales.
+
+B: Primero la definición. ¿Qué es el campo eléctrico?
+
+A: Es la fuerza por unidad de carga que sentiría una carga de prueba positiva colocada en ese punto. O sea, E es igual a F sobre q cero. La idea es que una carga modifica el espacio a su alrededor, y cualquier otra carga que pongas ahí siente una fuerza igual a su carga por el campo. Se mide en newton sobre coulomb, que es lo mismo que volt sobre metro.
+
+B: ¿Por qué la carga de prueba tiene que ser positiva y chica?
+
+A: Positiva, por convención, para que el sentido del campo quede definido: el campo apunta hacia donde iría una carga positiva. Y chica, para que no mueva las cargas que generan el campo y no lo deforme al medirlo.
+
+B: ¿Y el campo de una carga puntual?
+
+A: Su módulo es k por q sobre r al cuadrado. Si la carga es positiva el campo sale radialmente; si es negativa, entra. En forma vectorial conviene escribirlo como k por q por el vector r, dividido por el módulo de r al cubo. El vector r va desde la carga hasta el punto donde calculás el campo. Con esa fórmula el signo de la carga da vuelta el vector solo, y no tenés que pensar el sentido a mano.
+
+B: Esa es la clave del problema del parcial, ¿no?
+
+A: Exacto. El problema uno del parcial casi siempre es así: dos cargas en coordenadas y un punto P. Para cada carga hacés el vector r como P menos la posición de la carga, calculás su módulo, armás el campo de cada una y sumás componente por componente. Después dibujás los vectores y sacás el módulo. Si después te piden la fuerza sobre una carga en ese punto, es q por el campo total.
+
+B: Hablemos del dipolo.
+
+A: Un dipolo son dos cargas iguales y opuestas separadas una distancia d. Se define el momento dipolar p como q por d, un vector que va de la carga negativa a la positiva. La molécula de agua es el ejemplo clásico. En un campo uniforme la fuerza neta sobre el dipolo es cero, porque las dos fuerzas son iguales y opuestas, pero aparece un torque, p vectorial E, que lo hace girar para alinearlo con el campo. La energía potencial es menos p escalar E: mínima cuando p y E son paralelos, que es el equilibrio estable.
+
+B: ¿Y las distribuciones continuas?
+
+A: Cuando la carga está repartida en un hilo, un anillo o un disco, la dividís en pedacitos dq, cada uno lo tratás como una carga puntual, y sumás todos los aportes con una integral. El truco es usar la simetría antes de integrar. En el anillo, por ejemplo, las componentes perpendiculares al eje se cancelan de a pares, y solo sobrevive la componente sobre el eje. El resultado es k por Q por x sobre x cuadrado más a cuadrado, todo a la tres medios. Fijate que en el centro del anillo da cero, y lejos se parece al de una carga puntual. El máximo está en x igual a a sobre raíz de dos: eso es el ejercicio dos punto diez del intensivo.
+
+B: ¿Qué resultados me tengo que saber de memoria?
+
+A: Cuatro. El hilo infinito: lambda sobre dos pi épsilon cero r, que cae como uno sobre r. El plano infinito: sigma sobre dos épsilon cero, que no depende de la distancia. El disco, que lejos se comporta como carga puntual y cerca como plano. Y las dos placas con cargas opuestas: entre ellas el campo vale sigma sobre épsilon cero y es uniforme, y afuera es cero. Ese último es la base de todo lo que viene con capacitores.
+
+B: ¿Y las líneas de campo?
+
+A: Son líneas imaginarias que en cada punto son tangentes al vector campo. Salen de las cargas positivas y terminan en las negativas, nunca se cruzan, y donde están más juntas el campo es más intenso. En el laboratorio uno, el video de campo eléctrico, se ven las configuraciones típicas: la carga puntual con líneas radiales, el dipolo con líneas curvas de la positiva a la negativa, dos cargas iguales que se repelen con una zona sin líneas en el medio, y las placas paralelas con líneas rectas y equiespaciadas. Para el escrito tenés que poder dibujarlas y explicarlas.
+
+B: ¿Algún error típico?
+
+A: Confundir el campo con la fuerza. El campo existe aunque no haya ninguna carga en el punto. Otro error: en el punto donde el campo se anula entre dos cargas del mismo signo, el punto está más cerca de la carga más chica, no de la más grande. Es el ejercicio dos punto tres del intensivo: con una carga de uno y otra de dos microcoulomb a diez centímetros, el campo se anula a unos cuatro coma uno centímetros de la más chica.
+
+B: Bien. Próximo episodio, la ley de Gauss, que es lo que más sale en el coloquio.

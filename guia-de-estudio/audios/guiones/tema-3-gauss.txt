@@ -1,0 +1,43 @@
+A: Episodio tres: flujo eléctrico y ley de Gauss. Es el punto uno punto tres, y es el tema del bloque uno que más veces se tomó en el coloquio: seis de cuarenta y dos. Así que vale la pena tenerlo redondo.
+
+B: Empecemos por el flujo. ¿Qué es?
+
+A: El flujo eléctrico mide cuánto campo atraviesa una superficie. Para un campo uniforme y una superficie plana, es E por A por el coseno del ángulo entre el campo y la normal a la superficie. O sea, el producto escalar entre el vector campo y el vector área. El vector área es perpendicular a la superficie y su módulo es el área. Si el campo es paralelo a la superficie, el flujo es cero; si es perpendicular, es máximo. En el caso general sumás los aportes de cada pedacito con una integral de superficie.
+
+B: ¿Y qué dice la ley de Gauss?
+
+A: Que el flujo del campo eléctrico a través de una superficie cerrada es igual a la carga neta encerrada dividida por épsilon cero. Lo importante: el flujo no depende de la forma ni del tamaño de la superficie, solo de la carga que queda adentro. Las cargas de afuera producen campo sobre la superficie, pero su flujo neto es cero, porque todo lo que entra por un lado sale por el otro.
+
+B: ¿Cómo lo justifico?
+
+A: Con una carga puntual en el centro de una esfera. El campo es radial y tiene el mismo módulo en toda la esfera, así que el flujo es E por cuatro pi r cuadrado. Reemplazás E por k q sobre r cuadrado, y el r cuadrado se simplifica. Queda q sobre épsilon cero, sin importar el radio. Eso pasa porque el campo cae como uno sobre r cuadrado y el área crece como r cuadrado. Después se generaliza a cualquier superficie y a cualquier distribución por superposición.
+
+B: Ahora las aplicaciones, que es lo que piden.
+
+A: El método es siempre el mismo. Primero mirás la simetría de la distribución: esférica, cilíndrica o plana. Después elegís una superficie gaussiana con esa misma simetría, de modo que el campo sea constante y perpendicular en las partes donde hay flujo, y paralelo en las demás. Así la integral se vuelve E por un área. Calculás la carga encerrada y despejás E.
+
+B: Vamos caso por caso.
+
+A: Esfera conductora con carga Q: adentro el campo es cero, porque en un conductor en equilibrio la carga se va a la superficie; afuera es k Q sobre r cuadrado, como si toda la carga estuviera en el centro. Esfera no conductora con carga uniforme en el volumen: adentro la carga encerrada es proporcional a r al cubo, así que el campo crece linealmente con r, k Q r sobre R al cubo; afuera, otra vez k Q sobre r cuadrado. El gráfico de E en función de r es el clásico: sube en recta hasta el radio y después cae como uno sobre r cuadrado. Hilo infinito: gaussiana cilíndrica, y sale lambda sobre dos pi épsilon cero r. Plano infinito: un cilindrito que atraviesa el plano, el flujo sale por las dos tapas, y sale sigma sobre dos épsilon cero.
+
+B: Hay una diferencia entre plano aislante y conductor que siempre se pregunta.
+
+A: Sí. En el plano conductor, con densidad sigma en su superficie, adentro del metal el campo es cero, entonces el flujo sale por una sola tapa y el campo es sigma sobre épsilon cero, el doble que en el plano aislante. No hay contradicción: depende de cómo definís sigma, si es la carga por cara o la carga total.
+
+B: ¿Y la forma diferencial?
+
+A: Aplicando el teorema de la divergencia, la ley de Gauss se puede escribir punto a punto: la divergencia de E es igual a rho sobre épsilon cero. Dice que el campo nace o muere donde hay carga. Es la primera ecuación de Maxwell, y te sirve para unir este tema con el último bloque si te lo piden.
+
+B: ¿Qué se relaciona con el laboratorio?
+
+A: La jaula de Faraday, del práctico dos. Si metés un electroscopio adentro de un recipiente metálico cargado, no se mueve. Es Gauss: tomás una superficie gaussiana dentro del metal, donde el campo es cero, entonces la carga encerrada es cero y la carga se ubica en la superficie exterior. Por eso un auto te protege de un rayo.
+
+B: ¿Y del práctico?
+
+A: El clásico es el tres punto uno: el campo cerca de la Tierra es de cien newton sobre coulomb, apuntando hacia adentro. Tomás la superficie de la Tierra como gaussiana, E por cuatro pi R cuadrado es igual a q sobre épsilon cero, y sale una carga de unos cuatro coma cinco por diez a la cinco coulomb, negativa porque el campo es entrante. El error típico: olvidarse de que el signo del flujo te da el signo de la carga.
+
+B: ¿Y cómo lo desarrollo en el coloquio?
+
+A: Así: definición de flujo, primero para campo uniforme y después la integral. Enunciado de la ley de Gauss, con la demostración de la carga puntual en una esfera. El método de la gaussiana, y por lo menos tres aplicaciones con su gráfico de E en función de r: esfera conductora, esfera no conductora y plano. Si te sobra tiempo, cerrás con la forma diferencial. Y algo que suma: explicar que Gauss vale siempre, pero solo sirve para calcular el campo cuando hay simetría.
+
+B: Genial. Próximo episodio, energía potencial y potencial eléctrico.

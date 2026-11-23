@@ -1,0 +1,41 @@
+A: Episodio cinco: superficies equipotenciales y gradiente de potencial. Son los puntos dos punto dos y dos punto tres. El gradiente salió tres veces en cuarenta y dos coloquios, y es un tema corto, así que conviene llevarlo bien preparado.
+
+B: ¿Qué es una superficie equipotencial?
+
+A: Es el conjunto de puntos que tienen el mismo potencial. Si movés una carga sobre una equipotencial, el campo no hace trabajo, porque la diferencia de potencial es cero. De ahí sale la propiedad más importante: el campo eléctrico es siempre perpendicular a las superficies equipotenciales.
+
+B: ¿Cómo lo demuestro?
+
+A: Si te movés un desplazamiento chiquito dl sobre la superficie, la variación de potencial es menos E escalar dl, y tiene que ser cero porque estás sobre una equipotencial. Si el producto escalar es cero para cualquier dirección tangente, el campo es perpendicular a la superficie. Y además el campo apunta hacia los potenciales más bajos.
+
+B: ¿Cómo son las equipotenciales típicas?
+
+A: Para una carga puntual, esferas concéntricas, más juntas cerca de la carga porque el campo es más intenso. Para un dipolo, superficies cerradas alrededor de cada carga, y el plano mediatriz es la equipotencial de potencial cero. Para dos placas paralelas, planos paralelos a las placas e igualmente espaciados, porque el campo es uniforme. En el dibujo, las líneas de campo y las equipotenciales siempre se cortan en ángulo recto.
+
+B: ¿Y los conductores?
+
+A: Un conductor en equilibrio electrostático es un volumen equipotencial. Adentro el campo es cero, así que no hay diferencia de potencial entre dos puntos del metal. Y en la superficie el campo es perpendicular, porque si tuviera una componente tangencial movería las cargas y no estaría en equilibrio. Dos consecuencias para nombrar en el coloquio: en una cavidad vacía dentro de un conductor el campo es cero aunque el conductor esté cargado, que es la jaula de Faraday; y en las puntas, donde el radio de curvatura es chico, la densidad de carga y el campo son mayores. Ese es el efecto de las puntas, el principio del pararrayos.
+
+B: Vamos al gradiente.
+
+A: Es el camino inverso: si conocés el potencial, sacás el campo derivando. El campo es menos el gradiente de V. En componentes: E en x es menos la derivada parcial de V respecto de x, y lo mismo en y y en z. La derivada parcial significa que derivás respecto de una variable dejando las otras fijas. El gradiente es un vector que apunta hacia donde V crece más rápido, y el signo menos dice que el campo apunta hacia donde V baja más rápido.
+
+B: ¿De dónde sale?
+
+A: De la relación entre trabajo y potencial. El cambio de potencial en un desplazamiento chiquito es menos E escalar dl. Por otro lado, el cambio de una función de varias variables es el gradiente escalar dl. Igualando las dos expresiones para cualquier desplazamiento, sale que E es menos el gradiente de V. En una dimensión, con simetría esférica, queda E igual a menos la derivada de V respecto de r.
+
+B: ¿Ejemplos para el coloquio?
+
+A: El más directo es la carga puntual: V es k q sobre r, derivás, cambiás el signo y te queda k q sobre r cuadrado, que es el campo que ya conocías. Otro muy lindo es el anillo: el potencial en el eje es k Q sobre la raíz de x cuadrado más a cuadrado, que es fácil porque todos los pedacitos están a la misma distancia. Derivás respecto de x y obtenés el mismo campo que antes te costó una integral vectorial. Esa es la gracia: el potencial es un escalar, se calcula más fácil, y después derivás.
+
+B: ¿Y en el práctico?
+
+A: Te dan V en función de x, y y z y te piden el campo en un punto. Es el ejercicio seis punto uno del intensivo: V igual a tres x cuadrado y, menos cuatro x y, menos cinco x y cuadrado. Derivás cada parcial, le cambiás el signo, y recién al final reemplazás el punto. En el punto uno, cero, dos queda un campo de un volt por metro en la dirección y. El error típico es reemplazar el punto antes de derivar.
+
+B: ¿Algo del laboratorio?
+
+A: Del video de campo eléctrico: en cada configuración tenés que poder dibujar las líneas de campo y las equipotenciales, cortándose en ángulo recto. Y en la jaula de Faraday, todo el metal está al mismo potencial.
+
+B: Último consejo para el coloquio de este tema.
+
+A: Armalo así: definición de equipotencial, la demostración de que el campo es perpendicular, los dibujos de carga puntual, dipolo y placas, el conductor como volumen equipotencial, y después el gradiente, con su deducción y el ejemplo del anillo. Si cerrás con el efecto de las puntas, queda muy completo. Con esto terminamos las Unidades uno y dos. Ahora hacé el repaso de la guía y la autoevaluación, y nos vemos en la Unidad tres, con conductores, dieléctricos y capacitores.

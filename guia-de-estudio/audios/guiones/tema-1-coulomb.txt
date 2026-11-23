@@ -1,0 +1,35 @@
+A: Bienvenido al podcast de Física dos. Este es el episodio uno de las Unidades uno y dos: carga eléctrica y ley de Coulomb. Es el punto uno punto uno del programa. Vamos a repasar la teoría, cómo contarla en el coloquio y qué cuidar en el práctico y en el laboratorio.
+
+B: Arranquemos por lo básico. ¿Qué tengo que decir de la carga eléctrica?
+
+A: Tres propiedades. Primero, hay dos tipos de carga, positiva y negativa: las de igual signo se repelen y las de distinto signo se atraen. Segundo, la carga se conserva: en un sistema cerrado la suma algebraica de todas las cargas no cambia. Cuando frotás una varilla no creás carga, solo pasás electrones de un cuerpo al otro. Y tercero, la carga está cuantizada: cualquier carga es un múltiplo entero de la carga del electrón, que vale uno coma seis por diez a la menos diecinueve coulomb.
+
+B: ¿Y la diferencia entre conductor y aislante?
+
+A: En un conductor, como el cobre, hay electrones libres que se pueden mover por todo el material. En un aislante, como el vidrio o el nailon, los electrones están ligados a sus átomos. Eso explica las tres formas de cargar un cuerpo. Por frotamiento, dos materiales distintos intercambian electrones. Por contacto, un cuerpo cargado toca a un conductor y le reparte parte de su carga, así que el conductor queda con el mismo signo. Y por inducción, que es la que más se pregunta, el conductor nunca toca al cuerpo cargado.
+
+B: Contame la inducción paso a paso, que siempre me la confundo.
+
+A: Tenés una esfera metálica neutra sobre un soporte aislante. Acercás una varilla cargada negativamente, sin tocarla. Los electrones libres de la esfera se van al lado opuesto, porque la varilla los repele. La esfera sigue neutra, pero tiene un lado positivo y otro negativo. Ahora conectás la esfera a tierra, por ejemplo tocándola con el dedo. Los electrones del lado lejano escapan a tierra. Desconectás la tierra con la varilla todavía cerca, y recién después alejás la varilla. La esfera queda cargada positivamente, con signo contrario al de la varilla, y la varilla no perdió nada de carga. El orden importa: si alejás la varilla antes de cortar la tierra, los electrones vuelven y la esfera queda neutra.
+
+B: Bien. Vamos a la ley de Coulomb.
+
+A: Coulomb, en mil setecientos ochenta y cuatro, midió la fuerza entre cargas con una balanza de torsión. La ley dice que la fuerza entre dos cargas puntuales es directamente proporcional al producto de las cargas e inversamente proporcional al cuadrado de la distancia que las separa. La constante k vale nueve por diez a la nueve newton metro cuadrado sobre coulomb cuadrado, y se escribe como uno sobre cuatro pi épsilon cero, donde épsilon cero es la permitividad del vacío, ocho coma ochenta y cinco por diez a la menos doce.
+
+B: ¿Qué es lo que no me puedo olvidar de decir?
+
+A: Que la fuerza es un vector. Hay que dar módulo, dirección, sentido y punto de aplicación. La dirección es la recta que une las dos cargas. Además las fuerzas cumplen acción y reacción: la que la carga uno hace sobre la dos es igual y opuesta a la que la dos hace sobre la uno. Y cuando hay varias cargas vale el principio de superposición: la fuerza total sobre una carga es la suma vectorial de las fuerzas que le hace cada una de las otras, calculadas por separado, como si las demás no estuvieran.
+
+B: En el práctico, ¿dónde se equivoca la gente?
+
+A: En tres lugares. Uno: sumar módulos en vez de vectores. Siempre descomponé cada fuerza en x e y, sumá componente por componente y recién al final sacás el módulo con Pitágoras y el ángulo con la tangente. Dos: los signos. Conviene calcular el módulo con las cargas en valor absoluto y decidir el sentido mirando si se atraen o se repelen. Tres: las unidades. Los centímetros pasan a metros y los microcoulomb a diez a la menos seis antes de reemplazar. Un ejemplo típico es el ejercicio uno punto tres del intensivo: tres cargas negativas alrededor de una positiva, con ángulos de treinta grados. Las componentes verticales de dos fuerzas se cancelan por simetría y queda una resultante horizontal de cuatro coma cero cinco newton.
+
+B: ¿Y en el laboratorio qué entra de este tema?
+
+A: El práctico dos, de electrostática. Tenés que poder contar el péndulo eléctrico, el electroscopio, el electróforo de Volta y la jaula de Faraday. Del péndulo se pide el diagrama de fuerzas: peso hacia abajo, tensión del hilo y fuerza eléctrica horizontal. En equilibrio, la tangente del ángulo con la vertical es igual a la fuerza eléctrica dividida por el peso. Con eso, y Coulomb, despejás la carga. Es justo el ejercicio resuelto uno punto uno punto uno del cuadernillo.
+
+B: Para cerrar, ¿cómo lo armo en el coloquio?
+
+A: En cuatro pasos. Uno, propiedades de la carga: dos signos, se conserva, está cuantizada. Dos, conductores y aislantes, con las tres formas de cargar y la inducción explicada en orden. Tres, la ley de Coulomb con la balanza de torsión, el enunciado completo y la constante. Cuatro, la forma vectorial y la superposición, con un dibujito de tres cargas. Si te queda tiempo, mencioná que la fuerza eléctrica es enormemente más grande que la gravitatoria: entre el protón y el electrón del hidrógeno es unas diez a la treinta y nueve veces mayor.
+
+B: Perfecto. En el próximo episodio, el campo eléctrico.
