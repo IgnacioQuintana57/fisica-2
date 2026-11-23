@@ -206,6 +206,10 @@ html { scroll-behavior: smooth; }
 .symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
 .symbols dt { font-weight: 600; text-align: right; }
 .symbols dd { margin: 0; color: var(--ink); }
+.problem .enun { margin: 10px 0; }
+.problem a.pg { display: block; margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.problem a.pg img { display: block; width: 100%; height: auto; }
+summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
 /* checks de avance */
 .seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
 .seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
@@ -321,16 +325,12 @@ html { scroll-behavior: smooth; }
   <div class="part" data-part="practico">
     <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
   <div class="sheet problem">
-    <h3>Problema H · Fuerza resultante sobre una carga (estilo guía)</h3>
-    <p>\(q_1 = +2\ \mu\)C en el origen, \(q_2 = -3\ \mu\)C en \((0{,}3;\ 0)\) m y \(q_3 = +1\ \mu\)C en \((0;\ 0{,}4)\) m. Calcular la fuerza resultante sobre \(q_3\) (módulo y dirección) y dibujar los vectores.</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">\(q_1\) empuja a \(q_3\) hacia arriba (repulsión). \(q_2\) la atrae, en la dirección de \(q_3\) hacia \(q_2\). La distancia de \(q_2\) a \(q_3\) sale del triángulo 3-4-5.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(F_{13} = k\dfrac{q_1 q_3}{0{,}4^2} = \dfrac{9\times10^9\cdot2\times10^{-12}}{0{,}16} = 0{,}1125\) N, hacia \(+\hat\jmath\).</li>
-        <li>\(r_{23} = 0{,}5\) m. \(F_{23} = \dfrac{9\times10^9\cdot3\times10^{-12}}{0{,}25} = 0{,}108\) N, atractiva: apunta de \(q_3\) hacia \(q_2\), versor \((0{,}6;\ -0{,}8)\). Componentes \((0{,}0648;\ -0{,}0864)\) N.</li>
-        <li>Suma: \(\vec F = (0{,}0648;\ 0{,}0261)\) N. \(|\vec F| = \sqrt{0{,}0648^2+0{,}0261^2} \approx 0{,}070\) N, a \(\arctan(0{,}0261/0{,}0648)\approx 22°\) sobre el eje \(+x\).</li>
-      </ol>
-      <div class="answer">F ≈ 0,070 N, a 22° sobre +x</div>
+    <h3>Intensivo 1.3 · Fuerzas sobre q₁</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 1.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a02.webp" target="_blank" rel="noopener"><img src="media/intensivo/a02.webp" alt="Enunciado del ejercicio 1.3" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a03.webp" target="_blank" rel="noopener"><img src="media/intensivo/a03.webp" alt="Resolución de la cátedra, ejercicio 1.3, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/a04.webp" target="_blank" rel="noopener"><img src="media/intensivo/a04.webp" alt="Resolución de la cátedra, ejercicio 1.3, página 2" loading="lazy"></a>
+      <div class="answer">R = −4,05 î N</div>
     </div></details>
   </div>
   </div>
@@ -465,7 +465,7 @@ html { scroll-behavior: smooth; }
     <img src="media/final-libre-2020-p2.jpg" alt="Enunciado: Q1 = +50 µC en (3,0,0) m y Q2 = −30 µC en (0,2,0) m. Calcular el vector campo eléctrico resultante en P = (3,2,0) m, dibujarlo y calcular su módulo." loading="lazy">
     <p class="src">03-parciales/finales/2020-final-libre.jpg</p>
     <details class="hint"><summary>Pista</summary><div class="inner">Para cada carga: \(\vec r = P - \text{posición de la carga}\). Fijate que cada \(\vec r\) cae sobre un eje, así que no hace falta versor raro.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
+    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
         <li>\(Q_1\): \(\vec r_1 = (3,2,0)-(3,0,0) = (0,2,0)\), \(r_1 = 2\) m. \(\vec E_1 = k\frac{Q_1}{r_1^2}\hat\jmath = 9\times10^9\cdot\frac{50\times10^{-6}}{4}\,\hat\jmath = 1{,}125\times10^{5}\,\hat\jmath\ \text{N/C}\) (sale de \(Q_1\), positiva).</li>
         <li>\(Q_2\): \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m. \(\vec E_2 = k\frac{Q_2}{r_2^2}\hat\imath = 9\times10^9\cdot\frac{-30\times10^{-6}}{9}\,\hat\imath = -3{,}0\times10^{4}\,\hat\imath\ \text{N/C}\) (apunta hacia \(Q_2\), negativa).</li>
@@ -481,7 +481,7 @@ html { scroll-behavior: smooth; }
     <img src="media/parcial2025-p1.jpg" alt="Enunciado: Q1 = +20 µC en (0,+3,0) m, Q2 = −40 µC en (0,0,+2) m. a) Campo eléctrico resultante en el origen. b) Potencial eléctrico en P = (3,0,0) m." loading="lazy">
     <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
     <details class="hint"><summary>Pista</summary><div class="inner">a) es en 3D: un campo queda sobre \(y\) y el otro sobre \(z\). b) el potencial es escalar: sumá con signo, y las distancias de cada carga a P salen por Pitágoras.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
+    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
         <li>a) \(\vec E_1\) en el origen: la distancia es 3 m y el campo se aleja de \(Q_1\), o sea hacia \(-\hat\jmath\). \(E_1 = 9\times10^9\cdot 20\times10^{-6}/9 = 2{,}0\times10^4\) N/C.</li>
         <li>\(\vec E_2\): la distancia es 2 m y \(Q_2\) es negativa, así que el campo va hacia ella, en \(+\hat k\). \(E_2 = 9\times10^9\cdot40\times10^{-6}/4 = 9{,}0\times10^4\) N/C.</li>
@@ -494,15 +494,31 @@ html { scroll-behavior: smooth; }
 
   <div class="sheet problem">
     <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
-    <p>En dos vértices de un triángulo equilátero de lado \(l = 10\) cm hay cargas \(+q\) y \(-q\), con \(q = 1\ \mu\)C. Calcular y dibujar el campo en el tercer vértice P.</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Poné \(+q\) en el origen, \(-q\) en \((l, 0)\) y P arriba en \((l/2,\ l\sin60°)\). Los dos módulos son iguales; mirá qué componentes se cancelan.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Módulo de cada campo: \(E = kq/l^2 = 9\times10^9\cdot10^{-6}/0{,}01 = 9\times10^5\) N/C.</li>
-        <li>\(\vec E_+\) se aleja de \(+q\): dirección \((\cos60°, \sin60°)\). \(\vec E_-\) va hacia \(-q\): de P a \((l,0)\), dirección \((\cos60°, -\sin60°)\).</li>
-        <li>Las componentes \(y\) se cancelan y las \(x\) se suman: \(\vec E_P = 2\cdot9\times10^5\cdot\cos60°\ \hat\imath = 9\times10^5\,\hat\imath\) N/C.</li>
-      </ol>
-      <div class="answer">E_P = 9·10⁵ î N/C, paralelo a la base, de +q hacia −q</div>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a05.webp" target="_blank" rel="noopener"><img src="media/intensivo/a05.webp" alt="Enunciado del ejercicio 2.2" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a06.webp" target="_blank" rel="noopener"><img src="media/intensivo/a06.webp" alt="Resolución de la cátedra, ejercicio 2.2, página 1" loading="lazy"></a>
+      <div class="answer">E = 900.000 î V/m</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Intensivo 2.3 · Punto donde el campo se anula</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a07.webp" target="_blank" rel="noopener"><img src="media/intensivo/a07.webp" alt="Enunciado del ejercicio 2.3" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a08.webp" target="_blank" rel="noopener"><img src="media/intensivo/a08.webp" alt="Resolución de la cátedra, ejercicio 2.3, página 1" loading="lazy"></a>
+      <div class="answer">x ≈ 4,1 cm desde q₁</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Intensivo 2.10 · Campo de un anillo en su eje</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.10 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a09.webp" target="_blank" rel="noopener"><img src="media/intensivo/a09.webp" alt="Enunciado del ejercicio 2.10" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a10.webp" target="_blank" rel="noopener"><img src="media/intensivo/a10.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/a11.webp" target="_blank" rel="noopener"><img src="media/intensivo/a11.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/a12.webp" target="_blank" rel="noopener"><img src="media/intensivo/a12.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 3" loading="lazy"></a>
+      <div class="answer">E máximo en x = R/√2 ≈ 7,07 cm</div>
     </div></details>
   </div>
   </div>
@@ -613,15 +629,12 @@ html { scroll-behavior: smooth; }
   <div class="part" data-part="practico">
     <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
   <div class="sheet problem">
-    <h3>Problema G · Gauss con esfera aislante <span class="src">(de práctica, estilo guía)</span></h3>
-    <p>Una esfera aislante de radio \(R = 10\) cm tiene \(Q = +8\) nC distribuida uniformemente en su volumen. Calcular \(E\) a 5 cm y a 20 cm del centro, y dibujar \(E(r)\).</p>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Adentro: \(E = \dfrac{kQ\,r}{R^3} = \dfrac{9\times10^9\cdot8\times10^{-9}\cdot0{,}05}{0{,}001} = 3600\) N/C.</li>
-        <li>Afuera: \(E = \dfrac{kQ}{r^2} = \dfrac{72}{0{,}04} = 1800\) N/C.</li>
-        <li>Máximo en la superficie: \(kQ/R^2 = 7200\) N/C. Recta desde 0 hasta \(R\), después \(1/r^2\).</li>
-      </ol>
-      <div class="answer">E(5 cm) = 3600 N/C · E(20 cm) = 1800 N/C · E máx = 7200 N/C</div>
+    <h3>Intensivo 3.1 · Carga de la Tierra por Gauss</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 3.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p>En un día claro, el campo eléctrico cerca de la superficie de la Tierra es de 100 N/C apuntando radialmente hacia el centro. Si el mismo campo eléctrico existe en cualquier punto de la superficie de la Tierra, determine la carga total que debería estar almacenada en la Tierra.</p>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a13.webp" target="_blank" rel="noopener"><img src="media/intensivo/a13.webp" alt="Resolución de la cátedra, ejercicio 3.1, página 1" loading="lazy"></a>
+      <div class="answer">q ≈ −4,5 × 10⁵ C (negativa porque el campo es entrante)</div>
     </div></details>
   </div>
   </div>
@@ -700,27 +713,41 @@ html { scroll-behavior: smooth; }
     <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
   <div class="sheet problem">
     <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
-    <p>Tres cargas iguales \(q = 1\ \mu\)C en los vértices de un triángulo equilátero de lado \(a = 20\) cm. ¿Cuál es la energía potencial del sistema?</p>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Hay 3 pares, todos a distancia \(a\): \(U = 3\,\dfrac{kq^2}{a}\).</li>
-        <li>\(U = 3\cdot\dfrac{9\times10^9\cdot(10^{-6})^2}{0{,}2} = 0{,}135\) J. Positiva: hubo que hacer trabajo para juntarlas.</li>
-      </ol>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/b02.webp" target="_blank" rel="noopener"><img src="media/intensivo/b02.webp" alt="Enunciado del ejercicio 4.2" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b03.webp" target="_blank" rel="noopener"><img src="media/intensivo/b03.webp" alt="Resolución de la cátedra, ejercicio 4.2, página 1" loading="lazy"></a>
       <div class="answer">U = 0,135 J</div>
     </div></details>
   </div>
 
   <div class="sheet problem">
     <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
-    <p>Una carga \(q = 50\ \mu\)C está en \(P = (0;\ 10;\ 0)\) cm. Hallar el potencial en \(A = (0;\ 10;\ 10)\) cm y en \(B = (10;\ -10;\ 20)\) cm. ¿Cuánta energía se intercambia al llevar \(q' = 1\ \mu\)C de A a B?</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Distancias: \(|\vec r_A - \vec r_P|\) y \(|\vec r_B - \vec r_P|\). El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(\vec r_{PA} = (0;\ 0;\ 0{,}1)\) m, \(r_{PA} = 0{,}1\) m, entonces \(V_A = kq/r_{PA} = 4{,}5\times10^6\) V.</li>
-        <li>\(\vec r_{PB} = (0{,}1;\ -0{,}2;\ 0{,}2)\) m, \(r_{PB} = \sqrt{0{,}09} = 0{,}3\) m, entonces \(V_B = 1{,}5\times10^6\) V.</li>
-        <li>\(W_{\text{campo}} = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J. Es positivo: el campo hace el trabajo y la energía potencial de \(q'\) baja 3 J (se aleja de una carga del mismo signo).</li>
-      </ol>
-      <div class="answer">V_A = 4,5 MV · V_B = 1,5 MV · el campo entrega 3 J</div>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/b04.webp" target="_blank" rel="noopener"><img src="media/intensivo/b04.webp" alt="Enunciado del ejercicio 4.3" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b05.webp" target="_blank" rel="noopener"><img src="media/intensivo/b05.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/b06.webp" target="_blank" rel="noopener"><img src="media/intensivo/b06.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/b07.webp" target="_blank" rel="noopener"><img src="media/intensivo/b07.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 3" loading="lazy"></a>
+      <div class="answer">V_A = 4,5 × 10⁶ V · V_B = 1,5 × 10⁶ V · W = 3 J, ΔU = −3 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Intensivo 5.5 · Protón acelerado entre placas</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 5.5 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/b08.webp" target="_blank" rel="noopener"><img src="media/intensivo/b08.webp" alt="Enunciado del ejercicio 5.5" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b09.webp" target="_blank" rel="noopener"><img src="media/intensivo/b09.webp" alt="Resolución de la cátedra, ejercicio 5.5, página 1" loading="lazy"></a>
+      <div class="answer">v ≈ 1,4 × 10⁵ m/s</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Intensivo 6.4 · Potencial y campo de un dipolo en su eje</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.4 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p>Un dipolo eléctrico consta de dos cargas iguales y opuestas separadas una distancia \(2a\). Calcule el potencial eléctrico y el campo eléctrico en un punto P sobre el eje x, localizado a una distancia x del centro del dipolo.</p>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b11.webp" target="_blank" rel="noopener"><img src="media/intensivo/b11.webp" alt="Resolución de la cátedra, ejercicio 6.4, página 1" loading="lazy"></a>
+      <div class="answer">E_P = kq[1/(a+x)² + 1/(a−x)²] · V_P = kq[1/(a+x) − 1/(a−x)]</div>
     </div></details>
   </div>
 
@@ -729,7 +756,7 @@ html { scroll-behavior: smooth; }
     <img src="media/parcial2025-p2.jpg" alt="Enunciado: dos placas de 100 cm², separadas 3 mm, carga |Q| = 100 pC. a) |ΔV| entre placas. b) Rapidez con que llega a la placa negativa un protón soltado desde el reposo en la positiva (m = 1,67·10⁻²⁷ kg)." loading="lazy">
     <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
     <details class="hint"><summary>Pista</summary><div class="inner">Entre dos placas \(E = \sigma/\varepsilon_0\) y es uniforme, entonces \(\Delta V = E\,d\). Para b) usá conservación de la energía.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
+    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
         <li>\(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\).</li>
         <li>\(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
@@ -810,16 +837,12 @@ html { scroll-behavior: smooth; }
   <div class="part" data-part="practico">
     <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
   <div class="sheet problem">
-    <h3>Problema I · Campo a partir del potencial (gradiente)</h3>
-    <p>En una región el potencial es \(V(x,y,z) = 3x^2y - 2z\) (V, con coordenadas en m). Hallar \(\vec E\) en el punto \((1;\ 2;\ 0)\) m y su módulo.</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">\(\vec E = -\nabla V = -\left(\dfrac{\partial V}{\partial x}, \dfrac{\partial V}{\partial y}, \dfrac{\partial V}{\partial z}\right)\). Derivá cada coordenada dejando las otras fijas y recién después reemplazá el punto.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(\partial V/\partial x = 6xy\), \(\partial V/\partial y = 3x^2\), \(\partial V/\partial z = -2\).</li>
-        <li>\(\vec E = (-6xy;\ -3x^2;\ 2)\). En \((1;2;0)\): \(\vec E = (-12;\ -3;\ 2)\) V/m.</li>
-        <li>\(|\vec E| = \sqrt{144+9+4} = \sqrt{157} \approx 12{,}5\) V/m. E apunta hacia donde V baja más rápido.</li>
-      </ol>
-      <div class="answer">E = (−12; −3; 2) V/m, |E| ≈ 12,5 V/m</div>
+    <h3>Intensivo 6.1 · Campo a partir del potencial (gradiente)</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p>El potencial eléctrico en cierta región del espacio está dado por \(V = 3x^2y - 4xy - 5xy^2\) volts. Encuentre: a) el campo eléctrico; b) las componentes del campo eléctrico en el punto \((+1,\ 0,\ +2)\), con todas las distancias en metros.</p>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b10.webp" target="_blank" rel="noopener"><img src="media/intensivo/b10.webp" alt="Resolución de la cátedra, ejercicio 6.1, página 1" loading="lazy"></a>
+      <div class="answer">E = −[(6xy − 4y − 5y²) î + (3x² − 4x − 10xy) ĵ] · en (1, 0, 2): E = ĵ V/m</div>
     </div></details>
   </div>
   </div>
@@ -884,8 +907,8 @@ html { scroll-behavior: smooth; }
   <div class="sheet">
     <h3 class="nocheck">Para seguir practicando</h3>
     <ul>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: 1.3 (fuerza resultante sobre q₁, con figura). Viene resuelto.</li>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: el resto de los ejercicios, con resolución.</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: ya están todos acá arriba; repetilos sin mirar la resolución.</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: ídem.</li>
       <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025 de la cátedra</a>: guías de campo eléctrico y potencial.</li>
       <li>Resoluciones de Calvo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">guías 1–3</a> y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">4–6</a>.</li>
     </ul>
