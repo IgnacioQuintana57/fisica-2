@@ -171,6 +171,15 @@ footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
 
+.vlist { list-style: none; padding: 0; margin: 0; }
+.vlist li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vlist li:first-child { border-top: 0; }
+.vlist li > a { font-weight: 600; }
+.vlist .seen { margin-left: auto; }
+.vlist .moms { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 12px; }
+.vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.vlist .moms a:hover { border-color: var(--accent); }
+.vlist .moms a.tr { border-style: dashed; }
 /* checks de avance */
 .seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
 .seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
@@ -204,6 +213,7 @@ html { scroll-behavior: smooth; }
     <a href="#practico">3 · Práctico</a>
     <a href="#vf">Autoevaluación</a>
     <a href="#coloquio">Coloquio</a>
+    <a href="#clases">Clases grabadas</a>
     <span id="avance" aria-live="polite"></span>
   </div>
 </nav>
@@ -711,6 +721,56 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
+
+<section class="block" id="clases">
+  <div class="sec-head"><h2>Clases grabadas de estas unidades</h2><span class="tag">para ver o repasar</span></div>
+  <p class="lead">Todo lo que hay grabado de las Unidades I y II, ordenado de más a menos útil. Tildá cada clase cuando la veas. Si un link de Drive no abre, probalo con la cuenta <code>@mi.unc.edu.ar</code>. Lista completa en <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/INDICE-VIDEOS.md" target="_blank" rel="noopener">INDICE-VIDEOS.md</a>.</p>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Gustavo Lazarte <span class="chip hot" style="margin-left:6px">recomendado</span></h3>
+    <p class="src">Cortas (25–30 min) y con transcripción. Los minutos llevan directo al tema.</p>
+    <ul class="vlist">
+      <li data-k="laz-01a" data-t="01a · Campo eléctrico 1"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view" target="_blank" rel="noopener">01a · Campo eléctrico 1</a> <span class="src">· puntos 1.1 · 1.2</span><div class="moms"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">05:22 Coulomb y balanza de torsión</a> <a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">08:37 Superposición</a> <a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">17:19 Dipolo: torque y energía</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/01a_CampoElectrico_1.md" target="_blank" rel="noopener">transcripción</a></div></li>
+      <li data-k="laz-01b" data-t="01b · Campo eléctrico 2"><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view" target="_blank" rel="noopener">01b · Campo eléctrico 2</a> <span class="src">· puntos 1.2 · 1.3</span><div class="moms"><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1" target="_blank" rel="noopener">00:01 Anillo, hilo, disco y plano</a> <a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=773" target="_blank" rel="noopener">12:53 Líneas de campo y flujo</a> <a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1227" target="_blank" rel="noopener">20:27 Gauss: esfera conductora</a> <a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1356" target="_blank" rel="noopener">22:36 Esfera no conductora</a> <a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1490" target="_blank" rel="noopener">24:50 Hilo y lámina por Gauss</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/01b_CampoElectrico_2.md" target="_blank" rel="noopener">transcripción</a></div></li>
+      <li data-k="laz-02a" data-t="02a · Energía potencial eléctrica"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view" target="_blank" rel="noopener">02a · Energía potencial eléctrica</a> <span class="src">· puntos 2.1</span><div class="moms"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=260" target="_blank" rel="noopener">04:20 Campo uniforme y signo del trabajo</a> <a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=575" target="_blank" rel="noopener">09:35 Sistema de cargas</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/02a_EnergiaPotencial_1.md" target="_blank" rel="noopener">transcripción</a></div></li>
+      <li data-k="laz-02b" data-t="02b · Potencial eléctrico"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view" target="_blank" rel="noopener">02b · Potencial eléctrico</a> <span class="src">· puntos 2.1 · 2.2 · 2.3</span><div class="moms"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1" target="_blank" rel="noopener">00:01 Definición de potencial</a> <a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=579" target="_blank" rel="noopener">09:39 Esfera conductora y gráficos V(r)</a> <a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=836" target="_blank" rel="noopener">13:56 Potencial fuera de la esfera</a> <a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">19:24 Gradiente y nabla</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/02b_EnergiaPotencial_2.md" target="_blank" rel="noopener">transcripción</a></div></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Rubén Rocchietti</h3>
+    <p class="src">Más largas y más detalladas. Buenas para la demostración que no te salga.</p>
+    <ul class="vlist">
+      <li data-k="roc-1-1" data-t="I · Carga eléctrica, ley de Coulomb"><a href="https://drive.google.com/file/d/1s383PnI0Rqozfkw85j0r3U5FyunzITi8/view" target="_blank" rel="noopener">I · Carga eléctrica, ley de Coulomb</a> <span class="src">· 1.1</span></li>
+      <li data-k="roc-1-2" data-t="I · Coulomb y campo eléctrico"><a href="https://drive.google.com/file/d/1WCiFiP_18DWBO9oPxn20Z7t6ioRE8oe8/view" target="_blank" rel="noopener">I · Coulomb y campo eléctrico</a> <span class="src">· 1.2</span></li>
+      <li data-k="roc-1-3" data-t="I · Ley de Gauss"><a href="https://drive.google.com/file/d/1byS4rdLDTBqqbI-lOqY4O0A7yrX8TGTu/view" target="_blank" rel="noopener">I · Ley de Gauss</a> <span class="src">· 1.3</span></li>
+      <li data-k="roc-2-1" data-t="II · Trabajo de formación y potencial (1)"><a href="https://drive.google.com/file/d/19yXwsSsjUWI8tQe6LlQya0vGwyaGMf1H/view" target="_blank" rel="noopener">II · Trabajo de formación y potencial (1)</a> <span class="src">· 2.1</span></li>
+      <li data-k="roc-2-2" data-t="II · Trabajo de formación y potencial (2)"><a href="https://drive.google.com/file/d/16KGVmovKS_fOPBhtN5JH02y9VzZcSrQg/view" target="_blank" rel="noopener">II · Trabajo de formación y potencial (2)</a> <span class="src">· 2.2 · 2.3</span></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Práctico · clases grabadas (lista de Celeste)</h3>
+    <p class="src">Resolución de ejercicios de la guía. Las clases de vectores y fuerza sirven para el problema tipo P1.</p>
+    <ul class="vlist">
+      <li data-k="pra-1" data-t="1 · Vectores"><a href="https://drive.google.com/file/d/1VYHNETPtDFbIOfEfAQEa4j85_FOI5Rns/view" target="_blank" rel="noopener">1 · Vectores</a> <span class="src">· repaso para P1</span></li>
+      <li data-k="pra-2" data-t="2 · Fuerza (Coulomb)"><a href="https://drive.google.com/file/d/1g5_buuY9O1B20oMiYfmllRESkSOpk3PW/view" target="_blank" rel="noopener">2 · Fuerza (Coulomb)</a> <span class="src">· P1</span></li>
+      <li data-k="pra-3" data-t="3 · Gauss"><a href="https://drive.google.com/file/d/1Bsg1xIZSB8F7FgZLwFNMhDu93Z43np7I/view" target="_blank" rel="noopener">3 · Gauss</a> <span class="src">· 1.3</span></li>
+      <li data-k="pra-4" data-t="4 · Potencial"><a href="https://drive.google.com/file/d/1cKL_Mh_3d_E68j5jZ3ExHh_8ovFMeWbv/view" target="_blank" rel="noopener">4 · Potencial</a> <span class="src">· 2.x</span></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Moyano (2º cuatrimestre 2021)</h3>
+    <ul class="vlist">
+      <li data-k="moy-1-1" data-t="I · Carga y campo eléctrico, clase 1"><a href="https://drive.google.com/file/d/183dEgsuFFzDCrQHRo9T6zk1BS5S8fHFp/view" target="_blank" rel="noopener">I · Carga y campo eléctrico, clase 1</a> <span class="src"></span></li>
+      <li data-k="moy-1-2" data-t="I · Carga y campo eléctrico, clase 2"><a href="https://drive.google.com/file/d/1k5O9_tR7mvAkoPhDouPA2FXFHFgTZo4F/view" target="_blank" rel="noopener">I · Carga y campo eléctrico, clase 2</a> <span class="src"></span></li>
+      <li data-k="moy-1-3" data-t="I · Carga y campo eléctrico, clase 3"><a href="https://drive.google.com/file/d/1c0GMxeF15oLs-ay7KCTfs6ho9UkROtoD/view" target="_blank" rel="noopener">I · Carga y campo eléctrico, clase 3</a> <span class="src"></span></li>
+    </ul>
+    <p class="src">Para la Unidad II, Moyano usa el mismo video que la clase 4 de práctico (Potencial, arriba). Del práctico de Moyano por fecha, las clases del 12/08 y 19/08 son las primeras del cuatrimestre y probablemente cubren estas unidades. El listado no dice el tema: <a href="https://drive.google.com/file/d/1HkNqXc6EPJpia-Ku-kwrfmxoHF01xKAL/view" target="_blank" rel="noopener">12/08</a> · <a href="https://drive.google.com/file/d/1_Cd3ZC59-SpeS6m0SBhg_3J3ZgCTACyh/view" target="_blank" rel="noopener">19/08</a>.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -784,7 +844,7 @@ html { scroll-behavior: smooth; }
   // h3 de teoría, lab, práctico y coloquio
   const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
   Object.entries(sect).forEach(([id, [pre, txt]]) => {
-    document.querySelectorAll("#" + id + " h3").forEach(h => {
+    document.querySelectorAll("#" + id + " h3:not(.nocheck)").forEach(h => {
       const t = headText(h);
       if (/^para seguir practicando/i.test(t)) return;
       h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
@@ -804,6 +864,11 @@ html { scroll-behavior: smooth; }
     const row = document.createElement("div"); row.className = "seen-row";
     row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
     f.appendChild(row);
+  });
+
+  // clases grabadas
+  document.querySelectorAll("#clases li[data-k]").forEach(li => {
+    li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
   });
 
   // marca ✓ en el programa (cuando el tema destino está tildado)
@@ -829,7 +894,7 @@ html { scroll-behavior: smooth; }
     box.querySelector(".bar i").style.width = pct + "%";
     const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
     box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
-      " · videos " + by("v-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") +
+      " · videos " + by("v-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
       (db ? "" : " · (guardado solo en este navegador)");
     progLinks.forEach(a => {
       const k = keyForTarget((a.getAttribute("href") || "").slice(1));
