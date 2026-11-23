@@ -66,6 +66,22 @@ Fuente: [`listados/links-clases-rocchietti.pdf`](listados/links-clases-rocchiett
 | XII | Difracción. Red de difracción | [extra 28](https://drive.google.com/file/d/1dDUEUsGoreApNbawivGVbwO0FWz1ISu3/view) |
 | XII | Polarización (desde 31:09) | [extra 29](https://drive.google.com/file/d/1k0oBwFUaR05X6gKr5JjKHwqRgdj2dkEz/view) |
 
+## 2b. Teórico — Rocchietti, cursado 2021 (otra grabación) ✅ verificado
+
+Encontrada en la revisión del 23/11: videos subidos por Rubén Rocchietti en 2021 y compartidos con tu cuenta. No son los mismos archivos que la lista de arriba; cubren el final del programa, justo lo que más se toma en coloquio (Maxwell, ondas EM, materiales magnéticos).
+
+| Unidad | Clase | Fecha | Video |
+|---|---|---|---|
+| IX | Magnetismo en la materia (1) | 2021-05-18 | [link](https://drive.google.com/file/d/1WicFTiQK8sxqUw7hkD6B71yWrQP5_VIW/view) |
+| IX | Magnetismo en la materia (2) | 2021-05-18 | [link](https://drive.google.com/file/d/1ePzcRhS6aPwgZNgPKG3m-cucNZ35rzDP/view) |
+| X | Ecuaciones de Maxwell (1) | 2021-05-21 | [link](https://drive.google.com/file/d/10CZZfz1NxslalAd6PrVNXZCYY7INr1b5/view) |
+| X | Ecuaciones de Maxwell (2) | 2021-05-21 | [link](https://drive.google.com/file/d/1UqY1qXx3wLKdT8J8lw_hXF5ND2D_hTrI/view) |
+| X | Movimiento ondulatorio | 2021-05-28 | [link](https://drive.google.com/file/d/1ZzLoj-6h_rAP3Vrp8kKHgQGsmoDRoCXK/view) |
+| X | Ondas electromagnéticas | 2021-05-28 | [link](https://drive.google.com/file/d/1b9H53Dx86AErKPnIKKXbTXHKx22qfF1u/view) |
+| XII | Óptica ondulatoria (1) | 2021-06-11 | [link](https://drive.google.com/file/d/1eu1Q3fEYITWzS6_pq_Tncm_JG5POoDK7/view) |
+| XII | Óptica ondulatoria (2) | 2021-06-11 | [link](https://drive.google.com/file/d/1rSSHK6qgPoOhZv4A5PUSknoR8nwrZ_vg/view) |
+| XII | Polarización | 2021-06-18 | [link](https://drive.google.com/file/d/1kuCLgyViQDgIVEOIO1uKScgNaW2qRD2H/view) |
+
 ## 3. Práctico — clases grabadas (13 clases)
 
 Fuente: [`listados/grabaciones-clases-practico-tabla.pdf`](listados/grabaciones-clases-practico-tabla.pdf) (Celeste). No verificado.
@@ -86,10 +102,48 @@ Fuente: [`listados/grabaciones-clases-practico-tabla.pdf`](listados/grabaciones-
 | 12 | Campo inducido | [link](https://drive.google.com/file/d/1bp4qSdj4AcndNnl_YXon1HGwRiwbf3me/view) |
 | 13 | Mutua inducción | [link](https://drive.google.com/file/d/1vyMzAs5GAZIg0LWTpn7rz2Q-d8x23TZT/view) |
 
-## 4. Moyano (2021 y práctico 2º cuatrimestre)
+## 4. Moyano
 
-- Teórico 2º cuatrimestre 2021, por unidad (U1 a U8): [`listados/clases-grabadas-moyano-2021.pdf`](listados/clases-grabadas-moyano-2021.pdf)
-- Práctico, clases por fecha (12/08 a 4/11): [`listados/clases-moyano-practico-2c.docx`](listados/clases-moyano-practico-2c.docx)
+### Teórico, 2º cuatrimestre 2021
+
+Fuente: [`listados/clases-grabadas-moyano-2021.pdf`](listados/clases-grabadas-moyano-2021.pdf). No verificado: si no abre, probalo con la cuenta de la facu.
+
+| Unidad | Clase | Video |
+|---|---|---|
+| I | Carga y campo eléctrico · clase 1 | [link](https://drive.google.com/file/d/183dEgsuFFzDCrQHRo9T6zk1BS5S8fHFp/view) |
+| I | Carga y campo eléctrico · clase 2 | [link](https://drive.google.com/file/d/1k5O9_tR7mvAkoPhDouPA2FXFHFgTZo4F/view) |
+| I | Carga y campo eléctrico · clase 3 | [link](https://drive.google.com/file/d/1c0GMxeF15oLs-ay7KCTfs6ho9UkROtoD/view) |
+| II | Potencial eléctrico | [link](https://drive.google.com/file/d/1cKL_Mh_3d_E68j5jZ3ExHh_8ovFMeWbv/view) |
+| III | Capacitores | [link](https://drive.google.com/file/d/1ey9PdNtmW_ZjLDOqqSy8c4LC5R_9vnRn/view) |
+| IV | Corriente eléctrica | [link](https://drive.google.com/file/d/1cUrqgLHo_MB54beTroKW4Lk1nLOFoqXt/view) |
+| V | Kirchhoff | [link](https://drive.google.com/file/d/1ZK9NXhcVmkvsuRG25mHhBuTbse-x0tj7/view) |
+| V | Carga y descarga RC | [link](https://drive.google.com/file/d/135UqX-M9o-ZW6BtLZah5n1doP6QKmJ76/view) |
+| VI | Campo magnético | [link](https://drive.google.com/file/d/1UWHowuRnK9F-9pCXjT_2Lrha1EE4lb3k/view) |
+| VII | Interacción magnética | [link](https://drive.google.com/file/d/1GkQs7j4iNnMCH0S1QEhj-D3WqMIqgq-m/view) |
+| VII | Cupla sobre espiras | [link](https://drive.google.com/file/d/1jxp0EUnTtRZh5qRDU8b2UsWvfRixBN9J/view) |
+| VIII | Inducción magnética | [link](https://drive.google.com/file/d/1XgZN4WuEyhq_hkmgPpSCeuHBlcXSeY_z/view) |
+| VIII | Auto y mutua inducción | [link](https://drive.google.com/file/d/1kSePJNmCVWGDr9JFE85XogqtkSf3AENh/view) |
+| VIII | Circuito RL | [link](https://drive.google.com/file/d/1p9fqzlgKOqA0kH-pkIfv4y-VlnNt-Cm6/view) |
+
+### Práctico, 2º cuatrimestre (por fecha)
+
+Fuente: [`listados/clases-moyano-practico-2c.docx`](listados/clases-moyano-practico-2c.docx); la misma lista está como `CLASES MOYANO.docx` en la carpeta "Física 2" de Guadalupe Ambrosi. El listado no dice el tema de cada clase. El 1er parcial fue el 7/10, así que hasta el 30/09 son unidades I–V y desde el 14/10, VI–IX.
+
+| Fecha | Video |
+|---|---|
+| 12/08 | [link](https://drive.google.com/file/d/1HkNqXc6EPJpia-Ku-kwrfmxoHF01xKAL/view) |
+| 19/08 | [link](https://drive.google.com/file/d/1_Cd3ZC59-SpeS6m0SBhg_3J3ZgCTACyh/view) |
+| 26/08 | [link](https://drive.google.com/file/d/1_TbFhGSg30xiYUKqtWCNY_ER3GJ8boxB/view) |
+| 2/09 | [link](https://drive.google.com/file/d/1ms6HYBKm498rpF8mDHIX_NZxT-dQcsnA/view) |
+| 9/09 | [link](https://drive.google.com/file/d/1Pj5GweZjTqYBgM4F4PcNzm32t-vLBNti/view) |
+| 16/09 | [link](https://drive.google.com/file/d/122Efip3vj6kQ_BNlTDvn-MiI__24eORS/view) |
+| 23/09 | [link](https://drive.google.com/file/d/1vFtf1NDiXt2Moc-fLF5GMuOADZYnugqo/view) |
+| 30/09 | [link](https://drive.google.com/file/d/10Iqtvq9fKPYHWZ-lQbMjb8YmwHUVvQB_/view) |
+| 7/10 | 1er parcial (sin clase) |
+| 14/10 | [link](https://drive.google.com/file/d/1UPUMjf7HIdo0ZhVSoBoUAra1kM0CG6iU/view) |
+| 21/10 | [link](https://drive.google.com/file/d/1HmudPXldWCzEqbGo9fvOFzHEN8yzeFbp/view) |
+| 28/10 | [link](https://drive.google.com/file/d/1kxv2EEK_fJqOYnrZOXZMuVeQ9nFJZdiv/view) |
+| 4/11 | [link](https://drive.google.com/file/d/1nIp0yNU9bvvq0dXMnnXl2guIUyPzL9sF/view) |
 
 ## 5. YouTube (playlists que dejó Celeste)
 
@@ -100,3 +154,19 @@ Fuente: [`listados/grabaciones-clases-practico-tabla.pdf`](listados/grabaciones-
 
 Accesos directos en la carpeta de Celeste que apuntan a carpetas no compartidas con nosotros:
 "Clases Grabadas Física II 2020 (Moyano)", "Clases-Intensivo", "TEORÍA MOREYRA", "Física II", "Fisica 2".
+
+## 6. Otros videos que aparecen en tu Drive (de otras materias, pero sirven)
+
+| Tema | Por qué sirve | Video |
+|---|---|---|
+| Difracción y polarización (Bordone, 2020, clase 5) | Es de Física III, pero cubre lo mismo que el punto de óptica física de la unidad XII | [link](https://drive.google.com/file/d/1uXZkv8KKYMRLb1cPqDtr1x6ZVlpdQCvF/view) |
+| Aplicación experimental de la ley de Snell (Menéndez, 2021) | Video de laboratorio de Física I; sirve si entra óptica geométrica (12.1–12.3) | [link](https://drive.google.com/file/d/18HHLEdm2EM9Hy7cRMW6oapzen1yG2OPC/view) |
+
+## Qué se revisó (23/11/2026)
+
+- **Todos los videos visibles en tu Drive** (101 archivos de video, propios y compartidos). Los de Física 2 son los de Lazarte (más tu copia en "Clases Lazarte - para transcribir") y la serie 2021 de Rocchietti (2b). El resto es de otras materias: Ingeniería de Software, TSSL, Comunicaciones, Redes, Sistemas de Computación, Física I y III.
+- **Clases de consulta de Física 2: no hay ninguna** en tu Drive. Las consultas grabadas que aparecen son de otras materias (TSSL con Borgnino y Picco/Liza).
+- **Accesos directos de Celeste** ("Clases Grabadas Física II 2020 (Moyano)", "Clases-Intensivo", "TEORÍA MOREYRA", "Física II", "Fisica 2"): siguen sin abrir. Apuntan a carpetas que no están compartidas con tu cuenta. Si las abrís desde el navegador y te deja entrar, avisame y las vuelvo a mirar. Si no, hay que pedirle acceso a Celeste o al dueño.
+- **Links de los listados** (Rocchietti en PDF, práctico de Celeste, Moyano): el conector no los encuentra hasta que los abrís una vez en el navegador. No quiere decir que estén rotos.
+- **Playlists de YouTube**: no pude abrirlas desde acá. Si me pegás los links en el chat, saco la lista de videos.
+
