@@ -194,6 +194,11 @@ html { scroll-behavior: smooth; }
 #lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
 #lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
 #lb .x { position: absolute; top: 12px; right: 12px; }
+.tema > .sec-head h2 { font-size: 1.6em; }
+.part { margin: 18px 0 30px; }
+.part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
+.part-h span { font-weight: 400; color: var(--muted); }
+.part > .sheet + .sheet { margin-top: 18px; }
 /* checks de avance */
 .seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
 .seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
@@ -222,11 +227,12 @@ html { scroll-behavior: smooth; }
   <div class="wrap">
     <a href="#mapa">Qué se toma</a>
     <a href="#programa">Programa</a>
-    <a href="#teoria">1 · Teoría</a>
-    <a href="#lab">2 · Laboratorio</a>
-    <a href="#practico">3 · Práctico</a>
-    <a href="#vf">Autoevaluación</a>
-    <a href="#coloquio">Coloquio</a>
+    <a href="#tema-1">1 · Coulomb</a>
+    <a href="#tema-2">2 · Campo</a>
+    <a href="#tema-3">3 · Gauss</a>
+    <a href="#tema-4">4 · Potencial</a>
+    <a href="#tema-5">5 · Equipot. y gradiente</a>
+    <a href="#repaso">Repaso</a>
     <a href="#clases">Clases grabadas</a>
     <span id="avance" aria-live="polite"></span>
   </div>
@@ -277,9 +283,10 @@ html { scroll-behavior: smooth; }
   <p class="note">Texto del programa vigente (el de los modelos de coloquio 2025). "No salió" quiere decir que no apareció en los 42 coloquios de 2022-23, pero igual puede tocar: en el coloquio te piden desarrollar el punto completo.</p>
 </section>
 
-<section class="block" id="teoria">
-  <div class="sec-head"><h2>1 · Teoría</h2><span class="tag">clases 01a · 01b · 02a · 02b de Lazarte</span></div>
-
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Carga y ley de Coulomb</h2><span class="tag">punto 1.1 · clase 01a</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
   <div class="sheet" id="t-coulomb">
     <h3>Carga y ley de Coulomb <span class="src">· 1.1</span></h3>
     <p>La carga se <b>conserva</b> (en un sistema cerrado la suma algebraica es constante) y está <b>cuantizada</b>: siempre es un múltiplo entero de \(e = 1{,}6\times10^{-19}\,\text{C}\). Un cuerpo se carga por <b>frotamiento</b>, por <b>contacto</b> o por <b>inducción</b> (acercar un cuerpo cargado, conectar a tierra, cortar tierra y alejar).</p>
@@ -301,7 +308,58 @@ html { scroll-behavior: smooth; }
       <div class="strip"><button type="button" class="sl" data-n="18" aria-label="Filmina 18"><img src="media/filminas/f018.webp" alt="Filmina 18 de Pérez Lucero y Lazarte" loading="lazy"><span>18</span></button><button type="button" class="sl" data-n="19" aria-label="Filmina 19"><img src="media/filminas/f019.webp" alt="Filmina 19 de Pérez Lucero y Lazarte" loading="lazy"><span>19</span></button><button type="button" class="sl" data-n="20" aria-label="Filmina 20"><img src="media/filminas/f020.webp" alt="Filmina 20 de Pérez Lucero y Lazarte" loading="lazy"><span>20</span></button><button type="button" class="sl" data-n="21" aria-label="Filmina 21"><img src="media/filminas/f021.webp" alt="Filmina 21 de Pérez Lucero y Lazarte" loading="lazy"><span>21</span></button><button type="button" class="sl" data-n="22" aria-label="Filmina 22"><img src="media/filminas/f022.webp" alt="Filmina 22 de Pérez Lucero y Lazarte" loading="lazy"><span>22</span></button><button type="button" class="sl" data-n="23" aria-label="Filmina 23"><img src="media/filminas/f023.webp" alt="Filmina 23 de Pérez Lucero y Lazarte" loading="lazy"><span>23</span></button><button type="button" class="sl" data-n="24" aria-label="Filmina 24"><img src="media/filminas/f024.webp" alt="Filmina 24 de Pérez Lucero y Lazarte" loading="lazy"><span>24</span></button><button type="button" class="sl" data-n="25" aria-label="Filmina 25"><img src="media/filminas/f025.webp" alt="Filmina 25 de Pérez Lucero y Lazarte" loading="lazy"><span>25</span></button><button type="button" class="sl" data-n="26" aria-label="Filmina 26"><img src="media/filminas/f026.webp" alt="Filmina 26 de Pérez Lucero y Lazarte" loading="lazy"><span>26</span></button><button type="button" class="sl" data-n="27" aria-label="Filmina 27"><img src="media/filminas/f027.webp" alt="Filmina 27 de Pérez Lucero y Lazarte" loading="lazy"><span>27</span></button><button type="button" class="sl" data-n="28" aria-label="Filmina 28"><img src="media/filminas/f028.webp" alt="Filmina 28 de Pérez Lucero y Lazarte" loading="lazy"><span>28</span></button><button type="button" class="sl" data-n="29" aria-label="Filmina 29"><img src="media/filminas/f029.webp" alt="Filmina 29 de Pérez Lucero y Lazarte" loading="lazy"><span>29</span></button></div>
     </figure>
   </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
+  <div class="sheet problem">
+    <h3>Problema H · Fuerza resultante sobre una carga (estilo guía)</h3>
+    <p>\(q_1 = +2\ \mu\)C en el origen, \(q_2 = -3\ \mu\)C en \((0{,}3;\ 0)\) m y \(q_3 = +1\ \mu\)C en \((0;\ 0{,}4)\) m. Calcular la fuerza resultante sobre \(q_3\) (módulo y dirección) y dibujar los vectores.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(q_1\) empuja a \(q_3\) hacia arriba (repulsión). \(q_2\) la atrae, en la dirección de \(q_3\) hacia \(q_2\). La distancia de \(q_2\) a \(q_3\) sale del triángulo 3-4-5.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(F_{13} = k\dfrac{q_1 q_3}{0{,}4^2} = \dfrac{9\times10^9\cdot2\times10^{-12}}{0{,}16} = 0{,}1125\) N, hacia \(+\hat\jmath\).</li>
+        <li>\(r_{23} = 0{,}5\) m. \(F_{23} = \dfrac{9\times10^9\cdot3\times10^{-12}}{0{,}25} = 0{,}108\) N, atractiva: apunta de \(q_3\) hacia \(q_2\), versor \((0{,}6;\ -0{,}8)\). Componentes \((0{,}0648;\ -0{,}0864)\) N.</li>
+        <li>Suma: \(\vec F = (0{,}0648;\ 0{,}0261)\) N. \(|\vec F| = \sqrt{0{,}0648^2+0{,}0261^2} \approx 0{,}070\) N, a \(\arctan(0{,}0261/0{,}0648)\approx 22°\) sobre el eje \(+x\).</li>
+      </ol>
+      <div class="answer">F ≈ 0,070 N, a 22° sobre +x</div>
+    </div></details>
+  </div>
+  </div>
+  <div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet">
+    <h3>Lab II · Electrostática</h3>
+    <dl class="lab-grid">
+      <dt>Objetivo</dt>
+      <dd>Observar los modos de cargar un cuerpo (frotamiento, contacto, inducción), distinguir conductores de aislantes y comprobar que en el interior de un conductor hueco no hay campo.</dd>
+      <dt>Materiales</dt>
+      <dd>Péndulo eléctrico (esferita liviana de telgopor con papel aluminio, colgada de un hilo aislante), electroscopio casero (varilla metálica, hojuela de aluminio, frasco de vidrio), electróforo de Volta (disco de telgopor y placa metálica con mango aislante), paño de lana o franela, varillas, cilindros metálicos con base aislante, jaula de Faraday (recipiente metálico o malla).</dd>
+      <dt>Experiencias</dt>
+      <dd>
+        <ol class="steps">
+          <li><b>Péndulo:</b> un cuerpo cargado atrae a la esferita sea metálica o no (inducción en el conductor, polarización en el aislante). Al tocarse, se reparten la carga y se repelen.</li>
+          <li><b>Electroscopio:</b> por contacto queda con el signo del cuerpo. Por inducción: acercar la varilla, tocar con el dedo (tierra), sacar el dedo, alejar la varilla. Queda con signo <b>contrario</b> al de la varilla, que no pierde carga.</li>
+          <li><b>Electróforo:</b> frotar el telgopor, apoyar la placa, tocarla (tierra), levantarla por el mango. La placa queda cargada por inducción y se puede repetir muchas veces.</li>
+          <li><b>Dos cilindros en contacto:</b> acercar un cuerpo cargado, separarlos y alejarlo. Quedan con cargas iguales y opuestas.</li>
+          <li><b>Jaula de Faraday:</b> el electroscopio adentro no se mueve aunque afuera haya cargas; una tira de papel adentro del cilindro cargado no se separa y la de afuera sí. Hay carga solo en la superficie exterior.</li>
+        </ol>
+      </dd>
+      <dt>Gráfico</dt>
+      <dd>Diagrama de fuerzas sobre la esferita del péndulo en equilibrio: peso \(m\vec g\), tensión \(\vec T\) y fuerza eléctrica \(\vec F\) horizontal. Indicar el ángulo \(\theta\) con la vertical.</dd>
+      <dt>Fórmulas</dt>
+      <dd>Del equilibrio: \(T\cos\theta = mg\), \(T\sin\theta = F\), entonces \(F = mg\tan\theta\). Con dos esferas de igual carga a distancia \(d\): \(k\,Q^2/d^2 = mg\tan\theta\ \Rightarrow\ Q = d\sqrt{\dfrac{mg\tan\theta}{k}}\). Con \(Q\) se estiman \(V = kQ/R\) y \(E = kQ/R^2\) en la superficie de la esfera.</dd>
+      <dt>Para explicar</dt>
+      <dd>Por qué la esferita aislante también es atraída (polarización). Por qué descargarla con el dedo funciona (el cuerpo actúa como tierra). Por qué el electróforo no se carga frotando la placa metálica sobre el telgopor. Relación con la teoría: el conductor en equilibrio es equipotencial y E = 0 adentro.</dd>
+    </dl>
+    <p class="src">Fuentes: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/tp1-electrostatica-2025-celeste/consignas-tp1.pdf" target="_blank" rel="noopener">consignas TP1 (2025)</a> · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/informes-propios-2022/tp1-electrostatica-informe.pdf" target="_blank" rel="noopener">tu informe 2022</a> · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/tp1-electrostatica-2025-celeste/informe-grupo3-tp1.pdf" target="_blank" rel="noopener">informe grupo 3</a></p>
+  </div>
+  </div>
+</section>
 
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Campo eléctrico</h2><span class="tag">punto 1.2 · clases 01a · 01b · lo más tomado en el práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
   <div class="sheet" id="t-campo">
     <h3>Campo eléctrico <span class="src">· 1.2</span></h3>
     <p>Es la fuerza por unidad de carga que sentiría una <b>carga de prueba positiva</b> \(q_0\) en ese punto. Se mide en N/C (= V/m). Si la carga generadora es positiva el campo sale de ella; si es negativa, entra.</p>
@@ -386,7 +444,75 @@ html { scroll-behavior: smooth; }
       <div class="strip"><button type="button" class="sl" data-n="47" aria-label="Filmina 47"><img src="media/filminas/f047.webp" alt="Filmina 47 de Pérez Lucero y Lazarte" loading="lazy"><span>47</span></button><button type="button" class="sl" data-n="48" aria-label="Filmina 48"><img src="media/filminas/f048.webp" alt="Filmina 48 de Pérez Lucero y Lazarte" loading="lazy"><span>48</span></button><button type="button" class="sl" data-n="49" aria-label="Filmina 49"><img src="media/filminas/f049.webp" alt="Filmina 49 de Pérez Lucero y Lazarte" loading="lazy"><span>49</span></button><button type="button" class="sl" data-n="50" aria-label="Filmina 50"><img src="media/filminas/f050.webp" alt="Filmina 50 de Pérez Lucero y Lazarte" loading="lazy"><span>50</span></button><button type="button" class="sl" data-n="51" aria-label="Filmina 51"><img src="media/filminas/f051.webp" alt="Filmina 51 de Pérez Lucero y Lazarte" loading="lazy"><span>51</span></button><button type="button" class="sl" data-n="52" aria-label="Filmina 52"><img src="media/filminas/f052.webp" alt="Filmina 52 de Pérez Lucero y Lazarte" loading="lazy"><span>52</span></button><button type="button" class="sl" data-n="53" aria-label="Filmina 53"><img src="media/filminas/f053.webp" alt="Filmina 53 de Pérez Lucero y Lazarte" loading="lazy"><span>53</span></button><button type="button" class="sl" data-n="54" aria-label="Filmina 54"><img src="media/filminas/f054.webp" alt="Filmina 54 de Pérez Lucero y Lazarte" loading="lazy"><span>54</span></button><button type="button" class="sl" data-n="55" aria-label="Filmina 55"><img src="media/filminas/f055.webp" alt="Filmina 55 de Pérez Lucero y Lazarte" loading="lazy"><span>55</span></button></div>
     </figure>
   </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
+  <div class="sheet problem">
+    <h3>Problema A · Final libre 2020</h3>
+    <img src="media/final-libre-2020-p2.jpg" alt="Enunciado: Q1 = +50 µC en (3,0,0) m y Q2 = −30 µC en (0,2,0) m. Calcular el vector campo eléctrico resultante en P = (3,2,0) m, dibujarlo y calcular su módulo." loading="lazy">
+    <p class="src">03-parciales/finales/2020-final-libre.jpg</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Para cada carga: \(\vec r = P - \text{posición de la carga}\). Fijate que cada \(\vec r\) cae sobre un eje, así que no hace falta versor raro.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(Q_1\): \(\vec r_1 = (3,2,0)-(3,0,0) = (0,2,0)\), \(r_1 = 2\) m. \(\vec E_1 = k\frac{Q_1}{r_1^2}\hat\jmath = 9\times10^9\cdot\frac{50\times10^{-6}}{4}\,\hat\jmath = 1{,}125\times10^{5}\,\hat\jmath\ \text{N/C}\) (sale de \(Q_1\), positiva).</li>
+        <li>\(Q_2\): \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m. \(\vec E_2 = k\frac{Q_2}{r_2^2}\hat\imath = 9\times10^9\cdot\frac{-30\times10^{-6}}{9}\,\hat\imath = -3{,}0\times10^{4}\,\hat\imath\ \text{N/C}\) (apunta hacia \(Q_2\), negativa).</li>
+        <li>Suma: \(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}125\times10^5\,\hat\jmath)\ \text{N/C}\).</li>
+        <li>Módulo: \(|\vec E_P| = \sqrt{(3\times10^4)^2 + (1{,}125\times10^5)^2} \approx 1{,}16\times10^5\ \text{N/C}\). El vector va hacia arriba y un poco a la izquierda.</li>
+      </ol>
+      <div class="answer">E_P = (−3,0·10⁴ î + 1,125·10⁵ ĵ) N/C · |E_P| ≈ 1,16·10⁵ N/C</div>
+    </div></details>
+  </div>
 
+  <div class="sheet problem">
+    <h3>Problema B · 1er parcial práctico 2025 (Maglione)</h3>
+    <img src="media/parcial2025-p1.jpg" alt="Enunciado: Q1 = +20 µC en (0,+3,0) m, Q2 = −40 µC en (0,0,+2) m. a) Campo eléctrico resultante en el origen. b) Potencial eléctrico en P = (3,0,0) m." loading="lazy">
+    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">a) es en 3D: un campo queda sobre \(y\) y el otro sobre \(z\). b) el potencial es escalar: sumá con signo, y las distancias de cada carga a P salen por Pitágoras.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>a) \(\vec E_1\) en el origen: la distancia es 3 m y el campo se aleja de \(Q_1\), o sea hacia \(-\hat\jmath\). \(E_1 = 9\times10^9\cdot 20\times10^{-6}/9 = 2{,}0\times10^4\) N/C.</li>
+        <li>\(\vec E_2\): la distancia es 2 m y \(Q_2\) es negativa, así que el campo va hacia ella, en \(+\hat k\). \(E_2 = 9\times10^9\cdot40\times10^{-6}/4 = 9{,}0\times10^4\) N/C.</li>
+        <li>\(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C, \(|\vec E_0| \approx 9{,}22\times10^4\) N/C.</li>
+        <li>b) \(r_1 = \sqrt{3^2+3^2} = 4{,}24\) m, \(r_2 = \sqrt{3^2+2^2} = 3{,}61\) m. \(V_P = k\left(\frac{20\times10^{-6}}{4{,}24} + \frac{-40\times10^{-6}}{3{,}61}\right) \approx -5{,}74\times10^4\) V.</li>
+      </ol>
+      <div class="answer">E₀ = (−2,0·10⁴ ĵ + 9,0·10⁴ k̂) N/C · |E₀| ≈ 9,2·10⁴ N/C · V_P ≈ −57,4 kV</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
+    <p>En dos vértices de un triángulo equilátero de lado \(l = 10\) cm hay cargas \(+q\) y \(-q\), con \(q = 1\ \mu\)C. Calcular y dibujar el campo en el tercer vértice P.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Poné \(+q\) en el origen, \(-q\) en \((l, 0)\) y P arriba en \((l/2,\ l\sin60°)\). Los dos módulos son iguales; mirá qué componentes se cancelan.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Módulo de cada campo: \(E = kq/l^2 = 9\times10^9\cdot10^{-6}/0{,}01 = 9\times10^5\) N/C.</li>
+        <li>\(\vec E_+\) se aleja de \(+q\): dirección \((\cos60°, \sin60°)\). \(\vec E_-\) va hacia \(-q\): de P a \((l,0)\), dirección \((\cos60°, -\sin60°)\).</li>
+        <li>Las componentes \(y\) se cancelan y las \(x\) se suman: \(\vec E_P = 2\cdot9\times10^5\cdot\cos60°\ \hat\imath = 9\times10^5\,\hat\imath\) N/C.</li>
+      </ol>
+      <div class="answer">E_P = 9·10⁵ î N/C, paralelo a la base, de +q hacia −q</div>
+    </div></details>
+  </div>
+  </div>
+  <div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet">
+    <h3>Lab I · Video de campo eléctrico</h3>
+    <p>Es una actividad multimedia: un video que muestra las líneas de campo de distintas configuraciones. Para el escrito alcanza con saber describirlas y dibujarlas.</p>
+    <ul>
+      <li>Carga puntual + (radiales salientes) y − (radiales entrantes).</li>
+      <li>Dipolo: salen de la + y terminan en la −, curvadas. Dos cargas iguales: se repelen, zona sin líneas en el medio.</li>
+      <li>Placas paralelas: líneas rectas, equiespaciadas (campo uniforme) y efecto de borde.</li>
+      <li>Propiedades: tangentes a E, nunca se cruzan, densidad ∝ intensidad, perpendiculares a las equipotenciales y a la superficie de un conductor.</li>
+    </ul>
+    <p class="note">No tenemos el video ni la guía de este lab. Si en el examen piden algo más específico, conviene preguntarle a alguien que lo haya cursado.</p>
+  </div>
+  </div>
+</section>
+
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Flujo y ley de Gauss</h2><span class="tag">punto 1.3 · clase 01b · el más tomado en coloquio</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
   <div class="sheet" id="t-gauss">
     <h3>Flujo y ley de Gauss <span class="src">· 1.3</span></h3>
     <p>El <b>flujo</b> mide cuántas líneas de campo atraviesan una superficie: es el producto escalar del campo con el vector área (perpendicular a la superficie, de módulo igual al área).</p>
@@ -466,7 +592,32 @@ html { scroll-behavior: smooth; }
       <div class="formula">\[ \nabla\cdot\vec E = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} = \frac{\rho}{\varepsilon_0} \]</div>
     </div>
   </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
+  <div class="sheet problem">
+    <h3>Problema G · Gauss con esfera aislante <span class="src">(de práctica, estilo guía)</span></h3>
+    <p>Una esfera aislante de radio \(R = 10\) cm tiene \(Q = +8\) nC distribuida uniformemente en su volumen. Calcular \(E\) a 5 cm y a 20 cm del centro, y dibujar \(E(r)\).</p>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Adentro: \(E = \dfrac{kQ\,r}{R^3} = \dfrac{9\times10^9\cdot8\times10^{-9}\cdot0{,}05}{0{,}001} = 3600\) N/C.</li>
+        <li>Afuera: \(E = \dfrac{kQ}{r^2} = \dfrac{72}{0{,}04} = 1800\) N/C.</li>
+        <li>Máximo en la superficie: \(kQ/R^2 = 7200\) N/C. Recta desde 0 hasta \(R\), después \(1/r^2\).</li>
+      </ol>
+      <div class="answer">E(5 cm) = 3600 N/C · E(20 cm) = 1800 N/C · E máx = 7200 N/C</div>
+    </div></details>
+  </div>
+  </div>
+  <div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet"><p class="note" style="margin:0">La parte del Lab II que es de este tema es la <b>jaula de Faraday</b>: el electroscopio adentro no se mueve y la carga queda solo en la superficie exterior. Es Gauss con una superficie gaussiana dentro del metal, donde E = 0. La ficha completa está en el <a href="#tema-1">Tema 1</a>.</p></div>
+  </div>
+</section>
 
+<section class="block tema" id="tema-4">
+  <div class="sec-head"><h2>Tema 4 · Energía potencial y potencial eléctrico</h2><span class="tag">punto 2.1 · clases 02a · 02b</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
   <div class="sheet">
     <h3>Energía potencial eléctrica</h3>
     <p>La fuerza eléctrica es <b>conservativa</b>: el trabajo de A a B no depende del camino. Por eso se puede definir una energía potencial.</p>
@@ -523,7 +674,63 @@ html { scroll-behavior: smooth; }
       <figcaption><b>Filminas de la cátedra</b> · Definición y unidades (89) · carga puntual (90) · distribuciones continuas (91) · línea infinita o cilindro (92) · línea finita (93) · anillo (94) · <b>esfera conductora y no conductora</b>, con los gráficos V(r) (95–97).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="89" aria-label="Filmina 89"><img src="media/filminas/f089.webp" alt="Filmina 89 de Pérez Lucero y Lazarte" loading="lazy"><span>89</span></button><button type="button" class="sl" data-n="90" aria-label="Filmina 90"><img src="media/filminas/f090.webp" alt="Filmina 90 de Pérez Lucero y Lazarte" loading="lazy"><span>90</span></button><button type="button" class="sl" data-n="91" aria-label="Filmina 91"><img src="media/filminas/f091.webp" alt="Filmina 91 de Pérez Lucero y Lazarte" loading="lazy"><span>91</span></button><button type="button" class="sl" data-n="92" aria-label="Filmina 92"><img src="media/filminas/f092.webp" alt="Filmina 92 de Pérez Lucero y Lazarte" loading="lazy"><span>92</span></button><button type="button" class="sl" data-n="93" aria-label="Filmina 93"><img src="media/filminas/f093.webp" alt="Filmina 93 de Pérez Lucero y Lazarte" loading="lazy"><span>93</span></button><button type="button" class="sl" data-n="94" aria-label="Filmina 94"><img src="media/filminas/f094.webp" alt="Filmina 94 de Pérez Lucero y Lazarte" loading="lazy"><span>94</span></button><button type="button" class="sl" data-n="95" aria-label="Filmina 95"><img src="media/filminas/f095.webp" alt="Filmina 95 de Pérez Lucero y Lazarte" loading="lazy"><span>95</span></button><button type="button" class="sl" data-n="96" aria-label="Filmina 96"><img src="media/filminas/f096.webp" alt="Filmina 96 de Pérez Lucero y Lazarte" loading="lazy"><span>96</span></button><button type="button" class="sl" data-n="97" aria-label="Filmina 97"><img src="media/filminas/f097.webp" alt="Filmina 97 de Pérez Lucero y Lazarte" loading="lazy"><span>97</span></button></div>
     </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
+  <div class="sheet problem">
+    <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
+    <p>Tres cargas iguales \(q = 1\ \mu\)C en los vértices de un triángulo equilátero de lado \(a = 20\) cm. ¿Cuál es la energía potencial del sistema?</p>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>Hay 3 pares, todos a distancia \(a\): \(U = 3\,\dfrac{kq^2}{a}\).</li>
+        <li>\(U = 3\cdot\dfrac{9\times10^9\cdot(10^{-6})^2}{0{,}2} = 0{,}135\) J. Positiva: hubo que hacer trabajo para juntarlas.</li>
+      </ol>
+      <div class="answer">U = 0,135 J</div>
+    </div></details>
+  </div>
 
+  <div class="sheet problem">
+    <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
+    <p>Una carga \(q = 50\ \mu\)C está en \(P = (0;\ 10;\ 0)\) cm. Hallar el potencial en \(A = (0;\ 10;\ 10)\) cm y en \(B = (10;\ -10;\ 20)\) cm. ¿Cuánta energía se intercambia al llevar \(q' = 1\ \mu\)C de A a B?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Distancias: \(|\vec r_A - \vec r_P|\) y \(|\vec r_B - \vec r_P|\). El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\vec r_{PA} = (0;\ 0;\ 0{,}1)\) m, \(r_{PA} = 0{,}1\) m, entonces \(V_A = kq/r_{PA} = 4{,}5\times10^6\) V.</li>
+        <li>\(\vec r_{PB} = (0{,}1;\ -0{,}2;\ 0{,}2)\) m, \(r_{PB} = \sqrt{0{,}09} = 0{,}3\) m, entonces \(V_B = 1{,}5\times10^6\) V.</li>
+        <li>\(W_{\text{campo}} = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J. Es positivo: el campo hace el trabajo y la energía potencial de \(q'\) baja 3 J (se aleja de una carga del mismo signo).</li>
+      </ol>
+      <div class="answer">V_A = 4,5 MV · V_B = 1,5 MV · el campo entrega 3 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem">
+    <h3>Problema C · 1er parcial práctico 2025 (Maglione)</h3>
+    <img src="media/parcial2025-p2.jpg" alt="Enunciado: dos placas de 100 cm², separadas 3 mm, carga |Q| = 100 pC. a) |ΔV| entre placas. b) Rapidez con que llega a la placa negativa un protón soltado desde el reposo en la positiva (m = 1,67·10⁻²⁷ kg)." loading="lazy">
+    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Entre dos placas \(E = \sigma/\varepsilon_0\) y es uniforme, entonces \(\Delta V = E\,d\). Para b) usá conservación de la energía.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\).</li>
+        <li>\(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
+        <li>a) \(|\Delta V| = E\,d = 1130\cdot 0{,}003 \approx 3{,}39\ \text{V}\). (Con capacitores da igual: \(C = \varepsilon_0 A/d\), \(\Delta V = Q/C\).)</li>
+        <li>b) \(\tfrac12 m v^2 = e\,|\Delta V|\ \Rightarrow\ v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} \approx 2{,}55\times10^4\ \text{m/s}\).</li>
+      </ol>
+      <div class="answer">|ΔV| ≈ 3,39 V · v ≈ 2,55·10⁴ m/s</div>
+    </div></details>
+  </div>
+  </div>
+  <div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet"><p class="note" style="margin:0">Este tema no tiene experiencia propia. En el Lab II el electróforo sirve de ejemplo: al levantar la placa cargada se hace trabajo contra la atracción y aumenta la energía potencial del sistema.</p></div>
+  </div>
+</section>
+
+<section class="block tema" id="tema-5">
+  <div class="sec-head"><h2>Tema 5 · Equipotenciales y gradiente</h2><span class="tag">punto 2.2 · 2.3 · clase 02b</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="sheet">
     <h3 id="t-equi">Superficies equipotenciales y conductores <span class="src">· 2.2</span></h3>
     <p>Todos sus puntos tienen el mismo \(V\): mover una carga sobre ellas no cuesta trabajo, por eso las líneas de campo son <b>siempre perpendiculares</b> a las equipotenciales.</p>
     <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
@@ -577,164 +784,32 @@ html { scroll-behavior: smooth; }
     </figure>
   </div>
   <p class="note">Si el link no salta solo al minuto, adelantá el video a mano. Las transcripciones completas están en el repo, en <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/07-clases-grabadas/transcripciones" target="_blank" rel="noopener">07-clases-grabadas/transcripciones</a>.</p>
-</section>
-
-<section class="block" id="lab">
-  <div class="sec-head"><h2>2 · Laboratorio</h2><span class="tag">fichas para el escrito</span></div>
-
-  <div class="sheet">
-    <h3>Lab II · Electrostática</h3>
-    <dl class="lab-grid">
-      <dt>Objetivo</dt>
-      <dd>Observar los modos de cargar un cuerpo (frotamiento, contacto, inducción), distinguir conductores de aislantes y comprobar que en el interior de un conductor hueco no hay campo.</dd>
-      <dt>Materiales</dt>
-      <dd>Péndulo eléctrico (esferita liviana de telgopor con papel aluminio, colgada de un hilo aislante), electroscopio casero (varilla metálica, hojuela de aluminio, frasco de vidrio), electróforo de Volta (disco de telgopor y placa metálica con mango aislante), paño de lana o franela, varillas, cilindros metálicos con base aislante, jaula de Faraday (recipiente metálico o malla).</dd>
-      <dt>Experiencias</dt>
-      <dd>
-        <ol class="steps">
-          <li><b>Péndulo:</b> un cuerpo cargado atrae a la esferita sea metálica o no (inducción en el conductor, polarización en el aislante). Al tocarse, se reparten la carga y se repelen.</li>
-          <li><b>Electroscopio:</b> por contacto queda con el signo del cuerpo. Por inducción: acercar la varilla, tocar con el dedo (tierra), sacar el dedo, alejar la varilla. Queda con signo <b>contrario</b> al de la varilla, que no pierde carga.</li>
-          <li><b>Electróforo:</b> frotar el telgopor, apoyar la placa, tocarla (tierra), levantarla por el mango. La placa queda cargada por inducción y se puede repetir muchas veces.</li>
-          <li><b>Dos cilindros en contacto:</b> acercar un cuerpo cargado, separarlos y alejarlo. Quedan con cargas iguales y opuestas.</li>
-          <li><b>Jaula de Faraday:</b> el electroscopio adentro no se mueve aunque afuera haya cargas; una tira de papel adentro del cilindro cargado no se separa y la de afuera sí. Hay carga solo en la superficie exterior.</li>
-        </ol>
-      </dd>
-      <dt>Gráfico</dt>
-      <dd>Diagrama de fuerzas sobre la esferita del péndulo en equilibrio: peso \(m\vec g\), tensión \(\vec T\) y fuerza eléctrica \(\vec F\) horizontal. Indicar el ángulo \(\theta\) con la vertical.</dd>
-      <dt>Fórmulas</dt>
-      <dd>Del equilibrio: \(T\cos\theta = mg\), \(T\sin\theta = F\), entonces \(F = mg\tan\theta\). Con dos esferas de igual carga a distancia \(d\): \(k\,Q^2/d^2 = mg\tan\theta\ \Rightarrow\ Q = d\sqrt{\dfrac{mg\tan\theta}{k}}\). Con \(Q\) se estiman \(V = kQ/R\) y \(E = kQ/R^2\) en la superficie de la esfera.</dd>
-      <dt>Para explicar</dt>
-      <dd>Por qué la esferita aislante también es atraída (polarización). Por qué descargarla con el dedo funciona (el cuerpo actúa como tierra). Por qué el electróforo no se carga frotando la placa metálica sobre el telgopor. Relación con la teoría: el conductor en equilibrio es equipotencial y E = 0 adentro.</dd>
-    </dl>
-    <p class="src">Fuentes: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/tp1-electrostatica-2025-celeste/consignas-tp1.pdf" target="_blank" rel="noopener">consignas TP1 (2025)</a> · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/informes-propios-2022/tp1-electrostatica-informe.pdf" target="_blank" rel="noopener">tu informe 2022</a> · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/tp1-electrostatica-2025-celeste/informe-grupo3-tp1.pdf" target="_blank" rel="noopener">informe grupo 3</a></p>
   </div>
-
-  <div class="sheet">
-    <h3>Lab I · Video de campo eléctrico</h3>
-    <p>Es una actividad multimedia: un video que muestra las líneas de campo de distintas configuraciones. Para el escrito alcanza con saber describirlas y dibujarlas.</p>
-    <ul>
-      <li>Carga puntual + (radiales salientes) y − (radiales entrantes).</li>
-      <li>Dipolo: salen de la + y terminan en la −, curvadas. Dos cargas iguales: se repelen, zona sin líneas en el medio.</li>
-      <li>Placas paralelas: líneas rectas, equiespaciadas (campo uniforme) y efecto de borde.</li>
-      <li>Propiedades: tangentes a E, nunca se cruzan, densidad ∝ intensidad, perpendiculares a las equipotenciales y a la superficie de un conductor.</li>
-    </ul>
-    <p class="note">No tenemos el video ni la guía de este lab. Si en el examen piden algo más específico, conviene preguntarle a alguien que lo haya cursado.</p>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
+  <div class="sheet problem">
+    <h3>Problema I · Campo a partir del potencial (gradiente)</h3>
+    <p>En una región el potencial es \(V(x,y,z) = 3x^2y - 2z\) (V, con coordenadas en m). Hallar \(\vec E\) en el punto \((1;\ 2;\ 0)\) m y su módulo.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\vec E = -\nabla V = -\left(\dfrac{\partial V}{\partial x}, \dfrac{\partial V}{\partial y}, \dfrac{\partial V}{\partial z}\right)\). Derivá cada coordenada dejando las otras fijas y recién después reemplazá el punto.</div></details>
+    <details><summary>Resolución</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\partial V/\partial x = 6xy\), \(\partial V/\partial y = 3x^2\), \(\partial V/\partial z = -2\).</li>
+        <li>\(\vec E = (-6xy;\ -3x^2;\ 2)\). En \((1;2;0)\): \(\vec E = (-12;\ -3;\ 2)\) V/m.</li>
+        <li>\(|\vec E| = \sqrt{144+9+4} = \sqrt{157} \approx 12{,}5\) V/m. E apunta hacia donde V baja más rápido.</li>
+      </ol>
+      <div class="answer">E = (−12; −3; 2) V/m, |E| ≈ 12,5 V/m</div>
+    </div></details>
+  </div>
+  </div>
+  <div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet"><p class="note" style="margin:0">Del Lab I (video de campo eléctrico): las líneas de campo cortan <b>perpendicularmente</b> a las equipotenciales y llegan perpendiculares a la superficie de un conductor. Ficha en el <a href="#tema-2">Tema 2</a>.</p></div>
   </div>
 </section>
 
-<section class="block" id="practico">
-  <div class="sec-head"><h2>3 · Práctico</h2><span class="tag">problemas reales · intentalo antes de abrir</span></div>
-
-  <div class="sheet problem">
-    <h3>Problema A · Final libre 2020</h3>
-    <img src="media/final-libre-2020-p2.jpg" alt="Enunciado: Q1 = +50 µC en (3,0,0) m y Q2 = −30 µC en (0,2,0) m. Calcular el vector campo eléctrico resultante en P = (3,2,0) m, dibujarlo y calcular su módulo." loading="lazy">
-    <p class="src">03-parciales/finales/2020-final-libre.jpg</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Para cada carga: \(\vec r = P - \text{posición de la carga}\). Fijate que cada \(\vec r\) cae sobre un eje, así que no hace falta versor raro.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(Q_1\): \(\vec r_1 = (3,2,0)-(3,0,0) = (0,2,0)\), \(r_1 = 2\) m. \(\vec E_1 = k\frac{Q_1}{r_1^2}\hat\jmath = 9\times10^9\cdot\frac{50\times10^{-6}}{4}\,\hat\jmath = 1{,}125\times10^{5}\,\hat\jmath\ \text{N/C}\) (sale de \(Q_1\), positiva).</li>
-        <li>\(Q_2\): \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m. \(\vec E_2 = k\frac{Q_2}{r_2^2}\hat\imath = 9\times10^9\cdot\frac{-30\times10^{-6}}{9}\,\hat\imath = -3{,}0\times10^{4}\,\hat\imath\ \text{N/C}\) (apunta hacia \(Q_2\), negativa).</li>
-        <li>Suma: \(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}125\times10^5\,\hat\jmath)\ \text{N/C}\).</li>
-        <li>Módulo: \(|\vec E_P| = \sqrt{(3\times10^4)^2 + (1{,}125\times10^5)^2} \approx 1{,}16\times10^5\ \text{N/C}\). El vector va hacia arriba y un poco a la izquierda.</li>
-      </ol>
-      <div class="answer">E_P = (−3,0·10⁴ î + 1,125·10⁵ ĵ) N/C · |E_P| ≈ 1,16·10⁵ N/C</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema B · 1er parcial práctico 2025 (Maglione)</h3>
-    <img src="media/parcial2025-p1.jpg" alt="Enunciado: Q1 = +20 µC en (0,+3,0) m, Q2 = −40 µC en (0,0,+2) m. a) Campo eléctrico resultante en el origen. b) Potencial eléctrico en P = (3,0,0) m." loading="lazy">
-    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">a) es en 3D: un campo queda sobre \(y\) y el otro sobre \(z\). b) el potencial es escalar: sumá con signo, y las distancias de cada carga a P salen por Pitágoras.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>a) \(\vec E_1\) en el origen: la distancia es 3 m y el campo se aleja de \(Q_1\), o sea hacia \(-\hat\jmath\). \(E_1 = 9\times10^9\cdot 20\times10^{-6}/9 = 2{,}0\times10^4\) N/C.</li>
-        <li>\(\vec E_2\): la distancia es 2 m y \(Q_2\) es negativa, así que el campo va hacia ella, en \(+\hat k\). \(E_2 = 9\times10^9\cdot40\times10^{-6}/4 = 9{,}0\times10^4\) N/C.</li>
-        <li>\(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C, \(|\vec E_0| \approx 9{,}22\times10^4\) N/C.</li>
-        <li>b) \(r_1 = \sqrt{3^2+3^2} = 4{,}24\) m, \(r_2 = \sqrt{3^2+2^2} = 3{,}61\) m. \(V_P = k\left(\frac{20\times10^{-6}}{4{,}24} + \frac{-40\times10^{-6}}{3{,}61}\right) \approx -5{,}74\times10^4\) V.</li>
-      </ol>
-      <div class="answer">E₀ = (−2,0·10⁴ ĵ + 9,0·10⁴ k̂) N/C · |E₀| ≈ 9,2·10⁴ N/C · V_P ≈ −57,4 kV</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema C · 1er parcial práctico 2025 (Maglione)</h3>
-    <img src="media/parcial2025-p2.jpg" alt="Enunciado: dos placas de 100 cm², separadas 3 mm, carga |Q| = 100 pC. a) |ΔV| entre placas. b) Rapidez con que llega a la placa negativa un protón soltado desde el reposo en la positiva (m = 1,67·10⁻²⁷ kg)." loading="lazy">
-    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Entre dos placas \(E = \sigma/\varepsilon_0\) y es uniforme, entonces \(\Delta V = E\,d\). Para b) usá conservación de la energía.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\).</li>
-        <li>\(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
-        <li>a) \(|\Delta V| = E\,d = 1130\cdot 0{,}003 \approx 3{,}39\ \text{V}\). (Con capacitores da igual: \(C = \varepsilon_0 A/d\), \(\Delta V = Q/C\).)</li>
-        <li>b) \(\tfrac12 m v^2 = e\,|\Delta V|\ \Rightarrow\ v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} \approx 2{,}55\times10^4\ \text{m/s}\).</li>
-      </ol>
-      <div class="answer">|ΔV| ≈ 3,39 V · v ≈ 2,55·10⁴ m/s</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
-    <p>En dos vértices de un triángulo equilátero de lado \(l = 10\) cm hay cargas \(+q\) y \(-q\), con \(q = 1\ \mu\)C. Calcular y dibujar el campo en el tercer vértice P.</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Poné \(+q\) en el origen, \(-q\) en \((l, 0)\) y P arriba en \((l/2,\ l\sin60°)\). Los dos módulos son iguales; mirá qué componentes se cancelan.</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Módulo de cada campo: \(E = kq/l^2 = 9\times10^9\cdot10^{-6}/0{,}01 = 9\times10^5\) N/C.</li>
-        <li>\(\vec E_+\) se aleja de \(+q\): dirección \((\cos60°, \sin60°)\). \(\vec E_-\) va hacia \(-q\): de P a \((l,0)\), dirección \((\cos60°, -\sin60°)\).</li>
-        <li>Las componentes \(y\) se cancelan y las \(x\) se suman: \(\vec E_P = 2\cdot9\times10^5\cdot\cos60°\ \hat\imath = 9\times10^5\,\hat\imath\) N/C.</li>
-      </ol>
-      <div class="answer">E_P = 9·10⁵ î N/C, paralelo a la base, de +q hacia −q</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
-    <p>Tres cargas iguales \(q = 1\ \mu\)C en los vértices de un triángulo equilátero de lado \(a = 20\) cm. ¿Cuál es la energía potencial del sistema?</p>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Hay 3 pares, todos a distancia \(a\): \(U = 3\,\dfrac{kq^2}{a}\).</li>
-        <li>\(U = 3\cdot\dfrac{9\times10^9\cdot(10^{-6})^2}{0{,}2} = 0{,}135\) J. Positiva: hubo que hacer trabajo para juntarlas.</li>
-      </ol>
-      <div class="answer">U = 0,135 J</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
-    <p>Una carga \(q = 50\ \mu\)C está en \(P = (0;\ 10;\ 0)\) cm. Hallar el potencial en \(A = (0;\ 10;\ 10)\) cm y en \(B = (10;\ -10;\ 20)\) cm. ¿Cuánta energía se intercambia al llevar \(q' = 1\ \mu\)C de A a B?</p>
-    <details class="hint"><summary>Pista</summary><div class="inner">Distancias: \(|\vec r_A - \vec r_P|\) y \(|\vec r_B - \vec r_P|\). El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>\(\vec r_{PA} = (0;\ 0;\ 0{,}1)\) m, \(r_{PA} = 0{,}1\) m, entonces \(V_A = kq/r_{PA} = 4{,}5\times10^6\) V.</li>
-        <li>\(\vec r_{PB} = (0{,}1;\ -0{,}2;\ 0{,}2)\) m, \(r_{PB} = \sqrt{0{,}09} = 0{,}3\) m, entonces \(V_B = 1{,}5\times10^6\) V.</li>
-        <li>\(W_{\text{campo}} = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J. Es positivo: el campo hace el trabajo y la energía potencial de \(q'\) baja 3 J (se aleja de una carga del mismo signo).</li>
-      </ol>
-      <div class="answer">V_A = 4,5 MV · V_B = 1,5 MV · el campo entrega 3 J</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Problema G · Gauss con esfera aislante <span class="src">(de práctica, estilo guía)</span></h3>
-    <p>Una esfera aislante de radio \(R = 10\) cm tiene \(Q = +8\) nC distribuida uniformemente en su volumen. Calcular \(E\) a 5 cm y a 20 cm del centro, y dibujar \(E(r)\).</p>
-    <details><summary>Resolución</summary><div class="inner">
-      <ol class="steps">
-        <li>Adentro: \(E = \dfrac{kQ\,r}{R^3} = \dfrac{9\times10^9\cdot8\times10^{-9}\cdot0{,}05}{0{,}001} = 3600\) N/C.</li>
-        <li>Afuera: \(E = \dfrac{kQ}{r^2} = \dfrac{72}{0{,}04} = 1800\) N/C.</li>
-        <li>Máximo en la superficie: \(kQ/R^2 = 7200\) N/C. Recta desde 0 hasta \(R\), después \(1/r^2\).</li>
-      </ol>
-      <div class="answer">E(5 cm) = 3600 N/C · E(20 cm) = 1800 N/C · E máx = 7200 N/C</div>
-    </div></details>
-  </div>
-
-  <div class="sheet">
-    <h3>Para seguir practicando</h3>
-    <ul>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: 1.3 (fuerza resultante sobre q₁, con figura). Viene resuelto.</li>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: el resto de los ejercicios, con resolución.</li>
-      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025 de la cátedra</a>: guías de campo eléctrico y potencial.</li>
-      <li>Resoluciones de Calvo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">guías 1–3</a> y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">4–6</a>.</li>
-    </ul>
-  </div>
+<section class="block" id="repaso">
+  <div class="sec-head"><h2>Repaso final de las Unidades I y II</h2><span class="tag">después de los 5 temas</span></div>
+  <p class="lead">Cuando terminaste los cinco temas: hacé la autoevaluación, desarrollá en voz alta los puntos de coloquio y, si te sobra tiempo, seguí con los problemas de abajo.</p>
 </section>
 
 <section class="block" id="vf">
@@ -782,6 +857,18 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
+<section class="block" id="mas-practica">
+  <div class="sec-head"><h2>Más práctica</h2></div>
+  <div class="sheet">
+    <h3 class="nocheck">Para seguir practicando</h3>
+    <ul>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: 1.3 (fuerza resultante sobre q₁, con figura). Viene resuelto.</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: el resto de los ejercicios, con resolución.</li>
+      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025 de la cátedra</a>: guías de campo eléctrico y potencial.</li>
+      <li>Resoluciones de Calvo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">guías 1–3</a> y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">4–6</a>.</li>
+    </ul>
+  </div>
+</section>
 
 <section class="block" id="clases">
   <div class="sec-head"><h2>Clases grabadas de estas unidades</h2><span class="tag">para ver o repasar</span></div>
@@ -920,8 +1007,9 @@ html { scroll-behavior: smooth; }
 
   // h3 de teoría, lab, práctico y coloquio
   const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  const sel = id => id === "coloquio" ? "#coloquio" : '.part[data-part="' + id + '"]';
   Object.entries(sect).forEach(([id, [pre, txt]]) => {
-    document.querySelectorAll("#" + id + " h3:not(.nocheck)").forEach(h => {
+    document.querySelectorAll(sel(id) + " h3:not(.nocheck)").forEach(h => {
       const t = headText(h);
       if (/^para seguir practicando/i.test(t)) return;
       h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
