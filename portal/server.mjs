@@ -28,7 +28,15 @@ const MIME = {
   ".m4a": "audio/mp4", ".wav": "audio/wav", ".ogg": "audio/ogg", ".mp4": "video/mp4", ".webm": "video/webm",
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
 };
+
+function lanUrls() {
+  const out = [];
+  for (const ifs of Object.values(os.networkInterfaces())) for (const i of ifs || [])
+    if (i.family === "IPv4" && !i.internal) out.push(`http://${i.address}:${PORT}`);
+  return out;
+}
 
 function send(res, code, body, type = "text/plain; charset=utf-8") {
   res.writeHead(code, { "Content-Type": type, "Cache-Control": "no-store" });
@@ -118,6 +126,7 @@ const server = http.createServer(async (req, res) => {
     const p = decodeURIComponent(url.pathname);
 
     if (p === "/" || p === "/index.html") return serveFile(req, res, "portal/index.html");
+    if (p === "/api/info") return send(res, 200, JSON.stringify({ lan: LAN, urls: LAN ? lanUrls() : [], port: PORT }), MIME[".json"]);
     if (p === "/api/manifest") return send(res, 200, JSON.stringify(await walk(ROOT)), MIME[".json"]);
 
     const m = p.match(/^\/api\/db\/([^/]+)$/);
@@ -149,10 +158,8 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   const local = `http://localhost:${PORT}`;
   console.log(`\n  Física II · portal de estudio\n  ${local}`);
-  if (LAN) {
-    for (const ifs of Object.values(os.networkInterfaces())) for (const i of ifs || [])
-      if (i.family === "IPv4" && !i.internal) console.log(`  Desde el celu (misma wifi): http://${i.address}:${PORT}`);
-  }
+  if (LAN) for (const u of lanUrls()) console.log(`  Desde la tablet o el celu (misma wifi): ${u}`);
+  else console.log("  Para usarlo en la tablet: cerralo y corré  npm run lan");
   console.log("  Lo que tildes se guarda en progreso/*.json · Ctrl+C para cerrar\n");
   if (!process.argv.includes("--no-open")) {
     const cmd = process.platform === "win32" ? `start "" "${local}"` : process.platform === "darwin" ? `open ${local}` : `xdg-open ${local}`;

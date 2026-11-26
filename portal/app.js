@@ -101,7 +101,8 @@
       if (Date.now() - saveT < 3000) return; saveT = Date.now();
       var all = ls(LS_POS) || {}; all[p] = audioEl.currentTime; ls(LS_POS, all);
     });
-    $("button", player).onclick = function () { audioEl.pause(); player.hidden = true; player.innerHTML = ""; };
+    document.body.classList.add("playing");
+    $("button", player).onclick = function () { audioEl.pause(); player.hidden = true; player.innerHTML = ""; document.body.classList.remove("playing"); };
     pushRecent(p);
   }
   document.addEventListener("click", function (e) {
@@ -346,7 +347,13 @@
     pushRecent(p);
     baract.innerHTML = '<a class="btn" href="' + url(p) + '" target="_blank" rel="noopener">Abrir aparte ↗</a><a class="btn" href="' + url(p) + '" download>Descargar</a>';
     var src = url(p);
-    if (e === "pdf") page('<div class="viewer"><iframe src="' + src + '#view=FitH" title="' + esc(base(p)) + '"></iframe></div>', true);
+    if (e === "pdf") {
+      var simple = usePdfjs();
+      baract.insertAdjacentHTML("afterbegin", '<button class="btn" id="pdfMode" title="Cambiar de visor">' + (simple ? "Visor del navegador" : "Visor táctil") + '</button>');
+      $("#pdfMode").onclick = function () { ls(LS_PDFMODE, simple ? "nativo" : "propio"); route(); };
+      if (simple) pdfView(p);
+      else page('<div class="viewer"><iframe src="' + src + '#view=FitH" title="' + esc(base(p)) + '"></iframe></div>', true);
+    }
     else if (/^(jpg|jpeg|png|webp|gif|svg)$/.test(e)) page('<div class="viewer media"><img src="' + src + '" alt="' + esc(nice(p)) + '"></div>', true);
     else if (/^(mp4|webm|mov)$/.test(e)) page('<div class="viewer media"><video src="' + src + '" controls preload="metadata"></video></div>', true);
     else if (/^(mp3|m4a|wav|ogg)$/.test(e)) { play(p); page('<div class="viewer media"><p class="muted">Sonando en el reproductor de abajo.</p></div>', true); }
@@ -373,6 +380,126 @@
       page('<div class="dl card"><h2>' + esc(nice(p)) + '</h2><p class="muted">Los .' + e + ' no se pueden mostrar en el navegador. Descargalo y abrilo con Excel/Word, o abrilo directo desde la carpeta del repo.</p><p class="mono muted" style="font-size:12px">' + esc(p) + '</p><a class="btn pri" href="' + src + '" download>Descargar (' + size(f.size) + ')</a></div>');
     }
   }
+  // ---------- visor de PDF propio (pdf.js) ----------
+  // En iPad (Safari) un PDF dentro de un iframe muestra solo la primera hoja y en Android se descarga,
+  // así que en pantallas táctiles se dibuja página por página, solo las que están a la vista.
+  var LS_PDFMODE = "f2-portal-pdf-modo", LS_PDFPAGE = "f2-portal-pdf-pagina", LS_PDFZOOM = "f2-portal-pdf-zoom";
+  var pdfjsP = null, curPdf = null;
+  function usePdfjs() {
+    var m = ls(LS_PDFMODE);
+    if (m === "propio") return true;
+    if (m === "nativo") return false;
+    return window.matchMedia("(pointer: coarse)").matches || /iPad|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function loadPdfjs() {
+    if (!pdfjsP) pdfjsP = new Promise(function (ok, ko) {
+      var sc = document.createElement("script");
+      sc.src = "/portal/vendor/pdfjs/pdf.min.js";
+      sc.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "/portal/vendor/pdfjs/pdf.worker.min.js"; ok(window.pdfjsLib); };
+      sc.onerror = function () { pdfjsP = null; ko(new Error("No se pudo cargar el visor de PDF")); };
+      document.head.appendChild(sc);
+    });
+    return pdfjsP;
+  }
+  function closePdf() {
+    if (!curPdf) return;
+    try { curPdf.obs && curPdf.obs.disconnect(); curPdf.task && curPdf.task.destroy(); } catch (e) {}
+    curPdf = null;
+  }
+  function pdfView(p) {
+    closePdf();
+    page('<div class="pdfv"><div class="pdfbar"><button class="btn" data-z="-1" aria-label="Achicar">−</button><button class="btn" data-z="0">Ajustar</button><button class="btn" data-z="1" aria-label="Agrandar">+</button><span class="sp"></span><span>Pág.</span><input id="pdfPg" type="number" inputmode="numeric" min="1" value="1" aria-label="Ir a la página"><span id="pdfN">/ …</span></div><div class="pdfpages" id="pdfPages"><div class="pdfmsg">Abriendo ' + esc(base(p)) + '…</div></div></div>', true);
+    var box = $("#pdfPages"), me = { p: p }, zooms = ls(LS_PDFZOOM) || {}, zoom = zooms[p] || 1;
+    curPdf = me;
+    var pages = [], ratios = [], live = [], N = 0;
+    function width() { return Math.max(200, Math.min(box.clientWidth - 24, 1000) * zoom); }
+    function sizeAll() {
+      var W = width();
+      pages.forEach(function (d, i) { d.style.width = W + "px"; d.style.height = W * ratios[i] + "px"; });
+    }
+    function render(i) {
+      var d = pages[i]; if (!d || d.dataset.st) return;
+      d.dataset.st = "cargando";
+      me.doc.getPage(i + 1).then(function (pg) {
+        if (curPdf !== me) return;
+        var vp1 = pg.getViewport({ scale: 1 });
+        if (Math.abs(vp1.height / vp1.width - ratios[i]) > 0.01) { ratios[i] = vp1.height / vp1.width; d.style.height = width() * ratios[i] + "px"; }
+        var dpr = Math.min(window.devicePixelRatio || 1, 2), scale = width() / vp1.width * dpr;
+        var vp = pg.getViewport({ scale: scale }), c = document.createElement("canvas");
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+          if (curPdf !== me || d.dataset.st !== "cargando") return;
+          var old = d.querySelector("canvas"); if (old) old.remove();
+          d.insertBefore(c, d.firstChild); d.dataset.st = "listo";
+          live.push(i);
+          // no tener más de ~10 páginas dibujadas a la vez: la tablet se queda sin memoria con los escaneados
+          if (live.length > 10) {
+            var c0 = cur();
+            live.slice().sort(function (a, b) { return Math.abs(b - c0) - Math.abs(a - c0); })
+              .slice(0, live.length - 10).forEach(function (j) { if (Math.abs(j - c0) > 3) unload(j); });
+          }
+        });
+      }).catch(function () { d.dataset.st = ""; });
+    }
+    function unload(i) { var d = pages[i]; if (!d) return; var c = d.querySelector("canvas"); if (c) { c.width = c.height = 0; c.remove(); } d.dataset.st = ""; live = live.filter(function (x) { return x !== i; }); }
+    function cur() {
+      var mid = box.scrollTop + box.clientHeight / 3;
+      for (var i = 0; i < pages.length; i++) if (pages[i].offsetTop + pages[i].offsetHeight > mid) return i;
+      return pages.length - 1;
+    }
+    function go(i) { i = Math.max(0, Math.min(N - 1, i)); if (pages[i]) box.scrollTop = pages[i].offsetTop - 8; }
+    function rezoom(z) {
+      var at = cur(); zoom = z; zooms[p] = z; ls(LS_PDFZOOM, zooms);
+      live.slice().forEach(unload); sizeAll(); go(at);
+    }
+    loadPdfjs().then(function (lib) {
+      if (curPdf !== me) return;
+      me.task = lib.getDocument({ url: url(p), disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144 });
+      return me.task.promise;
+    }).then(function (doc) {
+      if (!doc || curPdf !== me) return;
+      me.doc = doc; N = doc.numPages; $("#pdfN").textContent = "/ " + N; $("#pdfPg").max = N;
+      return doc.getPage(1).then(function (pg) {
+        var vp = pg.getViewport({ scale: 1 }), r = vp.height / vp.width;
+        box.innerHTML = "";
+        for (var i = 0; i < N; i++) {
+          var d = document.createElement("div"); d.className = "pdfpage"; d.dataset.i = i;
+          d.innerHTML = '<span class="pn">' + (i + 1) + '</span>';
+          box.appendChild(d); pages.push(d); ratios.push(r);
+        }
+        sizeAll();
+        me.obs = new IntersectionObserver(function (ents) {
+          ents.forEach(function (en) { if (en.isIntersecting) render(+en.target.dataset.i); });
+        }, { root: box, rootMargin: "800px 0px" });
+        pages.forEach(function (d) { me.obs.observe(d); });
+        var last = (ls(LS_PDFPAGE) || {})[p];
+        if (last) go(last - 1);
+      });
+    }).catch(function (e) {
+      if (curPdf !== me) return;
+      box.innerHTML = '<div class="pdfmsg">No se pudo abrir el PDF (' + esc(e && e.message || e) + ').<br><br><a class="btn" href="' + url(p) + '" target="_blank" rel="noopener">Abrirlo con el visor del sistema</a></div>';
+    });
+    var t = 0;
+    box.addEventListener("scroll", function () {
+      if (t) return;
+      t = requestAnimationFrame(function () {
+        t = 0; if (!N) return;
+        var c = cur() + 1, inp = $("#pdfPg");
+        if (inp && document.activeElement !== inp) inp.value = c;
+        var all = ls(LS_PDFPAGE) || {}; all[p] = c; ls(LS_PDFPAGE, all);
+      });
+    }, { passive: true });
+    $("#pdfPg").addEventListener("change", function (e) { go(+e.target.value - 1); });
+    view.querySelectorAll("[data-z]").forEach(function (b) {
+      b.onclick = function () { var z = +b.dataset.z; rezoom(z === 0 ? 1 : Math.max(0.5, Math.min(3, Math.round((zoom + z * 0.25) * 100) / 100))); };
+    });
+    var rt = 0;
+    window.addEventListener("resize", function onR() {
+      if (curPdf !== me) { window.removeEventListener("resize", onR); return; }
+      clearTimeout(rt); rt = setTimeout(function () { rezoom(zoom); }, 250);
+    });
+  }
+
   function resolve(from, rel) {
     var parts = (from ? from.split("/") : []).concat(decodeURIComponent(rel).split("/")), out = [];
     parts.forEach(function (s) { if (!s || s === ".") return; if (s === "..") out.pop(); else out.push(s); });
@@ -395,8 +522,8 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, "") || "hoy";
     var qi = h.indexOf("?"), path = qi >= 0 ? h.slice(0, qi) : h, qs = new URLSearchParams(qi >= 0 ? h.slice(qi + 1) : "");
-    baract.innerHTML = ""; markNav(path);
-    $("#side").classList.remove("open");
+    baract.innerHTML = ""; markNav(path); closePdf();
+    toggleMenu(false);
     if (path !== "hoy") dayOffset = 0;
     if (path === "hoy") vHoy();
     else if (path === "plan") frame("/guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
@@ -418,7 +545,35 @@
     clearTimeout(qT); var v = e.target.value;
     qT = setTimeout(function () { location.hash = v.trim() ? "#/archivos?q=" + encodeURIComponent(v) : "#/archivos"; }, 200);
   });
-  $("#menu").onclick = function () { $("#side").classList.toggle("open"); };
+  function toggleMenu(open) {
+    if (open === undefined) open = !$("#side").classList.contains("open");
+    $("#side").classList.toggle("open", open); $("#scrim").hidden = !open;
+  }
+  $("#menu").onclick = function () { toggleMenu(); };
+  $("#scrim").onclick = function () { toggleMenu(false); };
+
+  // ---------- abrir en la tablet ----------
+  $("#tabletBtn").onclick = function () {
+    var dlg = $("#tablet");
+    fetch("/api/info").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (inf) {
+      var here = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      var h = '<h2>Abrir en la tablet</h2>';
+      if (inf.lan && inf.urls && inf.urls.length) {
+        var u = inf.urls[0] + "/#/hoy", qr = "";
+        try { var q = qrcode(0, "M"); q.addData(u); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {}
+        h += '<p class="muted" style="margin:0">Con la tablet en la <b>misma wifi</b> que esta compu, escaneá el código con la cámara o escribí la dirección:</p>' +
+          (qr ? '<div class="qr">' + qr + '</div>' : "") + '<p>' + inf.urls.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join("<br>") + '</p>';
+      } else if (here) {
+        h += '<p>Ya lo estás usando desde otro dispositivo.</p>';
+      } else {
+        h += '<p class="muted">El portal está abierto solo para esta compu. Para entrar desde la tablet:</p><ol><li>Cerrá la terminal del portal (Ctrl+C).</li><li>Corré <code>npm run lan</code> en la carpeta del repo.</li><li>Volvé a tocar este botón: aparece un código QR para escanear con la tablet.</li></ol><p class="note">La compu tiene que quedar prendida mientras estudiás en la tablet, y las dos en la misma wifi.</p>';
+      }
+      h += '<p class="muted" style="font-size:14px"><b>Como app:</b> en iPad, Safari → Compartir → <i>Agregar a inicio</i>. En Android, Chrome → ⋮ → <i>Agregar a la pantalla principal</i>. Se abre a pantalla completa, sin la barra del navegador.</p><div style="text-align:right"><button class="btn pri" id="dlgClose">Listo</button></div>';
+      dlg.innerHTML = h;
+      $("#dlgClose").onclick = function () { dlg.close(); };
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+  };
   window.addEventListener("hashchange", route);
   // las guías avisan cuando guardan algo
   window.addEventListener("message", function (e) { if (e.data && e.data.type === "progreso") loadProgress(); });

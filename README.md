@@ -9,10 +9,12 @@ Todo el repo en una sola página: el plan del día con sus checks, las guías, c
 ```bash
 git pull
 npm start        # abre http://localhost:4321
-npm run lan      # además muestra la dirección para entrar desde el celu (misma wifi)
+npm run lan      # para usarlo también desde la tablet o el celu (misma wifi)
 ```
 
 En Windows también sirve doble clic en `estudiar.cmd` (en Mac, `estudiar.command`). Solo necesita Node 18 o más, sin `npm install`.
+
+**En la tablet:** con `npm run lan` corriendo en la compu, tocá *Abrir en la tablet* (abajo en el menú) y escaneá el QR con la tablet en la misma wifi. Después agregalo a la pantalla de inicio (Safari → Compartir → Agregar a inicio, o Chrome → ⋮ → Agregar a la pantalla principal) y se abre como una app. En pantallas táctiles los PDF se abren con un visor propio que dibuja página por página y recuerda dónde quedaste. Ojo: con `lan` cualquiera en esa wifi puede abrirlo, usalo en tu casa.
 
 Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso/*.json`. Hacé commit y push de esa carpeta de vez en cuando: así Claude ve tu avance y reacomoda el plan.
 
