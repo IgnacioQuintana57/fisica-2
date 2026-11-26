@@ -36,7 +36,7 @@
       <a href="#/archivos" data-r="archivos"><i>☰</i>Todos los archivos</a>
       <a href="#/notas" data-r="notas"><i>¶</i>Índices del repo</a>
     </nav>
-    <div class="sidefoot"><div id="sidefoot"></div><button type="button" class="btn" id="tabletBtn" style="margin-top:8px">Abrir en la tablet</button></div>
+    <div class="sidefoot"><div id="sidefoot"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="syncBtn" hidden>⟳ Sincronizar</button><button type="button" class="btn" id="tabletBtn">Abrir en la tablet</button></div></div>
   </aside>
   <div class="main">
     <header class="bar">
@@ -50,6 +50,7 @@
 <div id="player" class="player" hidden></div>
 <div id="scrim" class="scrim" hidden></div>
 <dialog id="tablet" class="dlg"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="/portal/vendor/marked.min.js"></script>
 <script src="/portal/vendor/qrcode.js"></script>
 <script src="/portal/unidades.js"></script>

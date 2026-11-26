@@ -4,7 +4,8 @@
 // y guarda lo que tildás en progreso/*.json para que quede en el repo.
 //
 //   npm start            → http://localhost:4321 (solo esta compu)
-//   npm run lan          → también desde el celu, en la misma red wifi
+//   npm run lan          → también desde la tablet o el celu, en la misma red wifi
+//   npm run sync         → sube tu avance y trae lo nuevo del repo (también hay un botón en el portal)
 import http from "node:http";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
@@ -12,6 +13,7 @@ import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { exec } from "node:child_process";
+import { sync } from "./sync.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROG = path.join(ROOT, "progreso");
@@ -57,22 +59,51 @@ async function walk(dir, out = []) {
   return out;
 }
 
-// ---------- avance (progreso/<ns>.json = { coleccion: { id: datos } }) ----------
+// ---------- avance ----------
+// Cada dispositivo escribe solo en su carpeta: progreso/<dispositivo>/<ns>.json. Al leer se juntan todas
+// (y el progreso/<ns>.json de base) quedándose con lo último que se tocó de cada ítem. Así la compu y la
+// tablet nunca editan el mismo archivo y sincronizar con git no da conflictos.
 const NS_RE = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ID_RE = /^[A-Za-z0-9_\-.~:@+]{1,200}$/;
+function deviceName() {
+  if (process.env.F2_DEVICE) return process.env.F2_DEVICE;
+  try { const d = fs.readFileSync(path.join(ROOT, ".device"), "utf8").trim(); if (d) return d; } catch {}
+  const h = os.hostname().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+  return !h || h === "localhost" ? "tablet" : h;
+}
+const DEVICE = deviceName().replace(/[^a-z0-9-]+/gi, "-").toLowerCase();
 const queue = new Map(); // ns -> promesa, para no pisar escrituras
+async function readJson(file) { try { return JSON.parse(await fsp.readFile(file, "utf8")) || {}; } catch { return {}; } }
 async function readNs(ns) {
-  try { return JSON.parse(await fsp.readFile(path.join(PROG, ns + ".json"), "utf8")) || {}; } catch { return {}; }
+  const layers = [await readJson(path.join(PROG, ns + ".json"))];
+  try {
+    for (const e of await fsp.readdir(PROG, { withFileTypes: true }))
+      if (e.isDirectory()) layers.push(await readJson(path.join(PROG, e.name, ns + ".json")));
+  } catch {}
+  const best = {};
+  for (const layer of layers) for (const col of Object.keys(layer)) for (const id of Object.keys(layer[col] || {})) {
+    const v = layer[col][id], t = (v && v._t) || 0;
+    best[col] ||= {};
+    if (!best[col][id] || t >= ((best[col][id] && best[col][id]._t) || 0)) best[col][id] = v;
+  }
+  const out = {};
+  for (const col of Object.keys(best)) for (const id of Object.keys(best[col])) {
+    const v = best[col][id];
+    if (!v || v._borrado) continue;
+    const { _t, ...data } = v;
+    (out[col] ||= {})[id] = data;
+  }
+  return out;
 }
 function updateNs(ns, fn) {
   const p = (queue.get(ns) || Promise.resolve()).then(async () => {
-    const data = await readNs(ns);
-    fn(data);
-    await fsp.mkdir(PROG, { recursive: true });
-    const file = path.join(PROG, ns + ".json"), tmp = file + ".tmp";
-    await fsp.writeFile(tmp, JSON.stringify(data, null, 2) + "\n");
+    const dir = path.join(PROG, DEVICE), file = path.join(dir, ns + ".json"), tmp = file + ".tmp";
+    const mine = await readJson(file);
+    fn(mine, Date.now());
+    await fsp.mkdir(dir, { recursive: true });
+    await fsp.writeFile(tmp, JSON.stringify(mine, null, 2) + "\n");
     await fsp.rename(tmp, file);
-    return data;
+    return readNs(ns);
   });
   queue.set(ns, p.catch(() => {}));
   return p;
@@ -101,7 +132,7 @@ async function serveFile(req, res, rel) {
   const g = relPosix.match(/^guia-de-estudio\/([^/]+)\/index\.html$/);
   if (g) {
     const html = (await fsp.readFile(full, "utf8"))
-      .replace("Guardado en línea · se sincroniza entre tus dispositivos", "Guardado en el repo · progreso/" + g[1] + ".json");
+      .replace("Guardado en línea · se sincroniza entre tus dispositivos", "Guardado en el repo · progreso/" + DEVICE + "/ · se junta al sincronizar");
     return send(res, 200, SHIM.replace("%NS%", g[1]) + html, type);
   }
 
@@ -126,7 +157,13 @@ const server = http.createServer(async (req, res) => {
     const p = decodeURIComponent(url.pathname);
 
     if (p === "/" || p === "/index.html") return serveFile(req, res, "portal/index.html");
-    if (p === "/api/info") return send(res, 200, JSON.stringify({ lan: LAN, urls: LAN ? lanUrls() : [], port: PORT }), MIME[".json"]);
+    if (p === "/api/sync" && req.method === "POST") {
+      const ip = req.socket.remoteAddress || "";
+      if (!/^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(ip)) return send(res, 403, "Sincronizar solo desde el mismo dispositivo");
+      const r = await sync(ROOT, DEVICE);
+      return send(res, r.ok ? 200 : 500, JSON.stringify(r), MIME[".json"]);
+    }
+    if (p === "/api/info") return send(res, 200, JSON.stringify({ lan: LAN, urls: LAN ? lanUrls() : [], port: PORT, device: DEVICE, git: fs.existsSync(path.join(ROOT, ".git")) }), MIME[".json"]);
     if (p === "/api/manifest") return send(res, 200, JSON.stringify(await walk(ROOT)), MIME[".json"]);
 
     const m = p.match(/^\/api\/db\/([^/]+)$/);
@@ -137,10 +174,12 @@ const server = http.createServer(async (req, res) => {
       if (req.method === "POST") {
         const { op, col, id, data } = await readBody(req);
         if (!ID_RE.test(col || "") || !ID_RE.test(id || "")) return send(res, 400, "col/id inválido");
-        const out = await updateNs(ns, d => {
-          if (op === "delete") { if (d[col]) delete d[col][id]; }
-          else if (op === "set") { (d[col] ||= {})[id] = data ?? {}; }
-          else if (op === "update") { d[col] ||= {}; d[col][id] = { ...(d[col][id] || {}), ...(data || {}) }; }
+        const prev = op === "update" ? ((await readNs(ns))[col] || {})[id] : null;
+        const out = await updateNs(ns, (d, t) => {
+          d[col] ||= {};
+          if (op === "delete") d[col][id] = { _borrado: true, _t: t };
+          else if (op === "set") d[col][id] = { ...(data ?? {}), _t: t };
+          else if (op === "update") d[col][id] = { ...(prev || {}), ...(data || {}), _t: t };
         });
         return send(res, 200, JSON.stringify(out), MIME[".json"]);
       }
@@ -160,9 +199,10 @@ server.listen(PORT, HOST, () => {
   console.log(`\n  Física II · portal de estudio\n  ${local}`);
   if (LAN) for (const u of lanUrls()) console.log(`  Desde la tablet o el celu (misma wifi): ${u}`);
   else console.log("  Para usarlo en la tablet: cerralo y corré  npm run lan");
-  console.log("  Lo que tildes se guarda en progreso/*.json · Ctrl+C para cerrar\n");
+  console.log(`  Lo que tildes se guarda en progreso/${DEVICE}/ · Ctrl+C para cerrar\n`);
   if (!process.argv.includes("--no-open")) {
-    const cmd = process.platform === "win32" ? `start "" "${local}"` : process.platform === "darwin" ? `open ${local}` : `xdg-open ${local}`;
+    const termux = (process.env.PREFIX || "").includes("com.termux");
+    const cmd = termux ? `termux-open-url ${local}` : process.platform === "win32" ? `start "" "${local}"` : process.platform === "darwin" ? `open ${local}` : `xdg-open ${local}`;
     exec(cmd, () => {});
   }
 });

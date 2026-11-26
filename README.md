@@ -14,9 +14,26 @@ npm run lan      # para usarlo también desde la tablet o el celu (misma wifi)
 
 En Windows también sirve doble clic en `estudiar.cmd` (en Mac, `estudiar.command`). Solo necesita Node 18 o más, sin `npm install`.
 
-**En la tablet:** con `npm run lan` corriendo en la compu, tocá *Abrir en la tablet* (abajo en el menú) y escaneá el QR con la tablet en la misma wifi. Después agregalo a la pantalla de inicio (Safari → Compartir → Agregar a inicio, o Chrome → ⋮ → Agregar a la pantalla principal) y se abre como una app. En pantallas táctiles los PDF se abren con un visor propio que dibuja página por página y recuerda dónde quedaste. Ojo: con `lan` cualquiera en esa wifi puede abrirlo, usalo en tu casa.
+**En la tablet (Android, sin la compu):** el portal corre en la tablet misma con Termux. Se instala una vez:
 
-Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso/*.json`. Hacé commit y push de esa carpeta de vez en cuando: así Claude ve tu avance y reacomoda el plan.
+1. Instalá **Termux** desde F-Droid (la versión de Play Store está vieja y no anda).
+2. En GitHub creá un token: Settings → Developer settings → Personal access tokens → *Fine-grained*, con acceso solo a `fisica-2` y permiso **Contents: Read and write**.
+3. En Termux:
+   ```sh
+   pkg update && pkg install -y git nodejs-lts
+   git config --global credential.helper store
+   git clone --depth 1 https://github.com/IgnacioQuintana57/fisica-2 ~/fisica-2
+   sh ~/fisica-2/portal/termux.sh
+   ```
+   El clone pide usuario (`IgnacioQuintana57`) y contraseña: ahí va el **token**. Queda guardado. Ocupa unos 750 MB.
+
+Para estudiar: abrí Termux y escribí `estudiar`. Trae lo nuevo del repo si hay internet y abre el portal en Chrome. Sin internet funciona igual con lo que ya tiene. Con *Agregar a la pantalla principal* en Chrome queda como app (Termux tiene que estar abierto atrás).
+
+**Sincronizar:** el botón ⟳ del menú sube lo que tildaste y trae lo nuevo (guías nuevas, material). En la compu, lo mismo o `npm run sync`. Cada dispositivo guarda su avance en su propia carpeta (`progreso/<dispositivo>/`) y el portal junta todo quedándose con lo último que tocaste, así que nunca hay conflictos.
+
+**En la tablet con la compu prendida (misma wifi):** también podés correr `npm run lan` en la compu y tocar *Abrir en la tablet* para escanear un QR. Ojo: así cualquiera en esa wifi puede abrirlo.
+
+Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso/`. Sincronizá seguido (botón ⟳): así Claude ve tu avance y reacomoda el plan.
 
 ## El examen (en orden)
 

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "node portal/server.mjs",
-    "lan": "node portal/server.mjs --lan"
+    "lan": "node portal/server.mjs --lan",
+    "sync": "node portal/sync.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

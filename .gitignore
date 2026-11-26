@@ -15,3 +15,5 @@ desktop.ini
 
 # Escrituras a medio hacer del portal
 progreso/*.tmp
+# Nombre de este dispositivo para progreso/<dispositivo>/
+.device

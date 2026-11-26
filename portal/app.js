@@ -552,6 +552,29 @@
   $("#menu").onclick = function () { toggleMenu(); };
   $("#scrim").onclick = function () { toggleMenu(false); };
 
+  // ---------- sincronizar con GitHub ----------
+  var toastT = 0;
+  function toast(msg, bad) {
+    var t = $("#toast"); t.textContent = msg; t.className = "toast" + (bad ? " bad" : ""); t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, bad ? 9000 : 4500);
+  }
+  var INFO = {};
+  fetch("/api/info").then(function (r) { return r.json(); }).then(function (inf) {
+    INFO = inf || {};
+    var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (INFO.git && local) $("#syncBtn").hidden = false;
+    if (INFO.device === "tablet") $("#tabletBtn").hidden = true;
+  }).catch(function () {});
+  $("#syncBtn").onclick = function () {
+    var b = $("#syncBtn"); b.disabled = true; b.textContent = "⟳ Sincronizando…";
+    fetch("/api/sync", { method: "POST" }).then(function (r) { return r.json(); }).then(function (r) {
+      if (r.ok) toast(r.subido ? "Avance subido y repo actualizado." : "Todo al día: no había nada nuevo para subir.");
+      else toast("No se pudo sincronizar: " + r.error, true);
+      return Promise.all([loadManifest(), loadProgress(), loadPlan()]).then(route);
+    }).catch(function () { toast("No se pudo sincronizar. ¿Está corriendo el portal?", true); })
+      .then(function () { b.disabled = false; b.textContent = "⟳ Sincronizar"; });
+  };
+
   // ---------- abrir en la tablet ----------
   $("#tabletBtn").onclick = function () {
     var dlg = $("#tablet");
