@@ -236,6 +236,26 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
 #avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
 #avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
 #avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }
 </style>
 
 <header class="top">
@@ -257,6 +277,7 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
     <a href="#tema-5">5 · Equipot. y gradiente</a>
     <a href="#repaso">Repaso</a>
     <a href="#clases">Clases grabadas</a>
+    <a href="#todos-practicos">Prácticos U-I</a>
     <span id="avance" aria-live="polite"></span>
   </div>
 </nav>
@@ -310,114 +331,169 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   <div class="sec-head"><h2>Tema 1 · Carga y ley de Coulomb</h2><span class="tag">punto 1.1 · clase 01a</span></div>
   <div class="part" data-part="teoria">
     <div class="part-h">① Teoría</div>
-    <figure class="podcast" data-k="ep1">
+<figure class="podcast" data-k="ep1">
       <figcaption><b>🎧 Podcast · episodio 1</b> <span class="src">· 6 min</span><br><span class="pd">Carga, conductores y aislantes, inducción paso a paso, Coulomb y superposición, el péndulo del Lab II y cómo armar el coloquio.</span></figcaption>
       <audio controls preload="none" src="media/podcast/tema-1-coulomb.mp3"></audio>
     </figure>
   <div class="sheet" id="t-coulomb">
     <h3>Carga y ley de Coulomb <span class="src">· 1.1</span></h3>
-    <p>La carga se <b>conserva</b> (en un sistema cerrado la suma algebraica es constante) y está <b>cuantizada</b>: siempre es un múltiplo entero de \(e = 1{,}6\times10^{-19}\,\text{C}\). Un cuerpo se carga por <b>frotamiento</b>, por <b>contacto</b> o por <b>inducción</b> (acercar un cuerpo cargado, conectar a tierra, cortar tierra y alejar).</p>
+    <p class="lead2">Toda la unidad arranca de una pregunta: ¿por qué dos cuerpos frotados se atraen o se repelen sin tocarse? La respuesta tiene tres partes: qué es la carga, cómo se carga un cuerpo y con qué fuerza se empujan dos cargas. Vamos en ese orden.</p>
+
+    <h4>1. De dónde sale la carga: el átomo</h4>
+    <p>La materia está hecha de átomos. En el <b>núcleo</b> están los protones (carga positiva) y los neutrones (sin carga), y alrededor, mucho más lejos, los electrones (carga negativa). El núcleo es diminuto: mide unos \(10^{-15}\) m, mientras que el átomo entero mide unos \(10^{-10}\) m. Es decir, el átomo es casi todo vacío.</p>
+    <p>Lo importante es esto: <b>el protón y el electrón tienen exactamente la misma cantidad de carga, con signo opuesto</b>. Esa cantidad se llama carga elemental \(e\). Lo que cambia muchísimo es la masa: el protón es unas 1.800 veces más pesado que el electrón. Por eso, cuando un cuerpo se carga, lo que se mueve son los <b>electrones</b> (los livianos, los de afuera), nunca los protones.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Las cargas del electrón y del protón tienen la misma magnitud, aproximadamente 1,6 por 10 a la menos 19 coulomb. Cuando el átomo está neutro implica que tiene la misma cantidad de electrones que protones. Cuando se habla de un ion positivo es porque tiene un déficit de electrones, y cuando se habla de un ion negativo es porque tiene un exceso de electrones.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=61" target="_blank" rel="noopener">▶ 01a · 01:01</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="tbl"><table>
+      <thead><tr><th>Partícula</th><th>Carga</th><th>Masa</th></tr></thead>
+      <tbody>
+        <tr><td>Protón</td><td>\(+e = +1{,}6\times10^{-19}\) C</td><td>\(1{,}67\times10^{-27}\) kg</td></tr>
+        <tr><td>Neutrón</td><td>0</td><td>\(1{,}67\times10^{-27}\) kg</td></tr>
+        <tr><td>Electrón</td><td>\(-e = -1{,}6\times10^{-19}\) C</td><td>\(9{,}11\times10^{-31}\) kg</td></tr>
+      </tbody>
+    </table></div>
+    <p>Entonces "cargar" un cuerpo es <b>desbalancear</b> sus electrones: si le sacás electrones queda positivo (le sobran protones); si le agregás, queda negativo.</p>
+
+    <h4>2. Dos propiedades de la carga que te pueden preguntar</h4>
+    <p><b>Se conserva.</b> La carga no se crea ni se destruye: solo pasa de un cuerpo a otro. Cuando frotás una varilla de plástico con lana, la varilla queda negativa y la lana positiva, con la misma cantidad: los electrones que ganó una son los que perdió la otra. La suma total sigue siendo cero.</p>
+    <p><b>Está cuantizada.</b> Como lo que se mueve son electrones enteros, la carga de cualquier cuerpo es siempre un número entero de veces \(e\). No existe "medio electrón".</p>
+    <div class="formula">\[ q = n\,e, \qquad n = 0,\ \pm1,\ \pm2,\ \dots \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(q\)</dt><dd>carga total del cuerpo [C]</dd><dt>\(n\)</dt><dd>número entero: cuántos electrones le sobran (\(n&lt;0\)) o le faltan (\(n&gt;0\))</dd><dt>\(e\)</dt><dd>carga elemental, \(1{,}6\times10^{-19}\) C</dd></dl></details>
+    <p class="ex"><b>Para dimensionar:</b> un cuerpo con \(q = 1\ \mu\text{C}\) tiene \(n = \dfrac{10^{-6}}{1{,}6\times10^{-19}} \approx 6{,}25\times10^{12}\) electrones de menos. Es muchísimo, por eso en la práctica la carga se trata como algo continuo.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“La carga eléctrica se conserva: la suma algebraica de todas las cargas eléctricas en cualquier sistema cerrado es una constante. Y otra propiedad muy importante es que la carga eléctrica está cuantizada: siempre le vamos a poder extraer o agregar cargas a un cuerpo, pero eso va a ser siempre un número entero de la carga del electrón, nunca un número fraccionario.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=123" target="_blank" rel="noopener">▶ 01a · 02:03</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Conductores, aislantes y las tres formas de cargar un cuerpo</h4>
+    <p>En un <b>conductor</b> (metales: cobre, aluminio) algunos electrones están libres y se mueven por todo el material. En un <b>aislante</b> (plástico, vidrio, nylon, telgopor) cada electrón queda atado a su átomo: si cargás un punto, la carga se queda ahí.</p>
+    <p>Hay tres maneras de cargar un cuerpo:</p>
+    <ol class="steps">
+      <li><b>Frotamiento:</b> al frotar dos materiales distintos, uno le arranca electrones al otro. Quedan con cargas iguales y opuestas.</li>
+      <li><b>Contacto:</b> un cuerpo cargado toca a otro y le pasa parte de su carga. Quedan los dos <b>con el mismo signo</b>, y por eso después se repelen.</li>
+      <li><b>Inducción:</b> se carga un conductor <b>sin tocarlo</b> con el cuerpo cargado. Es la que más preguntan, así que va paso a paso.</li>
+    </ol>
+    <div class="deriv"><b>Carga por inducción paso a paso</b>
+      <ol class="steps">
+        <li>Tenés una esfera metálica neutra sobre un soporte aislante. Le acercás (sin tocar) una varilla <b>negativa</b>.</li>
+        <li>Los electrones libres de la esfera son repelidos y se van al lado lejano; el lado cercano queda positivo. La esfera sigue neutra en total: solo se <b>separaron</b> las cargas.</li>
+        <li>Con la varilla todavía cerca, conectás la esfera a tierra (un cable, o el dedo). Los electrones del lado lejano, empujados por la varilla, se escapan a tierra.</li>
+        <li>Cortás la tierra <b>antes</b> de alejar la varilla. Ahora la esfera tiene electrones de menos.</li>
+        <li>Alejás la varilla: la carga positiva que quedó se reparte por toda la superficie de la esfera.</li>
+      </ol>
+      <p style="margin:6px 0 0">Resultado: la esfera queda con carga de <b>signo contrario</b> al de la varilla, y la varilla <b>no perdió nada</b> de su carga.</p>
+    </div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Supongamos una esfera metálica descargada, apoyada a tierra a través de un soporte aislante. Le acercamos una varilla que tiene carga negativa. Estas cargas negativas repelen a los electrones de la esfera y atraen a las cargas positivas. Si después realizamos una conexión a tierra, esos electrones se dirigen hacia tierra. Sacamos el conductor y vemos que las cargas positivas quedan muy cerca de la varilla. Ahora sacamos la varilla y se produce una redistribución de carga: logramos cargar la esfera por inducción.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=258" target="_blank" rel="noopener">▶ 01a · 04:18</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p class="trap"><b>Error típico:</b> decir que en la inducción "la varilla le pasa carga a la esfera". No: la varilla nunca toca, solo <b>empuja</b> electrones. La carga que gana la esfera viene de (o se va a) la tierra. Si alejás la varilla antes de cortar la tierra, los electrones vuelven y la esfera queda neutra.</p>
+    <p><b>¿Y los aislantes?</b> Un cuerpo cargado también atrae a un papelito o a una esferita de telgopor, aunque no sean conductores. Ahí no hay electrones libres que viajen, pero cada molécula se deforma un poquito: su nube de electrones se corre hacia un lado. Eso se llama <b>polarización</b>, y deja la cara cercana con el signo contrario al del cuerpo, por eso hay atracción. Es lo que se ve en el péndulo del Lab II.</p>
+
+    <h4>4. La ley de Coulomb: cuánta fuerza</h4>
+    <p>En 1784 Coulomb midió la fuerza entre dos esferitas cargadas con una <b>balanza de torsión</b>: una barra colgada de un hilo fino, con una esferita cargada en la punta. Al acercar otra esfera cargada, la fuerza hace girar la barra y retuerce el hilo; midiendo cuánto se retuerce se sabe cuánta fuerza hubo. Así encontró tres cosas:</p>
+    <ul>
+      <li>La fuerza es <b>proporcional al producto de las cargas</b>: si duplicás una de las cargas, la fuerza se duplica.</li>
+      <li>Es <b>inversamente proporcional al cuadrado de la distancia</b>: si alejás las cargas al doble, la fuerza baja a la cuarta parte.</li>
+      <li>Actúa sobre la <b>recta que une</b> las dos cargas: igual signo se repelen, distinto signo se atraen.</li>
+    </ul>
+    <p>Todo eso junto, para el módulo:</p>
     <div class="formula">\[ F = k\,\frac{|q_1\,q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9\times10^{9}\ \tfrac{\text{N m}^2}{\text{C}^2}, \qquad \varepsilon_0 = 8{,}85\times10^{-12}\ \tfrac{\text{C}^2}{\text{N m}^2} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F\)</dt><dd>módulo de la fuerza eléctrica entre las dos cargas [N]</dd><dt>\(q_1,\ q_2\)</dt><dd>las dos cargas puntuales [C] (en la fórmula del módulo van en valor absoluto)</dd><dt>\(r\)</dt><dd>distancia entre las cargas [m]</dd><dt>\(k\)</dt><dd>constante de Coulomb, ≈ 9×10⁹ N·m²/C²</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío, 8,85×10⁻¹² C²/(N·m²)</dd></dl></details>
-    <p class="key">La fuerza es un <b>vector</b>: con varias cargas se suman los vectores (<b>superposición</b>), componente por componente. Igual signo se repelen, distinto signo se atraen.</p>
+    <p>¿Por qué \(k\) se escribe con ese \(4\pi\varepsilon_0\) tan raro? Porque el \(4\pi\) es el área de una esfera de radio 1 (\(4\pi r^2\)): escrita así, la ley de Gauss del Tema 3 queda limpia, sin constantes sueltas. Para los cálculos usás \(k = 9\times10^9\) y listo.</p>
+    <p class="ex"><b>Para dimensionar:</b> dos cargas de 1 µC a 1 m se empujan con \(F = 9\times10^9\cdot\dfrac{10^{-6}\cdot10^{-6}}{1^2} = 9\times10^{-3}\) N, como el peso de un gramo. Con cargas de 1 C a 1 m serían \(9\times10^9\) N: un coulomb es una carga enorme, por eso en los problemas aparecen µC y nC.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En el año 1784 Coulomb estableció que el módulo de la fuerza eléctrica entre cargas puntuales es directamente proporcional al producto de las cargas e inversamente proporcional al cuadrado de la distancia que las separa. K es la constante de Coulomb, que es igual a 1 sobre 4 pi épsilon cero, donde épsilon cero es la permitividad del vacío.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">▶ 01a · 05:22</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>5. La fuerza es un vector: forma vectorial y superposición</h4>
+    <p>El módulo no alcanza: en el práctico siempre piden el <b>vector</b> (módulo, dirección y sentido). La forma vectorial agrega un <b>versor</b>, que es una flechita de largo 1 que marca hacia dónde apunta la fuerza:</p>
     <div class="formula">\[ \vec F_{1\to 2} = k\,\frac{q_1 q_2}{r_{12}^2}\,\hat r_{12} \qquad\qquad \vec F_{\text{sobre }q} = \sum_i k\,\frac{q\,q_i}{r_i^2}\,\hat r_i \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F_{1\to 2}\)</dt><dd>fuerza que hace la carga 1 sobre la carga 2 (vector) [N]</dd><dt>\(q_1 q_2\)</dt><dd>las cargas con su signo: si el producto es negativo, la fuerza se invierte (atracción)</dd><dt>\(r_{12}\)</dt><dd>distancia de la carga 1 a la 2 [m]</dd><dt>\(\hat r_{12}\)</dt><dd>versor (vector de largo 1) que apunta de la carga 1 hacia la 2</dd><dt>\(\sum_i\)</dt><dd>suma sobre todas las cargas \(q_i\) que actúan sobre \(q\) (superposición)</dd><dt>\(r_i,\ \hat r_i\)</dt><dd>distancia y versor desde cada \(q_i\) hasta \(q\)</dd></dl></details>
-    <p>Datos que conviene tener a mano: protón \(m_p = 1{,}67\times10^{-27}\) kg, electrón \(m_e = 9{,}11\times10^{-31}\) kg, ambos con carga de módulo \(e\). Átomo neutro: igual cantidad de protones y electrones; ion positivo: le faltan electrones.</p>
+    <p>Fijate que acá las cargas van <b>con su signo</b>. El truco es que el signo hace el trabajo solo: el versor siempre apunta "de la que empuja hacia la empujada"; si las cargas son del mismo signo el producto es positivo y la fuerza va en ese sentido (repulsión); si son de distinto signo el producto es negativo y la fuerza queda al revés (atracción). Y por la tercera ley de Newton, \(\vec F_{2\to1} = -\vec F_{1\to2}\).</p>
+    <p>El versor se arma así: \(\hat r = \dfrac{\vec r}{|\vec r\,|}\), donde \(\vec r\) = (posición de la carga que recibe la fuerza) − (posición de la que la hace). Por ejemplo, si \(q_1\) está en (0, 0) y \(q_2\) en (3, 4) m: \(\vec r_{12} = (3, 4)\), \(r_{12} = 5\) m y \(\hat r_{12} = (0{,}6;\ 0{,}8)\).</p>
+    <p><b>Principio de superposición:</b> si sobre una carga actúan varias, cada una hace su fuerza como si las otras no existieran, y la fuerza total es la <b>suma vectorial</b>. En la práctica es una receta:</p>
+    <ol class="steps">
+      <li>Dibujá cada fuerza por separado sobre la carga que te interesa (repulsión o atracción).</li>
+      <li>Calculá el módulo de cada una con Coulomb.</li>
+      <li>Descomponé cada una en \(x\) e \(y\) (con el ángulo o con el versor).</li>
+      <li>Sumá todas las \(x\) por un lado y todas las \(y\) por otro.</li>
+      <li>Si te piden el módulo: Pitágoras con las dos componentes.</li>
+    </ol>
+    <p>Antes de calcular, mirá si hay <b>simetría</b>: muchas veces dos componentes se cancelan y te ahorrás la mitad de las cuentas. Es lo que pasa en el ejemplo de la clase:</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Se desea calcular la fuerza resultante sobre una carga q de 4 microcoulomb debido a las interacciones con las cargas q1 y q2 de 2 microcoulomb. Esta carga está a la misma distancia de las cargas. Tomamos el efecto de q1 sobre q: como tienen signo idéntico producen una repulsión F1. Esta fuerza tiene una componente horizontal, F1x, y una vertical, F1y. Si tenemos en cuenta la interacción de q2 con q, por simetría las fuerzas en y son iguales y de signo opuesto, entonces se cancelan, y la fuerza en x se duplica. La fuerza resultante termina horizontal.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">▶ 01a · 08:37</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>El Intensivo 1.3, el primer ejercicio del práctico de abajo, es exactamente esa idea con números.</p>
+    <p class="note">Datos que conviene tener a mano: protón \(m_p = 1{,}67\times10^{-27}\) kg, electrón \(m_e = 9{,}11\times10^{-31}\) kg, ambos con carga de módulo \(e = 1{,}6\times10^{-19}\) C. Prefijos: µ = 10⁻⁶, n = 10⁻⁹, p = 10⁻¹².</p>
+
     <div class="deriv"><b>Cómo explicarlo en el coloquio</b>
       <ol class="steps">
-        <li>Propiedades de la carga: dos signos, se conserva, está cuantizada.</li>
+        <li>Propiedades de la carga: dos signos, se conserva, está cuantizada (\(q = ne\)).</li>
         <li>Conductores (electrones libres) y aislantes. Carga por frotamiento, contacto e inducción (con la secuencia de la puesta a tierra).</li>
         <li>Coulomb (1784) con la balanza de torsión: proporcional al producto de las cargas, inversa al cuadrado de la distancia, sobre la recta que las une.</li>
         <li>Forma vectorial y principio de superposición, con un ejemplo de tres cargas.</li>
       </ol>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">01a · 05:22 Ley de Coulomb y balanza de torsión</a><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">01a · 08:37 Superposición, ejemplo</a></div>
-      <figure class="slides" data-k="coulomb">
+<figure class="slides" data-k="coulomb">
       <figcaption><b>Filminas de la cátedra</b> · Átomo y carga cuantizada (18–20) · conductores, aislantes y carga por contacto (21–23) · <b>carga por inducción paso a paso</b>, con la puesta a tierra (24–25) · Coulomb y balanza de torsión (26–28) · superposición de fuerzas (29).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="18" aria-label="Filmina 18"><img src="media/filminas/f018.webp" alt="Filmina 18 de Pérez Lucero y Lazarte" loading="lazy"><span>18</span></button><button type="button" class="sl" data-n="19" aria-label="Filmina 19"><img src="media/filminas/f019.webp" alt="Filmina 19 de Pérez Lucero y Lazarte" loading="lazy"><span>19</span></button><button type="button" class="sl" data-n="20" aria-label="Filmina 20"><img src="media/filminas/f020.webp" alt="Filmina 20 de Pérez Lucero y Lazarte" loading="lazy"><span>20</span></button><button type="button" class="sl" data-n="21" aria-label="Filmina 21"><img src="media/filminas/f021.webp" alt="Filmina 21 de Pérez Lucero y Lazarte" loading="lazy"><span>21</span></button><button type="button" class="sl" data-n="22" aria-label="Filmina 22"><img src="media/filminas/f022.webp" alt="Filmina 22 de Pérez Lucero y Lazarte" loading="lazy"><span>22</span></button><button type="button" class="sl" data-n="23" aria-label="Filmina 23"><img src="media/filminas/f023.webp" alt="Filmina 23 de Pérez Lucero y Lazarte" loading="lazy"><span>23</span></button><button type="button" class="sl" data-n="24" aria-label="Filmina 24"><img src="media/filminas/f024.webp" alt="Filmina 24 de Pérez Lucero y Lazarte" loading="lazy"><span>24</span></button><button type="button" class="sl" data-n="25" aria-label="Filmina 25"><img src="media/filminas/f025.webp" alt="Filmina 25 de Pérez Lucero y Lazarte" loading="lazy"><span>25</span></button><button type="button" class="sl" data-n="26" aria-label="Filmina 26"><img src="media/filminas/f026.webp" alt="Filmina 26 de Pérez Lucero y Lazarte" loading="lazy"><span>26</span></button><button type="button" class="sl" data-n="27" aria-label="Filmina 27"><img src="media/filminas/f027.webp" alt="Filmina 27 de Pérez Lucero y Lazarte" loading="lazy"><span>27</span></button><button type="button" class="sl" data-n="28" aria-label="Filmina 28"><img src="media/filminas/f028.webp" alt="Filmina 28 de Pérez Lucero y Lazarte" loading="lazy"><span>28</span></button><button type="button" class="sl" data-n="29" aria-label="Filmina 29"><img src="media/filminas/f029.webp" alt="Filmina 29 de Pérez Lucero y Lazarte" loading="lazy"><span>29</span></button></div>
     </figure>
   </div>
   </div>
   <div class="part" data-part="practico">
-    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
-  <div class="sheet problem">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · superposición de fuerzas</div>
     <h3>Intensivo 1.3 · Fuerzas sobre q₁</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 1.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/a02.webp" target="_blank" rel="noopener"><img src="media/intensivo/a02.webp" alt="Enunciado del ejercicio 1.3" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 1.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 1.2.1</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a02.webp" target="_blank" rel="noopener"><img src="media/intensivo/a02.webp" alt="Enunciado del ejercicio 1.3: q1 = 2 µC en el origen; q2 y q3 = −3 µC a 10 cm, a 30° de la vertical arriba y abajo a la izquierda; q4 = −3 µC a 20 cm sobre el eje x." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Las tres cargas son negativas y \(q_1\) es positiva: las tres fuerzas son de <b>atracción</b>, apuntan hacia cada carga. Mirá la simetría entre \(q_2\) y \(q_3\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Qué fuerzas hay.</b> Sobre \(q_1\) actúan tres: \(\vec F_2\) (hacia \(q_2\), arriba a la izquierda), \(\vec F_3\) (hacia \(q_3\), abajo a la izquierda) y \(\vec F_4\) (hacia \(q_4\), a la derecha).</li>
+        <li><b>Módulos.</b> \(q_2\) y \(q_3\) están a 0,1 m: \(F_2 = F_3 = 9\times10^9\cdot\dfrac{2\times10^{-6}\cdot3\times10^{-6}}{0{,}1^2} = 5{,}4\) N. \(q_4\) está a 0,2 m: \(F_4 = 9\times10^9\cdot\dfrac{6\times10^{-12}}{0{,}04} = 1{,}35\) N. Al cuadruplicarse la distancia al cuadrado, la fuerza baja a la cuarta parte.</li>
+        <li><b>Componentes.</b> El ángulo de 30° está medido desde la vertical, así que la componente horizontal lleva el seno: \(\vec F_2 = 5{,}4\,(-\sin30°;\ +\cos30°) = (-2{,}7;\ +4{,}68)\) N y \(\vec F_3 = (-2{,}7;\ -4{,}68)\) N.</li>
+        <li><b>Simetría.</b> Las componentes verticales de \(\vec F_2\) y \(\vec F_3\) son iguales y opuestas: se cancelan. Las horizontales se suman: \(-5{,}4\) N.</li>
+        <li><b>Suma.</b> \(\vec R = (-5{,}4 + 1{,}35)\,\hat\imath = -4{,}05\,\hat\imath\) N. La resultante va hacia la izquierda: las dos cargas de la izquierda, más cercanas, le ganan a la de la derecha.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/a03.webp" target="_blank" rel="noopener"><img src="media/intensivo/a03.webp" alt="Resolución de la cátedra, ejercicio 1.3, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/a04.webp" target="_blank" rel="noopener"><img src="media/intensivo/a04.webp" alt="Resolución de la cátedra, ejercicio 1.3, página 2" loading="lazy"></a>
       <div class="answer">R = −4,05 î N</div>
     </div></details>
   </div>
-      <div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.1.1</h3>
-    <a class="pg" href="media/cuadernillo/c1-1-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-1-1.webp" alt="Ejercicio 1.1.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Resuelto en el cuadernillo (la solución está en la imagen).</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.1</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-1.webp" alt="Ejercicio 1.2.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Mismo ejercicio que el <b>Intensivo 1.3</b>, resuelto más arriba en este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.3</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-3.webp" alt="Ejercicio 1.2.3 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Es el <b>1.2</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.4</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-4.webp" alt="Ejercicio 1.2.4 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Parecido al <b>1.5</b> de la guía de Rocchietti (otros datos): mirá cómo lo resuelve Calvo, más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.5</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-5.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-5.webp" alt="Ejercicio 1.2.5 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Es el <b>1.6</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.6</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-6.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-6.webp" alt="Ejercicio 1.2.6 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.7</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-7.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-7.webp" alt="Ejercicio 1.2.7 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.8</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-8.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-8.webp" alt="Ejercicio 1.2.8 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.9</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-9.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-9.webp" alt="Ejercicio 1.2.9 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.10</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-10.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-10.webp" alt="Ejercicio 1.2.10 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.13</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-13.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-13.webp" alt="Ejercicio 1.2.13 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
 
-    <div class="subpart">Guía de Rocchietti con resoluciones</div>
-  <div class="sheet problem">
-    <h3>Guía de Rocchietti · Sección 1 · La carga eléctrica. Ley de Coulomb</h3>
-    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
-    <div class="pages"><a class="pg" href="media/rocchietti/r11L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11L.webp" alt="Guía de Rocchietti, página 11L" loading="lazy"></a><a class="pg" href="media/rocchietti/r11R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11R.webp" alt="Guía de Rocchietti, página 11R" loading="lazy"></a></div>
-    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
-      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
-      <div class="pages"><a class="pg" href="media/calvo/a01.webp" target="_blank" rel="noopener"><img src="media/calvo/a01.webp" alt="Resolución manuscrita de Calvo, foto a01" loading="lazy"></a><a class="pg" href="media/calvo/a02.webp" target="_blank" rel="noopener"><img src="media/calvo/a02.webp" alt="Resolución manuscrita de Calvo, foto a02" loading="lazy"></a><a class="pg" href="media/calvo/a03.webp" target="_blank" rel="noopener"><img src="media/calvo/a03.webp" alt="Resolución manuscrita de Calvo, foto a03" loading="lazy"></a><a class="pg" href="media/calvo/a04.webp" target="_blank" rel="noopener"><img src="media/calvo/a04.webp" alt="Resolución manuscrita de Calvo, foto a04" loading="lazy"></a></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · equilibrio con fuerza eléctrica (como el péndulo del Lab II)</div>
+    <h3>Cuadernillo 1.1.1</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 1.1.1. Es uno de los dos que el cuadernillo trae resueltos.</p>
+    <a class="pg" href="media/cuadernillo/c1-1-1-enunciado.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-1-1-enunciado.webp" alt="Ejercicio 1.1.1: la esfera A, aislada de tierra, y la esfera B del péndulo eléctrico tienen cargas de igual magnitud y signos contrarios. B está en equilibrio con el hilo a 45° de la vertical, a 5 cm de A, y su masa es 10 g. Determine la magnitud de la carga de cada cuerpo." loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Es un problema de estática: diagrama de cuerpo libre de B con tres fuerzas (peso, tensión, fuerza eléctrica) y suma de fuerzas igual a cero en \(x\) y en \(y\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Diagrama de cuerpo libre de B.</b> Peso \(mg\) hacia abajo; tensión \(T\) a lo largo del hilo, inclinada 45°; fuerza eléctrica \(F\) horizontal hacia A (se atraen porque tienen signos contrarios).</li>
+        <li><b>Equilibrio en \(y\):</b> \(T\cos45° = mg\). <b>En \(x\):</b> \(T\sin45° = F\).</li>
+        <li><b>Dividiendo</b> una por otra se va la tensión: \(\tan45° = F/(mg)\), o sea \(F = mg\tan45° = 0{,}01\cdot9{,}8\cdot1 = 0{,}098\) N.</li>
+        <li><b>Coulomb</b> con \(|q_A| = |q_B| = q\): \(k\,q^2/d^2 = F\Rightarrow q = d\sqrt{\dfrac{F}{k}} = 0{,}05\sqrt{\dfrac{0{,}098}{9\times10^9}} \approx 1{,}65\times10^{-7}\) C.</li>
+        <li><b>Respuesta:</b> cada esfera tiene 0,165 µC; una positiva y la otra negativa (no se puede saber cuál).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Enunciado y resolución del cuadernillo:</p>
+      <a class="pg" href="media/cuadernillo/c1-1-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-1-1.webp" alt="Ejercicio 1.1.1 del cuadernillo 2025 con su solución" loading="lazy"></a>
+      <div class="answer">|q| ≈ 0,165 µC en cada esfera, de signos opuestos</div>
     </div></details>
   </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · Coulomb y el signo de la carga</div>
+    <h3>Cuadernillo 1.2.3</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025</a>, ejercicio 1.2.3 · es el 1.2 de la guía de Rocchietti, resuelto a mano por Calvo</p>
+    <a class="pg" href="media/cuadernillo/c1-2-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-3.webp" alt="Ejercicio 1.2.3: el peso de un cuerpo muy pequeño disminuye 0,1 g cuando se coloca 3 cm debajo de él una carga puntiforme positiva de 0,4 pC. ¿Signo y valor de la carga del cuerpo?" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">"El peso disminuye 0,1 g" quiere decir que aparece una fuerza hacia <b>arriba</b> igual al peso de 0,1 g. ¿Qué tiene que pasar entre las dos cargas para que la de abajo empuje hacia arriba?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Signo.</b> La carga de abajo empuja al cuerpo hacia arriba: es <b>repulsión</b>. Como la de abajo es positiva, el cuerpo también es <b>positivo</b>.</li>
+        <li><b>Fuerza.</b> 0,1 g de peso (gramo fuerza) es \(F = 0{,}1\times10^{-3}\ \text{kg}\cdot9{,}8\ \text{m/s}^2 = 9{,}8\times10^{-4}\) N.</li>
+        <li><b>Coulomb</b> despejando la carga: \(q = \dfrac{F\,r^2}{k\,q'} = \dfrac{9{,}8\times10^{-4}\cdot(0{,}03)^2}{9\times10^9\cdot0{,}4\times10^{-12}} = \dfrac{8{,}82\times10^{-7}}{3{,}6\times10^{-3}} \approx 2{,}45\times10^{-4}\) C.</li>
+        <li><b>Control:</b> da una carga grande (245 µC) porque la de abajo es muy chica (0,4 pC = 0,4·10⁻¹² C). El producto de las dos es lo que importa.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 1.2, en el medio de la hoja):</p>
+      <a class="pg" href="media/calvo/a01.webp" target="_blank" rel="noopener"><img src="media/calvo/a01.webp" alt="Resolución manuscrita de Calvo de los ejercicios 1.1 a 1.3 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">q ≈ +2,45·10⁻⁴ C (positiva)</div>
+    </div></details>
   </div>
-  <div class="part" data-part="lab">
+    <p class="more-link">Los demás ejercicios de este tema (cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet">
     <h3>Lab II · Electrostática</h3>
@@ -452,54 +528,132 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   <div class="sec-head"><h2>Tema 2 · Campo eléctrico</h2><span class="tag">punto 1.2 · clases 01a · 01b · lo más tomado en el práctico</span></div>
   <div class="part" data-part="teoria">
     <div class="part-h">① Teoría</div>
-    <figure class="podcast" data-k="ep2">
+<figure class="podcast" data-k="ep2">
       <figcaption><b>🎧 Podcast · episodio 2</b> <span class="src">· 5 min</span><br><span class="pd">Definición de campo, campo vectorial de cargas puntuales (el problema del parcial), dipolo, distribuciones continuas, líneas de campo y errores típicos.</span></figcaption>
       <audio controls preload="none" src="media/podcast/tema-2-campo.mp3"></audio>
     </figure>
   <div class="sheet" id="t-campo">
     <h3>Campo eléctrico <span class="src">· 1.2</span></h3>
-    <p>Es la fuerza por unidad de carga que sentiría una <b>carga de prueba positiva</b> \(q_0\) en ese punto. Se mide en N/C (= V/m). Si la carga generadora es positiva el campo sale de ella; si es negativa, entra.</p>
+    <p class="lead2">Con Coulomb ya podés calcular fuerzas, pero siempre necesitás <b>dos</b> cargas. El campo eléctrico separa el problema en dos mitades: primero, qué le hace una carga al espacio que la rodea; después, qué le pasa a cualquier carga que pongas en ese espacio.</p>
+
+    <h4>1. La idea: la carga "modifica" el espacio</h4>
+    <p>Pensá en una carga \(Q\) quieta. Si ponés otra carga cerca, siente una fuerza; si la sacás, la fuerza desaparece, pero <b>algo</b> sigue estando ahí: en cada punto alrededor de \(Q\) hay una "disposición" a empujar cargas. Eso es el campo. Es como la gravedad: la Tierra crea un campo gravitatorio \(\vec g\), y cualquier masa que pongas siente \(m\vec g\). Acá la carga crea \(\vec E\), y cualquier carga que pongas siente \(q\vec E\).</p>
+    <p>Para medirlo se usa una <b>carga de prueba</b> \(q_0\): una carga imaginaria, <b>positiva</b> y muy chica. Se pone en el punto, se mide la fuerza y se divide por \(q_0\). Así el resultado ya no depende de la carga de prueba, solo de \(Q\) y del lugar.</p>
+    <ul>
+      <li>¿Por qué <b>positiva</b>? Por convención: así el campo apunta para donde iría empujada una carga positiva.</li>
+      <li>¿Por qué <b>muy chica</b> (el límite \(q_0\to0\))? Para que no mueva a las cargas que generan el campo y no cambie lo que estamos midiendo.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Supongamos dos cuerpos cargados. Quitamos un cuerpo y dejamos el punto donde estuvo esa carga. Se llama campo eléctrico al cociente entre la fuerza que se aplica sobre una carga imaginaria de prueba, colocada en el punto bajo estudio, por unidad de carga. Se mide en newton sobre coulomb, y siempre la carga de prueba es una carga positiva. En términos generales, el campo eléctrico es el límite para q0 que tiende a cero del cociente entre la fuerza F0 y q0.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=581" target="_blank" rel="noopener">▶ 01a · 09:41</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. El campo de una carga puntual</h4>
+    <p>Si la que genera el campo es una carga puntual \(q\), la fuerza sobre \(q_0\) sale de Coulomb. Dividiendo por \(q_0\), la carga de prueba se va:</p>
     <div class="formula">\[ \vec E = \frac{\vec F_0}{q_0} \qquad\qquad \vec E = k\,\frac{q}{r^2}\,\hat r = k\,q\,\frac{\vec r}{|\vec r\,|^{3}} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico en el punto [N/C = V/m]</dd><dt>\(\vec F_0\)</dt><dd>fuerza que sentiría la carga de prueba [N]</dd><dt>\(q_0\)</dt><dd>carga de prueba, chica y positiva [C]</dd><dt>\(q\)</dt><dd>carga que genera el campo [C], con su signo</dd><dt>\(r\)</dt><dd>distancia de la carga al punto [m]</dd><dt>\(\hat r\)</dt><dd>versor que va de la carga hacia el punto</dd><dt>\(\vec r\)</dt><dd>vector posición del punto respecto de la carga: punto − carga [m]</dd></dl></details>
-    <p>Para el práctico: \(\vec r\) va <b>desde la carga hasta el punto</b>, en coordenadas. El signo de \(q\) da vuelta el vector solo. Sobre cualquier carga: \(\vec F = q\,\vec E\).</p>
-    <figure class="clip">
+    <p>La segunda forma, \(kq\,\vec r/r^3\), es la misma cosa: como \(\hat r = \vec r/r\), queda \(r^2\cdot r = r^3\) abajo. Sirve para no calcular el versor aparte.</p>
+    <p>Leela así: el campo de una carga puntual es <b>radial</b> (sobre la recta carga-punto), su módulo baja con \(1/r^2\), y el sentido lo da el signo:</p>
+    <ul>
+      <li>\(q&gt;0\): el campo <b>sale</b> de la carga (empujaría hacia afuera a una carga de prueba positiva).</li>
+      <li>\(q&lt;0\): el campo <b>entra</b> a la carga (la atraería).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando la carga generadora es positiva, el campo eléctrico es un vector radial y saliente. q0 siempre es la carga imaginaria y positiva. Si ahora la carga generadora es negativa, como la carga de prueba imaginaria es positiva, entonces el campo eléctrico es hacia la carga generadora.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=715" target="_blank" rel="noopener">▶ 01a · 11:55</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Del campo a la fuerza: \(\vec F = q\vec E\)</h4>
+    <p>Una vez que sabés el campo en un punto, la fuerza sobre <b>cualquier</b> carga que pongas ahí es inmediata:</p>
+    <div class="formula">\[ \vec F = q\,\vec E \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F\)</dt><dd>fuerza sobre la carga [N]</dd><dt>\(q\)</dt><dd>la carga que ponés en el punto (ahora cualquiera, con su signo) [C]</dd><dt>\(\vec E\)</dt><dd>campo en ese punto, creado por las <b>otras</b> cargas [N/C]</dd></dl></details>
+    <p>Es un escalar por un vector: si \(q&gt;0\) la fuerza va en el mismo sentido que \(\vec E\); si \(q&lt;0\) va al revés. Un electrón en un campo que apunta a la derecha es empujado a la izquierda.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“La fuerza ejercida sobre cualquier carga por un campo eléctrico va a ser F igual a q por E. Esto es el producto de un escalar por un vector: si la carga es positiva, el sentido del campo y de la fuerza van a ser el mismo; si es negativa, el sentido de estos vectores cambia.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=720" target="_blank" rel="noopener">▶ 01a · 12:00</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Cómo calcular el campo en el práctico (el método)</h4>
+    <p>Es lo que más se toma: "calcular el vector campo eléctrico en P debido a estas cargas". Siempre igual:</p>
+    <ol class="steps">
+      <li><b>Vector posición:</b> para cada carga, \(\vec r = P - (\text{posición de la carga})\). Va <b>desde la carga hasta el punto</b>.</li>
+      <li><b>Distancia:</b> \(r = |\vec r\,|\) con Pitágoras.</li>
+      <li><b>Versor:</b> \(\hat r = \vec r / r\).</li>
+      <li><b>Campo de esa carga:</b> \(\vec E_i = k\,\dfrac{q_i}{r^2}\,\hat r\), con el signo de \(q_i\) adentro. No inviertas a mano el sentido: el signo lo hace solo.</li>
+      <li><b>Superposición:</b> sumá todos los \(\vec E_i\) componente a componente. Si piden el módulo, Pitágoras.</li>
+    </ol>
+    <p class="ex"><b>Ejemplo (el de la clase, con números nuestros):</b> \(q = -8\) nC en el origen, punto \(P = (1{,}2;\ 1{,}6)\) m. Paso 1: \(\vec r = (1{,}2;\ 1{,}6)\). Paso 2: \(r = \sqrt{1{,}44 + 2{,}56} = 2\) m. Paso 3: \(\hat r = (0{,}6;\ 0{,}8)\). Paso 4: \(\vec E = 9\times10^9\cdot\dfrac{-8\times10^{-9}}{4}\,(0{,}6;\ 0{,}8) = -18\,(0{,}6;\ 0{,}8) = (-10{,}8\,\hat\imath - 14{,}4\,\hat\jmath)\) N/C. Apunta hacia el origen, como tiene que ser con una carga negativa.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Veamos un ejemplo de cómo calculamos el campo para una carga generadora de menos 8 nanocoulomb a una distancia de 2 metros de un punto P. Podemos encontrar el módulo de esta distancia sacando las componentes en x y en y, por el teorema de Pitágoras. El versor es el vector sobre el módulo; al vector lo escribimos en cartesianas, como la componente en x por el versor i más la componente en y por el versor j. Reemplazamos y tenemos la expresión vectorial del campo eléctrico.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=845" target="_blank" rel="noopener">▶ 01a · 14:05</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="clip">
       <video src="media/campo-vectorial-carga-puntual.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01a 14:03 a 16:12 · Cálculo vectorial del campo con versor y superposición. Es exactamente el problema 1 del parcial.</figcaption>
     </figure>
+    <p class="trap"><b>Error típico:</b> poner \(\vec r\) al revés (de P a la carga). Si lo hacés, todos los campos te dan con el sentido invertido. Otro clásico: meter el signo de la carga <b>y además</b> dar vuelta el versor "porque es negativa": así se invierte dos veces y queda mal.</p>
 
-        <figure class="slides" data-k="campo">
+    <h4>5. Líneas de campo: cómo se dibuja el campo</h4>
+    <p>Las líneas de campo son una forma de "ver" \(\vec E\). Se dibujan con estas reglas:</p>
+    <ul>
+      <li>En cada punto, la línea es <b>tangente</b> al vector \(\vec E\) de ese punto.</li>
+      <li><b>Salen</b> de las cargas positivas y <b>llegan</b> a las negativas.</li>
+      <li>Donde las líneas están más <b>juntas</b>, el campo es más intenso.</li>
+      <li><b>Nunca se cruzan</b>: en cada punto el campo tiene una sola dirección, y si dos líneas se cruzaran habría dos direcciones a la vez.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Las líneas de campo eléctrico sirven para hacer una representación gráfica de lo que es el campo eléctrico. Son rectas o curvas imaginarias que siempre van desde una carga positiva y terminan en una carga negativa, y una característica es que en un punto donde existe un vector campo, la línea es tangente a ese vector.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=649" target="_blank" rel="noopener">▶ 01b · 10:49</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Las configuraciones que tenés que saber dibujar (también son las del Lab I): carga positiva (radiales hacia afuera), carga negativa (radiales hacia adentro), dipolo (salen de la + y se curvan hasta la −), dos cargas positivas iguales (se "esquivan", con una zona vacía en el medio) y dos placas paralelas (rectas y equiespaciadas en el medio: campo uniforme).</p>
+<figure class="slides" data-k="campo">
       <figcaption><b>Filminas de la cátedra</b> · Definición con carga de prueba (30–31) · campo de una carga + y − (32–37) · ejemplo resuelto (38) · superposición (39–40) · <b>líneas de campo</b>: definición y dibujos típicos (56–58).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="30" aria-label="Filmina 30"><img src="media/filminas/f030.webp" alt="Filmina 30 de Pérez Lucero y Lazarte" loading="lazy"><span>30</span></button><button type="button" class="sl" data-n="31" aria-label="Filmina 31"><img src="media/filminas/f031.webp" alt="Filmina 31 de Pérez Lucero y Lazarte" loading="lazy"><span>31</span></button><button type="button" class="sl" data-n="32" aria-label="Filmina 32"><img src="media/filminas/f032.webp" alt="Filmina 32 de Pérez Lucero y Lazarte" loading="lazy"><span>32</span></button><button type="button" class="sl" data-n="33" aria-label="Filmina 33"><img src="media/filminas/f033.webp" alt="Filmina 33 de Pérez Lucero y Lazarte" loading="lazy"><span>33</span></button><button type="button" class="sl" data-n="34" aria-label="Filmina 34"><img src="media/filminas/f034.webp" alt="Filmina 34 de Pérez Lucero y Lazarte" loading="lazy"><span>34</span></button><button type="button" class="sl" data-n="35" aria-label="Filmina 35"><img src="media/filminas/f035.webp" alt="Filmina 35 de Pérez Lucero y Lazarte" loading="lazy"><span>35</span></button><button type="button" class="sl" data-n="36" aria-label="Filmina 36"><img src="media/filminas/f036.webp" alt="Filmina 36 de Pérez Lucero y Lazarte" loading="lazy"><span>36</span></button><button type="button" class="sl" data-n="37" aria-label="Filmina 37"><img src="media/filminas/f037.webp" alt="Filmina 37 de Pérez Lucero y Lazarte" loading="lazy"><span>37</span></button><button type="button" class="sl" data-n="38" aria-label="Filmina 38"><img src="media/filminas/f038.webp" alt="Filmina 38 de Pérez Lucero y Lazarte" loading="lazy"><span>38</span></button><button type="button" class="sl" data-n="39" aria-label="Filmina 39"><img src="media/filminas/f039.webp" alt="Filmina 39 de Pérez Lucero y Lazarte" loading="lazy"><span>39</span></button><button type="button" class="sl" data-n="40" aria-label="Filmina 40"><img src="media/filminas/f040.webp" alt="Filmina 40 de Pérez Lucero y Lazarte" loading="lazy"><span>40</span></button><button type="button" class="sl" data-n="56" aria-label="Filmina 56"><img src="media/filminas/f056.webp" alt="Filmina 56 de Pérez Lucero y Lazarte" loading="lazy"><span>56</span></button><button type="button" class="sl" data-n="57" aria-label="Filmina 57"><img src="media/filminas/f057.webp" alt="Filmina 57 de Pérez Lucero y Lazarte" loading="lazy"><span>57</span></button><button type="button" class="sl" data-n="58" aria-label="Filmina 58"><img src="media/filminas/f058.webp" alt="Filmina 58 de Pérez Lucero y Lazarte" loading="lazy"><span>58</span></button></div>
     </figure>
 
     <h3>Dipolo eléctrico</h3>
-    <p>Dos cargas iguales y opuestas separadas \(d\). Momento dipolar \(\vec p = q\,\vec d\), de la carga − a la +. En un campo uniforme la fuerza neta es cero pero aparece un torque que lo alinea con \(\vec E\):</p>
+    <p>Un <b>dipolo</b> son dos cargas de igual módulo y signo contrario (\(+q\) y \(-q\)) separadas una distancia \(d\). Es importante porque aparece en la naturaleza todo el tiempo: muchas moléculas, como la del agua, tienen la carga negativa corrida hacia un lado (el oxígeno) y la positiva hacia el otro (los hidrógenos). Aunque la molécula sea neutra en total, se comporta como un dipolo.</p>
+    <p>El dipolo se describe con un solo vector, el <b>momento dipolar</b> \(\vec p = q\,\vec d\): su módulo es la carga por la distancia, y apunta <b>de la carga negativa a la positiva</b>.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“El dipolo es una molécula que está presente en la naturaleza, por ejemplo la molécula de agua: la carga positiva es el hidrógeno y la negativa el oxígeno. Se define un vector que se llama momento dipolar eléctrico, que va desde la carga negativa hacia la carga positiva, y su módulo es la carga positiva por la distancia entre esas cargas. Para el agua es de 6,13 por 10 a la menos 30 coulomb por metro.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1098" target="_blank" rel="noopener">▶ 01a · 18:18</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p><b>El campo que crea un dipolo</b> se calcula por superposición: en cada punto sumás el campo de la \(+q\) (saliente) y el de la \(-q\) (entrante). En la clase lo hace en tres puntos: A y B sobre el eje y C en la mediatriz.</p>
+    <p><b>Qué le pasa a un dipolo dentro de un campo uniforme.</b> Esta es la parte que más se pregunta. Sobre la \(+q\) actúa \(q\vec E\) y sobre la \(-q\) actúa \(-q\vec E\): dos fuerzas iguales y opuestas, así que <b>no se traslada</b>. Pero como no están sobre la misma recta forman un <b>par</b>, y el dipolo <b>gira</b> hasta quedar alineado con el campo, como la aguja de una brújula con el campo magnético de la Tierra.</p>
     <div class="formula">\[ \vec\tau = \vec p\times\vec E,\quad |\tau| = pE\sin\varphi \qquad\qquad U = -\vec p\cdot\vec E = -pE\cos\varphi \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec\tau\)</dt><dd>torque (par de torsión) sobre el dipolo [N·m]</dd><dt>\(\vec p\)</dt><dd>momento dipolar \(= q\,\vec d\), apunta de la carga − a la + [C·m]</dd><dt>\(\vec E\)</dt><dd>campo externo uniforme [N/C]</dd><dt>\(\varphi\)</dt><dd>ángulo entre \(\vec p\) y \(\vec E\)</dd><dt>\(U\)</dt><dd>energía potencial del dipolo en el campo [J]</dd></dl></details>
-    <p class="note">\(U\) es mínima (equilibrio estable) con \(\vec p \parallel \vec E\) y máxima con \(\vec p\) antiparalelo. Ejemplo: la molécula de agua, \(p = 6{,}13\times10^{-30}\) C·m.</p>
+    <p>La energía \(U\) te dice qué posiciones "le gustan" al dipolo, igual que una pelota busca el punto más bajo:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Ángulo \(\varphi\)</th><th>Torque</th><th>Energía \(U\)</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>0° (\(\vec p\) paralelo a \(\vec E\))</td><td>0</td><td>\(-pE\) (mínima)</td><td>equilibrio <b>estable</b>: si lo movés un poco, vuelve</td></tr>
+        <tr><td>90°</td><td>\(pE\) (máximo)</td><td>0</td><td>es donde más fuerte lo hace girar</td></tr>
+        <tr><td>180° (antiparalelo)</td><td>0</td><td>\(+pE\) (máxima)</td><td>equilibrio <b>inestable</b>: con cualquier empujón se da vuelta</td></tr>
+      </tbody>
+    </table></div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando un dipolo se encuentra sumergido en un campo eléctrico uniforme, como tiene cargas del mismo módulo y signo contrario, las fuerzas tienen los mismos módulos pero sentido contrario. Entonces aparece un torque, o par de torsión, que hace rotar el dipolo. Phi es el ángulo entre la recta que une las cargas y el campo, y la distancia entre las fuerzas es d por el seno de phi.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1158" target="_blank" rel="noopener">▶ 01a · 19:18</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · torque y energía del dipolo</b>
       <ol class="steps">
         <li>En un campo uniforme, sobre \(+q\) actúa \(q\vec E\) y sobre \(-q\) actúa \(-q\vec E\): la fuerza neta es cero.</li>
-        <li>Las dos fuerzas forman un par con brazo \(d\sin\varphi\): \(\tau = qE\,d\sin\varphi = pE\sin\varphi\), es decir \(\vec\tau = \vec p\times\vec E\).</li>
-        <li>Trabajo del par al girar \(d\varphi\): \(dW = -\tau\,d\varphi = -pE\sin\varphi\,d\varphi\) (el signo porque el par tiende a disminuir \(\varphi\)).</li>
-        <li>Integrando de \(\varphi_1\) a \(\varphi_2\): \(W = pE\cos\varphi_2 - pE\cos\varphi_1 = -\Delta U\), entonces \(U = -pE\cos\varphi = -\vec p\cdot\vec E\).</li>
+        <li>Las dos fuerzas forman un par. El brazo (la distancia perpendicular entre las dos rectas de acción) es \(d\sin\varphi\). Torque = fuerza × brazo: \(\tau = qE\cdot d\sin\varphi\). Como \(qd = p\), queda \(\tau = pE\sin\varphi\), que es el módulo del producto vectorial: \(\vec\tau = \vec p\times\vec E\).</li>
+        <li>Cuando el dipolo gira un ángulo \(d\varphi\), el par hace un trabajo \(dW = -\tau\,d\varphi = -pE\sin\varphi\,d\varphi\). El signo menos va porque el par tiende a <b>disminuir</b> \(\varphi\) (a alinearlo).</li>
+        <li>Integrando de \(\varphi_1\) a \(\varphi_2\): \(W = \int_{\varphi_1}^{\varphi_2} -pE\sin\varphi\,d\varphi = pE\cos\varphi_2 - pE\cos\varphi_1\).</li>
+        <li>El trabajo del campo es menos la variación de energía potencial: \(W = -\Delta U = -(U_2 - U_1)\). Comparando, \(U = -pE\cos\varphi = -\vec p\cdot\vec E\) (eligiendo \(U = 0\) a 90°).</li>
       </ol>
     </div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Como el trabajo es el negativo del cambio de la energía potencial, la energía potencial se define como menos p por E por el coseno de phi, y esto es un producto escalar entre el momento dipolar y el campo, cambiado de signo. La energía potencial tiene un mínimo, su valor más negativo, en equilibrio estable: phi vale cero y p es paralelo al campo. Eso es lo que logró el campo eléctrico: alinear p con E.”</p><footer><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1299" target="_blank" rel="noopener">▶ 01a · 21:39</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · campo del dipolo sobre su eje</b>
-      <p>Punto a distancia \(x\) del centro, sobre la línea que une las cargas (la \(+q\) más cerca):</p>
+      <p>Punto a distancia \(x\) del centro, sobre la línea que une las cargas (la \(+q\) más cerca). La \(+q\) está a \(x - \frac d2\) y la \(-q\) a \(x + \frac d2\). Sobre el eje, los dos campos tienen la misma dirección: el de la \(+q\) se aleja de ella y el de la \(-q\) apunta hacia ella, así que se <b>restan</b>:</p>
       <div class="formula">\[ E = kq\left[\frac{1}{(x-\frac d2)^2} - \frac{1}{(x+\frac d2)^2}\right] = \frac{kq\,2xd}{(x^2-\frac{d^2}{4})^2}\ \xrightarrow{\ x\gg d\ }\ E \approx \frac{2kp}{x^3} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E\)</dt><dd>campo del dipolo sobre su eje [N/C]</dd><dt>\(q\)</dt><dd>módulo de cada carga del dipolo [C]</dd><dt>\(d\)</dt><dd>distancia entre las dos cargas [m]</dd><dt>\(x\)</dt><dd>distancia del centro del dipolo al punto, sobre el eje [m]</dd><dt>\(p\)</dt><dd>momento dipolar \(= q\,d\) [C·m]</dd><dt>\(x \gg d\)</dt><dd>"x mucho mayor que d": punto lejano al dipolo</dd></dl></details>
-      <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
+      <p>El paso del medio sale de poner las dos fracciones con denominador común: arriba queda \((x+\frac d2)^2 - (x-\frac d2)^2 = 2xd\). Lejos del dipolo (\(x \gg d\)) el \(\frac{d^2}{4}\) es despreciable y queda \(2kqd/x^3 = 2kp/x^3\).</p>
+      <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque desde lejos las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">01a · 17:19 Dipolo, torque y energía</a></div>
-
-        <figure class="slides" data-k="dipolo">
+<figure class="slides" data-k="dipolo">
       <figcaption><b>Filminas de la cátedra</b> · Ejemplo numérico de campo de un dipolo en tres puntos (41) · molécula de agua (42) · torque (43) · deducción de \(U=-\vec p\cdot\vec E\) integrando el trabajo del torque (44–45).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="41" aria-label="Filmina 41"><img src="media/filminas/f041.webp" alt="Filmina 41 de Pérez Lucero y Lazarte" loading="lazy"><span>41</span></button><button type="button" class="sl" data-n="42" aria-label="Filmina 42"><img src="media/filminas/f042.webp" alt="Filmina 42 de Pérez Lucero y Lazarte" loading="lazy"><span>42</span></button><button type="button" class="sl" data-n="43" aria-label="Filmina 43"><img src="media/filminas/f043.webp" alt="Filmina 43 de Pérez Lucero y Lazarte" loading="lazy"><span>43</span></button><button type="button" class="sl" data-n="44" aria-label="Filmina 44"><img src="media/filminas/f044.webp" alt="Filmina 44 de Pérez Lucero y Lazarte" loading="lazy"><span>44</span></button><button type="button" class="sl" data-n="45" aria-label="Filmina 45"><img src="media/filminas/f045.webp" alt="Filmina 45 de Pérez Lucero y Lazarte" loading="lazy"><span>45</span></button></div>
     </figure>
 
     <h3>Distribuciones continuas</h3>
-    <p>Se parte la carga en \(dq\) puntuales y se integra. Por simetría casi siempre sobrevive una sola componente.</p>
+    <p>Hasta acá las cargas eran puntos. Pero un hilo cargado, un anillo o una placa tienen la carga <b>repartida</b>. La idea para calcular su campo es siempre la misma: <b>partir la carga en pedacitos \(dq\)</b> tan chicos que cada uno se comporta como una carga puntual, escribir el campo \(d\vec E\) de cada pedacito con Coulomb, y <b>sumarlos todos</b>, que con pedacitos infinitesimales es integrar.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Vamos a estudiar el campo eléctrico que genera una distribución uniforme de cargas. Vamos a dejar de lado las cargas puntiformes y nos vamos a concentrar en una distribución. Consideremos un anillo de radio a, cargado uniformemente con una carga Q, y analicemos el campo en un punto P del eje. Para eso vamos a considerar un diferencial de carga: este sí es un diferencial puntiforme de carga.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1" target="_blank" rel="noopener">▶ 01b · 00:01</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Para escribir \(dq\) se usan las <b>densidades de carga</b>, que dicen cuánta carga hay por unidad de largo, de área o de volumen:</p>
+    <div class="formula">\[ \lambda = \frac{Q}{L}\ \Rightarrow\ dq = \lambda\,dl \qquad \sigma = \frac{Q}{A}\ \Rightarrow\ dq = \sigma\,dA \qquad \rho = \frac{Q}{V}\ \Rightarrow\ dq = \rho\,dV \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\lambda\)</dt><dd>densidad lineal: carga por metro de hilo o anillo [C/m]</dd><dt>\(\sigma\)</dt><dd>densidad superficial: carga por m² de placa o disco [C/m²]</dd><dt>\(\rho\)</dt><dd>densidad volumétrica: carga por m³ de una esfera llena, por ejemplo [C/m³]</dd><dt>\(Q,\ L,\ A,\ V\)</dt><dd>carga total, largo, área y volumen del cuerpo</dd><dt>\(dl,\ dA,\ dV\)</dt><dd>pedacito de largo, de área y de volumen que contiene la carga \(dq\)</dd></dl></details>
+    <p><b>La receta</b>, para cualquier distribución:</p>
+    <ol class="steps">
+      <li>Dibujá un \(dq\) genérico y el punto P. Escribí la distancia \(r\) entre ellos.</li>
+      <li>Campo del pedacito: \(dE = k\,dq/r^2\), con su dirección dibujada.</li>
+      <li><b>Simetría:</b> buscá el \(dq\) "gemelo" del otro lado. Casi siempre sus componentes perpendiculares se cancelan de a pares, y solo sobrevive una componente (por ejemplo la del eje).</li>
+      <li>Proyectá \(dE\) sobre esa componente (con un coseno) y escribí \(dq\) con la densidad.</li>
+      <li>Integrá sobre todo el cuerpo. Lo que no varía de un \(dq\) a otro sale afuera de la integral.</li>
+      <li><b>Control:</b> mirá un caso límite. Muy lejos, cualquier distribución tiene que dar \(kQ/r^2\), como una carga puntual.</li>
+    </ol>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si observamos un elemento diametralmente opuesto, va a generar un campo que tiene una simetría con el anterior, de manera que la componente vertical de este nuevo campo se cancela con la anterior y la componente horizontal se refuerza. O sea que en definitiva el campo que genera un anillo cargado va a tener componente solo en el sentido horizontal.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=66" target="_blank" rel="noopener">▶ 01b · 01:06</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Los resultados que tenés que saber (y saber demostrar, abajo están las cuatro demostraciones):</p>
     <div class="tbl"><table>
       <thead><tr><th>Distribución</th><th>Campo</th><th>Clase</th></tr></thead>
       <tbody>
@@ -511,162 +665,104 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
       </tbody>
     </table>
     <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(k\)</dt><dd>constante de Coulomb ≈ 9×10⁹ N·m²/C²</dd><dt>\(Q\)</dt><dd>carga total del anillo [C]</dd><dt>\(a\)</dt><dd>radio del anillo [m]</dd><dt>\(x\)</dt><dd>distancia del centro al punto, sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>densidad lineal de carga: carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>densidad superficial de carga: carga por m² [C/m²]</dd><dt>\(R\)</dt><dd>radio del disco [m]</dd><dt>\(r\)</dt><dd>distancia perpendicular al hilo [m]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details></div>
-    <figure class="clip">
-      <video src="media/plano-y-dos-placas.mp4" controls preload="metadata" playsinline></video>
-      <figcaption>Lazarte, 01b 09:40 a 11:05 · Del disco al plano infinito, y dos placas por superposición: σ/ε₀ adentro, 0 afuera.</figcaption>
-    </figure>
+    <p>Mirá cómo cambia la forma de caer con la distancia, que es una pregunta típica: la carga puntual cae como \(1/r^2\), el hilo infinito como \(1/r\) (más lento) y el plano infinito <b>no cae</b>. Cuanto más "extendida" la carga, más lento se debilita el campo.</p>
     <div class="deriv"><b>Demostración · anillo (radio a, carga Q) en un punto del eje</b>
       <ol class="steps">
-        <li>Un \(dq\) del anillo está a \(r = \sqrt{x^2+a^2}\) de P y crea \(dE = k\,dq/r^2\).</li>
-        <li>Por simetría, el \(dq\) diametralmente opuesto cancela la componente perpendicular al eje: solo queda \(dE_x = dE\cos\alpha\), con \(\cos\alpha = x/r\).</li>
-        <li>\(E_x = \int k\,\dfrac{dq}{r^2}\,\dfrac{x}{r} = \dfrac{kx}{(x^2+a^2)^{3/2}}\int dq = \dfrac{kQx}{(x^2+a^2)^{3/2}}\) (\(x\) y \(r\) son iguales para todos los \(dq\)).</li>
-        <li>Control: en el centro (\(x=0\)) da 0, y lejos (\(x\gg a\)) da \(kQ/x^2\), como una carga puntual.</li>
+        <li>Tomá un \(dq\) del anillo. Por Pitágoras, está a \(r = \sqrt{x^2+a^2}\) de P, y crea \(dE = k\,dq/r^2\), apuntando desde el \(dq\) hacia P (y más allá).</li>
+        <li>Ese \(d\vec E\) tiene una componente a lo largo del eje y otra perpendicular. El \(dq\) diametralmente opuesto crea un campo igual pero con la componente perpendicular al revés: se cancelan. Solo queda \(dE_x = dE\cos\alpha\), y del triángulo, \(\cos\alpha = x/r\).</li>
+        <li>\(E_x = \displaystyle\int k\,\frac{dq}{r^2}\,\frac{x}{r} = \frac{kx}{(x^2+a^2)^{3/2}}\int dq = \frac{kQx}{(x^2+a^2)^{3/2}}\). Todo sale de la integral porque \(x\) y \(r\) son <b>iguales para todos</b> los \(dq\) del anillo, y la suma de todos los \(dq\) es \(Q\).</li>
+        <li>Control: en el centro (\(x=0\)) da 0, porque cada \(dq\) se cancela con su opuesto; lejos (\(x\gg a\)) da \(kQ/x^2\), como una carga puntual. Entremedio tiene un máximo, en \(x = a/\sqrt2\) (es el Intensivo 2.10).</li>
       </ol>
     </div>
     <div class="deriv"><b>Demostración · hilo (largo 2a, densidad λ) en la mediatriz</b>
       <ol class="steps">
-        <li>\(dq = \lambda\,dy\) a distancia \(r = \sqrt{x^2+y^2}\). Las componentes en \(y\) se cancelan de a pares.</li>
-        <li>\(E_x = \displaystyle\int_{-a}^{a} \frac{k\lambda\,dy}{x^2+y^2}\,\frac{x}{\sqrt{x^2+y^2}} = \frac{2k\lambda a}{x\sqrt{x^2+a^2}}\) (integral de tabla).</li>
-        <li>Hilo infinito (\(a\to\infty\)): \(E = \dfrac{2k\lambda}{x} = \dfrac{\lambda}{2\pi\varepsilon_0\,x}\). Cae como \(1/x\).</li>
+        <li>Hilo sobre el eje \(y\), de \(-a\) a \(a\); punto P sobre el eje \(x\) a distancia \(x\). Un pedacito en la altura \(y\) tiene \(dq = \lambda\,dy\) y está a \(r = \sqrt{x^2+y^2}\).</li>
+        <li>El pedacito gemelo en \(-y\) cancela la componente en \(y\). Queda \(dE_x = dE\cos\alpha\) con \(\cos\alpha = x/r\).</li>
+        <li>\(E_x = \displaystyle\int_{-a}^{a} \frac{k\lambda\,dy}{x^2+y^2}\,\frac{x}{\sqrt{x^2+y^2}} = k\lambda x\int_{-a}^{a}\frac{dy}{(x^2+y^2)^{3/2}}\). La integral es de tabla: \(\dfrac{y}{x^2\sqrt{x^2+y^2}}\), que entre \(-a\) y \(a\) da \(\dfrac{2a}{x^2\sqrt{x^2+a^2}}\). Entonces \(E_x = \dfrac{2k\lambda a}{x\sqrt{x^2+a^2}}\).</li>
+        <li>Hilo infinito (\(a\to\infty\)): \(\sqrt{x^2+a^2}\approx a\), se simplifica la \(a\) y queda \(E = \dfrac{2k\lambda}{x} = \dfrac{\lambda}{2\pi\varepsilon_0\,x}\). Cae como \(1/x\).</li>
       </ol>
     </div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si uno toma a que tiende a infinito, este término tiende a cero y el resultado es el del campo eléctrico generado por un hilo infinito de carga. Vemos que ese campo es directamente proporcional a la densidad lineal de carga e inversamente proporcional a la distancia al punto considerado.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=388" target="_blank" rel="noopener">▶ 01b · 06:28</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · disco (radio R, densidad σ) y plano infinito</b>
       <ol class="steps">
-        <li>Se arma el disco con anillos de radio \(r\) y ancho \(dr\): \(dq = \sigma\,2\pi r\,dr\).</li>
-        <li>Cada anillo aporta \(dE_x = \dfrac{k\,x\,dq}{(x^2+r^2)^{3/2}}\). Integrando de 0 a \(R\): \(E_x = \dfrac{\sigma}{2\varepsilon_0}\left[1 - \dfrac{x}{\sqrt{x^2+R^2}}\right]\).</li>
-        <li>Plano infinito (\(R\to\infty\)): \(E = \dfrac{\sigma}{2\varepsilon_0}\), constante: no depende de la distancia.</li>
-        <li>Dos planos con \(+\sigma\) y \(-\sigma\): afuera los campos se cancelan, entre ellos se suman: \(E = \sigma/\varepsilon_0\). Es el capacitor plano.</li>
+        <li>El truco es armar el disco con <b>anillos</b>, porque el campo del anillo ya lo sabemos. Un anillo de radio \(r\) y ancho \(dr\) tiene área \(2\pi r\,dr\) (largo de la circunferencia por el ancho), así que \(dq = \sigma\,2\pi r\,dr\).</li>
+        <li>Cada anillo aporta, en el eje, \(dE_x = \dfrac{k\,x\,dq}{(x^2+r^2)^{3/2}} = \dfrac{2\pi k\sigma x\,r\,dr}{(x^2+r^2)^{3/2}}\).</li>
+        <li>Integrando de 0 a \(R\): \(\displaystyle\int_0^R \frac{r\,dr}{(x^2+r^2)^{3/2}} = \frac1x - \frac{1}{\sqrt{x^2+R^2}}\). Multiplicando por \(2\pi k\sigma x\) y usando \(2\pi k = \frac{1}{2\varepsilon_0}\): \(E_x = \dfrac{\sigma}{2\varepsilon_0}\left[1 - \dfrac{x}{\sqrt{x^2+R^2}}\right]\).</li>
+        <li>Plano infinito (\(R\to\infty\)): la fracción tiende a 0 y queda \(E = \dfrac{\sigma}{2\varepsilon_0}\), constante. No depende de la distancia: a 1 cm o a 1 km del plano, el campo es el mismo.</li>
+        <li>Dos planos con \(+\sigma\) y \(-\sigma\): cada uno aporta \(\sigma/2\varepsilon_0\). Afuera apuntan en sentidos opuestos y se cancelan; entre ellos apuntan igual (de la + a la −) y se suman: \(E = \sigma/\varepsilon_0\). Es el capacitor plano, y es por qué ahí adentro el campo es uniforme.</li>
       </ol>
     </div>
-    <p class="note">Líneas de campo: salen de las + y llegan a las −, son tangentes a \(\vec E\) y nunca se cruzan. Su densidad indica la intensidad. Configuraciones para saber dibujar: carga + y −, dipolo, dos cargas iguales, placas paralelas.</p>
-      <figure class="slides" data-k="distrib">
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Un resultado interesante es que si hacemos tender el radio a infinito, transformamos el disco en un plano, y el campo tiende a sigma sobre 2 épsilon cero. Es un resultado interesante porque el campo que genera un plano no depende de la distancia al mismo: el campo es una constante. Lo que sí hay que tener en cuenta es que es un plano infinito de cargas.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=582" target="_blank" rel="noopener">▶ 01b · 09:42</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="clip">
+      <video src="media/plano-y-dos-placas.mp4" controls preload="metadata" playsinline></video>
+      <figcaption>Lazarte, 01b 09:40 a 11:05 · Del disco al plano infinito, y dos placas por superposición: σ/ε₀ adentro, 0 afuera.</figcaption>
+    </figure>
+<figure class="slides" data-k="distrib">
       <figcaption><b>Filminas de la cátedra</b> · Anillo (47–48) · línea finita con la tabla de integrales y el límite a línea infinita (49–52) · disco y plano (53–54) · dos planos con cargas opuestas (55). Son las demostraciones que se piden en el punto 1.2.</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="47" aria-label="Filmina 47"><img src="media/filminas/f047.webp" alt="Filmina 47 de Pérez Lucero y Lazarte" loading="lazy"><span>47</span></button><button type="button" class="sl" data-n="48" aria-label="Filmina 48"><img src="media/filminas/f048.webp" alt="Filmina 48 de Pérez Lucero y Lazarte" loading="lazy"><span>48</span></button><button type="button" class="sl" data-n="49" aria-label="Filmina 49"><img src="media/filminas/f049.webp" alt="Filmina 49 de Pérez Lucero y Lazarte" loading="lazy"><span>49</span></button><button type="button" class="sl" data-n="50" aria-label="Filmina 50"><img src="media/filminas/f050.webp" alt="Filmina 50 de Pérez Lucero y Lazarte" loading="lazy"><span>50</span></button><button type="button" class="sl" data-n="51" aria-label="Filmina 51"><img src="media/filminas/f051.webp" alt="Filmina 51 de Pérez Lucero y Lazarte" loading="lazy"><span>51</span></button><button type="button" class="sl" data-n="52" aria-label="Filmina 52"><img src="media/filminas/f052.webp" alt="Filmina 52 de Pérez Lucero y Lazarte" loading="lazy"><span>52</span></button><button type="button" class="sl" data-n="53" aria-label="Filmina 53"><img src="media/filminas/f053.webp" alt="Filmina 53 de Pérez Lucero y Lazarte" loading="lazy"><span>53</span></button><button type="button" class="sl" data-n="54" aria-label="Filmina 54"><img src="media/filminas/f054.webp" alt="Filmina 54 de Pérez Lucero y Lazarte" loading="lazy"><span>54</span></button><button type="button" class="sl" data-n="55" aria-label="Filmina 55"><img src="media/filminas/f055.webp" alt="Filmina 55 de Pérez Lucero y Lazarte" loading="lazy"><span>55</span></button></div>
     </figure>
   </div>
   </div>
   <div class="part" data-part="practico">
-    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
-  <div class="sheet problem">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · campo vectorial de cargas puntuales (salió en el final)</div>
     <h3>Problema A · Final libre 2020</h3>
     <img src="media/final-libre-2020-p2.jpg" alt="Enunciado: Q1 = +50 µC en (3,0,0) m y Q2 = −30 µC en (0,2,0) m. Calcular el vector campo eléctrico resultante en P = (3,2,0) m, dibujarlo y calcular su módulo." loading="lazy">
     <p class="src">03-parciales/finales/2020-final-libre.jpg</p>
     <details class="hint"><summary>Pista</summary><div class="inner">Para cada carga: \(\vec r = P - \text{posición de la carga}\). Fijate que cada \(\vec r\) cae sobre un eje, así que no hace falta versor raro.</div></details>
-    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
+    <details><summary>Resolución paso a paso <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
-        <li>\(Q_1\): \(\vec r_1 = (3,2,0)-(3,0,0) = (0,2,0)\), \(r_1 = 2\) m. \(\vec E_1 = k\frac{Q_1}{r_1^2}\hat\jmath = 9\times10^9\cdot\frac{50\times10^{-6}}{4}\,\hat\jmath = 1{,}125\times10^{5}\,\hat\jmath\ \text{N/C}\) (sale de \(Q_1\), positiva).</li>
-        <li>\(Q_2\): \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m. \(\vec E_2 = k\frac{Q_2}{r_2^2}\hat\imath = 9\times10^9\cdot\frac{-30\times10^{-6}}{9}\,\hat\imath = -3{,}0\times10^{4}\,\hat\imath\ \text{N/C}\) (apunta hacia \(Q_2\), negativa).</li>
-        <li>Suma: \(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}125\times10^5\,\hat\jmath)\ \text{N/C}\).</li>
-        <li>Módulo: \(|\vec E_P| = \sqrt{(3\times10^4)^2 + (1{,}125\times10^5)^2} \approx 1{,}16\times10^5\ \text{N/C}\). El vector va hacia arriba y un poco a la izquierda.</li>
+        <li><b>Q₁, vector posición:</b> \(\vec r_1 = (3,2,0)-(3,0,0) = (0,2,0)\), así que \(r_1 = 2\) m y \(\hat r_1 = \hat\jmath\). P está justo arriba de \(Q_1\).</li>
+        <li><b>Campo de Q₁:</b> \(\vec E_1 = k\frac{Q_1}{r_1^2}\hat r_1 = 9\times10^9\cdot\frac{50\times10^{-6}}{4}\,\hat\jmath = 1{,}125\times10^{5}\,\hat\jmath\ \text{N/C}\). Sale de \(Q_1\) (positiva), hacia arriba.</li>
+        <li><b>Q₂, vector posición:</b> \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m, \(\hat r_2 = \hat\imath\). P está a la derecha de \(Q_2\).</li>
+        <li><b>Campo de Q₂:</b> \(\vec E_2 = 9\times10^9\cdot\frac{-30\times10^{-6}}{9}\,\hat\imath = -3{,}0\times10^{4}\,\hat\imath\ \text{N/C}\). El signo menos lo da la carga: apunta hacia \(Q_2\), a la izquierda. No hubo que invertir nada a mano.</li>
+        <li><b>Superposición:</b> \(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}125\times10^5\,\hat\jmath)\ \text{N/C}\).</li>
+        <li><b>Módulo:</b> \(|\vec E_P| = \sqrt{(3\times10^4)^2 + (1{,}125\times10^5)^2} \approx 1{,}16\times10^5\ \text{N/C}\). Dibujo: flecha hacia arriba y un poco a la izquierda.</li>
       </ol>
       <div class="answer">E_P = (−3,0·10⁴ î + 1,125·10⁵ ĵ) N/C · |E_P| ≈ 1,16·10⁵ N/C</div>
     </div></details>
   </div>
 
-  <div class="sheet problem">
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · lo mismo en 3D (salió en el 1er parcial 2025)</div>
     <h3>Problema B · 1er parcial práctico 2025 (Maglione)</h3>
     <img src="media/parcial2025-p1.jpg" alt="Enunciado: Q1 = +20 µC en (0,+3,0) m, Q2 = −40 µC en (0,0,+2) m. a) Campo eléctrico resultante en el origen. b) Potencial eléctrico en P = (3,0,0) m." loading="lazy">
-    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
+    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg · la parte b) es de potencial (Tema 4)</p>
     <details class="hint"><summary>Pista</summary><div class="inner">a) es en 3D: un campo queda sobre \(y\) y el otro sobre \(z\). b) el potencial es escalar: sumá con signo, y las distancias de cada carga a P salen por Pitágoras.</div></details>
-    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
+    <details><summary>Resolución paso a paso <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
-        <li>a) \(\vec E_1\) en el origen: la distancia es 3 m y el campo se aleja de \(Q_1\), o sea hacia \(-\hat\jmath\). \(E_1 = 9\times10^9\cdot 20\times10^{-6}/9 = 2{,}0\times10^4\) N/C.</li>
-        <li>\(\vec E_2\): la distancia es 2 m y \(Q_2\) es negativa, así que el campo va hacia ella, en \(+\hat k\). \(E_2 = 9\times10^9\cdot40\times10^{-6}/4 = 9{,}0\times10^4\) N/C.</li>
-        <li>\(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C, \(|\vec E_0| \approx 9{,}22\times10^4\) N/C.</li>
-        <li>b) \(r_1 = \sqrt{3^2+3^2} = 4{,}24\) m, \(r_2 = \sqrt{3^2+2^2} = 3{,}61\) m. \(V_P = k\left(\frac{20\times10^{-6}}{4{,}24} + \frac{-40\times10^{-6}}{3{,}61}\right) \approx -5{,}74\times10^4\) V.</li>
+        <li>a) <b>Campo de Q₁ en el origen:</b> \(\vec r_1 = (0,0,0) - (0,3,0) = (0,-3,0)\), \(r_1 = 3\) m, \(\hat r_1 = -\hat\jmath\). \(\vec E_1 = 9\times10^9\cdot\frac{20\times10^{-6}}{9}(-\hat\jmath) = -2{,}0\times10^4\,\hat\jmath\) N/C. Tiene sentido: \(Q_1\) es positiva y el campo se aleja de ella.</li>
+        <li><b>Campo de Q₂:</b> \(\vec r_2 = (0,0,0)-(0,0,2) = (0,0,-2)\), \(r_2 = 2\) m, \(\hat r_2 = -\hat k\). \(\vec E_2 = 9\times10^9\cdot\frac{-40\times10^{-6}}{4}(-\hat k) = +9{,}0\times10^4\,\hat k\) N/C. Menos por menos da más: el campo apunta hacia \(Q_2\), que es negativa.</li>
+        <li><b>Suma:</b> \(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C y \(|\vec E_0| = \sqrt{2^2+9^2}\times10^4 \approx 9{,}22\times10^4\) N/C.</li>
+        <li>b) <b>Potencial en P:</b> es un escalar, no hay versores. Distancias: \(r_1 = \sqrt{3^2+3^2} = 4{,}24\) m, \(r_2 = \sqrt{3^2+2^2} = 3{,}61\) m. \(V_P = k\left(\frac{20\times10^{-6}}{4{,}24} + \frac{-40\times10^{-6}}{3{,}61}\right) \approx -5{,}74\times10^4\) V.</li>
       </ol>
       <div class="answer">E₀ = (−2,0·10⁴ ĵ + 9,0·10⁴ k̂) N/C · |E₀| ≈ 9,2·10⁴ N/C · V_P ≈ −57,4 kV</div>
     </div></details>
   </div>
 
-  <div class="sheet problem">
-    <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/a05.webp" target="_blank" rel="noopener"><img src="media/intensivo/a05.webp" alt="Enunciado del ejercicio 2.2" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
-      <a class="pg" href="media/intensivo/a06.webp" target="_blank" rel="noopener"><img src="media/intensivo/a06.webp" alt="Resolución de la cátedra, ejercicio 2.2, página 1" loading="lazy"></a>
-      <div class="answer">E = 900.000 î V/m</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · dónde se anula el campo</div>
     <h3>Intensivo 2.3 · Punto donde el campo se anula</h3>
     <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/a07.webp" target="_blank" rel="noopener"><img src="media/intensivo/a07.webp" alt="Enunciado del ejercicio 2.3" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <figure class="enun"><a class="pg" href="media/intensivo/a07.webp" target="_blank" rel="noopener"><img src="media/intensivo/a07.webp" alt="Enunciado del ejercicio 2.3: q1 = 1 µC y q2 = 2 µC separadas 10 cm. ¿En qué punto de la línea que las une es nulo el campo?" loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Antes de hacer cuentas, razoná <b>en qué zona</b> puede anularse: ¿afuera o entre las cargas? ¿Más cerca de cuál?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Dónde puede ser.</b> Las dos cargas son positivas, así que sus campos salen de ellas. Afuera del segmento los dos campos apuntan para el mismo lado: nunca se anulan. Entre las cargas apuntan en sentidos opuestos (el de \(q_1\) hacia la derecha, el de \(q_2\) hacia la izquierda): ahí sí se pueden cancelar.</li>
+        <li><b>Más cerca de cuál.</b> Para que una carga más chica empate a una más grande, hay que estar más cerca de la chica: el punto queda más cerca de \(q_1\), o sea \(x &lt; 5\) cm.</li>
+        <li><b>Planteo:</b> igualar módulos, \(k\dfrac{q_1}{x^2} = k\dfrac{q_2}{(l-x)^2}\).</li>
+        <li><b>Atajo:</b> en vez de la cuadrática, sacá raíz: \(\dfrac{l-x}{x} = \sqrt{\dfrac{q_2}{q_1}} = \sqrt2\). Entonces \(l - x = \sqrt2\,x\Rightarrow x = \dfrac{l}{1+\sqrt2} = \dfrac{10\ \text{cm}}{2{,}414} \approx 4{,}1\) cm.</li>
+        <li><b>Control:</b> da menos de 5 cm, como habíamos razonado. La cátedra llega a lo mismo con la cuadrática (la otra raíz cae afuera del segmento y se descarta).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/a08.webp" target="_blank" rel="noopener"><img src="media/intensivo/a08.webp" alt="Resolución de la cátedra, ejercicio 2.3, página 1" loading="lazy"></a>
       <div class="answer">x ≈ 4,1 cm desde q₁</div>
     </div></details>
   </div>
-
-  <div class="sheet problem">
-    <h3>Intensivo 2.10 · Campo de un anillo en su eje</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.10 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/a09.webp" target="_blank" rel="noopener"><img src="media/intensivo/a09.webp" alt="Enunciado del ejercicio 2.10" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
-      <a class="pg" href="media/intensivo/a10.webp" target="_blank" rel="noopener"><img src="media/intensivo/a10.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/a11.webp" target="_blank" rel="noopener"><img src="media/intensivo/a11.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/a12.webp" target="_blank" rel="noopener"><img src="media/intensivo/a12.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 3" loading="lazy"></a>
-      <div class="answer">E máximo en x = R/√2 ≈ 7,07 cm</div>
-    </div></details>
+    <p class="more-link">Los demás ejercicios de este tema (Intensivo 2.2 y 2.10, cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
   </div>
-      <div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.11</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-11.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-11.webp" alt="Ejercicio 1.2.11 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Mismo ejercicio que el <b>Intensivo 2.2</b>, resuelto más arriba en este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.12</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-12.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-12.webp" alt="Ejercicio 1.2.12 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.14</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-14.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-14.webp" alt="Ejercicio 1.2.14 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.16</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-16.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-16.webp" alt="Ejercicio 1.2.16 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Parecido al <b>2.10</b> de la guía de Rocchietti (otros datos): mirá cómo lo resuelve Calvo, más abajo. También es como el Intensivo 2.10.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.17</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-17.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-17.webp" alt="Ejercicio 1.2.17 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.18</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-18.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-18.webp" alt="Ejercicio 1.2.18 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.3.1</h3>
-    <a class="pg" href="media/cuadernillo/c1-3-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-1.webp" alt="Ejercicio 1.3.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Es el <b>2.9</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.3.2</h3>
-    <a class="pg" href="media/cuadernillo/c1-3-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-2.webp" alt="Ejercicio 1.3.2 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. (opcional)</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.3.4</h3>
-    <a class="pg" href="media/cuadernillo/c1-3-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-4.webp" alt="Ejercicio 1.3.4 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. (opcional)</p>
-  </div>
-
-    <div class="subpart">Guía de Rocchietti con resoluciones</div>
-  <div class="sheet problem">
-    <h3>Guía de Rocchietti · Sección 2 · Campo eléctrico: cargas discretas y continuas</h3>
-    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
-    <div class="pages"><a class="pg" href="media/rocchietti/r11R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11R.webp" alt="Guía de Rocchietti, página 11R" loading="lazy"></a><a class="pg" href="media/rocchietti/r12L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r12L.webp" alt="Guía de Rocchietti, página 12L" loading="lazy"></a><a class="pg" href="media/rocchietti/r12R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r12R.webp" alt="Guía de Rocchietti, página 12R" loading="lazy"></a><a class="pg" href="media/rocchietti/r13L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13L.webp" alt="Guía de Rocchietti, página 13L" loading="lazy"></a></div>
-    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
-      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
-      <div class="pages"><a class="pg" href="media/calvo/a04.webp" target="_blank" rel="noopener"><img src="media/calvo/a04.webp" alt="Resolución manuscrita de Calvo, foto a04" loading="lazy"></a><a class="pg" href="media/calvo/a05.webp" target="_blank" rel="noopener"><img src="media/calvo/a05.webp" alt="Resolución manuscrita de Calvo, foto a05" loading="lazy"></a><a class="pg" href="media/calvo/a06.webp" target="_blank" rel="noopener"><img src="media/calvo/a06.webp" alt="Resolución manuscrita de Calvo, foto a06" loading="lazy"></a><a class="pg" href="media/calvo/a07.webp" target="_blank" rel="noopener"><img src="media/calvo/a07.webp" alt="Resolución manuscrita de Calvo, foto a07" loading="lazy"></a><a class="pg" href="media/calvo/a08.webp" target="_blank" rel="noopener"><img src="media/calvo/a08.webp" alt="Resolución manuscrita de Calvo, foto a08" loading="lazy"></a><a class="pg" href="media/calvo/a09.webp" target="_blank" rel="noopener"><img src="media/calvo/a09.webp" alt="Resolución manuscrita de Calvo, foto a09" loading="lazy"></a><a class="pg" href="media/calvo/a10.webp" target="_blank" rel="noopener"><img src="media/calvo/a10.webp" alt="Resolución manuscrita de Calvo, foto a10" loading="lazy"></a><a class="pg" href="media/calvo/a11.webp" target="_blank" rel="noopener"><img src="media/calvo/a11.webp" alt="Resolución manuscrita de Calvo, foto a11" loading="lazy"></a><a class="pg" href="media/calvo/a12.webp" target="_blank" rel="noopener"><img src="media/calvo/a12.webp" alt="Resolución manuscrita de Calvo, foto a12" loading="lazy"></a></div>
-    </div></details>
-  </div>
-  </div>
-  <div class="part" data-part="lab">
+<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet">
     <h3>Lab I · Video de campo eléctrico</h3>
@@ -686,27 +782,73 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   <div class="sec-head"><h2>Tema 3 · Flujo y ley de Gauss</h2><span class="tag">punto 1.3 · clase 01b · el más tomado en coloquio</span></div>
   <div class="part" data-part="teoria">
     <div class="part-h">① Teoría</div>
-    <figure class="podcast" data-k="ep3">
+<figure class="podcast" data-k="ep3">
       <figcaption><b>🎧 Podcast · episodio 3</b> <span class="src">· 6 min</span><br><span class="pd">Flujo, enunciado y justificación de Gauss, el método de la gaussiana, las aplicaciones con sus gráficos, la jaula de Faraday y el guion del coloquio.</span></figcaption>
       <audio controls preload="none" src="media/podcast/tema-3-gauss.mp3"></audio>
     </figure>
   <div class="sheet" id="t-gauss">
     <h3>Flujo y ley de Gauss <span class="src">· 1.3</span></h3>
-    <p>El <b>flujo</b> mide cuántas líneas de campo atraviesan una superficie: es el producto escalar del campo con el vector área (perpendicular a la superficie, de módulo igual al área).</p>
+    <p class="lead2">En el Tema 2 calculaste campos integrando pedacito por pedacito, y las cuentas se ponen pesadas rápido. La ley de Gauss es un atajo: cuando la carga tiene <b>simetría</b> (una esfera, un cilindro, un plano), te da el campo en dos renglones. Además es una de las cuatro ecuaciones de Maxwell, por eso es el tema que más sale en el coloquio (6 de 42).</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Vamos a estudiar una ley importante que es la ley de Gauss. Va a constituir una de las ecuaciones de Maxwell, que es el objetivo del electromagnetismo. Vamos a estudiar primeramente el flujo del campo eléctrico a través de una superficie plana.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=773" target="_blank" rel="noopener">▶ 01b · 12:53</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>1. Qué es el flujo: cuánto campo "atraviesa" una superficie</h4>
+    <p>Pensá en la lluvia cayendo y una ventana. Si la ventana está acostada (horizontal), le entra toda la lluvia que cae sobre ella. Si la parás vertical, no le entra nada: la lluvia pasa de costado. Si la inclinás, algo en el medio. El <b>flujo eléctrico</b> es lo mismo con las líneas de campo: mide cuántas líneas atraviesan una superficie.</p>
+    <p>Para poder hacer la cuenta, la superficie se representa con un <b>vector área</b> \(\vec A\): perpendicular a la superficie, con módulo igual al área. El flujo es el producto escalar entre el campo y ese vector:</p>
+    <div class="formula">\[ \Phi_E = \vec E\cdot\vec A = E\,A\cos\varphi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi_E\)</dt><dd>flujo eléctrico a través de la superficie [N·m²/C]</dd><dt>\(\vec E\)</dt><dd>campo eléctrico, que acá suponemos uniforme sobre la superficie [N/C]</dd><dt>\(\vec A\)</dt><dd>vector área: perpendicular a la superficie, de módulo igual al área [m²]</dd><dt>\(\varphi\)</dt><dd>ángulo entre \(\vec E\) y \(\vec A\) (no entre \(\vec E\) y la superficie)</dd></dl></details>
+    <ul>
+      <li>\(\varphi = 0°\): el campo es perpendicular a la superficie, la atraviesan todas las líneas. Flujo <b>máximo</b>, \(EA\).</li>
+      <li>\(\varphi\) cualquiera: pasa solo la proyección, \(EA\cos\varphi\).</li>
+      <li>\(\varphi = 90°\): el campo es paralelo a la superficie, no la atraviesa ninguna línea. Flujo <b>cero</b>.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Todas las líneas de campo, o la gran mayoría, atraviesan esta superficie: el flujo es distinto de cero y es el máximo. El flujo es la proyección del vector campo eléctrico sobre el vector superficie, definido a través del producto escalar. Si el vector superficie forma un ángulo phi con el campo, el flujo disminuye: campo por superficie por el coseno de phi. Y si la superficie es paralela al campo, el flujo es cero: no hay ninguna línea que la atraviese.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=834" target="_blank" rel="noopener">▶ 01b · 13:54</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Si la superficie es curva o el campo cambia de un punto a otro, se parte la superficie en pedacitos \(d\vec A\), en cada uno vale \(\vec E\cdot d\vec A\), y se suman todos con una integral de superficie: \(\Phi_E = \iint \vec E\cdot d\vec A\).</p>
+    <p><b>Superficie cerrada</b> (una que encierra un volumen, como una pelota o una caja): ahí el vector \(d\vec A\) se toma siempre <b>hacia afuera</b>. Entonces el campo que sale da flujo positivo y el que entra da flujo negativo. El círculo en la integral, \(\oint\), indica que la superficie es cerrada.</p>
+
+    <h4>2. De dónde sale la ley de Gauss</h4>
+    <p>Rodeemos una carga puntual \(Q\) con una esfera imaginaria de radio \(r\), centrada en la carga. A esa superficie imaginaria se la llama <b>superficie gaussiana</b>. Sobre ella pasan dos cosas muy convenientes:</p>
+    <ul>
+      <li>El campo tiene el <b>mismo módulo</b> en todos los puntos, porque todos están a la misma distancia: \(E = kQ/r^2\).</li>
+      <li>El campo es radial, o sea <b>paralelo</b> a \(d\vec A\) en cada punto (\(\varphi = 0\)).</li>
+    </ul>
+    <p>Entonces la integral se vuelve una multiplicación: campo por área de la esfera.</p>
+    <div class="formula">\[ \Phi_E = E\cdot 4\pi r^2 = \frac{1}{4\pi\varepsilon_0}\frac{Q}{r^2}\cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi_E\)</dt><dd>flujo a través de la esfera [N·m²/C]</dd><dt>\(E\)</dt><dd>módulo del campo sobre la esfera, \(kQ/r^2\) [N/C]</dd><dt>\(4\pi r^2\)</dt><dd>área de la esfera de radio \(r\) [m²]</dd><dt>\(Q\)</dt><dd>carga puntual en el centro [C]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details>
+    <p>¡El radio desapareció! Si agrandás la esfera, el campo se debilita como \(1/r^2\), pero el área crece justo como \(r^2\): se compensan exactamente. Por eso el flujo da igual para una esfera de radio \(R\) o de \(2R\). Es lo mismo que decir que todas las líneas que salen de la carga atraviesan cualquier esfera que la rodee, sea grande o chica.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Tenemos una carga puntiforme y vamos a trabajar con una superficie cerrada; a esa superficie se le llama superficie gaussiana. Agarramos una gaussiana de radio R y después otra de radio 2R. El campo es 1 sobre 4 pi épsilon cero la carga encerrada sobre r cuadrado, por la superficie de esa esfera que es 4 pi r cuadrado: cancelamos y queda que el flujo es Q sobre épsilon cero. Si repetimos para la gaussiana de radio 2R obtenemos lo mismo: el flujo es independiente del radio y sólo depende de la carga encerrada.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=963" target="_blank" rel="noopener">▶ 01b · 16:03</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Y tampoco importa la <b>forma</b>: con una superficie toda deformada, en cada pedacito el campo atraviesa en diagonal, pero al proyectar sobre \(d\vec A\) el resultado total es el mismo. Las líneas que salen de la carga tienen que atravesar la superficie de algún modo, sea cual sea su forma.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si hubiéramos utilizado cualquier otra forma de superficie no simétrica, el hecho de hacer la proyección del campo sobre el diferencial de superficie hace que el resultado no dependa de la forma que tiene la superficie cerrada. Nos vamos a independizar de la forma de la superficie cerrada.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1027" target="_blank" rel="noopener">▶ 01b · 17:07</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p><b>¿Y una carga que está afuera de la superficie?</b> Sus líneas entran por un lado y salen por el otro: lo que entra (flujo negativo) se compensa con lo que sale (positivo), y su aporte neto es cero. Por eso solo cuenta la carga de adentro.</p>
+
+    <h4>3. El enunciado</h4>
+    <p>Juntando todo: con varias cargas, por superposición, el flujo total a través de cualquier superficie cerrada es la carga neta que queda adentro dividida por \(\varepsilon_0\).</p>
     <div class="formula">\[ \Phi_E = \oint_S \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi_E\)</dt><dd>flujo eléctrico a través de la superficie [N·m²/C]</dd><dt>\(\oint_S\)</dt><dd>integral sobre una superficie <b>cerrada</b> S (la gaussiana)</dd><dt>\(d\vec A\)</dt><dd>elemento de área: vector perpendicular a la superficie, hacia afuera [m²]</dd><dt>\(Q_{\text{enc}}\)</dt><dd>carga neta encerrada por la superficie [C]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details>
     <p class="key">El flujo a través de una superficie cerrada depende <b>solo de la carga encerrada</b>: no importa el radio ni la forma de la superficie gaussiana. Se elige una superficie donde \(E\) sea constante y paralelo a \(d\vec A\), y así la integral sale como \(E\cdot A\).</p>
-    <figure class="clip">
+    <p>Si la carga encerrada es negativa, el flujo da negativo: las líneas <b>entran</b> a la superficie. Si la carga neta adentro es cero, el flujo total es cero (lo cual <b>no</b> quiere decir que el campo sea cero en cada punto; solo que entra tanto como sale).</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En el año 1835 Gauss establece que el flujo del campo eléctrico a través de una superficie cerrada es igual a la carga neta encerrada sobre épsilon cero. Ya no hace falta hacer el cálculo matemático de la integral, porque si uno observa qué carga está encerrada en la superficie, aplica la ley de Gauss y soluciona el inconveniente.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1098" target="_blank" rel="noopener">▶ 01b · 18:18</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="clip">
       <video src="media/ley-de-gauss.mp4" controls preload="metadata" playsinline></video>
       <figcaption>Lazarte, 01b 16:03 a 18:52 · Gaussianas de radio R y 2R: el flujo da lo mismo. Enunciado de Gauss (1835).</figcaption>
     </figure>
 
-        <figure class="slides" data-k="flujo">
+    <h4>4. Cómo se usa Gauss para sacar un campo (el método)</h4>
+    <p>Gauss <b>siempre</b> es cierta, pero solo sirve para despejar \(E\) cuando podés sacar \(E\) afuera de la integral. Para eso tiene que haber simetría. Los pasos son siempre estos, y en el coloquio conviene decirlos en voz alta:</p>
+    <ol class="steps">
+      <li><b>Mirá la simetría</b> de la carga y decí hacia dónde apunta \(\vec E\): radial (esfera), perpendicular al eje (hilo), perpendicular al plano (lámina).</li>
+      <li><b>Elegí la gaussiana</b> con la misma forma: una esfera concéntrica, un cilindro coaxial con el hilo, un cilindrito que atraviesa la lámina. Tiene que pasar por el punto donde querés el campo.</li>
+      <li><b>Calculá el flujo</b> por partes: donde \(\vec E\parallel d\vec A\), el flujo es \(E\cdot\)área; donde \(\vec E\perp d\vec A\) (por ejemplo las tapas del cilindro del hilo), el flujo es 0.</li>
+      <li><b>Calculá la carga encerrada</b> por esa gaussiana (ojo si la gaussiana encierra solo una parte de la carga).</li>
+      <li><b>Igualá</b> flujo \(= Q_{\text{enc}}/\varepsilon_0\) y despejá \(E\).</li>
+    </ol>
+    <p class="trap"><b>Error típico:</b> creer que el \(\vec E\) de la ley de Gauss es solo el campo de la carga encerrada. No: es el campo <b>total</b>, de todas las cargas. Lo que pasa es que las de afuera aportan flujo neto cero. Otro error: usar Gauss para un hilo <b>finito</b> o un disco. Ahí no hay suficiente simetría para sacar \(E\) de la integral, y hay que integrar como en el Tema 2.</p>
+<figure class="slides" data-k="flujo">
       <figcaption><b>Filminas de la cátedra</b> · Flujo de un campo uniforme a través de un plano (59–60) · caso general como integral de superficie (61) · superficie cerrada alrededor de una carga: <b>el flujo no depende del radio ni de la forma</b> (62–63) · enunciado de Gauss (64–65).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="59" aria-label="Filmina 59"><img src="media/filminas/f059.webp" alt="Filmina 59 de Pérez Lucero y Lazarte" loading="lazy"><span>59</span></button><button type="button" class="sl" data-n="60" aria-label="Filmina 60"><img src="media/filminas/f060.webp" alt="Filmina 60 de Pérez Lucero y Lazarte" loading="lazy"><span>60</span></button><button type="button" class="sl" data-n="61" aria-label="Filmina 61"><img src="media/filminas/f061.webp" alt="Filmina 61 de Pérez Lucero y Lazarte" loading="lazy"><span>61</span></button><button type="button" class="sl" data-n="62" aria-label="Filmina 62"><img src="media/filminas/f062.webp" alt="Filmina 62 de Pérez Lucero y Lazarte" loading="lazy"><span>62</span></button><button type="button" class="sl" data-n="63" aria-label="Filmina 63"><img src="media/filminas/f063.webp" alt="Filmina 63 de Pérez Lucero y Lazarte" loading="lazy"><span>63</span></button><button type="button" class="sl" data-n="64" aria-label="Filmina 64"><img src="media/filminas/f064.webp" alt="Filmina 64 de Pérez Lucero y Lazarte" loading="lazy"><span>64</span></button><button type="button" class="sl" data-n="65" aria-label="Filmina 65"><img src="media/filminas/f065.webp" alt="Filmina 65 de Pérez Lucero y Lazarte" loading="lazy"><span>65</span></button></div>
     </figure>
 
     <h3>Aplicaciones (lo que se pide en el coloquio)</h3>
+    <p>Antes de las aplicaciones, una propiedad que se usa en casi todas: <b>en un conductor en equilibrio el campo adentro es cero</b>. El razonamiento es corto: si hubiera campo adentro, los electrones libres sentirían una fuerza y se moverían. Solo dejan de moverse (equilibrio) cuando se acomodan de manera que el campo adentro se anula. Y aplicando Gauss con una gaussiana dentro del metal: si \(E = 0\) en toda ella, el flujo es 0, y entonces la carga encerrada es 0. Por eso <b>toda la carga de un conductor queda en su superficie</b>.</p>
     <div class="tbl"><table>
       <thead><tr><th>Caso</th><th>Gaussiana</th><th>Adentro (\(r&lt;R\))</th><th>Afuera (\(r&gt;R\))</th></tr></thead>
       <tbody>
@@ -717,6 +859,31 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
       </tbody>
     </table>
     <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(Q\)</dt><dd>carga total [C]</dd><dt>\(R\)</dt><dd>radio de la esfera [m]</dd><dt>\(r\)</dt><dd>distancia al centro (o al hilo) donde se calcula E [m]</dd><dt>\(\rho\)</dt><dd>densidad volumétrica de carga [C/m³]</dd><dt>\(\lambda\)</dt><dd>carga por unidad de longitud del hilo [C/m]</dd><dt>\(L\)</dt><dd>largo del cilindro gaussiano [m] (se simplifica)</dd><dt>\(\sigma\)</dt><dd>carga por unidad de área [C/m²]</dd><dt>\(A\)</dt><dd>área de la tapa del cilindro gaussiano [m²] (se simplifica)</dd></dl></details></div>
+
+    <h4>a) Esfera conductora con carga \(Q\)</h4>
+    <ol class="steps">
+      <li><b>Simetría:</b> la carga está repartida pareja en la superficie, así que \(\vec E\) es radial y solo depende de \(r\). Gaussiana: esfera concéntrica de radio \(r\).</li>
+      <li><b>Adentro</b> (\(r&lt;R\)): la gaussiana no encierra carga (está toda en la superficie), entonces \(E\cdot4\pi r^2 = 0\Rightarrow E = 0\).</li>
+      <li><b>Afuera</b> (\(r&gt;R\)): encierra toda la \(Q\): \(E\cdot4\pi r^2 = Q/\varepsilon_0\Rightarrow E = kQ/r^2\). Desde afuera, la esfera no se distingue de una carga puntual en el centro.</li>
+      <li><b>Gráfico</b> \(E(r)\): cero hasta \(R\), salta al máximo \(kQ/R^2\) justo en la superficie, y después baja como \(1/r^2\).</li>
+    </ol>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Sabemos que en los materiales conductores hay una facilidad de movimiento de los electrones hacia la superficie del metal. Si arrancamos electrones a una esfera la vamos a dejar cargada positivamente, y todas las cargas se van a ir a la superficie. Agarremos una superficie gaussiana de radio menor que el radio de la esfera: el campo en el interior es cero porque no hay carga neta encerrada. Si nos vamos afuera, con un radio mayor, la carga neta encerrada es Q. Fuera de la esfera conductora el campo es semejante al que genera una carga puntiforme: si midiéramos campos afuera, no sabríamos si el campo es generado por una carga puntiforme o por una esfera.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1227" target="_blank" rel="noopener">▶ 01b · 20:27</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="clip">
+      <video src="media/esfera-conductora.mp4" controls preload="metadata" playsinline></video>
+      <figcaption>Lazarte, 01b 20:25 a 22:40 · Esfera conductora: E = 0 adentro, afuera como carga puntual, gráfico E(r).</figcaption>
+    </figure>
+
+    <h4>b) Esfera no conductora con carga en todo su volumen</h4>
+    <p>Ahora la carga está repartida en <b>todo el volumen</b> (un aislante no deja que la carga se vaya a la superficie). La diferencia con la conductora está adentro: una gaussiana de radio \(r&lt;R\) encierra <b>una parte</b> de la carga, la que está en su volumen. Cuanto más grande la gaussiana, más carga encierra, y el campo crece en línea recta desde el centro.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En el caso de una esfera no conductora, cargada uniformemente en todo su volumen, agarramos una superficie gaussiana de radio menor que el radio de la esfera. La carga encerrada sale de rho, la densidad volumétrica de carga, que es la carga total sobre el volumen total, multiplicada por el volumen encerrado por la nueva gaussiana. Cancelamos y nos queda que la carga encerrada es Q por r al cubo sobre R al cubo. Cuando r vale cero el campo es cero, y luego crece según una línea recta.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1356" target="_blank" rel="noopener">▶ 01b · 22:36</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="deriv"><b>Demostración · esfera no conductora con carga en volumen</b>
+      <ol class="steps">
+        <li>Densidad \(\rho = \dfrac{Q}{\frac43\pi R^3}\) (carga total sobre volumen total). Gaussiana: esfera concéntrica de radio \(r\); por simetría \(\vec E\) es radial y de módulo constante sobre ella.</li>
+        <li>Adentro (\(r&lt;R\)): la carga encerrada es la densidad por el volumen de la gaussiana, \(Q_{\text{enc}} = \rho\,\tfrac43\pi r^3 = Q\,\dfrac{r^3}{R^3}\). Gauss: \(E\,4\pi r^2 = \dfrac{Q r^3}{\varepsilon_0 R^3}\ \Rightarrow\ E = \dfrac{kQ}{R^3}\,r = \dfrac{\rho\,r}{3\varepsilon_0}\). Crece proporcional a \(r\).</li>
+        <li>Afuera (\(r&gt;R\)): \(Q_{\text{enc}} = Q\ \Rightarrow\ E = kQ/r^2\), igual que la conductora.</li>
+        <li>En \(r = R\) las dos dan \(kQ/R^2\): el campo es continuo (a diferencia de la esfera conductora, que salta de 0 al máximo).</li>
+      </ol>
+    </div>
     <svg class="plot" viewBox="0 0 520 210" role="img" aria-label="Gráfico de E en función de r para esfera conductora y no conductora">
       <line class="ax" x1="40" y1="180" x2="500" y2="180"/>
       <line class="ax" x1="40" y1="180" x2="40" y2="20"/>
@@ -730,27 +897,32 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
       <text x="168" y="36">E máx = kQ/R²</text>
     </svg>
     <div class="legend"><span><i style="background:var(--accent)"></i>conductora: 0 adentro, salto en R</span><span><i style="background:var(--pos)"></i>no conductora: crece lineal hasta R</span><span>afuera las dos: 1/r²</span></div>
-    <figure class="clip">
-      <video src="media/esfera-conductora.mp4" controls preload="metadata" playsinline></video>
-      <figcaption>Lazarte, 01b 20:25 a 22:40 · Esfera conductora: E = 0 adentro, afuera como carga puntual, gráfico E(r).</figcaption>
-    </figure>
     <div class="watch"><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1356" target="_blank" rel="noopener">01b · 22:36 Esfera no conductora</a><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1490" target="_blank" rel="noopener">01b · 24:50 Hilo y lámina por Gauss</a></div>
 
-    <div class="deriv"><b>Demostración · esfera no conductora con carga en volumen</b>
-      <ol class="steps">
-        <li>Densidad \(\rho = \dfrac{Q}{\frac43\pi R^3}\). Gaussiana: esfera concéntrica de radio \(r\); por simetría \(\vec E\) es radial y de módulo constante sobre ella.</li>
-        <li>Adentro (\(r&lt;R\)): \(Q_{\text{enc}} = \rho\,\tfrac43\pi r^3 = Q\,\dfrac{r^3}{R^3}\). Gauss: \(E\,4\pi r^2 = \dfrac{Q r^3}{\varepsilon_0 R^3}\ \Rightarrow\ E = \dfrac{kQ}{R^3}\,r = \dfrac{\rho\,r}{3\varepsilon_0}\).</li>
-        <li>Afuera (\(r&gt;R\)): \(Q_{\text{enc}} = Q\ \Rightarrow\ E = kQ/r^2\).</li>
-        <li>En \(r = R\) las dos dan \(kQ/R^2\): el campo es continuo (a diferencia de la esfera conductora, que salta de 0 al máximo).</li>
-      </ol>
-    </div>
+    <h4>c) Hilo infinito con densidad \(\lambda\)</h4>
+    <ol class="steps">
+      <li><b>Simetría:</b> el campo sale perpendicular al hilo, para todos lados, y solo depende de la distancia \(r\). Gaussiana: un cilindro de radio \(r\) y largo \(L\), con el hilo en el eje.</li>
+      <li><b>Flujo:</b> por la cara lateral, \(\vec E\parallel d\vec A\) y \(E\) es constante: flujo \(E\cdot2\pi rL\) (el área lateral es el perímetro por el largo). Por las dos tapas, \(\vec E\) es paralelo a la tapa: flujo 0.</li>
+      <li><b>Carga encerrada:</b> el pedazo de hilo de largo \(L\), o sea \(\lambda L\).</li>
+      <li>\(E\cdot2\pi rL = \lambda L/\varepsilon_0\ \Rightarrow\ E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\). Es el mismo resultado que en el Tema 2, pero sin integrar nada.</li>
+    </ol>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si nos paramos a una distancia r, el campo es uniforme: el producto escalar se transforma en un producto entre el módulo del campo y la superficie lateral del cilindro, 2 pi r L. La carga que encierra el largo L depende de la densidad lineal de carga, lambda por L, dividida por épsilon cero. El campo tiene la misma forma que vimos al resolverlo con integrales: es una forma mucho más simple de obtenerlo.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1551" target="_blank" rel="noopener">▶ 01b · 25:51</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
 
-        <figure class="slides" data-k="aplic">
+    <h4>d) Lámina infinita con densidad \(\sigma\)</h4>
+    <ol class="steps">
+      <li><b>Simetría:</b> el campo es perpendicular a la lámina, hacia afuera de los dos lados, y no puede depender de la distancia (la lámina se ve igual desde cualquier altura). Gaussiana: un cilindrito que atraviesa la lámina, con una tapa de cada lado, de área \(A\).</li>
+      <li><b>Flujo:</b> sale por las <b>dos</b> tapas, \(EA\) por cada una. Por la cara lateral es 0 (el campo le pasa paralelo).</li>
+      <li><b>Carga encerrada:</b> el pedazo de lámina adentro del cilindro, \(\sigma A\).</li>
+      <li>\(2EA = \sigma A/\varepsilon_0\ \Rightarrow\ E = \dfrac{\sigma}{2\varepsilon_0}\). Coincide con el límite del disco del Tema 2.</li>
+    </ol>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“La lámina está cargada con una densidad superficial sigma y es infinita, entonces las líneas de campo salen perpendiculares hacia los costados. Agarramos una superficie gaussiana y de un lado tenemos un área y del otro lado la otra: hacemos dos veces E por S igual a sigma por S sobre épsilon cero. Ya habíamos visto que este campo es constante, depende de sigma y no depende de la distancia.”</p><footer><a href="https://drive.google.com/file/d/10zEZYI4tHu1C5AZFzMBIZ-Hk2HHljYe9/view?t=1620" target="_blank" rel="noopener">▶ 01b · 27:00</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="slides" data-k="aplic">
       <figcaption><b>Filminas de la cátedra</b> · Las cinco aplicaciones de la cátedra con sus gráficos: esfera conductora (66), esfera no conductora (67), línea (68), lámina (69) y placas opuestas (70).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="66" aria-label="Filmina 66"><img src="media/filminas/f066.webp" alt="Filmina 66 de Pérez Lucero y Lazarte" loading="lazy"><span>66</span></button><button type="button" class="sl" data-n="67" aria-label="Filmina 67"><img src="media/filminas/f067.webp" alt="Filmina 67 de Pérez Lucero y Lazarte" loading="lazy"><span>67</span></button><button type="button" class="sl" data-n="68" aria-label="Filmina 68"><img src="media/filminas/f068.webp" alt="Filmina 68 de Pérez Lucero y Lazarte" loading="lazy"><span>68</span></button><button type="button" class="sl" data-n="69" aria-label="Filmina 69"><img src="media/filminas/f069.webp" alt="Filmina 69 de Pérez Lucero y Lazarte" loading="lazy"><span>69</span></button><button type="button" class="sl" data-n="70" aria-label="Filmina 70"><img src="media/filminas/f070.webp" alt="Filmina 70 de Pérez Lucero y Lazarte" loading="lazy"><span>70</span></button></div>
     </figure>
 
     <h3>Plano aislante, plano conductor y láminas paralelas</h3>
+    <p>Esta comparación se pregunta mucho porque parece una contradicción: con la misma \(\sigma\), el plano conductor da el doble de campo que el aislante.</p>
     <div class="tbl"><table>
       <thead><tr><th>Caso</th><th>Gaussiana</th><th>Resultado</th></tr></thead>
       <tbody>
@@ -760,14 +932,17 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
       </tbody>
     </table>
     <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(\sigma\)</dt><dd>carga por unidad de área de la lámina o placa [C/m²]</dd><dt>\(A\)</dt><dd>área de cada tapa del cilindro gaussiano [m²]</dd><dt>\(E\)</dt><dd>módulo del campo [N/C]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details></div>
-    <p class="key">Pregunta típica: ¿por qué el conductor da el doble que el aislante con el mismo \(\sigma\)? Porque adentro del conductor el campo es cero y todo el flujo sale para un solo lado.</p>
+    <p class="key">¿Por qué el conductor da el doble que el aislante con el mismo \(\sigma\)? En el aislante el campo sale para los <b>dos</b> lados, y el flujo se reparte entre dos tapas. En el conductor, una tapa del cilindro queda adentro del metal, donde \(E = 0\): todo el flujo sale por <b>una sola</b> tapa, y el campo afuera es el doble.</p>
+    <p>Con eso se entienden las <b>dos láminas conductoras enfrentadas</b> con \(+\sigma\) y \(-\sigma\): las cargas se atraen y se van a las caras de adentro. Entre las láminas el campo es \(\sigma/\varepsilon_0\) (de la + a la −) y afuera es 0. Es el mismo resultado que con dos planos por superposición en el Tema 2, y es el capacitor de placas paralelas de la Unidad III.</p>
+    <p class="note">Resumen de un conductor en equilibrio, que conviene decir junto en el coloquio: (1) \(E = 0\) adentro; (2) la carga neta está en la superficie; (3) justo afuera, \(\vec E\) es perpendicular a la superficie y vale \(\sigma/\varepsilon_0\); (4) si tiene un hueco sin cargas adentro, en el hueco también \(E = 0\) (jaula de Faraday, Lab II).</p>
 
     <div class="deriv"><b>Forma diferencial de la ley de Gauss</b>
+      <p style="margin:0 0 6px">La forma integral habla de una superficie entera. La forma diferencial dice lo mismo, pero <b>en cada punto</b>: achicás la superficie hasta un punto y te preguntás cuánto campo "nace" ahí.</p>
       <ol class="steps">
         <li>La carga encerrada se escribe con la densidad: \(Q_{\text{enc}} = \iiint_V \rho\,dV\).</li>
-        <li>Teorema de la divergencia (Gauss-Ostrogradski): \(\oint_S \vec E\cdot d\vec A = \iiint_V \nabla\cdot\vec E\,dV\).</li>
-        <li>Igualando para cualquier volumen: \(\iiint_V \big(\nabla\cdot\vec E - \rho/\varepsilon_0\big)\,dV = 0\ \Rightarrow\ \nabla\cdot\vec E = \dfrac{\rho}{\varepsilon_0}\).</li>
-        <li>Lectura: donde hay carga positiva el campo "diverge" (nacen líneas); donde no hay carga, la divergencia es cero. Es la primera ecuación de Maxwell en forma diferencial: vale en cada punto, no en una superficie.</li>
+        <li>Teorema de la divergencia (Gauss-Ostrogradski), de Análisis: el flujo hacia afuera de una superficie cerrada es la suma de la divergencia adentro, \(\oint_S \vec E\cdot d\vec A = \iiint_V \nabla\cdot\vec E\,dV\).</li>
+        <li>Igualando para cualquier volumen: \(\iiint_V \big(\nabla\cdot\vec E - \rho/\varepsilon_0\big)\,dV = 0\). Como vale para <b>todo</b> volumen, por chico que sea, lo de adentro tiene que ser cero en cada punto: \(\nabla\cdot\vec E = \dfrac{\rho}{\varepsilon_0}\).</li>
+        <li>Lectura: donde hay carga positiva el campo "diverge" (nacen líneas); donde hay carga negativa, converge (mueren líneas); donde no hay carga, la divergencia es cero. Es la primera ecuación de Maxwell en forma diferencial.</li>
       </ol>
       <div class="formula">\[ \nabla\cdot\vec E = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} = \frac{\rho}{\varepsilon_0} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\nabla\cdot\vec E\)</dt><dd>divergencia del campo: cuánto "sale" campo de un punto</dd><dt>\(E_x,E_y,E_z\)</dt><dd>componentes del campo [N/C]</dd><dt>\(\partial/\partial x\)</dt><dd>derivada parcial: se deriva respecto de x dejando y, z fijas</dd><dt>\(\rho\)</dt><dd>densidad volumétrica de carga en ese punto [C/m³]</dd></dl></details>
@@ -775,50 +950,66 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   </div>
   </div>
   <div class="part" data-part="practico">
-    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
-  <div class="sheet problem">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · Gauss al revés: del campo a la carga</div>
     <h3>Intensivo 3.1 · Carga de la Tierra por Gauss</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 3.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 3.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 1.2.2 y el Rocchietti 3.1</p>
     <p>En un día claro, el campo eléctrico cerca de la superficie de la Tierra es de 100 N/C apuntando radialmente hacia el centro. Si el mismo campo eléctrico existe en cualquier punto de la superficie de la Tierra, determine la carga total que debería estar almacenada en la Tierra.</p>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <details class="hint"><summary>Pista</summary><div class="inner">Gaussiana: una esfera que envuelve la Tierra justo por encima de la superficie (\(R_T = 6{,}37\times10^6\) m). El campo es igual en toda ella y entra: ¿qué signo tiene el flujo?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Gaussiana:</b> esfera de radio \(R_T\). El campo tiene el mismo módulo en todos lados y es radial, así que el flujo es campo por área.</li>
+        <li><b>Signo:</b> el campo apunta hacia el centro, es decir, <b>entra</b> a la superficie, opuesto a \(d\vec A\). El flujo es negativo: \(\Phi = -E\cdot4\pi R_T^2\).</li>
+        <li><b>Gauss:</b> \(-E\cdot4\pi R_T^2 = Q/\varepsilon_0\Rightarrow Q = -\varepsilon_0 E\,4\pi R_T^2\).</li>
+        <li><b>Números:</b> \(Q = -8{,}85\times10^{-12}\cdot100\cdot4\pi\,(6{,}37\times10^6)^2 \approx -4{,}5\times10^5\) C.</li>
+        <li><b>Control:</b> que el campo entre hacia la Tierra quiere decir que la Tierra tiene carga negativa. (La cátedra y Calvo dan el valor sin el signo; el signo es parte de la respuesta.)</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/a13.webp" target="_blank" rel="noopener"><img src="media/intensivo/a13.webp" alt="Resolución de la cátedra, ejercicio 3.1, página 1" loading="lazy"></a>
       <div class="answer">q ≈ −4,5 × 10⁵ C (negativa porque el campo es entrante)</div>
     </div></details>
   </div>
-      <div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.2</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-2.webp" alt="Ejercicio 1.2.2 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Mismo ejercicio que el <b>Intensivo 3.1</b>, resuelto más arriba en este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.2.15</h3>
-    <a class="pg" href="media/cuadernillo/c1-2-15.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-15.webp" alt="Ejercicio 1.2.15 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.11</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-11.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-11.webp" alt="Ejercicio 2.2.11 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. Son las aplicaciones de Gauss de la teoría de este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.16</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-16.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-16.webp" alt="Ejercicio 2.2.16 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
 
-    <div class="subpart">Guía de Rocchietti con resoluciones</div>
-  <div class="sheet problem">
-    <h3>Guía de Rocchietti · Secciones 3 y 7 · Gauss (integral y diferencial)</h3>
-    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
-    <div class="pages"><a class="pg" href="media/rocchietti/r13L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13L.webp" alt="Guía de Rocchietti, página 13L" loading="lazy"></a><a class="pg" href="media/rocchietti/r13R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13R.webp" alt="Guía de Rocchietti, página 13R" loading="lazy"></a><a class="pg" href="media/rocchietti/r14L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r14L.webp" alt="Guía de Rocchietti, página 14L" loading="lazy"></a><a class="pg" href="media/rocchietti/r14R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r14R.webp" alt="Guía de Rocchietti, página 14R" loading="lazy"></a><a class="pg" href="media/rocchietti/r18L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r18L.webp" alt="Guía de Rocchietti, página 18L" loading="lazy"></a></div>
-    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
-      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
-      <div class="pages"><a class="pg" href="media/calvo/a12.webp" target="_blank" rel="noopener"><img src="media/calvo/a12.webp" alt="Resolución manuscrita de Calvo, foto a12" loading="lazy"></a><a class="pg" href="media/calvo/a13.webp" target="_blank" rel="noopener"><img src="media/calvo/a13.webp" alt="Resolución manuscrita de Calvo, foto a13" loading="lazy"></a><a class="pg" href="media/calvo/a14.webp" target="_blank" rel="noopener"><img src="media/calvo/a14.webp" alt="Resolución manuscrita de Calvo, foto a14" loading="lazy"></a><a class="pg" href="media/calvo/a15.webp" target="_blank" rel="noopener"><img src="media/calvo/a15.webp" alt="Resolución manuscrita de Calvo, foto a15" loading="lazy"></a><a class="pg" href="media/calvo/a16.webp" target="_blank" rel="noopener"><img src="media/calvo/a16.webp" alt="Resolución manuscrita de Calvo, foto a16" loading="lazy"></a><a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo, foto b11" loading="lazy"></a></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · flujo y carga encerrada</div>
+    <h3>Rocchietti 3.3 · Flujo y carga de una esfera hueca</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 3.3 (página 24) · resuelto a mano por Calvo</p>
+    <p>El campo eléctrico sobre cualquier punto de la superficie de una esfera hueca de radio 11 cm se mide y es igual a 3,8·10⁴ N/C, apuntando radialmente hacia afuera desde el centro de la esfera. a) ¿Cuál es el flujo eléctrico a través de esa superficie? b) ¿Cuánta carga encierra esa superficie?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El campo es igual en toda la superficie y perpendicular a ella: el flujo es una multiplicación. Para b) no hace falta saber dónde está la carga.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>a) <b>Flujo:</b> \(\vec E\) es radial hacia afuera (paralelo a \(d\vec A\)) y de módulo constante: \(\Phi = E\cdot4\pi R^2 = 3{,}8\times10^4\cdot4\pi\,(0{,}11)^2 \approx 5{,}78\times10^3\ \text{N·m}^2/\text{C}\). Positivo, porque el campo sale.</li>
+        <li>b) <b>Carga:</b> por Gauss, \(Q_{\text{enc}} = \varepsilon_0\,\Phi = 8{,}85\times10^{-12}\cdot5{,}78\times10^3 \approx 5{,}1\times10^{-8}\) C \(= 51\) nC, positiva.</li>
+        <li><b>Lo conceptual:</b> no sabemos si la carga está en la cáscara, en el centro o repartida adentro, y no importa. Gauss solo ve cuánta carga hay adentro de la superficie.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicios 3.1 a 3.4 en la misma hoja):</p>
+      <a class="pg" href="media/calvo/a13.webp" target="_blank" rel="noopener"><img src="media/calvo/a13.webp" alt="Resolución manuscrita de Calvo de los ejercicios 3.1 a 3.4 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">Φ ≈ 5,78·10³ N·m²/C · Q ≈ 5,1·10⁻⁸ C = 51 nC</div>
     </div></details>
   </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · Gauss con una superficie que no es esfera</div>
+    <h3>Rocchietti 3.4 · Carga en el centro de un cubo</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 3.4 (página 24) · resuelto por Calvo, pero con un error (ver abajo)</p>
+    <p>Una carga de 170 µC está en el centro de un cubo de lado 80 cm. a) Encuentre el flujo eléctrico a través de cada cara del cubo. b) Encuentre el flujo a través de toda la superficie del cubo. c) ¿Cambiarían sus respuestas para a) y b) si la carga no estuviera en el centro? Dé una explicación.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Empezá por b), que sale directo de Gauss. Para a), usá la simetría: la carga en el centro "ve" las seis caras iguales.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>b) <b>Flujo total:</b> el cubo es una superficie cerrada y la carga está adentro, así que por Gauss, sin importar la forma: \(\Phi_{\text{total}} = \dfrac{Q}{\varepsilon_0} = \dfrac{170\times10^{-6}}{8{,}85\times10^{-12}} \approx 1{,}92\times10^7\ \text{N·m}^2/\text{C}\).</li>
+        <li>a) <b>Por cara:</b> con la carga en el centro, las seis caras están en la misma situación, así que se reparten el flujo en partes iguales: \(\Phi_{\text{cara}} = \Phi_{\text{total}}/6 \approx 3{,}2\times10^6\ \text{N·m}^2/\text{C}\). El lado del cubo (80 cm) no se usa: es un dato de más.</li>
+        <li>c) <b>Si la carga se corre</b> (pero sigue adentro): el flujo <b>total no cambia</b>, porque la carga encerrada es la misma. El flujo <b>de cada cara sí cambia</b>: las caras más cercanas a la carga reciben más líneas y las lejanas menos.</li>
+        <li><b>Ojo con la resolución de Calvo:</b> calcula el flujo de cada cara como \(E\cdot A\) usando el campo en el centro de la cara, y le da \(6{,}12\times10^6\) por cara y \(3{,}67\times10^7\) en total. Eso está mal: sobre una cara plana el campo no es constante (en las esquinas está más lejos y llega inclinado), así que no se puede hacer \(E\cdot A\). El total tiene que dar \(Q/\varepsilon_0\). Su respuesta a c) sí es correcta.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 3.4, abajo de todo):</p>
+      <a class="pg" href="media/calvo/a13.webp" target="_blank" rel="noopener"><img src="media/calvo/a13.webp" alt="Resolución manuscrita de Calvo de los ejercicios 3.1 a 3.4 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">Φ_total = Q/ε₀ ≈ 1,92·10⁷ N·m²/C · Φ_cara ≈ 3,2·10⁶ N·m²/C · c) el total no cambia, cada cara sí</div>
+    </div></details>
   </div>
-  <div class="part" data-part="lab">
+    <p class="more-link">Los demás ejercicios de este tema (cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet"><p class="note" style="margin:0">La parte del Lab II que es de este tema es la <b>jaula de Faraday</b>: el electroscopio adentro no se mueve y la carga queda solo en la superficie exterior. Es Gauss con una superficie gaussiana dentro del metal, donde E = 0. La ficha completa está en el <a href="#tema-1">Tema 1</a>.</p></div>
   </div>
@@ -1209,7 +1400,7 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   <div class="sheet">
     <h3 class="nocheck">Para seguir practicando</h3>
     <ul>
-      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: ya están todos acá arriba; repetilos sin mirar la resolución.</li>
+      <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">práctico 01</a>: los de la Unidad I están al principio de cada tema y en <a href="#todos-practicos">Todos los prácticos</a>; repetilos sin mirar la resolución.</li>
       <li>Intensivo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">práctico 02</a>: ídem.</li>
       <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025 de la cátedra</a>: guías de campo eléctrico y potencial.</li>
       <li>Resoluciones de Calvo, <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">guías 1–3</a> y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">4–6</a>.</li>
@@ -1266,6 +1457,186 @@ summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   </div>
 </section>
 
+<section class="block" id="todos-practicos">
+  <div class="sec-head"><h2>Todos los prácticos de la Unidad I</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
+  <p class="lead">Acá está todo lo que hay en el material para cada tema: los ejercicios del intensivo que no quedaron arriba, los del cuadernillo 2025 de la cátedra (cada uno dice si tiene resolución y dónde) y las páginas de la guía de Rocchietti con las resoluciones a mano de Calvo. Hacelos después de los tres resueltos de cada tema.</p>
+  <div class="part todos" data-part="practico" id="todos-t1">
+    <div class="part-h">Tema 1 · Carga y ley de Coulomb <span>· <a href="#tema-1">volver a la teoría</a></span></div>
+    <p class="note">Del cuadernillo, el <b>1.1.1</b> y el <b>1.2.3</b> no se repiten acá: están resueltos paso a paso en el <a href="#tema-1">práctico del Tema 1</a>.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.1</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-1.webp" alt="Ejercicio 1.2.1 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Mismo ejercicio que el <b>Intensivo 1.3</b>, resuelto en el <a href="#tema-1">práctico del Tema 1</a>.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.4</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-4.webp" alt="Ejercicio 1.2.4 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Parecido al <b>1.5</b> de la guía de Rocchietti (otros datos): mirá cómo lo resuelve Calvo, más abajo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.5</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-5.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-5.webp" alt="Ejercicio 1.2.5 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Es el <b>1.6</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.6</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-6.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-6.webp" alt="Ejercicio 1.2.6 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.7</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-7.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-7.webp" alt="Ejercicio 1.2.7 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.8</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-8.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-8.webp" alt="Ejercicio 1.2.8 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.9</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-9.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-9.webp" alt="Ejercicio 1.2.9 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.10</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-10.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-10.webp" alt="Ejercicio 1.2.10 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.13</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-13.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-13.webp" alt="Ejercicio 1.2.13 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="subpart">Guía de Rocchietti con resoluciones</div>
+<div class="sheet problem">
+    <h3>Guía de Rocchietti · Sección 1 · La carga eléctrica. Ley de Coulomb</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
+    <div class="pages"><a class="pg" href="media/rocchietti/r11L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11L.webp" alt="Guía de Rocchietti, página 11L" loading="lazy"></a><a class="pg" href="media/rocchietti/r11R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11R.webp" alt="Guía de Rocchietti, página 11R" loading="lazy"></a></div>
+    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
+      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
+      <div class="pages"><a class="pg" href="media/calvo/a01.webp" target="_blank" rel="noopener"><img src="media/calvo/a01.webp" alt="Resolución manuscrita de Calvo, foto a01" loading="lazy"></a><a class="pg" href="media/calvo/a02.webp" target="_blank" rel="noopener"><img src="media/calvo/a02.webp" alt="Resolución manuscrita de Calvo, foto a02" loading="lazy"></a><a class="pg" href="media/calvo/a03.webp" target="_blank" rel="noopener"><img src="media/calvo/a03.webp" alt="Resolución manuscrita de Calvo, foto a03" loading="lazy"></a><a class="pg" href="media/calvo/a04.webp" target="_blank" rel="noopener"><img src="media/calvo/a04.webp" alt="Resolución manuscrita de Calvo, foto a04" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t2">
+    <div class="part-h">Tema 2 · Campo eléctrico <span>· <a href="#tema-2">volver a la teoría</a></span></div>
+    <p class="note">El Final libre 2020, el 1er parcial 2025 y el Intensivo 2.3 están resueltos paso a paso en el <a href="#tema-2">práctico del Tema 2</a>.</p>
+    <div class="subpart">Práctico intensivo de Pérez Lucero y Lazarte · con resolución de la cátedra</div>
+<div class="sheet problem">
+    <h3>Problema D · Intensivo 2.2 · campo en el vértice de un triángulo</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a05.webp" target="_blank" rel="noopener"><img src="media/intensivo/a05.webp" alt="Enunciado del ejercicio 2.2" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a06.webp" target="_blank" rel="noopener"><img src="media/intensivo/a06.webp" alt="Resolución de la cátedra, ejercicio 2.2, página 1" loading="lazy"></a>
+      <div class="answer">E = 900.000 î V/m</div>
+    </div></details>
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 2.10 · Campo de un anillo en su eje</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Campo eléctrico</i>, ejercicio 2.10 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/01-campo-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/a09.webp" target="_blank" rel="noopener"><img src="media/intensivo/a09.webp" alt="Enunciado del ejercicio 2.10" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/a10.webp" target="_blank" rel="noopener"><img src="media/intensivo/a10.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/a11.webp" target="_blank" rel="noopener"><img src="media/intensivo/a11.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/a12.webp" target="_blank" rel="noopener"><img src="media/intensivo/a12.webp" alt="Resolución de la cátedra, ejercicio 2.10, página 3" loading="lazy"></a>
+      <div class="answer">E máximo en x = R/√2 ≈ 7,07 cm</div>
+    </div></details>
+  </div>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.11</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-11.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-11.webp" alt="Ejercicio 1.2.11 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Mismo ejercicio que el <b>Intensivo 2.2</b>, resuelto en el <a href="#tema-2">práctico del Tema 2</a>.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.12</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-12.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-12.webp" alt="Ejercicio 1.2.12 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.14</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-14.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-14.webp" alt="Ejercicio 1.2.14 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.16</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-16.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-16.webp" alt="Ejercicio 1.2.16 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Parecido al <b>2.10</b> de la guía de Rocchietti (otros datos): mirá cómo lo resuelve Calvo, más abajo. También es como el Intensivo 2.10.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.17</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-17.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-17.webp" alt="Ejercicio 1.2.17 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.18</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-18.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-18.webp" alt="Ejercicio 1.2.18 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.3.1</h3>
+    <a class="pg" href="media/cuadernillo/c1-3-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-1.webp" alt="Ejercicio 1.3.1 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Es el <b>2.9</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.3.2</h3>
+    <a class="pg" href="media/cuadernillo/c1-3-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-2.webp" alt="Ejercicio 1.3.2 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. (opcional)</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.3.4</h3>
+    <a class="pg" href="media/cuadernillo/c1-3-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-4.webp" alt="Ejercicio 1.3.4 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. (opcional)</p>
+  </div>
+<div class="subpart">Guía de Rocchietti con resoluciones</div>
+<div class="sheet problem">
+    <h3>Guía de Rocchietti · Sección 2 · Campo eléctrico: cargas discretas y continuas</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
+    <div class="pages"><a class="pg" href="media/rocchietti/r11R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r11R.webp" alt="Guía de Rocchietti, página 11R" loading="lazy"></a><a class="pg" href="media/rocchietti/r12L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r12L.webp" alt="Guía de Rocchietti, página 12L" loading="lazy"></a><a class="pg" href="media/rocchietti/r12R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r12R.webp" alt="Guía de Rocchietti, página 12R" loading="lazy"></a><a class="pg" href="media/rocchietti/r13L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13L.webp" alt="Guía de Rocchietti, página 13L" loading="lazy"></a></div>
+    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
+      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
+      <div class="pages"><a class="pg" href="media/calvo/a04.webp" target="_blank" rel="noopener"><img src="media/calvo/a04.webp" alt="Resolución manuscrita de Calvo, foto a04" loading="lazy"></a><a class="pg" href="media/calvo/a05.webp" target="_blank" rel="noopener"><img src="media/calvo/a05.webp" alt="Resolución manuscrita de Calvo, foto a05" loading="lazy"></a><a class="pg" href="media/calvo/a06.webp" target="_blank" rel="noopener"><img src="media/calvo/a06.webp" alt="Resolución manuscrita de Calvo, foto a06" loading="lazy"></a><a class="pg" href="media/calvo/a07.webp" target="_blank" rel="noopener"><img src="media/calvo/a07.webp" alt="Resolución manuscrita de Calvo, foto a07" loading="lazy"></a><a class="pg" href="media/calvo/a08.webp" target="_blank" rel="noopener"><img src="media/calvo/a08.webp" alt="Resolución manuscrita de Calvo, foto a08" loading="lazy"></a><a class="pg" href="media/calvo/a09.webp" target="_blank" rel="noopener"><img src="media/calvo/a09.webp" alt="Resolución manuscrita de Calvo, foto a09" loading="lazy"></a><a class="pg" href="media/calvo/a10.webp" target="_blank" rel="noopener"><img src="media/calvo/a10.webp" alt="Resolución manuscrita de Calvo, foto a10" loading="lazy"></a><a class="pg" href="media/calvo/a11.webp" target="_blank" rel="noopener"><img src="media/calvo/a11.webp" alt="Resolución manuscrita de Calvo, foto a11" loading="lazy"></a><a class="pg" href="media/calvo/a12.webp" target="_blank" rel="noopener"><img src="media/calvo/a12.webp" alt="Resolución manuscrita de Calvo, foto a12" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t3">
+    <div class="part-h">Tema 3 · Flujo y ley de Gauss <span>· <a href="#tema-3">volver a la teoría</a></span></div>
+    <p class="note">Los 3.1, 3.3 y 3.4 de Rocchietti están resueltos paso a paso en el <a href="#tema-3">práctico del Tema 3</a>. En las fotos de Calvo de abajo, su resolución del 3.4 tiene un error: allá está explicado.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.2</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-2.webp" alt="Ejercicio 1.2.2 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Mismo ejercicio que el <b>Intensivo 3.1</b>, resuelto en el <a href="#tema-3">práctico del Tema 3</a>.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.2.15</h3>
+    <a class="pg" href="media/cuadernillo/c1-2-15.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-2-15.webp" alt="Ejercicio 1.2.15 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.11</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-11.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-11.webp" alt="Ejercicio 2.2.11 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. Son las aplicaciones de Gauss de la teoría de este tema.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.16</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-16.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-16.webp" alt="Ejercicio 2.2.16 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="subpart">Guía de Rocchietti con resoluciones</div>
+<div class="sheet problem">
+    <h3>Guía de Rocchietti · Secciones 3 y 7 · Gauss (integral y diferencial)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
+    <div class="pages"><a class="pg" href="media/rocchietti/r13L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13L.webp" alt="Guía de Rocchietti, página 13L" loading="lazy"></a><a class="pg" href="media/rocchietti/r13R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r13R.webp" alt="Guía de Rocchietti, página 13R" loading="lazy"></a><a class="pg" href="media/rocchietti/r14L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r14L.webp" alt="Guía de Rocchietti, página 14L" loading="lazy"></a><a class="pg" href="media/rocchietti/r14R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r14R.webp" alt="Guía de Rocchietti, página 14R" loading="lazy"></a><a class="pg" href="media/rocchietti/r18L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r18L.webp" alt="Guía de Rocchietti, página 18L" loading="lazy"></a></div>
+    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
+      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
+      <div class="pages"><a class="pg" href="media/calvo/a12.webp" target="_blank" rel="noopener"><img src="media/calvo/a12.webp" alt="Resolución manuscrita de Calvo, foto a12" loading="lazy"></a><a class="pg" href="media/calvo/a13.webp" target="_blank" rel="noopener"><img src="media/calvo/a13.webp" alt="Resolución manuscrita de Calvo, foto a13" loading="lazy"></a><a class="pg" href="media/calvo/a14.webp" target="_blank" rel="noopener"><img src="media/calvo/a14.webp" alt="Resolución manuscrita de Calvo, foto a14" loading="lazy"></a><a class="pg" href="media/calvo/a15.webp" target="_blank" rel="noopener"><img src="media/calvo/a15.webp" alt="Resolución manuscrita de Calvo, foto a15" loading="lazy"></a><a class="pg" href="media/calvo/a16.webp" target="_blank" rel="noopener"><img src="media/calvo/a16.webp" alt="Resolución manuscrita de Calvo, foto a16" loading="lazy"></a><a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo, foto b11" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  </div>
+</section>
 </main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
