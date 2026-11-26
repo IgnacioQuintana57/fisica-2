@@ -1,0 +1,11 @@
+{
+  "name": "fisica-2",
+  "private": true,
+  "description": "Repo y portal de estudio de Física II (examen libre, FCEFyN UNC)",
+  "type": "module",
+  "scripts": {
+    "start": "node portal/server.mjs",
+    "lan": "node portal/server.mjs --lan"
+  },
+  "engines": { "node": ">=18" }
+}

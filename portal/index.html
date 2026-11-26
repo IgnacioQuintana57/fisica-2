@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Física II · Portal de estudio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fd6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EF2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/portal/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo">F2</div>
+      <div><b>Física II</b><span>Libre · 17/12</span></div>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Buscar archivo…" autocomplete="off" aria-label="Buscar archivo"></div>
+    <nav id="nav" aria-label="Secciones">
+      <a href="#/hoy" data-r="hoy"><i>◉</i>Hoy</a>
+      <a href="#/plan" data-r="plan"><i>▦</i>Plan y avance</a>
+      <a href="#/guias" data-r="guias"><i>✎</i>Guías de estudio</a>
+      <div class="navh">Unidades</div>
+      <div id="navUnits" class="units"></div>
+      <div class="navh">Material</div>
+      <a href="#/clases" data-r="clases"><i>▶</i>Clases</a>
+      <a href="#/audios" data-r="audios"><i>♪</i>Audios</a>
+      <a href="#/examen" data-r="examen"><i>✓</i>Exámenes y lab</a>
+      <a href="#/archivos" data-r="archivos"><i>☰</i>Todos los archivos</a>
+      <a href="#/notas" data-r="notas"><i>¶</i>Índices del repo</a>
+    </nav>
+    <div class="sidefoot" id="sidefoot"></div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="baract" id="baract"></div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="player" class="player" hidden></div>
+<script src="/portal/vendor/marked.min.js"></script>
+<script src="/portal/unidades.js"></script>
+<script src="/portal/app.js"></script>
+</body>
+</html>

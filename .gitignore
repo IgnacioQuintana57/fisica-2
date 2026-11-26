@@ -12,3 +12,6 @@ Thumbs.db
 desktop.ini
 # Recortes cortos de clase para la guía de estudio (sí van al repo)
 !guia-de-estudio/**/media/*.mp4
+
+# Escrituras a medio hacer del portal
+progreso/*.tmp

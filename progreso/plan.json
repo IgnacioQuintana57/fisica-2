@@ -1,0 +1,129 @@
+{
+  "repasos": {
+    "dia-01": {
+      "dia": 1,
+      "fecha": "2026-11-22",
+      "preguntas": [
+        {
+          "correcta": true,
+          "explicacion": "E = 0 adentro, pero V es constante e igual al de la superficie, kQ/R.",
+          "id": "q01",
+          "texto": "Dentro de una esfera conductora cargada en equilibrio el campo eléctrico es cero, pero el potencial no lo es.",
+          "tipo": "vf",
+          "unidad": "1"
+        },
+        {
+          "correcta": false,
+          "explicacion": "En un conductor el flujo sale por una sola cara (adentro E = 0), así que E = σ/ε₀. σ/2ε₀ es el plano aislante.",
+          "id": "q02",
+          "texto": "Junto a la superficie de un plano conductor con densidad σ, el campo vale σ/2ε₀.",
+          "tipo": "vf",
+          "unidad": "1"
+        },
+        {
+          "correcta": false,
+          "explicacion": "Se mueve a favor de la fuerza: el campo hace trabajo positivo y U disminuye.",
+          "id": "q03",
+          "texto": "Si una carga positiva se mueve en el mismo sentido que el campo eléctrico, su energía potencial aumenta.",
+          "tipo": "vf",
+          "unidad": "2"
+        },
+        {
+          "correcta": true,
+          "explicacion": "Gauss: Φ = Q_enc/ε₀. Las líneas que entran también salen.",
+          "id": "q04",
+          "texto": "El flujo eléctrico a través de una superficie cerrada que no encierra carga es cero, aunque haya campo en esa zona.",
+          "tipo": "vf",
+          "unidad": "1"
+        },
+        {
+          "correcta": 1,
+          "explicacion": "E = λ/(2πε₀ r). 1/r² es la carga puntual, constante es el plano y 1/r³ el dipolo lejos.",
+          "id": "q05",
+          "opciones": [
+            "Como 1/r²",
+            "Como 1/r",
+            "Es constante",
+            "Como 1/r³"
+          ],
+          "texto": "¿Cómo varía con la distancia r el campo de un hilo infinito cargado?",
+          "tipo": "mc",
+          "unidad": "1"
+        },
+        {
+          "correcta": 1,
+          "explicacion": "El campo apunta hacia donde el potencial baja más rápido: E = −∇V.",
+          "id": "q06",
+          "opciones": [
+            "E = ∇V",
+            "E = −∇V",
+            "V = −∇E",
+            "E = V/r siempre"
+          ],
+          "texto": "¿Cuál es la relación correcta entre campo y potencial?",
+          "tipo": "mc",
+          "unidad": "2"
+        },
+        {
+          "explicacion": "Cada carga da kq/r² = 9·10⁹·3·10⁻⁶/4 = 6750 N/C y los dos campos apuntan hacia +x (se aleja de la +, va hacia la −): 13 500 N/C.",
+          "id": "q07",
+          "texto": "Una carga de +3 µC está en (0; 0) m y otra de −3 µC en (4; 0) m. ¿Cuál es el módulo del campo eléctrico en (2; 0) m?",
+          "tipo": "num",
+          "tol": 0.03,
+          "unidad": "1",
+          "unidad_medida": "N/C",
+          "valor": 13500
+        },
+        {
+          "explicacion": "Distancias 4 m y 5 m. V = 9·10⁹·2·10⁻⁶·(1/4 − 1/5) = 900 V. El potencial se suma con signo, sin vectores.",
+          "id": "q08",
+          "texto": "Hay +2 µC en (0; 0) m y −2 µC en (3; 0) m. ¿Cuánto vale el potencial en el punto (0; 4) m?",
+          "tipo": "num",
+          "tol": 0.03,
+          "unidad": "2",
+          "unidad_medida": "V",
+          "valor": 900
+        },
+        {
+          "explicacion": "½mv² = e·ΔV ⇒ v = √(2·1,6·10⁻¹⁹·100 / 9,11·10⁻³¹) ≈ 5,93·10⁶ m/s.",
+          "id": "q09",
+          "texto": "Un electrón parte del reposo y se acelera a través de una diferencia de potencial de 100 V. ¿Con qué rapidez llega? (mₑ = 9,11·10⁻³¹ kg, e = 1,6·10⁻¹⁹ C)",
+          "tipo": "num",
+          "tol": 0.03,
+          "unidad": "2",
+          "unidad_medida": "m/s",
+          "valor": 5930000
+        },
+        {
+          "claves": [
+            "Enunciado: flujo por superficie cerrada = Q encerrada / ε₀",
+            "Elegir gaussiana esférica concéntrica, E radial y constante sobre ella",
+            "Afuera: E·4πr² = Q/ε₀ ⇒ E = kQ/r²",
+            "Adentro: la carga del conductor está en la superficie, Q_enc = 0 ⇒ E = 0",
+            "Mencionar el gráfico E(r): 0 hasta R, salto a kQ/R², después 1/r²"
+          ],
+          "explicacion": "Ver la sección de Gauss de la guía de las unidades I y II.",
+          "id": "q10",
+          "texto": "Enunciá la ley de Gauss y usala para obtener el campo de una esfera conductora con carga Q, adentro y afuera. ¿Por qué adentro es cero?",
+          "tipo": "explicar",
+          "unidad": "1"
+        },
+        {
+          "claves": [
+            "dV = −E·dl escrito en componentes",
+            "E_x = −∂V/∂x (derivada parcial) y lo mismo en y, z",
+            "Definir nabla y E = −∇V",
+            "El gradiente apunta hacia donde V crece más rápido; E al revés",
+            "Ejemplo: carga puntual V = kq/r ⇒ E = kq/r², o el anillo"
+          ],
+          "explicacion": "Ver la sección 2.3 de la guía.",
+          "id": "q11",
+          "texto": "Explicá qué es el gradiente de potencial y cómo se llega a E = −∇V partiendo de dV = −E·dl. Dá un ejemplo.",
+          "tipo": "explicar",
+          "unidad": "2"
+        }
+      ],
+      "titulo": "Repaso día 1 · Campo eléctrico, Gauss y potencial"
+    }
+  }
+}

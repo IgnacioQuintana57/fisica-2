@@ -1,3 +1,4 @@
+
 <title>Plan Física II libre</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -99,15 +100,37 @@ main section { padding-block: 22px 40px; }
 .rk.done .txt { text-decoration: line-through; color: var(--muted); }
 @media (max-width: 560px) { .rk { grid-template-columns: 44px minmax(0, 1fr) 30px; } .rk .track { display: none; } }
 
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin: 4px 0 14px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c, var(--line)); }
+.weekh { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 18px 0 8px; }
 .days { display: grid; gap: 10px; }
-.day { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
-.day .d { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+details.day { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--line)); border-radius: 10px; overflow: hidden; }
+details.day > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; }
+details.day > summary::-webkit-details-marker { display: none; }
+.day .d { font-family: var(--f-mono); font-size: 12px; color: var(--muted); line-height: 1.2; }
 .day .d b { display: block; font-family: var(--f-display); font-size: 22px; color: var(--ink); }
+.day .ttl h3 { font-size: 16.5px; }
+.day .kind { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.day .dp { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.day .dp .mini { display: block; width: 64px; height: 6px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; margin-top: 5px; margin-left: auto; }
+.day .dp .mini i { display: block; height: 100%; width: 0; background: var(--ok); }
+.day.done .ttl h3 { color: var(--ok); }
 .day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.day.sim { background: var(--warm-soft); }
-.day ul { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 14.5px; display: grid; gap: 3px; }
-.day ul li span.k { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: inline-block; width: 100px; white-space: nowrap; }
-@media (max-width: 560px) { .day { grid-template-columns: 52px minmax(0, 1fr); } .day .ck { grid-column: 1 / -1; justify-self: start; } .day ul li span.k { display: block; width: auto; } }
+.day.past:not(.done) .d b { color: var(--hot); }
+.k-sem { --c: var(--accent); } .k-finde, .k-feriado { --c: var(--cool); } .k-sim { --c: var(--warm); } .k-mesa { --c: var(--muted); } .k-previa { --c: var(--hot); } .k-exam { --c: var(--ok); }
+.dbody { border-top: 1px solid var(--line); padding: 4px 16px 12px; }
+.dnote { font-size: 14px; background: var(--warm-soft); border-radius: 8px; padding: 8px 12px; margin: 10px 0 2px; }
+.blk { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.blk:last-child { border-bottom: 0; }
+.blk .tm { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); padding-top: 3px; }
+.blk .tm b { display: block; color: var(--ink); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+.blk .its { display: grid; gap: 4px; }
+.ck.item { white-space: normal; border: 0; background: transparent; padding: 3px 0; font-family: var(--f-body); font-size: 15px; color: var(--ink); align-items: flex-start; gap: 9px; }
+.ck.item input { margin-top: 3px; flex: none; }
+.ck.item .kt { font-family: var(--f-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; white-space: nowrap; }
+.ck.item.on { color: var(--muted); text-decoration: line-through; background: transparent; }
+.todaybtn { font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--accent); color: var(--accent); background: var(--paper); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+@media (max-width: 560px) { details.day > summary { grid-template-columns: 48px minmax(0, 1fr) auto; } .blk { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 .rstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
 @media (max-width: 640px) { .rstats { grid-template-columns: 1fr; } }
@@ -180,8 +203,14 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 
 <section id="calendario">
   <div class="head">
-    <div><h2>Calendario</h2><p class="muted">13 días hasta el examen, estimado para el <b>viernes 4 de diciembre</b> (a confirmar). Cada día se va <b>tema por tema</b>: teoría → práctico → laboratorio de un punto del programa, después el siguiente, y al final un repaso de la unidad.</p></div>
-    <div class="muted" id="countdown"></div>
+    <div><h2>Calendario hasta el jueves 17/12</h2><p class="muted">Entre semana de <b>18:00 a 21:30</b>; sábados, domingos y el feriado del 8/12, <b>dos turnos</b> (9:30–13 y 15–19:30). Cada día va tema por tema: teoría → práctico → lab, y cierra explicando en voz alta lo que más sale en el coloquio. Lo que tildás acá también se tilda en Programa, Práctico y Laboratorio.</p></div>
+    <div><div class="muted" id="countdown"></div><button type="button" class="todaybtn" id="goToday">Ir a hoy</button></div>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--accent)">Semana · 3 h 30</span>
+    <span style="--c:var(--cool)">Finde y feriado · 7 h</span>
+    <span style="--c:var(--warm)">Simulacro</span>
+    <span style="--c:var(--hot)">Previa · pedí el día si podés</span>
   </div>
   <div class="days" id="days"></div>
 </section>
@@ -311,21 +340,34 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
     ["VII", "Circuito RC", "U5"], ["VIII", "Galvanómetro de tangentes", "U6"], ["IX", "Ley de Faraday", "U8"],
     ["X", "Interferencia y difracción", "U12"], ["XI", "Ondas", "U11"], ["XII", "Acústica: tubo de Kundt", "A"]
   ];
-  // día, fecha ISO, unidad, lab, práctico, coloquio, simulacro
+  // Calendario: [fecha ISO, tipo, título, [[hora, bloque, [items]]], nota]
+  // items: "t:1.1" teoría · "c:1.3" lo explico · "p:P1" práctico · "l:I" ficha lab · "x:texto" tarea suelta
+  function W(teo, pra, cie) { return [["18:00–19:15", "Teoría", teo], ["19:30–20:45", "Práctico", pra], ["20:45–21:30", "Lab y cierre", cie]]; }
+  function F(b1, b2, b3, b4, b5) { return [["09:30–11:30", "Turno mañana", b1], ["11:45–13:00", "Turno mañana", b2], ["15:00–17:00", "Turno tarde", b3], ["17:15–19:00", "Turno tarde", b4], ["19:00–19:30", "Cierre", b5]]; }
   var DAYS = [
-    [1, "2026-11-22", "U1–2 · Campo, Gauss, potencial", "I y II", "P1", "1.3 Gauss · 2.3 gradiente", false],
-    [2, "2026-11-23", "U3 · Conductores, dieléctricos, capacitores", "—", "P2", "3.2 dieléctricos · 3.4 energía", false],
-    [3, "2026-11-24", "U4 · Corriente", "III", "P3", "4.2 Ohm generalizada · 4.1", false],
-    [4, "2026-11-25", "U5 · Circuitos", "IV, V, VI y VII", "P4 · P5", "5.2 instrumentos · 5.1", false],
-    [5, "2026-11-26", "Simulacro 1er parcial", "Fichas I–VII de memoria", "1er parcial 2025 + 2023 con reloj", "Repaso bloque 1", true],
-    [6, "2026-11-27", "U6 · Campo magnético", "VIII", "P6", "6.1 · 6.2 · 6.3", false],
-    [7, "2026-11-28", "U7 · Interacción magnética", "—", "P7 · P9 · P10", "7.1 Lorentz · 7.3 torque", false],
-    [8, "2026-11-29", "U8 · Inducción", "IX", "P8", "8.2 · 8.4 · 8.1 · 8.3", false],
-    [9, "2026-11-30", "U9 · Materiales magnéticos + simulacro 2º parcial", "Fichas VIII–IX", "2º parcial 2025 con reloj", "9.1 · 9.2 · 9.3", true],
-    [10, "2026-12-01", "U11 · Ondas, Maxwell, Poynting", "XI", "—", "11.2 Maxwell · 11.3 · 11.4 Poynting · 11.1", false],
-    [11, "2026-12-02", "U10 · Corriente alterna", "—", "P11", "10.2 · 10.3 · 10.4", false],
-    [12, "2026-12-03", "U12 · Óptica (y acústica si entra)", "X y XII", "—", "12.4 · 12.5 · 12.6 · A.3 Doppler", false],
-    [13, "2026-12-04", "Simulacro final", "3 labs al azar en 1 h", "Finales libre y regular 2020", "3 temas sorteados, uno por bloque", true]
+    ["2026-11-25", "sem", "U1 · Campo eléctrico y Gauss", W(["t:1.1", "t:1.2", "t:1.3"], ["p:P1", "x:Ejercicios A, B, D y G de la guía U1–2"], ["l:I", "c:1.3"])],
+    ["2026-11-26", "sem", "U2 · Potencial", W(["t:2.1", "t:2.2", "t:2.3"], ["x:Ejercicios E, F, C e I de la guía U1–2", "x:Completar P1 calculando también el potencial"], ["x:Equipotenciales del Lab I", "c:2.3"])],
+    ["2026-11-27", "sem", "U3 · Conductores y dieléctricos", W(["t:3.1", "t:3.2"], ["x:Ejercicios de dieléctricos de la guía de U3"], ["c:3.2"]), "Dieléctricos salió 9 veces en 42 coloquios: cerralo bien."],
+    ["2026-11-28", "finde", "U3 capacitores + U4 corriente", F(["t:3.3", "t:3.4"], ["p:P2"], ["t:4.1", "t:4.2", "t:4.3"], ["p:P3", "l:II", "l:III"], ["c:3.4", "c:4.2"])],
+    ["2026-11-29", "finde", "U5 · Circuitos", F(["t:5.1", "t:5.2"], ["p:P5"], ["t:5.3", "p:P4"], ["l:IV", "l:V", "l:VI", "l:VII"], ["c:5.2", "c:5.1"])],
+    ["2026-11-30", "sim", "Simulacro 1er parcial (U1–5)", [["18:00–20:00", "Simulacro", ["x:1er parcial 2025 con reloj y sin apuntes"]], ["20:00–20:45", "Corrección", ["x:Corregir y anotar qué falló y por qué"]], ["20:45–21:30", "Lab", ["x:Fichas de los labs I a VII de memoria"]]]],
+    ["2026-12-01", "sem", "U6 · Campo magnético", W(["t:6.1", "t:6.2", "t:6.3"], ["p:P6"], ["l:VIII", "c:6.3"])],
+    ["2026-12-02", "sem", "U7 · Lorentz y fuerza sobre conductores", W(["t:7.1", "t:7.2"], ["p:P7", "p:P9"], ["c:7.1"]), "Fuerza de Lorentz salió 10 veces en 42 coloquios."],
+    ["2026-12-03", "mesa", "U7 · Torque y momento magnético", W(["t:7.3"], ["p:P10"], ["x:Rehacer los errores del simulacro del lunes", "c:7.3"]), "Hoy es la 1ra mesa. No te presentás: si te inscribiste, quedás ausente y seguís con el plan."],
+    ["2026-12-04", "sem", "U8 · Faraday e inducción (1)", W(["t:8.1", "t:8.2", "t:8.3"], ["p:P8"], ["l:IX", "c:8.2"])],
+    ["2026-12-05", "finde", "U8 (2) + U9 materiales magnéticos", F(["t:8.4", "t:8.5", "t:8.6"], ["x:Ejercicios de autoinducción y RL de la guía U8"], ["t:9.1", "t:9.2", "t:9.3", "t:9.4"], ["x:Ejercicios de circuitos magnéticos (Hopkinson)"], ["c:8.4", "c:9.1"])],
+    ["2026-12-06", "sim", "Simulacro 2º parcial + repaso bloque 2", F(["x:2º parcial 2025 con reloj y sin apuntes"], ["x:Corregir y rehacer lo que falló"], ["x:Rehacer los problemas del bloque 1 que todavía no te salen"], ["c:6.1", "c:9.2", "c:8.1"], ["x:Fichas de los labs VIII y IX de memoria"]), "Día largo de domingo: simulacro a la mañana, repaso a la tarde."],
+    ["2026-12-07", "sem", "U10 · Corriente alterna (1)", W(["t:10.1", "t:10.2"], ["x:Ejercicios de reactancias de la guía U10"], ["c:10.2"])],
+    ["2026-12-08", "feriado", "U10 (2) + U11 ondas y Maxwell", F(["t:10.3", "t:10.4"], ["p:P11"], ["t:11.1", "t:11.2"], ["l:XI", "x:Ejercicios de ondas de la guía U11"], ["c:11.2", "c:10.3"]), "Feriado: sesión larga. Maxwell y corriente de desplazamiento es lo que más sale en el coloquio (10/42)."],
+    ["2026-12-09", "sem", "U11 · Maxwell diferencial y Poynting", W(["t:11.3", "t:11.4"], ["x:Ejercicios de ondas EM y vector de Poynting"], ["c:11.3", "c:11.4"])],
+    ["2026-12-10", "sem", "U12 · Óptica geométrica", W(["t:12.1", "t:12.2", "t:12.3"], ["x:Ejercicios de Snell y lentes delgadas de la guía U12"], ["c:12.3"]), "Confirmá con la cátedra si entra Acústica; si entra, la sumás el sábado."],
+    ["2026-12-11", "sem", "U12 · Interferencia, difracción, polarización", W(["t:12.4", "t:12.5", "t:12.6"], ["x:Ejercicios de Young y red de difracción"], ["l:X", "c:12.4"])],
+    ["2026-12-12", "finde", "Laboratorio completo + bloque 3", F(["x:Escrito de lab simulado: 3 prácticas al azar en 1 hora"], ["x:Corregir y completar las fichas flojas"], ["x:Problemas de finales sobre U10 a U12 con reloj", "x:Acústica (A.1–A.3 y lab XII), solo si entra"], ["c:11.1", "c:12.5", "x:2 temas del bloque 3 sorteados, en voz alta"], ["x:Armar un formulario de una hoja por bloque"])],
+    ["2026-12-13", "sim", "Simulacro final completo", [["09:30–10:30", "Lab", ["x:Escrito de lab: 3 prácticas al azar"]], ["10:45–13:00", "Práctico", ["x:Final libre 2020 con reloj (5 problemas)"]], ["15:00–16:30", "Corrección", ["x:Corregir el final y anotar los errores"]], ["16:45–18:30", "Coloquio", ["x:3 temas sorteados, uno por bloque, en voz alta y cronometrado"]], ["18:30–19:30", "Cierre", ["x:Lista de puntos débiles para los últimos 3 días"]]]],
+    ["2026-12-14", "previa", "Puntos débiles · bloque 1", W(["x:Rehacer los problemas que fallaste de U1 a U5"], ["x:Coloquio en voz alta: Gauss, dieléctricos, instrumentos"], ["x:Repasar fichas de los labs I a VII"]), "Si conseguís el día libre, sumá a la mañana el final regular 2020 con reloj."],
+    ["2026-12-15", "previa", "Puntos débiles · bloques 2 y 3", W(["x:Rehacer los problemas que fallaste de U6 a U12"], ["x:Coloquio en voz alta: Lorentz, Maxwell, materiales magnéticos"], ["x:Repasar fichas de los labs VIII a XI"]), "Si conseguís el día libre, a la mañana otro sorteo de 3 temas de coloquio."],
+    ["2026-12-16", "previa", "Repaso liviano y a dormir temprano", [["18:00–19:15", "Repaso", ["x:Leer los formularios de los 3 bloques"]], ["19:30–20:30", "Lab", ["x:Repasar todas las fichas de lab"]], ["20:30–21:00", "Cierre", ["x:Preparar DNI, libreta, calculadora, lápiz y regla"]]], "Nada nuevo hoy: repasar y cortar temprano."],
+    ["2026-12-17", "exam", "Examen: lab → práctico → coloquio", [], "¡Éxitos, Nacho!"]
   ];
 
   var state = {}; // key -> true
@@ -373,14 +415,43 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 
     var today = new Date(), todayIso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
     var DN = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
-    document.getElementById("days").innerHTML = DAYS.map(function (d) {
-      var dt = new Date(d[1] + "T12:00:00");
-      var cls = "day" + (d[6] ? " sim" : "") + (d[1] === todayIso ? " today" : "");
-      return '<div class="' + cls + '"><div class="d">' + DN[dt.getDay()] + ' ' + dt.getDate() + '/' + (dt.getMonth() + 1) + '<b>Día ' + d[0] + '</b></div><div><h3>' + esc(d[2]) + '</h3><ul><li><span class="k">🔬 Lab</span>' + esc(d[3]) + '</li><li><span class="k">📐 Práctico</span>' + esc(d[4]) + '</li><li><span class="k">🎓 Coloquio</span>' + esc(d[5]) + '</li></ul></div>' + ck("d-" + d[0], "Hecho") + '</div>';
-    }).join("");
+    var KIND = { sem: "Semana · 18 a 21:30", finde: "Finde · 2 turnos", feriado: "Feriado · 2 turnos", sim: "Simulacro", mesa: "Semana · 1ra mesa (no vas)", previa: "Previa · pedí el día si podés", exam: "Examen" };
+    var INFO = {};
+    UNITS.forEach(function (un) { un[3].forEach(function (it) { INFO[it[0]] = it[1].split(". ")[0].replace(/\.$/, ""); }); });
+    PTYPES.forEach(function (p) { INFO[p[0]] = p[1]; });
+    LABS.forEach(function (l) { INFO["L" + l[0]] = l[1]; });
+    function item(spec, iso, i) {
+      var t = spec.slice(0, 1), v = spec.slice(2), key, tag, txt;
+      if (t === "t") { key = "t-" + v; tag = "Teoría " + v; txt = INFO[v] || v; }
+      else if (t === "c") { key = "c-" + v; tag = "Coloquio " + v; txt = "Lo explico en voz alta: " + (INFO[v] || v); }
+      else if (t === "p") { key = "p-" + v; tag = "Práctico " + v; txt = INFO[v] || v; }
+      else if (t === "l") { key = "l-" + v; tag = "Lab " + v; txt = "Ficha: " + (INFO["L" + v] || v); }
+      else { key = "x-" + iso + "-" + i; tag = ""; txt = v; }
+      return '<label class="ck item" data-key="' + key + '"><input type="checkbox" aria-label="' + esc(txt) + '"><span>' + (tag ? '<span class="kt">' + esc(tag) + '</span>' : "") + esc(txt) + '</span></label>';
+    }
+    var lastWeek = "", html = "";
+    DAYS.forEach(function (d, n) {
+      var dt = new Date(d[0] + "T12:00:00");
+      var mon = new Date(dt); mon.setDate(dt.getDate() - ((dt.getDay() + 6) % 7));
+      var wk = mon.getDate() + "/" + (mon.getMonth() + 1);
+      if (wk !== lastWeek) { lastWeek = wk; html += '<div class="weekh">Semana del ' + wk + '</div>'; }
+      var isToday = d[0] === todayIso, past = d[0] < todayIso;
+      var i = 0, body = "";
+      if (d[4]) body += '<div class="dnote">' + esc(d[4]) + '</div>';
+      d[3].forEach(function (b) {
+        body += '<div class="blk"><div class="tm">' + esc(b[0]) + '<b>' + esc(b[1]) + '</b></div><div class="its">' + b[2].map(function (sp) { return item(sp, d[0], i++); }).join("") + '</div></div>';
+      });
+      var open = isToday || (!past && n > 0 && DAYS[n - 1][0] === todayIso);
+      html += '<details class="day k-' + d[1] + (isToday ? " today" : "") + (past ? " past" : "") + '" id="day-' + d[0] + '" data-day="' + d[0] + '"' + (open ? " open" : "") + '><summary><div class="d">' + DN[dt.getDay()] + '<b>' + dt.getDate() + '/' + (dt.getMonth() + 1) + '</b></div><div class="ttl"><h3>' + esc(d[2]) + '</h3><div class="kind">' + (isToday ? "Hoy · " : "") + KIND[d[1]] + '</div></div><div class="dp"></div></summary>' + (body ? '<div class="dbody">' + body + '</div>' : "") + '</details>';
+    });
+    document.getElementById("days").innerHTML = html;
+    document.getElementById("goToday").addEventListener("click", function () {
+      var el = document.getElementById("day-" + todayIso) || document.querySelector("details.day:not(.past)");
+      if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
 
-    var exam = new Date("2026-12-04T09:00:00"), left = Math.ceil((exam - today) / 86400000);
-    document.getElementById("countdown").textContent = left > 0 ? "Faltan " + left + " días" : "";
+    var exam = new Date("2026-12-17T09:00:00"), left = Math.ceil((exam - today) / 86400000);
+    document.getElementById("countdown").textContent = left > 0 ? "Faltan " + left + " días para el 17/12" : "";
 
     document.querySelectorAll(".ck input").forEach(function (inp) {
       inp.addEventListener("change", function () { setKey(inp.closest(".ck").dataset.key, inp.checked); });
@@ -406,6 +477,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
     });
     function pct(prefix) {
       var keys = Array.prototype.map.call(document.querySelectorAll('.ck[data-key^="' + prefix + '"]'), function (l) { return l.dataset.key; });
+      keys = keys.filter(function (k, i) { return keys.indexOf(k) === i; });
       var done = keys.filter(function (k) { return state[k]; }).length;
       return [done, keys.length];
     }
@@ -425,6 +497,14 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
       var tot = un[3].length * 2, done = 0;
       un[3].forEach(function (it) { if (state["t-" + it[0]]) done++; if (state["c-" + it[0]]) done++; });
       var el = document.querySelector('[data-uprog="' + un[0] + '"]'); if (el) el.textContent = done + "/" + tot;
+    });
+    document.querySelectorAll("details.day").forEach(function (dd) {
+      var its = dd.querySelectorAll(".ck.item"), n = 0;
+      its.forEach(function (l) { if (state[l.dataset.key]) n++; });
+      var dp = dd.querySelector(".dp");
+      if (!its.length) { dp.textContent = ""; return; }
+      dp.innerHTML = n + "/" + its.length + '<span class="mini"><i style="width:' + Math.round(n / its.length * 100) + '%"></i></span>';
+      dd.classList.toggle("done", n === its.length);
     });
     document.querySelectorAll("[data-rk]").forEach(function (r) { r.classList.toggle("done", !!state["c-" + r.dataset.rk]); });
   }
@@ -623,3 +703,4 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
   }).catch(function () { clearTimeout(t); });
 })();
 </script>
+

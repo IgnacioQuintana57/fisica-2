@@ -1,0 +1,432 @@
+/* Portal de estudio de Física II — app sin dependencias (salvo marked para los .md) */
+(function () {
+  "use strict";
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var view = $("#view"), crumbs = $("#crumbs"), baract = $("#baract");
+  var EXAM = new Date("2026-12-17T09:00:00");
+  var FILES = [], BYPATH = {}, VIDEOS = [], PLAN = null, PROG = { plan: {}, guia: {} };
+  var LS_REC = "f2-portal-recientes", LS_POS = "f2-portal-audio-pos";
+
+  // ---------- utilidades ----------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ext(p) { var m = /\.([a-z0-9]+)$/i.exec(p); return m ? m[1].toLowerCase() : ""; }
+  function base(p) { return p.split("/").pop(); }
+  function dir(p) { return p.split("/").slice(0, -1).join("/"); }
+  function url(p) { return "/" + p.split("/").map(encodeURIComponent).join("/"); }
+  function nice(p) {
+    var b = base(p).replace(/\.[^.]+$/, "");
+    if (b === "index" || b === "README") b = base(dir(p)) + (b === "README" ? " · README" : "");
+    b = b.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return b.charAt(0).toUpperCase() + b.slice(1);
+  }
+  function size(n) { return n > 1048576 ? (n / 1048576).toFixed(n > 1e7 ? 0 : 1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function isoToday() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function daysLeft() { return Math.ceil((EXAM - new Date()) / 86400000); }
+  function hrefFile(p) { return "#/ver?f=" + encodeURIComponent(p); }
+
+  function fileRow(p, label, sub) {
+    var f = BYPATH[p], e = ext(p);
+    if (!f) return '<div class="file" title="No está en el repo"><span class="ty">—</span><span class="nm"><b>' + esc(label || nice(p)) + '</b><span>falta: ' + esc(p) + '</span></span><span></span></div>';
+    var href = e === "mp3" ? "#" : hrefFile(p);
+    return '<a class="file" href="' + href + '"' + (e === "mp3" ? ' data-play="' + esc(p) + '"' : "") + '><span class="ty ' + e + '">' + e + '</span><span class="nm"><b>' + esc(label || nice(p)) + '</b><span>' + esc(sub || dir(p)) + '</span></span><span class="sz">' + size(f.size) + '</span></a>';
+  }
+  function fileList(paths) { return paths.length ? '<div class="files">' + paths.map(function (p) { return fileRow(p); }).join("") + '</div>' : '<p class="empty">Nada todavía.</p>'; }
+  function vidRow(v) {
+    return '<a class="vid" href="' + esc(v.url) + '" target="_blank" rel="noopener"><span class="ty">▶</span><span class="nm"><b>' + esc(v.titulo) + '</b><span>' + esc(v.fuente) + '</span></span><span class="sz">Drive ↗</span></a>';
+  }
+  function setCrumbs(parts) {
+    crumbs.innerHTML = parts.map(function (p, i) { return i === parts.length - 1 ? "<b>" + esc(p[0]) + "</b>" : '<a href="' + p[1] + '">' + esc(p[0]) + "</a>"; }).join(" / ");
+  }
+  function page(html, full) {
+    view.classList.toggle("full", !!full);
+    view.innerHTML = full ? html : '<div class="page">' + html + '</div>';
+    view.scrollTop = 0;
+  }
+
+  // ---------- datos ----------
+  function loadManifest() {
+    return fetch("/api/manifest").then(function (r) { return r.json(); }).then(function (list) {
+      FILES = list.filter(function (f) { return !/^portal\//.test(f.path) && !/^progreso\//.test(f.path) && f.path !== "package.json" && !/\/media\/(?!podcast\/)/.test(f.path); })
+        .sort(function (a, b) { return a.path.localeCompare(b.path, "es", { numeric: true }); });
+      BYPATH = {}; list.forEach(function (f) { BYPATH[f.path] = f; });
+    });
+  }
+  function loadProgress() {
+    return Promise.all([
+      fetch("/api/db/plan").then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch("/api/db/unidad-01-02").then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ]).then(function (r) { PROG.plan = r[0] || {}; PROG.guia = r[1] || {}; renderSideFoot(); });
+  }
+  // Lee el calendario y el programa directamente del plan (guia-de-estudio/plan/index.html),
+  // así hay una sola fuente de verdad.
+  function loadPlan() {
+    return fetch("/guia-de-estudio/plan/index.html").then(function (r) { return r.text(); }).then(function (t) {
+      var a = t.indexOf("var UNITS = ["), b = t.indexOf("var state = {}");
+      if (a < 0 || b < 0) return;
+      try { PLAN = new Function(t.slice(a, b) + "\nreturn {UNITS: UNITS, PTYPES: PTYPES, LABS: LABS, DAYS: DAYS};")(); } catch (e) { console.warn("No pude leer el plan", e); }
+    }).catch(function () {});
+  }
+  // Videos de 07-clases-grabadas/INDICE-VIDEOS.md, por unidad del programa 2005.
+  var PRACT_ROM = { 1: "I", 2: "I", 3: "I", 4: "II", 5: "III", 6: "III", 7: "V", 8: "V", 9: "VI", 10: "VII", 11: "VIII", 12: "VIII", 13: "VIII" };
+  function loadVideos() {
+    return fetch(url("07-clases-grabadas/INDICE-VIDEOS.md")).then(function (r) { return r.text(); }).then(function (t) {
+      var sec = "", sub = "";
+      t.split("\n").forEach(function (line) {
+        var h = /^##\s+(.*)/.exec(line); if (h && !/^###/.test(line)) { sec = h[1].replace(/[⭐✅]/g, "").trim(); sub = ""; return; }
+        var h3 = /^###\s+(.*)/.exec(line); if (h3) { sub = h3[1].trim(); return; }
+        if (!/^\|/.test(line)) return;
+        var cells = line.split("|").slice(1, -1).map(function (c) { return c.trim(); });
+        var link = /\[([^\]]*)\]\((https?:[^)]+)\)/.exec(cells[cells.length - 1] || "");
+        if (!link) return;
+        var rom = /^(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)$/.test(cells[0]) ? cells[0] : null;
+        if (!rom && /^3\./.test(sec) && /^\d+$/.test(cells[0])) rom = PRACT_ROM[+cells[0]];
+        if (!rom) return;
+        var titulo = cells.slice(1, -1).filter(function (c) { return c && !/^\d{4}-\d\d-\d\d$/.test(c); }).join(" · ");
+        VIDEOS.push({ romano: rom, titulo: titulo, url: link[2], fuente: sec.replace(/^\d+[a-z]?\.\s*/, "") + (sub ? " · " + sub.replace(/,.*$/, "") : "") });
+      });
+    }).catch(function () {});
+  }
+  function countDone(obj) { var n = 0; Object.keys(obj || {}).forEach(function (k) { if (obj[k] && obj[k].done) n++; }); return n; }
+
+  // ---------- reproductor fijo (sigue sonando aunque cambies de sección) ----------
+  var player = $("#player"), audioEl = null, saveT = 0;
+  function play(p) {
+    player.hidden = false;
+    player.innerHTML = '<div class="pt"><span>🎧</span><b>' + esc(nice(p)) + '</b><button type="button" aria-label="Cerrar reproductor">✕</button></div><audio controls autoplay preload="metadata" src="' + url(p) + '"></audio>';
+    audioEl = $("audio", player);
+    var pos = (ls(LS_POS) || {})[p];
+    audioEl.addEventListener("loadedmetadata", function () { if (pos && pos < audioEl.duration - 5) audioEl.currentTime = pos; });
+    audioEl.addEventListener("timeupdate", function () {
+      if (Date.now() - saveT < 3000) return; saveT = Date.now();
+      var all = ls(LS_POS) || {}; all[p] = audioEl.currentTime; ls(LS_POS, all);
+    });
+    $("button", player).onclick = function () { audioEl.pause(); player.hidden = true; player.innerHTML = ""; };
+    pushRecent(p);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-play]");
+    if (a) { e.preventDefault(); play(a.getAttribute("data-play")); }
+  });
+
+  function pushRecent(p) {
+    var r = (ls(LS_REC) || []).filter(function (x) { return x !== p; });
+    r.unshift(p); ls(LS_REC, r.slice(0, 8));
+  }
+
+  // ---------- vistas ----------
+  var DN = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var KIND = { sem: "Semana · 18 a 21:30", finde: "Finde · dos turnos", feriado: "Feriado · dos turnos", sim: "Simulacro", mesa: "1ra mesa (no vas)", previa: "Previa · pedí el día si podés", exam: "Examen" };
+
+  function info(code) {
+    if (!PLAN) return code;
+    var r = null;
+    PLAN.UNITS.forEach(function (u) { u[3].forEach(function (it) { if (it[0] === code) r = it[1].split(". ")[0].replace(/\.$/, ""); }); });
+    PLAN.PTYPES.forEach(function (p) { if (p[0] === code) r = p[1]; });
+    return r || code;
+  }
+  function unitOf(spec) {
+    var t = spec[0], v = spec.slice(2);
+    if (t === "t" || t === "c") return v.split(".")[0];
+    if (t === "p") { var p = (PLAN.PTYPES.filter(function (x) { return x[0] === v; })[0] || [])[2] || ""; var m = /U(\w+)/.exec(p); return m && m[1]; }
+    if (t === "l") { var l = (PLAN.LABS.filter(function (x) { return x[0] === v; })[0] || [])[2] || ""; var n = /U(\w+)|^(A)$/.exec(l); return n && (n[1] || n[2]); }
+    return null;
+  }
+  function dayCard(d) {
+    var dt = new Date(d[0] + "T12:00:00"), i = 0, body = "";
+    var prog = (PROG.plan.progreso || {});
+    if (d[4]) body += '<div class="dnote">' + esc(d[4]) + '</div>';
+    d[3].forEach(function (b) {
+      body += '<div class="blk"><div class="tm">' + esc(b[0]) + '<b>' + esc(b[1]) + '</b></div><div>' + b[2].map(function (sp) {
+        var t = sp[0], v = sp.slice(2), key, tag = "", txt;
+        if (t === "t") { key = "t-" + v; tag = "Teoría " + v; txt = info(v); }
+        else if (t === "c") { key = "c-" + v; tag = "Coloquio " + v; txt = "Lo explico en voz alta: " + info(v); }
+        else if (t === "p") { key = "p-" + v; tag = "Práctico " + v; txt = info(v); }
+        else if (t === "l") { key = "l-" + v; tag = "Lab " + v; txt = "Ficha: " + ((PLAN.LABS.filter(function (x) { return x[0] === v; })[0] || [])[1] || v); }
+        else { key = "x-" + d[0] + "-" + i; txt = v; }
+        i++;
+        var on = prog[key] && prog[key].done, u = t !== "x" ? unitOf(sp) : null;
+        return '<label class="it' + (on ? " on" : "") + '"><input type="checkbox" data-key="' + esc(key) + '"' + (on ? " checked" : "") + '><span class="tx">' + (tag ? '<span class="kt">' + esc(tag) + '</span>' : "") + esc(txt) + '</span>' + (u ? '<a class="go" href="#/unidad/' + u + '">material →</a>' : "") + '</label>';
+      }).join("") + '</div></div>';
+    });
+    var cls = d[1];
+    return '<div class="card day ' + cls + '"><div class="dhead"><div><div class="eyebrow">' + DN[dt.getDay()] + " " + dt.getDate() + "/" + (dt.getMonth() + 1) + " · " + esc(KIND[cls] || "") + '</div><h2 style="margin-top:4px">' + esc(d[2]) + '</h2></div><div class="daynav"><button class="btn" data-dmove="-1">← anterior</button><button class="btn" data-dmove="1">siguiente →</button></div></div>' + body + '</div>';
+  }
+
+  var dayOffset = 0;
+  function vHoy() {
+    setCrumbs([["Hoy"]]);
+    var left = daysLeft(), dl = PLAN ? PLAN.DAYS : [];
+    var today = isoToday(), idx = dl.findIndex(function (d) { return d[0] === today; });
+    if (idx < 0) idx = dl.findIndex(function (d) { return d[0] > today; });
+    if (idx < 0) idx = dl.length - 1;
+    var di = Math.min(Math.max(idx + dayOffset, 0), dl.length - 1);
+    var keysTotal = 0, keysDone = 0;
+    if (PLAN) {
+      var prog = PROG.plan.progreso || {};
+      PLAN.UNITS.forEach(function (u) { u[3].forEach(function (it) { keysTotal += 2; if (prog["t-" + it[0]]) keysDone++; if (prog["c-" + it[0]]) keysDone++; }); });
+      PLAN.PTYPES.forEach(function (p) { keysTotal++; if (prog["p-" + p[0]]) keysDone++; });
+      PLAN.LABS.forEach(function (l) { keysTotal++; if (prog["l-" + l[0]]) keysDone++; });
+    }
+    var pct = keysTotal ? Math.round(keysDone / keysTotal * 100) : 0;
+    var guiaN = countDone(PROG.guia.visto);
+    var rec = (ls(LS_REC) || []).filter(function (p) { return BYPATH[p]; });
+
+    var h = '<div class="eyebrow">FCEFyN · UNC · Examen libre</div><h1>Física II: lo de hoy</h1>' +
+      '<p class="muted" style="max-width:66ch">Todo en un lugar: el plan del día, las guías, las clases, los audios y cada archivo del repo. Lo que tildás acá o en las guías se guarda en <code>progreso/</code> dentro del repo.</p>' +
+      '<div class="hero" style="margin-top:16px"><div class="card count"><div class="big">' + (left > 0 ? left : 0) + '</div><div class="lbl">' + (left > 0 ? "días para el jueves 17/12" : "¡Es hoy!") + '</div>' +
+      '<div class="stages"><span>1 · Lab escrito</span><span>2 · Práctico (5)</span><span>3 · Coloquio (3)</span></div></div>' +
+      '<div class="grid g2"><div class="card"><div class="big">' + pct + '%</div><div class="lbl">Programa · ' + keysDone + '/' + keysTotal + '</div><div class="bar8"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="card"><div class="big">' + guiaN + '</div><div class="lbl">Vistos en guía U1–2</div><div style="margin-top:10px"><a class="btn" href="#/guia/unidad-01-02">Abrir guía</a></div></div></div></div>';
+
+    h += '<div class="sec">' + (dl.length ? dayCard(dl[di]) : '<p class="empty">No pude leer el calendario del plan.</p>') + '</div>';
+
+    h += '<div class="sec grid g2"><div class="card"><h3>Seguir donde dejaste</h3>' + (rec.length ? '<div class="files">' + rec.map(function (p) { return fileRow(p); }).join("") + '</div>' : '<p class="empty">Lo que abras va a aparecer acá.</p>') + '</div>' +
+      '<div class="card"><h3>Atajos</h3><div class="files">' +
+      '<a class="file" href="#/plan"><span class="ty html">plan</span><span class="nm"><b>Calendario completo y avance</b><span>Programa, lo que más sale, práctico, lab, repaso</span></span><span></span></a>' +
+      '<a class="file" href="#/examen"><span class="ty">exa</span><span class="nm"><b>Parciales, finales y coloquio</b><span>Para los simulacros</span></span><span></span></a>' +
+      fileRow(GENERAL.programa, "Programa oficial (plan 2005)") +
+      fileRow("01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf", "Cuadernillo 2025 de la cátedra") +
+      fileRow("05-teoria/teoria-perez-lucero-lazarte.pdf", "Apunte de Pérez Lucero y Lazarte") +
+      '</div></div></div>';
+    page(h);
+    view.querySelectorAll("[data-dmove]").forEach(function (b) { b.onclick = function () { dayOffset += +b.dataset.dmove; vHoy(); }; });
+    view.querySelectorAll(".it input").forEach(function (inp) {
+      inp.onchange = function () {
+        var key = inp.dataset.key, on = inp.checked;
+        inp.closest(".it").classList.toggle("on", on);
+        fetch("/api/db/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(on ? { op: "set", col: "progreso", id: key, data: { done: true, at: new Date().toISOString() } } : { op: "delete", col: "progreso", id: key }) })
+          .then(function (r) { return r.json(); }).then(function (d) { PROG.plan = d; renderSideFoot(); })
+          .catch(function () { alert("No se pudo guardar. ¿Está corriendo el servidor del portal?"); });
+      };
+    });
+  }
+
+  function frame(src, title, crumb) {
+    setCrumbs(crumb);
+    baract.innerHTML = '<a class="btn" href="' + src + '" target="_blank" rel="noopener">Abrir aparte ↗</a>';
+    page('<div class="viewer"><iframe src="' + src + '" title="' + esc(title) + '"></iframe></div>', true);
+  }
+  function guides() { return FILES.filter(function (f) { return /^guia-de-estudio\/[^/]+\/index\.html$/.test(f.path) && !/\/plan\//.test(f.path); }); }
+
+  function vGuias() {
+    setCrumbs([["Guías de estudio"]]);
+    var g = guides();
+    var h = '<h1>Guías de estudio</h1><p class="muted">Las guías propias, tema por tema: teoría → práctico → lab, con los checks de lo que ya viste. Se van sumando a medida que avanzamos con el plan.</p><div class="sec grid g2">';
+    h += g.map(function (f) {
+      var ns = f.path.split("/")[1];
+      var n = ns === "unidad-01-02" ? countDone(PROG.guia.visto) : null;
+      return '<a class="card" style="text-decoration:none;color:inherit" href="#/guia/' + ns + '"><div class="eyebrow">Guía</div><h2 style="margin-top:4px">' + esc(nice(ns)) + '</h2><p class="muted" style="margin:0">' + (n !== null ? n + " ítems marcados como vistos" : "Abrir") + '</p></a>';
+    }).join("");
+    h += '<a class="card" style="text-decoration:none;color:inherit" href="#/plan"><div class="eyebrow">Plan</div><h2 style="margin-top:4px">Plan y avance</h2><p class="muted" style="margin:0">Calendario al 17/12, programa con frecuencias, tipos de problema, labs y repaso diario.</p></a></div>';
+    h += '<div class="sec card"><h3>Las que faltan</h3><p class="muted" style="margin:0">Unidades 3 a 12 y Acústica: mientras no tengan guía, cada unidad tiene su página con todo el material (clases, transcripción, prácticos, resoluciones y lab). Entrá desde los números del menú.</p></div>';
+    page(h);
+  }
+
+  function vUnidad(n) {
+    var u = UNIDADES.filter(function (x) { return x.n === n; })[0];
+    if (!u) return vHoy();
+    setCrumbs([["Unidades", "#/unidad/1"], ["Unidad " + u.n]]);
+    var vids = VIDEOS.filter(function (v) { return u.romano.indexOf(v.romano) >= 0; });
+    var puntos = PLAN ? (PLAN.UNITS.filter(function (x) { return x[0] === n; })[0] || [null, null, null, []])[3] : [];
+    var prog = PROG.plan.progreso || {};
+    var idx = UNIDADES.indexOf(u), prev = UNIDADES[idx - 1], next = UNIDADES[idx + 1];
+
+    var h = '<div class="uhead"><div class="unum">' + esc(u.n) + '</div><div><div class="eyebrow">Unidad ' + esc(u.n) + ' · Bloque ' + u.bloque + (u.romano ? " · U" + u.romano.join("/") + " en el programa 2005" : "") + '</div><h1>' + esc(u.titulo) + '</h1></div></div>';
+    if (u.nota) h += '<p class="note">' + esc(u.nota) + '</p>';
+
+    // programa con frecuencias y estado
+    if (puntos.length) {
+      h += '<div class="sec card"><h3>Programa · qué tenés que saber</h3><div class="files">' + puntos.map(function (it) {
+        var t = prog["t-" + it[0]], c = prog["c-" + it[0]];
+        var f = it[2] ? '<span class="chip' + (it[2] >= 6 ? " hot" : "") + '">' + it[2] + '/42</span>' : '<span class="chip" style="background:none">no salió</span>';
+        return '<div class="file" style="grid-template-columns:48px minmax(0,1fr) auto"><span class="mono" style="font-weight:600;color:var(--accent)">' + it[0] + '</span><span class="nm" style="white-space:normal"><span style="font-family:var(--f-body);font-size:15px;color:var(--ink);white-space:normal">' + esc(it[1]) + '</span><span>' + (t ? "✓ estudiado" : "sin estudiar") + (c ? " · ✓ lo explico" : "") + '</span></span>' + f + '</div>';
+      }).join("") + '</div><p class="muted" style="font-size:13px;margin:8px 0 0">Los checks se marcan en el <a href="#/plan">plan</a> o en la tarjeta del día. La etiqueta es cuántas veces salió en 42 coloquios.</p></div>';
+    }
+
+    if (u.guia) h += '<div class="sec card" style="border-color:var(--ok)"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="eyebrow">Guía propia</div><h2 style="margin:4px 0 0">Estudiá esta unidad desde la guía</h2><p class="muted" style="margin:4px 0 0">Teoría con fórmulas explicadas, ejercicios reales con resolución, ficha de lab y checks.</p></div><a class="btn pri" href="#/guia/' + u.guia.split("/")[1] + '">Abrir guía →</a></div></div>';
+
+    h += '<div class="sec grid g2">';
+    // teoría
+    h += '<div class="card col"><h3><span class="ic">①</span>Teoría</h3>';
+    if (u.podcast) h += '<div class="lbl" style="margin:4px 0 4px">Podcast</div>' + fileList(u.podcast);
+    h += '<div class="lbl" style="margin:10px 0 4px">Clase de Lazarte (transcripción)</div>' + fileList(u.clases);
+    h += '<div class="lbl" style="margin:10px 0 4px">Apuntes (para todas las unidades)</div>' + fileList(GENERAL.teoria.slice(0, u.bloque === 1 || +u.n <= 5 ? 4 : 2).concat(GENERAL.teoria.slice(4)));
+    if (u.extra) h += '<div class="lbl" style="margin:10px 0 4px">Extra</div>' + fileList(u.extra);
+    h += '</div>';
+    // videos
+    h += '<div class="card col"><h3><span class="ic">▶</span>Clases grabadas</h3>' + (vids.length ? '<div class="files">' + vids.map(vidRow).join("") + '</div>' : '<p class="empty">No hay videos de esta unidad en el índice.</p>') + '<p class="muted" style="font-size:13px;margin:8px 0 0">Se abren en Drive con tu cuenta @mi.unc.edu.ar.</p></div>';
+    // práctico
+    h += '<div class="card col"><h3><span class="ic">②</span>Práctico</h3>';
+    if (u.practicoTipos) h += '<div class="chips" style="margin-bottom:10px">' + u.practicoTipos.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>';
+    if (u.practico.length) h += '<div class="lbl" style="margin:4px 0 4px">Práctico del intensivo</div>' + fileList(u.practico);
+    if (u.resueltos.length) h += '<div class="lbl" style="margin:10px 0 4px">Resueltos</div>' + fileList(u.resueltos);
+    h += '<div class="lbl" style="margin:10px 0 4px">Guías generales</div>' + fileList(GENERAL.practico);
+    h += '</div>';
+    // lab
+    h += '<div class="card col"><h3><span class="ic">③</span>Laboratorio</h3>';
+    h += u.lab.length ? u.lab.map(function (l) { var on = prog["l-" + l[0]]; return '<div class="labrow"><b>' + l[0] + '</b><span>' + esc(l[1]) + (on ? ' <span class="chip" style="color:var(--ok)">✓ ficha lista</span>' : "") + '</span></div>'; }).join("") : '<p class="empty">Esta unidad no tiene práctica de laboratorio.</p>';
+    if (u.labFiles) h += '<div class="lbl" style="margin:10px 0 4px">Consignas e informes</div>' + fileList(u.labFiles);
+    else if (u.lab.length) h += '<p class="note">Todavía no hay consignas ni informes de este lab en el repo (ver <a href="' + hrefFile("PENDIENTES.md") + '">pendientes</a>).</p>';
+    h += '</div></div>';
+
+    h += '<div class="sec" style="display:flex;justify-content:space-between;gap:8px">' + (prev ? '<a class="btn" href="#/unidad/' + prev.n + '">← Unidad ' + prev.n + '</a>' : "<span></span>") + (next ? '<a class="btn" href="#/unidad/' + next.n + '">Unidad ' + next.n + ' →</a>' : "") + '</div>';
+    page(h);
+  }
+
+  function vClases() {
+    setCrumbs([["Clases"]]);
+    var tx = FILES.filter(function (f) { return /^07-clases-grabadas\/transcripciones\/\d/.test(f.path); }).map(function (f) { return f.path; });
+    var listados = FILES.filter(function (f) { return /^07-clases-grabadas\/listados\//.test(f.path); }).map(function (f) { return f.path; });
+    var bySrc = {};
+    VIDEOS.forEach(function (v) { (bySrc[v.fuente] = bySrc[v.fuente] || []).push(v); });
+    var h = '<h1>Clases</h1><p class="muted">Transcripciones de las 17 clases de Lazarte (se leen acá, con marcas de tiempo) y los videos de Drive ordenados por fuente. Las unidades van con la numeración del programa 2005.</p>';
+    h += '<div class="sec grid g2"><div class="card"><h3>Transcripciones · Lazarte</h3>' + fileList(tx) + '</div><div class="card"><h3>Listados originales</h3>' + fileList(listados) + '<div style="margin-top:10px"><a class="btn" href="' + hrefFile("07-clases-grabadas/INDICE-VIDEOS.md") + '">Ver el índice de videos completo</a></div></div></div>';
+    h += '<div class="sec"><h2>Videos en Drive</h2>' + Object.keys(bySrc).map(function (k, i) {
+      return '<details class="fold"' + (i === 0 ? " open" : "") + '><summary>' + esc(k) + '<small>' + bySrc[k].length + ' videos</small></summary><div class="inner files">' + bySrc[k].map(function (v) { var c = Object.assign({}, v, { fuente: "Unidad " + v.romano }); return vidRow(c); }).join("") + '</div></details>';
+    }).join("") + '</div>';
+    page(h);
+  }
+
+  function vAudios() {
+    setCrumbs([["Audios"]]);
+    var aud = FILES.filter(function (f) { return /\.(mp3|m4a|wav|ogg)$/i.test(f.path); });
+    var pos = ls(LS_POS) || {};
+    var h = '<h1>Audios</h1><p class="muted">El podcast de cada tema, para escuchar con la guía a mano. El reproductor queda fijo abajo, así podés seguir navegando, y recuerda por dónde ibas.</p><div class="sec">';
+    h += aud.length ? aud.map(function (f) {
+      var p = pos[f.path];
+      return '<div class="aud"><div class="t"><b>' + esc(nice(f.path)) + '</b><span>' + esc(dir(f.path)) + ' · ' + size(f.size) + (p ? " · ibas por el " + Math.floor(p / 60) + ":" + String(Math.floor(p % 60)).padStart(2, "0") : "") + '</span><a class="btn pri" style="margin-left:auto" href="#" data-play="' + esc(f.path) + '">▶ ' + (p ? "Seguir" : "Escuchar") + '</a></div></div>';
+    }).join("") : '<p class="empty">No hay audios en el repo todavía.</p>';
+    var guiones = FILES.filter(function (f) { return /audios\/guiones\//.test(f.path); }).map(function (f) { return f.path; });
+    if (guiones.length) h += '<div class="sec card"><h3>Guiones (el texto de cada episodio)</h3>' + fileList(guiones) + '</div>';
+    page(h + '</div>');
+  }
+
+  function group(prefix) { return FILES.filter(function (f) { return f.path.indexOf(prefix) === 0; }).map(function (f) { return f.path; }); }
+  function vExamen() {
+    setCrumbs([["Exámenes y lab"]]);
+    var h = '<h1>Exámenes y laboratorio</h1><p class="muted">El libre es en cadena: <b>escrito de lab</b> → <b>práctico de 5 problemas</b> → <b>coloquio de 3 temas</b> (uno por bloque). Acá está lo que hay para practicar cada instancia.</p>';
+    h += '<div class="sec grid g3"><div class="card"><div class="eyebrow">1</div><h2>Laboratorio</h2><p class="muted" style="font-size:14px">Objetivo, materiales, procedimiento, gráfico y fórmulas de cada práctica.</p>' + fileList(group("06-laboratorio/")) + '</div>';
+    h += '<div class="card"><div class="eyebrow">2</div><h2>Práctico</h2><div class="lbl" style="margin:4px 0">Finales</div>' + fileList(group("03-parciales/finales/")) + '<div class="lbl" style="margin:10px 0 4px">Parciales prácticos</div>' + fileList(group("03-parciales/practicos/")) + '</div>';
+    h += '<div class="card"><div class="eyebrow">3</div><h2>Coloquio</h2>' + fileList(group("04-coloquio/").filter(function (p) { return !/pregunteros|notas-de-companeros/.test(p); })) + '<div class="lbl" style="margin:10px 0 4px">Pregunteros</div>' + fileList(group("04-coloquio/pregunteros/")) + '<div class="lbl" style="margin:10px 0 4px">Notas de compañeros</div>' + fileList(group("04-coloquio/notas-de-companeros/")) + '<div class="lbl" style="margin:10px 0 4px">Parciales teóricos</div>' + fileList(group("03-parciales/teoricos/")) + '</div></div>';
+    page(h);
+  }
+
+  var FOLDERS = { "00-programa": "Programa", "01-guias-problemas": "Guías de problemas", "02-solucionarios": "Solucionarios", "03-parciales": "Parciales y finales", "04-coloquio": "Coloquio", "05-teoria": "Teoría", "06-laboratorio": "Laboratorio", "07-clases-grabadas": "Clases grabadas", "08-otros": "Otros", "guia-de-estudio": "Guía de estudio" };
+  function vArchivos(q) {
+    setCrumbs([["Todos los archivos"]]);
+    q = (q || "").trim().toLowerCase();
+    var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    var terms = norm(q).split(/\s+/).filter(Boolean);
+    var list = FILES.filter(function (f) { var s = norm(f.path); return terms.every(function (t) { return s.indexOf(t) >= 0; }); });
+    var groups = {};
+    list.forEach(function (f) { var top = f.path.indexOf("/") > 0 ? f.path.split("/")[0] : "(raíz)"; (groups[top] = groups[top] || []).push(f.path); });
+    var tot = list.reduce(function (s, f) { return s + f.size; }, 0);
+    var h = '<h1>' + (q ? "Buscando “" + esc(q) + "”" : "Todos los archivos") + '</h1><p class="muted">' + list.length + ' archivos · ' + size(tot) + (q ? ' · <a href="#/archivos">ver todo</a>' : " · tocá cualquiera para abrirlo acá mismo") + '</p><div class="sec">';
+    h += Object.keys(groups).map(function (g) {
+      return '<details class="fold"' + (q || Object.keys(groups).length < 4 ? " open" : "") + '><summary>' + esc(FOLDERS[g] || g) + ' <span class="mono muted" style="font-weight:400;font-size:12px">' + esc(g) + '/</span><small>' + groups[g].length + '</small></summary><div class="inner">' + fileList(groups[g]) + '</div></details>';
+    }).join("") || '<p class="empty">No encontré nada con eso.</p>';
+    page(h + '</div>');
+  }
+
+  function vNotas() {
+    setCrumbs([["Índices del repo"]]);
+    var docs = ["README.md", "INDICE-ARCHIVOS.md", "07-clases-grabadas/INDICE-VIDEOS.md", "PENDIENTES.md", "PLAN-DE-ESTUDIO.md", "07-clases-grabadas/transcripciones/README.md", "guia-de-estudio/README.md", "guia-de-estudio/audios/README.md"];
+    page('<h1>Índices del repo</h1><p class="muted">Los .md del repo: qué hay, de dónde salió cada cosa y qué falta traer.</p><div class="sec card">' + fileList(docs.filter(function (d) { return BYPATH[d]; })) + '</div><p class="note">PLAN-DE-ESTUDIO.md es el plan viejo de 13 días; el vigente es el de <a href="#/plan">Plan y avance</a>.</p>');
+  }
+
+  // ---------- visor ----------
+  function vVer(p) {
+    var f = BYPATH[p], e = ext(p);
+    var parts = [["Archivos", "#/archivos"]];
+    dir(p).split("/").filter(Boolean).forEach(function (seg, i, arr) { parts.push([seg, "#/archivos?q=" + encodeURIComponent(arr.slice(0, i + 1).join("/"))]); });
+    parts.push([base(p)]);
+    setCrumbs(parts);
+    if (!f) { page('<h1>No encontrado</h1><p class="muted">' + esc(p) + ' no está en el repo.</p>'); return; }
+    pushRecent(p);
+    baract.innerHTML = '<a class="btn" href="' + url(p) + '" target="_blank" rel="noopener">Abrir aparte ↗</a><a class="btn" href="' + url(p) + '" download>Descargar</a>';
+    var src = url(p);
+    if (e === "pdf") page('<div class="viewer"><iframe src="' + src + '#view=FitH" title="' + esc(base(p)) + '"></iframe></div>', true);
+    else if (/^(jpg|jpeg|png|webp|gif|svg)$/.test(e)) page('<div class="viewer media"><img src="' + src + '" alt="' + esc(nice(p)) + '"></div>', true);
+    else if (/^(mp4|webm|mov)$/.test(e)) page('<div class="viewer media"><video src="' + src + '" controls preload="metadata"></video></div>', true);
+    else if (/^(mp3|m4a|wav|ogg)$/.test(e)) { play(p); page('<div class="viewer media"><p class="muted">Sonando en el reproductor de abajo.</p></div>', true); }
+    else if (e === "html") page('<div class="viewer"><iframe src="' + src + '" title="' + esc(base(p)) + '"></iframe></div>', true);
+    else if (e === "md" || e === "txt") {
+      page('<div class="viewer scroll"><article class="md" id="md"><p class="muted">Cargando…</p></article></div>', true);
+      fetch(src).then(function (r) { return r.text(); }).then(function (t) {
+        var el = $("#md"); if (!el) return;
+        if (e === "txt") { el.innerHTML = '<h1>' + esc(nice(p)) + '</h1><pre style="white-space:pre-wrap">' + esc(t) + '</pre>'; return; }
+        el.innerHTML = marked.parse(t);
+        el.querySelectorAll("a[href]").forEach(function (a) {
+          var href = a.getAttribute("href");
+          if (/^(https?:|mailto:)/.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
+          if (href.charAt(0) === "#") return;
+          var target = resolve(dir(p), href.split("#")[0]);
+          if (BYPATH[target]) a.setAttribute("href", hrefFile(target));
+          else if (FILES.some(function (x) { return x.path.indexOf(target + "/") === 0; })) a.setAttribute("href", "#/archivos?q=" + encodeURIComponent(target));
+        });
+        el.querySelectorAll("img[src]").forEach(function (img) { var s = img.getAttribute("src"); if (!/^(https?:|data:)/.test(s)) img.src = url(resolve(dir(p), s)); });
+        // marcas de tiempo [mm:ss] de las transcripciones, resaltadas
+        el.querySelectorAll("p, li").forEach(function (n) { if (/\[\d{1,2}:\d{2}(:\d{2})?\]/.test(n.innerHTML)) n.innerHTML = n.innerHTML.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">[$1]</span>'); });
+      });
+    } else {
+      page('<div class="dl card"><h2>' + esc(nice(p)) + '</h2><p class="muted">Los .' + e + ' no se pueden mostrar en el navegador. Descargalo y abrilo con Excel/Word, o abrilo directo desde la carpeta del repo.</p><p class="mono muted" style="font-size:12px">' + esc(p) + '</p><a class="btn pri" href="' + src + '" download>Descargar (' + size(f.size) + ')</a></div>');
+    }
+  }
+  function resolve(from, rel) {
+    var parts = (from ? from.split("/") : []).concat(decodeURIComponent(rel).split("/")), out = [];
+    parts.forEach(function (s) { if (!s || s === ".") return; if (s === "..") out.pop(); else out.push(s); });
+    return out.join("/");
+  }
+
+  // ---------- menú ----------
+  function renderNavUnits() {
+    $("#navUnits").innerHTML = UNIDADES.map(function (u) { return '<a href="#/unidad/' + u.n + '" data-r="unidad/' + u.n + '" class="' + (u.guia ? "has" : "") + '" title="' + esc(u.titulo) + '">' + u.n + '</a>'; }).join("");
+  }
+  function renderSideFoot() {
+    var left = daysLeft();
+    $("#sidefoot").innerHTML = '<b>' + Math.max(left, 0) + '</b> días · ' + countDone(PROG.plan.progreso) + ' ítems tildados';
+  }
+  function markNav(r) {
+    document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.dataset.r === r || (r.indexOf("guia/") === 0 && a.dataset.r === "guias")); });
+  }
+
+  // ---------- router ----------
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "") || "hoy";
+    var qi = h.indexOf("?"), path = qi >= 0 ? h.slice(0, qi) : h, qs = new URLSearchParams(qi >= 0 ? h.slice(qi + 1) : "");
+    baract.innerHTML = ""; markNav(path);
+    $("#side").classList.remove("open");
+    if (path !== "hoy") dayOffset = 0;
+    if (path === "hoy") vHoy();
+    else if (path === "plan") frame("/guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
+    else if (path === "guias") vGuias();
+    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("/guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]]); }
+    else if (path.indexOf("unidad/") === 0) vUnidad(path.slice(7));
+    else if (path === "clases") vClases();
+    else if (path === "audios") vAudios();
+    else if (path === "examen") vExamen();
+    else if (path === "archivos") vArchivos(qs.get("q"));
+    else if (path === "notas") vNotas();
+    else if (path === "ver") vVer(qs.get("f") || "");
+    else vHoy();
+    view.focus({ preventScroll: true });
+  }
+
+  var qT = 0;
+  $("#q").addEventListener("input", function (e) {
+    clearTimeout(qT); var v = e.target.value;
+    qT = setTimeout(function () { location.hash = v.trim() ? "#/archivos?q=" + encodeURIComponent(v) : "#/archivos"; }, 200);
+  });
+  $("#menu").onclick = function () { $("#side").classList.toggle("open"); };
+  window.addEventListener("hashchange", route);
+  // las guías avisan cuando guardan algo
+  window.addEventListener("message", function (e) { if (e.data && e.data.type === "progreso") loadProgress(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") loadProgress().then(function () { if (/^#\/(hoy)?$|^$/.test(location.hash)) vHoy(); }); });
+
+  renderNavUnits();
+  page('<p class="muted">Cargando el repo…</p>');
+  Promise.all([loadManifest(), loadProgress(), loadPlan(), loadVideos()]).then(route).catch(function (e) {
+    page('<h1>No se pudo cargar</h1><p class="muted">Abrí el portal con <code>npm start</code> desde la carpeta del repo (no con doble clic en el archivo).</p><pre>' + esc(e && e.message || e) + '</pre>');
+  });
+})();

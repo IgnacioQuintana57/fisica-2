@@ -1,5 +1,7 @@
 # Plan de estudio: 13 días
 
+> **Desactualizado.** El plan vigente es el cronograma al 17/12 de `guia-de-estudio/plan/index.html` (se abre desde el portal: `npm start` → Plan y avance). Este archivo queda como referencia de las tablas de frecuencias.
+>
 > La versión interactiva y actualizada (programa vigente, frecuencias corregidas y avance tildable) está en https://claude.ai/artifact/U9pu4Yqp9a8m7gC88vTd6c.
 
 **Supuesto:** el examen es alrededor del **viernes 4 o sábado 5 de diciembre**, con laboratorio y práctico primero y el coloquio después. Si la fecha es otra, se corren los días.

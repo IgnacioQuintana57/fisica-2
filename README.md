@@ -2,6 +2,20 @@
 
 Repo de estudio para rendir Física II libre. Plan 2005, 12 unidades.
 
+## Para estudiar: el portal
+
+Todo el repo en una sola página: el plan del día con sus checks, las guías, cada unidad con su material (clases, transcripción, podcast, prácticos, resoluciones, lab), los audios y un visor para PDF, imágenes y .md.
+
+```bash
+git pull
+npm start        # abre http://localhost:4321
+npm run lan      # además muestra la dirección para entrar desde el celu (misma wifi)
+```
+
+En Windows también sirve doble clic en `estudiar.cmd` (en Mac, `estudiar.command`). Solo necesita Node 18 o más, sin `npm install`.
+
+Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso/*.json`. Hacé commit y push de esa carpeta de vez en cuando: así Claude ve tu avance y reacomoda el plan.
+
 ## El examen (en orden)
 
 1. **Laboratorio (escrito)**: explicar cada experiencia: qué se hizo, materiales, qué se buscaba, gráficos y su interpretación, fórmulas.
@@ -21,14 +35,16 @@ Repo de estudio para rendir Física II libre. Plan 2005, 12 unidades.
 | `06-laboratorio/` | Consignas e informes de laboratorio |
 | `07-clases-grabadas/` | Índice de videos (los videos quedan en Drive) |
 | `08-otros/` | Material suelto |
-| `guia-de-estudio/` | *(próximo)* la guía propia, tema por tema |
+| `guia-de-estudio/` | La guía propia tema por tema (`unidad-01-02/`) y el plan vigente al 17/12 (`plan/`) |
+| `portal/` | El portal de estudio (`npm start`) |
+| `progreso/` | Lo que fuiste tildando |
 
 ## Índices
 
 - [`INDICE-ARCHIVOS.md`](INDICE-ARCHIVOS.md): cada archivo, qué es y de qué Drive salió.
 - [`07-clases-grabadas/INDICE-VIDEOS.md`](07-clases-grabadas/INDICE-VIDEOS.md): videos por unidad.
 - `INDICE-POR-UNIDAD.md`: *(próximo)* el programa desarmado, con dónde estudiar cada punto.
-- [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md): calendario de 13 días para lab, práctico y coloquio.
+- [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md): el primer plan de 13 días (reemplazado por `guia-de-estudio/plan/`, el cronograma al 17/12).
 - [`PENDIENTES.md`](PENDIENTES.md): lo que falta traer.
 
 ## Unidades del programa
