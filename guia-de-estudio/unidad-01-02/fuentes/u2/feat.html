@@ -1,0 +1,113 @@
+<!--FEAT4-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · energía de formación de un sistema de cargas</div>
+    <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 2.2.1 y 2.2.4</p>
+    <p>Tres cargas \(q = 1\ \mu\text{C}\) se colocan en los vértices de un triángulo equilátero de lado \(a = 20\) cm. Determinar el valor de la energía potencial mutua del sistema.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Contá los pares de cargas: cada par aporta \(kq_iq_j/r_{ij}\). ¿Cuántos pares hay entre tres cargas, y a qué distancia está cada uno?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Pares:</b> con tres cargas hay tres pares (1-2, 1-3, 2-3). Como el triángulo es equilátero, los tres están a la misma distancia \(a\).</li>
+        <li><b>Energía de cada par:</b> \(U_{\text{par}} = k\dfrac{q\cdot q}{a} = 9\times10^9\cdot\dfrac{(10^{-6})^2}{0{,}2} = 0{,}045\) J.</li>
+        <li><b>Total:</b> \(U = 3\cdot0{,}045 = 0{,}135\) J. Es positiva porque las tres cargas son del mismo signo: para juntarlas hubo que empujar en contra de la repulsión.</li>
+        <li><b>Lo conceptual:</b> no se cuenta "cada carga con las otras dos" (serían 6 términos y daría el doble). Cada par, una sola vez: por eso la suma lleva \(i&lt;j\).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <a class="pg" href="media/intensivo/b03.webp" target="_blank" rel="noopener"><img src="media/intensivo/b03.webp" alt="Resolución de la cátedra, ejercicio 4.2, página 1" loading="lazy"></a>
+      <div class="answer">U = 0,135 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · potencial en 3D y trabajo para mover una carga</div>
+    <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 2.2.2 y 2.2.5</p>
+    <p>Una carga puntual positiva \(q = 50\ \mu\text{C}\) está en el punto P = (0; 10 cm; 0). Hallar el potencial eléctrico en A = (0; 10 cm; 10 cm) y en B = (10 cm; −10 cm; 20 cm). ¿Cómo y cuánto será el intercambio de energía para trasladar una carga \(q' = 1\ \mu\text{C}\) desde A hasta B?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El potencial solo necesita la <b>distancia</b> de la carga al punto (no vectores): restá coordenadas y usá Pitágoras en 3D. El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Distancia P-A:</b> A − P = (0; 0; 10 cm), así que \(r_A = 0{,}1\) m. <b>Potencial:</b> \(V_A = 9\times10^9\cdot\dfrac{50\times10^{-6}}{0{,}1} = 4{,}5\times10^6\) V.</li>
+        <li><b>Distancia P-B:</b> B − P = (10; −20; 20) cm, así que \(r_B = \sqrt{0{,}1^2+0{,}2^2+0{,}2^2} = \sqrt{0{,}09} = 0{,}3\) m. \(V_B = 9\times10^9\cdot\dfrac{50\times10^{-6}}{0{,}3} = 1{,}5\times10^6\) V.</li>
+        <li><b>Trabajo del campo</b> al llevar \(q'\) de A a B: \(W = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J.</li>
+        <li><b>Cómo es el intercambio:</b> el trabajo es positivo, así que lo hace el campo solo (no hay que empujar): la carga positiva va de potencial alto a bajo, alejándose de \(q\), que la repele. Su energía potencial baja \(\Delta U = -3\) J y, si nada la frena, se convierte en energía cinética.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <a class="pg" href="media/intensivo/b05.webp" target="_blank" rel="noopener"><img src="media/intensivo/b05.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/b06.webp" target="_blank" rel="noopener"><img src="media/intensivo/b06.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/b07.webp" target="_blank" rel="noopener"><img src="media/intensivo/b07.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 3" loading="lazy"></a>
+      <div class="answer">V_A = 4,5 × 10⁶ V · V_B = 1,5 × 10⁶ V · W = 3 J, ΔU = −3 J</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · placas paralelas y partícula acelerada (salió en el 1er parcial 2025)</div>
+    <h3>Problema C · 1er parcial práctico 2025 (Maglione)</h3>
+    <img src="media/parcial2025-p2.jpg" alt="Enunciado: dos placas de 100 cm², separadas 3 mm, carga |Q| = 100 pC. a) |ΔV| entre placas. b) Rapidez con que llega a la placa negativa un protón soltado desde el reposo en la positiva (m = 1,67·10⁻²⁷ kg)." loading="lazy">
+    <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Entre dos placas \(E = \sigma/\varepsilon_0\) y es uniforme, entonces \(\Delta V = E\,d\). Para b) usá conservación de la energía.</div></details>
+    <details><summary>Resolución paso a paso <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
+      <ol class="steps">
+        <li><b>Densidad de carga:</b> \(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\) (100 cm² = 0,01 m²).</li>
+        <li><b>Campo entre placas</b> (dos láminas con \(\pm\sigma\), Tema 3): \(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
+        <li>a) <b>Diferencia de potencial</b> en campo uniforme: \(|\Delta V| = E\,d = 1130\cdot 0{,}003 \approx 3{,}39\ \text{V}\). (Con capacitores da igual: \(C = \varepsilon_0 A/d\), \(\Delta V = Q/C\).)</li>
+        <li>b) <b>Energía:</b> el protón (positivo) va de la placa + a la −, de potencial alto a bajo: pierde energía potencial \(e\,|\Delta V|\) y la gana como cinética. \(\tfrac12 m v^2 = e\,|\Delta V|\ \Rightarrow\ v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} \approx 2{,}55\times10^4\ \text{m/s}\).</li>
+      </ol>
+      <div class="answer">|ΔV| ≈ 3,39 V · v ≈ 2,55·10⁴ m/s</div>
+    </div></details>
+  </div>
+<!--FEAT5-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · campo a partir del potencial (gradiente en 3D)</div>
+    <h3>Intensivo 6.1 · Campo a partir del potencial (gradiente)</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Rocchietti 6.1</p>
+    <p>El potencial eléctrico en cierta región del espacio está dado por \(V = 3x^2y - 4xy - 5xy^2\) volts. Encuentre: a) el campo eléctrico; b) las componentes del campo eléctrico en el punto \((+1,\ 0,\ +2)\), con todas las distancias en metros.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Derivá \(V\) respecto de \(x\) tratando a \(y\) como un número fijo, y después respecto de \(y\) tratando a \(x\) como fijo. \(V\) no tiene \(z\). No te olvides del signo menos.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Derivada respecto de x</b> (\(y\) constante): \(\dfrac{\partial V}{\partial x} = 6xy - 4y - 5y^2\).</li>
+        <li><b>Derivada respecto de y</b> (\(x\) constante): \(\dfrac{\partial V}{\partial y} = 3x^2 - 4x - 10xy\).</li>
+        <li><b>Derivada respecto de z:</b> \(V\) no depende de \(z\), así que da 0.</li>
+        <li>a) <b>Campo:</b> \(\vec E = -\nabla V = -\big[(6xy - 4y - 5y^2)\,\hat\imath + (3x^2 - 4x - 10xy)\,\hat\jmath\big]\) V/m.</li>
+        <li>b) <b>En (1, 0, 2):</b> la primera da \(0 - 0 - 0 = 0\); la segunda, \(3 - 4 - 0 = -1\). Entonces \(\vec E = -(0\,\hat\imath - 1\,\hat\jmath) = +1\,\hat\jmath\) V/m. La \(z = 2\) no influye porque \(V\) no depende de \(z\).</li>
+        <li><b>Ojo con Calvo:</b> en su hoja calcula \(\nabla V\) y da \(-\hat\jmath\) como resultado, sin el signo menos del gradiente. El campo es \(+\hat\jmath\), como la cátedra.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <a class="pg" href="media/intensivo/b10.webp" target="_blank" rel="noopener"><img src="media/intensivo/b10.webp" alt="Resolución de la cátedra, ejercicio 6.1, página 1" loading="lazy"></a>
+      <div class="answer">E = −[(6xy − 4y − 5y²) î + (3x² − 4x − 10xy) ĵ] · en (1, 0, 2): E = ĵ V/m</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · gradiente en una dimensión</div>
+    <h3>Rocchietti 6.2 · Campo entre placas a partir de V(x)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 6.2 (página 32) · resuelto a mano por Calvo</p>
+    <p>Dos placas paralelas son perpendiculares al eje x. La placa negativa está en el plano yz y la placa positiva está en \(x = x_0\). El potencial en cualquier punto entre las placas (\(x &lt; x_0\)) está dado por \(V(x) = bx\), donde \(b\) es una constante. Encuentre una expresión para el campo eléctrico E entre las dos placas.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Es una dimensión: \(E_x = -dV/dx\). Después controlá que el sentido tenga lógica: ¿de qué placa a qué placa tiene que ir el campo?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Derivar:</b> \(\dfrac{dV}{dx} = b\). Como \(V\) solo depende de \(x\), las otras componentes son cero.</li>
+        <li><b>Campo:</b> \(E_x = -b\), o sea \(\vec E = -b\,\hat\imath\).</li>
+        <li><b>Control del sentido:</b> el potencial crece hacia \(x_0\) (la placa positiva), así que el campo apunta al revés, hacia \(-x\): de la placa positiva a la negativa. Correcto.</li>
+        <li><b>Control del módulo:</b> \(|E| = b\) es constante, como tiene que ser entre placas paralelas (campo uniforme). Además, como \(\Delta V = b\,x_0\) entre placas, \(E = \Delta V/x_0\): la fórmula \(|\Delta V| = E\,d\) de siempre.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 6.2, abajo de la hoja):</p>
+      <a class="pg" href="media/calvo/b10.webp" target="_blank" rel="noopener"><img src="media/calvo/b10.webp" alt="Resolución manuscrita de Calvo de los ejercicios 5.12, 6.1 y 6.2 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">E = −b î (uniforme, de la placa positiva a la negativa)</div>
+    </div></details>
+  </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · gradiente en coordenadas radiales</div>
+    <h3>Rocchietti 6.3 · Campo de la esfera conductora derivando V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 6.3 (página 32) · resuelto a mano por Calvo</p>
+    <p>El potencial eléctrico dentro de un conductor esférico cargado de radio R está dado por \(V = kQ/R\) y fuera del conductor está dado por \(V = kQ/r\). Utilizando \(E_r = -dV/dr\), deduzca el campo eléctrico en ambas partes: a) dentro (\(r &lt; R\)) y b) fuera (\(r &gt; R\)) de esta distribución de carga.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Adentro, ¿de qué depende \(kQ/R\)? ¿Tiene \(r\)? Afuera escribí \(kQ/r\) como \(kQ\,r^{-1}\) y derivá.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>a) <b>Adentro:</b> \(V = kQ/R\) es una constante (no tiene \(r\): \(R\) es el radio fijo de la esfera). La derivada de una constante es cero, así que \(E_r = 0\). Es lo que sabíamos por Gauss: no hay campo dentro de un conductor.</li>
+        <li>b) <b>Afuera:</b> \(V = kQ\,r^{-1}\), entonces \(\dfrac{dV}{dr} = -kQ\,r^{-2}\) y \(E_r = -\dfrac{dV}{dr} = \dfrac{kQ}{r^2}\). Es el campo de una carga puntual, también como por Gauss.</li>
+        <li><b>Lo conceptual:</b> el potencial plano adentro implica campo cero; el potencial que baja afuera implica campo hacia afuera (si \(Q&gt;0\)). En el gráfico V(r), el campo es menos la pendiente, y por eso salta en \(r = R\): ahí la pendiente de V cambia de golpe.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 6.3, arriba de la hoja):</p>
+      <a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo de los ejercicios 6.3 y 6.4 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">Adentro E = 0 · afuera E = kQ/r² (radial)</div>
+    </div></details>
+  </div>

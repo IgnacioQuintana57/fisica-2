@@ -4,3 +4,7 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 
 - **Plan y avance** (tildable): https://claude.ai/artifact/U9pu4Yqp9a8m7gC88vTd6c (`plan/index.html`)
 - Unidades I y II: https://claude.ai/artifact/2Uw864kJm1JG8JjA85okxH (`unidad-01-02/index.html`)
+
+## Esqueleto para las próximas unidades
+
+El formato de las Unidades I y II (teoría desarrollada con citas de las clases, 3 ejercicios resueltos al principio de cada práctico y todos los prácticos al final) está documentado en [esqueleto/README.md](esqueleto/README.md), con plantillas, el script que arma la página (`build_unit.py`) y el de verificación (`check_page.cjs`). Las fuentes de cada unidad quedan en `unidad-XX/fuentes/`.

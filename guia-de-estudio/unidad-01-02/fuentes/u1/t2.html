@@ -1,0 +1,168 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Campo eléctrico</h2><span class="tag">punto 1.2 · clases 01a · 01b · lo más tomado en el práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+{{PODCAST:ep2}}
+  <div class="sheet" id="t-campo">
+    <h3>Campo eléctrico <span class="src">· 1.2</span></h3>
+    <p class="lead2">Con Coulomb ya podés calcular fuerzas, pero siempre necesitás <b>dos</b> cargas. El campo eléctrico separa el problema en dos mitades: primero, qué le hace una carga al espacio que la rodea; después, qué le pasa a cualquier carga que pongas en ese espacio.</p>
+
+    <h4>1. La idea: la carga "modifica" el espacio</h4>
+    <p>Pensá en una carga \(Q\) quieta. Si ponés otra carga cerca, siente una fuerza; si la sacás, la fuerza desaparece, pero <b>algo</b> sigue estando ahí: en cada punto alrededor de \(Q\) hay una "disposición" a empujar cargas. Eso es el campo. Es como la gravedad: la Tierra crea un campo gravitatorio \(\vec g\), y cualquier masa que pongas siente \(m\vec g\). Acá la carga crea \(\vec E\), y cualquier carga que pongas siente \(q\vec E\).</p>
+    <p>Para medirlo se usa una <b>carga de prueba</b> \(q_0\): una carga imaginaria, <b>positiva</b> y muy chica. Se pone en el punto, se mide la fuerza y se divide por \(q_0\). Así el resultado ya no depende de la carga de prueba, solo de \(Q\) y del lugar.</p>
+    <ul>
+      <li>¿Por qué <b>positiva</b>? Por convención: así el campo apunta para donde iría empujada una carga positiva.</li>
+      <li>¿Por qué <b>muy chica</b> (el límite \(q_0\to0\))? Para que no mueva a las cargas que generan el campo y no cambie lo que estamos midiendo.</li>
+    </ul>
+{{Q 01a 09:41}}Supongamos dos cuerpos cargados. Quitamos un cuerpo y dejamos el punto donde estuvo esa carga. Se llama campo eléctrico al cociente entre la fuerza que se aplica sobre una carga imaginaria de prueba, colocada en el punto bajo estudio, por unidad de carga. Se mide en newton sobre coulomb, y siempre la carga de prueba es una carga positiva. En términos generales, el campo eléctrico es el límite para q0 que tiende a cero del cociente entre la fuerza F0 y q0.{{/Q}}
+
+    <h4>2. El campo de una carga puntual</h4>
+    <p>Si la que genera el campo es una carga puntual \(q\), la fuerza sobre \(q_0\) sale de Coulomb. Dividiendo por \(q_0\), la carga de prueba se va:</p>
+    <div class="formula">\[ \vec E = \frac{\vec F_0}{q_0} \qquad\qquad \vec E = k\,\frac{q}{r^2}\,\hat r = k\,q\,\frac{\vec r}{|\vec r\,|^{3}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico en el punto [N/C = V/m]</dd><dt>\(\vec F_0\)</dt><dd>fuerza que sentiría la carga de prueba [N]</dd><dt>\(q_0\)</dt><dd>carga de prueba, chica y positiva [C]</dd><dt>\(q\)</dt><dd>carga que genera el campo [C], con su signo</dd><dt>\(r\)</dt><dd>distancia de la carga al punto [m]</dd><dt>\(\hat r\)</dt><dd>versor que va de la carga hacia el punto</dd><dt>\(\vec r\)</dt><dd>vector posición del punto respecto de la carga: punto − carga [m]</dd></dl></details>
+    <p>La segunda forma, \(kq\,\vec r/r^3\), es la misma cosa: como \(\hat r = \vec r/r\), queda \(r^2\cdot r = r^3\) abajo. Sirve para no calcular el versor aparte.</p>
+    <p>Leela así: el campo de una carga puntual es <b>radial</b> (sobre la recta carga-punto), su módulo baja con \(1/r^2\), y el sentido lo da el signo:</p>
+    <ul>
+      <li>\(q&gt;0\): el campo <b>sale</b> de la carga (empujaría hacia afuera a una carga de prueba positiva).</li>
+      <li>\(q&lt;0\): el campo <b>entra</b> a la carga (la atraería).</li>
+    </ul>
+{{Q 01a 11:55}}Cuando la carga generadora es positiva, el campo eléctrico es un vector radial y saliente. q0 siempre es la carga imaginaria y positiva. Si ahora la carga generadora es negativa, como la carga de prueba imaginaria es positiva, entonces el campo eléctrico es hacia la carga generadora.{{/Q}}
+
+    <h4>3. Del campo a la fuerza: \(\vec F = q\vec E\)</h4>
+    <p>Una vez que sabés el campo en un punto, la fuerza sobre <b>cualquier</b> carga que pongas ahí es inmediata:</p>
+    <div class="formula">\[ \vec F = q\,\vec E \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F\)</dt><dd>fuerza sobre la carga [N]</dd><dt>\(q\)</dt><dd>la carga que ponés en el punto (ahora cualquiera, con su signo) [C]</dd><dt>\(\vec E\)</dt><dd>campo en ese punto, creado por las <b>otras</b> cargas [N/C]</dd></dl></details>
+    <p>Es un escalar por un vector: si \(q&gt;0\) la fuerza va en el mismo sentido que \(\vec E\); si \(q&lt;0\) va al revés. Un electrón en un campo que apunta a la derecha es empujado a la izquierda.</p>
+{{Q 01a 12:00}}La fuerza ejercida sobre cualquier carga por un campo eléctrico va a ser F igual a q por E. Esto es el producto de un escalar por un vector: si la carga es positiva, el sentido del campo y de la fuerza van a ser el mismo; si es negativa, el sentido de estos vectores cambia.{{/Q}}
+
+    <h4>4. Cómo calcular el campo en el práctico (el método)</h4>
+    <p>Es lo que más se toma: "calcular el vector campo eléctrico en P debido a estas cargas". Siempre igual:</p>
+    <ol class="steps">
+      <li><b>Vector posición:</b> para cada carga, \(\vec r = P - (\text{posición de la carga})\). Va <b>desde la carga hasta el punto</b>.</li>
+      <li><b>Distancia:</b> \(r = |\vec r\,|\) con Pitágoras.</li>
+      <li><b>Versor:</b> \(\hat r = \vec r / r\).</li>
+      <li><b>Campo de esa carga:</b> \(\vec E_i = k\,\dfrac{q_i}{r^2}\,\hat r\), con el signo de \(q_i\) adentro. No inviertas a mano el sentido: el signo lo hace solo.</li>
+      <li><b>Superposición:</b> sumá todos los \(\vec E_i\) componente a componente. Si piden el módulo, Pitágoras.</li>
+    </ol>
+    <p class="ex"><b>Ejemplo (el de la clase, con números nuestros):</b> \(q = -8\) nC en el origen, punto \(P = (1{,}2;\ 1{,}6)\) m. Paso 1: \(\vec r = (1{,}2;\ 1{,}6)\). Paso 2: \(r = \sqrt{1{,}44 + 2{,}56} = 2\) m. Paso 3: \(\hat r = (0{,}6;\ 0{,}8)\). Paso 4: \(\vec E = 9\times10^9\cdot\dfrac{-8\times10^{-9}}{4}\,(0{,}6;\ 0{,}8) = -18\,(0{,}6;\ 0{,}8) = (-10{,}8\,\hat\imath - 14{,}4\,\hat\jmath)\) N/C. Apunta hacia el origen, como tiene que ser con una carga negativa.</p>
+{{Q 01a 14:05}}Veamos un ejemplo de cómo calculamos el campo para una carga generadora de menos 8 nanocoulomb a una distancia de 2 metros de un punto P. Podemos encontrar el módulo de esta distancia sacando las componentes en x y en y, por el teorema de Pitágoras. El versor es el vector sobre el módulo; al vector lo escribimos en cartesianas, como la componente en x por el versor i más la componente en y por el versor j. Reemplazamos y tenemos la expresión vectorial del campo eléctrico.{{/Q}}
+{{CLIP:campo-vectorial-carga-puntual}}
+    <p class="trap"><b>Error típico:</b> poner \(\vec r\) al revés (de P a la carga). Si lo hacés, todos los campos te dan con el sentido invertido. Otro clásico: meter el signo de la carga <b>y además</b> dar vuelta el versor "porque es negativa": así se invierte dos veces y queda mal.</p>
+
+    <h4>5. Líneas de campo: cómo se dibuja el campo</h4>
+    <p>Las líneas de campo son una forma de "ver" \(\vec E\). Se dibujan con estas reglas:</p>
+    <ul>
+      <li>En cada punto, la línea es <b>tangente</b> al vector \(\vec E\) de ese punto.</li>
+      <li><b>Salen</b> de las cargas positivas y <b>llegan</b> a las negativas.</li>
+      <li>Donde las líneas están más <b>juntas</b>, el campo es más intenso.</li>
+      <li><b>Nunca se cruzan</b>: en cada punto el campo tiene una sola dirección, y si dos líneas se cruzaran habría dos direcciones a la vez.</li>
+    </ul>
+{{Q 01b 10:49}}Las líneas de campo eléctrico sirven para hacer una representación gráfica de lo que es el campo eléctrico. Son rectas o curvas imaginarias que siempre van desde una carga positiva y terminan en una carga negativa, y una característica es que en un punto donde existe un vector campo, la línea es tangente a ese vector.{{/Q}}
+    <p>Las configuraciones que tenés que saber dibujar (también son las del Lab I): carga positiva (radiales hacia afuera), carga negativa (radiales hacia adentro), dipolo (salen de la + y se curvan hasta la −), dos cargas positivas iguales (se "esquivan", con una zona vacía en el medio) y dos placas paralelas (rectas y equiespaciadas en el medio: campo uniforme).</p>
+{{SLIDES:campo}}
+
+    <h3>Dipolo eléctrico</h3>
+    <p>Un <b>dipolo</b> son dos cargas de igual módulo y signo contrario (\(+q\) y \(-q\)) separadas una distancia \(d\). Es importante porque aparece en la naturaleza todo el tiempo: muchas moléculas, como la del agua, tienen la carga negativa corrida hacia un lado (el oxígeno) y la positiva hacia el otro (los hidrógenos). Aunque la molécula sea neutra en total, se comporta como un dipolo.</p>
+    <p>El dipolo se describe con un solo vector, el <b>momento dipolar</b> \(\vec p = q\,\vec d\): su módulo es la carga por la distancia, y apunta <b>de la carga negativa a la positiva</b>.</p>
+{{Q 01a 18:18}}El dipolo es una molécula que está presente en la naturaleza, por ejemplo la molécula de agua: la carga positiva es el hidrógeno y la negativa el oxígeno. Se define un vector que se llama momento dipolar eléctrico, que va desde la carga negativa hacia la carga positiva, y su módulo es la carga positiva por la distancia entre esas cargas. Para el agua es de 6,13 por 10 a la menos 30 coulomb por metro.{{/Q}}
+    <p><b>El campo que crea un dipolo</b> se calcula por superposición: en cada punto sumás el campo de la \(+q\) (saliente) y el de la \(-q\) (entrante). En la clase lo hace en tres puntos: A y B sobre el eje y C en la mediatriz.</p>
+    <p><b>Qué le pasa a un dipolo dentro de un campo uniforme.</b> Esta es la parte que más se pregunta. Sobre la \(+q\) actúa \(q\vec E\) y sobre la \(-q\) actúa \(-q\vec E\): dos fuerzas iguales y opuestas, así que <b>no se traslada</b>. Pero como no están sobre la misma recta forman un <b>par</b>, y el dipolo <b>gira</b> hasta quedar alineado con el campo, como la aguja de una brújula con el campo magnético de la Tierra.</p>
+    <div class="formula">\[ \vec\tau = \vec p\times\vec E,\quad |\tau| = pE\sin\varphi \qquad\qquad U = -\vec p\cdot\vec E = -pE\cos\varphi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec\tau\)</dt><dd>torque (par de torsión) sobre el dipolo [N·m]</dd><dt>\(\vec p\)</dt><dd>momento dipolar \(= q\,\vec d\), apunta de la carga − a la + [C·m]</dd><dt>\(\vec E\)</dt><dd>campo externo uniforme [N/C]</dd><dt>\(\varphi\)</dt><dd>ángulo entre \(\vec p\) y \(\vec E\)</dd><dt>\(U\)</dt><dd>energía potencial del dipolo en el campo [J]</dd></dl></details>
+    <p>La energía \(U\) te dice qué posiciones "le gustan" al dipolo, igual que una pelota busca el punto más bajo:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Ángulo \(\varphi\)</th><th>Torque</th><th>Energía \(U\)</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>0° (\(\vec p\) paralelo a \(\vec E\))</td><td>0</td><td>\(-pE\) (mínima)</td><td>equilibrio <b>estable</b>: si lo movés un poco, vuelve</td></tr>
+        <tr><td>90°</td><td>\(pE\) (máximo)</td><td>0</td><td>es donde más fuerte lo hace girar</td></tr>
+        <tr><td>180° (antiparalelo)</td><td>0</td><td>\(+pE\) (máxima)</td><td>equilibrio <b>inestable</b>: con cualquier empujón se da vuelta</td></tr>
+      </tbody>
+    </table></div>
+{{Q 01a 19:18}}Cuando un dipolo se encuentra sumergido en un campo eléctrico uniforme, como tiene cargas del mismo módulo y signo contrario, las fuerzas tienen los mismos módulos pero sentido contrario. Entonces aparece un torque, o par de torsión, que hace rotar el dipolo. Phi es el ángulo entre la recta que une las cargas y el campo, y la distancia entre las fuerzas es d por el seno de phi.{{/Q}}
+    <div class="deriv"><b>Demostración · torque y energía del dipolo</b>
+      <ol class="steps">
+        <li>En un campo uniforme, sobre \(+q\) actúa \(q\vec E\) y sobre \(-q\) actúa \(-q\vec E\): la fuerza neta es cero.</li>
+        <li>Las dos fuerzas forman un par. El brazo (la distancia perpendicular entre las dos rectas de acción) es \(d\sin\varphi\). Torque = fuerza × brazo: \(\tau = qE\cdot d\sin\varphi\). Como \(qd = p\), queda \(\tau = pE\sin\varphi\), que es el módulo del producto vectorial: \(\vec\tau = \vec p\times\vec E\).</li>
+        <li>Cuando el dipolo gira un ángulo \(d\varphi\), el par hace un trabajo \(dW = -\tau\,d\varphi = -pE\sin\varphi\,d\varphi\). El signo menos va porque el par tiende a <b>disminuir</b> \(\varphi\) (a alinearlo).</li>
+        <li>Integrando de \(\varphi_1\) a \(\varphi_2\): \(W = \int_{\varphi_1}^{\varphi_2} -pE\sin\varphi\,d\varphi = pE\cos\varphi_2 - pE\cos\varphi_1\).</li>
+        <li>El trabajo del campo es menos la variación de energía potencial: \(W = -\Delta U = -(U_2 - U_1)\). Comparando, \(U = -pE\cos\varphi = -\vec p\cdot\vec E\) (eligiendo \(U = 0\) a 90°).</li>
+      </ol>
+    </div>
+{{Q 01a 21:39}}Como el trabajo es el negativo del cambio de la energía potencial, la energía potencial se define como menos p por E por el coseno de phi, y esto es un producto escalar entre el momento dipolar y el campo, cambiado de signo. La energía potencial tiene un mínimo, su valor más negativo, en equilibrio estable: phi vale cero y p es paralelo al campo. Eso es lo que logró el campo eléctrico: alinear p con E.{{/Q}}
+    <div class="deriv"><b>Demostración · campo del dipolo sobre su eje</b>
+      <p>Punto a distancia \(x\) del centro, sobre la línea que une las cargas (la \(+q\) más cerca). La \(+q\) está a \(x - \frac d2\) y la \(-q\) a \(x + \frac d2\). Sobre el eje, los dos campos tienen la misma dirección: el de la \(+q\) se aleja de ella y el de la \(-q\) apunta hacia ella, así que se <b>restan</b>:</p>
+      <div class="formula">\[ E = kq\left[\frac{1}{(x-\frac d2)^2} - \frac{1}{(x+\frac d2)^2}\right] = \frac{kq\,2xd}{(x^2-\frac{d^2}{4})^2}\ \xrightarrow{\ x\gg d\ }\ E \approx \frac{2kp}{x^3} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E\)</dt><dd>campo del dipolo sobre su eje [N/C]</dd><dt>\(q\)</dt><dd>módulo de cada carga del dipolo [C]</dd><dt>\(d\)</dt><dd>distancia entre las dos cargas [m]</dd><dt>\(x\)</dt><dd>distancia del centro del dipolo al punto, sobre el eje [m]</dd><dt>\(p\)</dt><dd>momento dipolar \(= q\,d\) [C·m]</dd><dt>\(x \gg d\)</dt><dd>"x mucho mayor que d": punto lejano al dipolo</dd></dl></details>
+      <p>El paso del medio sale de poner las dos fracciones con denominador común: arriba queda \((x+\frac d2)^2 - (x-\frac d2)^2 = 2xd\). Lejos del dipolo (\(x \gg d\)) el \(\frac{d^2}{4}\) es despreciable y queda \(2kqd/x^3 = 2kp/x^3\).</p>
+      <p>Lejos del dipolo el campo cae como \(1/x^3\), más rápido que el de una carga sola (\(1/x^2\)), porque desde lejos las dos cargas casi se compensan. Sobre la mediatriz da \(E\approx kp/y^3\), paralelo al eje y opuesto a \(\vec p\).</p>
+    </div>
+    <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=1039" target="_blank" rel="noopener">01a · 17:19 Dipolo, torque y energía</a></div>
+{{SLIDES:dipolo}}
+
+    <h3>Distribuciones continuas</h3>
+    <p>Hasta acá las cargas eran puntos. Pero un hilo cargado, un anillo o una placa tienen la carga <b>repartida</b>. La idea para calcular su campo es siempre la misma: <b>partir la carga en pedacitos \(dq\)</b> tan chicos que cada uno se comporta como una carga puntual, escribir el campo \(d\vec E\) de cada pedacito con Coulomb, y <b>sumarlos todos</b>, que con pedacitos infinitesimales es integrar.</p>
+{{Q 01b 00:01}}Vamos a estudiar el campo eléctrico que genera una distribución uniforme de cargas. Vamos a dejar de lado las cargas puntiformes y nos vamos a concentrar en una distribución. Consideremos un anillo de radio a, cargado uniformemente con una carga Q, y analicemos el campo en un punto P del eje. Para eso vamos a considerar un diferencial de carga: este sí es un diferencial puntiforme de carga.{{/Q}}
+    <p>Para escribir \(dq\) se usan las <b>densidades de carga</b>, que dicen cuánta carga hay por unidad de largo, de área o de volumen:</p>
+    <div class="formula">\[ \lambda = \frac{Q}{L}\ \Rightarrow\ dq = \lambda\,dl \qquad \sigma = \frac{Q}{A}\ \Rightarrow\ dq = \sigma\,dA \qquad \rho = \frac{Q}{V}\ \Rightarrow\ dq = \rho\,dV \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\lambda\)</dt><dd>densidad lineal: carga por metro de hilo o anillo [C/m]</dd><dt>\(\sigma\)</dt><dd>densidad superficial: carga por m² de placa o disco [C/m²]</dd><dt>\(\rho\)</dt><dd>densidad volumétrica: carga por m³ de una esfera llena, por ejemplo [C/m³]</dd><dt>\(Q,\ L,\ A,\ V\)</dt><dd>carga total, largo, área y volumen del cuerpo</dd><dt>\(dl,\ dA,\ dV\)</dt><dd>pedacito de largo, de área y de volumen que contiene la carga \(dq\)</dd></dl></details>
+    <p><b>La receta</b>, para cualquier distribución:</p>
+    <ol class="steps">
+      <li>Dibujá un \(dq\) genérico y el punto P. Escribí la distancia \(r\) entre ellos.</li>
+      <li>Campo del pedacito: \(dE = k\,dq/r^2\), con su dirección dibujada.</li>
+      <li><b>Simetría:</b> buscá el \(dq\) "gemelo" del otro lado. Casi siempre sus componentes perpendiculares se cancelan de a pares, y solo sobrevive una componente (por ejemplo la del eje).</li>
+      <li>Proyectá \(dE\) sobre esa componente (con un coseno) y escribí \(dq\) con la densidad.</li>
+      <li>Integrá sobre todo el cuerpo. Lo que no varía de un \(dq\) a otro sale afuera de la integral.</li>
+      <li><b>Control:</b> mirá un caso límite. Muy lejos, cualquier distribución tiene que dar \(kQ/r^2\), como una carga puntual.</li>
+    </ol>
+{{Q 01b 01:06}}Si observamos un elemento diametralmente opuesto, va a generar un campo que tiene una simetría con el anterior, de manera que la componente vertical de este nuevo campo se cancela con la anterior y la componente horizontal se refuerza. O sea que en definitiva el campo que genera un anillo cargado va a tener componente solo en el sentido horizontal.{{/Q}}
+    <p>Los resultados que tenés que saber (y saber demostrar, abajo están las cuatro demostraciones):</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Distribución</th><th>Campo</th><th>Clase</th></tr></thead>
+      <tbody>
+        <tr><td>Anillo (radio \(a\)), en el eje</td><td>\(E_x = \dfrac{kQx}{(x^2+a^2)^{3/2}}\)</td><td>01b · 00:01</td></tr>
+        <tr><td>Hilo infinito (\(\lambda\))</td><td>\(E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td><td>01b · 03:14</td></tr>
+        <tr><td>Disco (\(\sigma\), radio \(R\)), en el eje</td><td>\(E_x = \dfrac{\sigma}{2\varepsilon_0}\Big[1-\dfrac{x}{\sqrt{x^2+R^2}}\Big]\)</td><td>01b · 07:34</td></tr>
+        <tr><td>Plano infinito (\(\sigma\))</td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\) (no depende de la distancia)</td><td>01b · 09:42</td></tr>
+        <tr><td>Dos placas \(+\sigma\) y \(-\sigma\)</td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\) entre placas, \(0\) afuera</td><td>01b · 10:49</td></tr>
+      </tbody>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(k\)</dt><dd>constante de Coulomb ≈ 9×10⁹ N·m²/C²</dd><dt>\(Q\)</dt><dd>carga total del anillo [C]</dd><dt>\(a\)</dt><dd>radio del anillo [m]</dd><dt>\(x\)</dt><dd>distancia del centro al punto, sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>densidad lineal de carga: carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>densidad superficial de carga: carga por m² [C/m²]</dd><dt>\(R\)</dt><dd>radio del disco [m]</dd><dt>\(r\)</dt><dd>distancia perpendicular al hilo [m]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío</dd></dl></details></div>
+    <p>Mirá cómo cambia la forma de caer con la distancia, que es una pregunta típica: la carga puntual cae como \(1/r^2\), el hilo infinito como \(1/r\) (más lento) y el plano infinito <b>no cae</b>. Cuanto más "extendida" la carga, más lento se debilita el campo.</p>
+    <div class="deriv"><b>Demostración · anillo (radio a, carga Q) en un punto del eje</b>
+      <ol class="steps">
+        <li>Tomá un \(dq\) del anillo. Por Pitágoras, está a \(r = \sqrt{x^2+a^2}\) de P, y crea \(dE = k\,dq/r^2\), apuntando desde el \(dq\) hacia P (y más allá).</li>
+        <li>Ese \(d\vec E\) tiene una componente a lo largo del eje y otra perpendicular. El \(dq\) diametralmente opuesto crea un campo igual pero con la componente perpendicular al revés: se cancelan. Solo queda \(dE_x = dE\cos\alpha\), y del triángulo, \(\cos\alpha = x/r\).</li>
+        <li>\(E_x = \displaystyle\int k\,\frac{dq}{r^2}\,\frac{x}{r} = \frac{kx}{(x^2+a^2)^{3/2}}\int dq = \frac{kQx}{(x^2+a^2)^{3/2}}\). Todo sale de la integral porque \(x\) y \(r\) son <b>iguales para todos</b> los \(dq\) del anillo, y la suma de todos los \(dq\) es \(Q\).</li>
+        <li>Control: en el centro (\(x=0\)) da 0, porque cada \(dq\) se cancela con su opuesto; lejos (\(x\gg a\)) da \(kQ/x^2\), como una carga puntual. Entremedio tiene un máximo, en \(x = a/\sqrt2\) (es el Intensivo 2.10).</li>
+      </ol>
+    </div>
+    <div class="deriv"><b>Demostración · hilo (largo 2a, densidad λ) en la mediatriz</b>
+      <ol class="steps">
+        <li>Hilo sobre el eje \(y\), de \(-a\) a \(a\); punto P sobre el eje \(x\) a distancia \(x\). Un pedacito en la altura \(y\) tiene \(dq = \lambda\,dy\) y está a \(r = \sqrt{x^2+y^2}\).</li>
+        <li>El pedacito gemelo en \(-y\) cancela la componente en \(y\). Queda \(dE_x = dE\cos\alpha\) con \(\cos\alpha = x/r\).</li>
+        <li>\(E_x = \displaystyle\int_{-a}^{a} \frac{k\lambda\,dy}{x^2+y^2}\,\frac{x}{\sqrt{x^2+y^2}} = k\lambda x\int_{-a}^{a}\frac{dy}{(x^2+y^2)^{3/2}}\). La integral es de tabla: \(\dfrac{y}{x^2\sqrt{x^2+y^2}}\), que entre \(-a\) y \(a\) da \(\dfrac{2a}{x^2\sqrt{x^2+a^2}}\). Entonces \(E_x = \dfrac{2k\lambda a}{x\sqrt{x^2+a^2}}\).</li>
+        <li>Hilo infinito (\(a\to\infty\)): \(\sqrt{x^2+a^2}\approx a\), se simplifica la \(a\) y queda \(E = \dfrac{2k\lambda}{x} = \dfrac{\lambda}{2\pi\varepsilon_0\,x}\). Cae como \(1/x\).</li>
+      </ol>
+    </div>
+{{Q 01b 06:28}}Si uno toma a que tiende a infinito, este término tiende a cero y el resultado es el del campo eléctrico generado por un hilo infinito de carga. Vemos que ese campo es directamente proporcional a la densidad lineal de carga e inversamente proporcional a la distancia al punto considerado.{{/Q}}
+    <div class="deriv"><b>Demostración · disco (radio R, densidad σ) y plano infinito</b>
+      <ol class="steps">
+        <li>El truco es armar el disco con <b>anillos</b>, porque el campo del anillo ya lo sabemos. Un anillo de radio \(r\) y ancho \(dr\) tiene área \(2\pi r\,dr\) (largo de la circunferencia por el ancho), así que \(dq = \sigma\,2\pi r\,dr\).</li>
+        <li>Cada anillo aporta, en el eje, \(dE_x = \dfrac{k\,x\,dq}{(x^2+r^2)^{3/2}} = \dfrac{2\pi k\sigma x\,r\,dr}{(x^2+r^2)^{3/2}}\).</li>
+        <li>Integrando de 0 a \(R\): \(\displaystyle\int_0^R \frac{r\,dr}{(x^2+r^2)^{3/2}} = \frac1x - \frac{1}{\sqrt{x^2+R^2}}\). Multiplicando por \(2\pi k\sigma x\) y usando \(2\pi k = \frac{1}{2\varepsilon_0}\): \(E_x = \dfrac{\sigma}{2\varepsilon_0}\left[1 - \dfrac{x}{\sqrt{x^2+R^2}}\right]\).</li>
+        <li>Plano infinito (\(R\to\infty\)): la fracción tiende a 0 y queda \(E = \dfrac{\sigma}{2\varepsilon_0}\), constante. No depende de la distancia: a 1 cm o a 1 km del plano, el campo es el mismo.</li>
+        <li>Dos planos con \(+\sigma\) y \(-\sigma\): cada uno aporta \(\sigma/2\varepsilon_0\). Afuera apuntan en sentidos opuestos y se cancelan; entre ellos apuntan igual (de la + a la −) y se suman: \(E = \sigma/\varepsilon_0\). Es el capacitor plano, y es por qué ahí adentro el campo es uniforme.</li>
+      </ol>
+    </div>
+{{Q 01b 09:42}}Un resultado interesante es que si hacemos tender el radio a infinito, transformamos el disco en un plano, y el campo tiende a sigma sobre 2 épsilon cero. Es un resultado interesante porque el campo que genera un plano no depende de la distancia al mismo: el campo es una constante. Lo que sí hay que tener en cuenta es que es un plano infinito de cargas.{{/Q}}
+{{CLIP:plano-y-dos-placas}}
+{{SLIDES:distrib}}
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema (Intensivo 2.2 y 2.10, cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

@@ -277,7 +277,7 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
     <a href="#tema-5">5 · Equipot. y gradiente</a>
     <a href="#repaso">Repaso</a>
     <a href="#clases">Clases grabadas</a>
-    <a href="#todos-practicos">Prácticos U-I</a>
+    <a href="#todos-practicos">Todos los prácticos</a>
     <span id="avance" aria-live="polite"></span>
   </div>
 </nav>
@@ -1019,37 +1019,111 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   <div class="sec-head"><h2>Tema 4 · Energía potencial y potencial eléctrico</h2><span class="tag">punto 2.1 · clases 02a · 02b</span></div>
   <div class="part" data-part="teoria">
     <div class="part-h">① Teoría</div>
-    <figure class="podcast" data-k="ep4">
+<figure class="podcast" data-k="ep4">
       <figcaption><b>🎧 Podcast · episodio 4</b> <span class="src">· 5 min</span><br><span class="pd">Fuerza conservativa y energía potencial, los cuatro casos en campo uniforme, potencial como escalar, el protón entre placas y los potenciales que hay que saber.</span></figcaption>
       <audio controls preload="none" src="media/podcast/tema-4-potencial.mp3"></audio>
     </figure>
   <div class="sheet">
     <h3>Energía potencial eléctrica</h3>
-    <p>La fuerza eléctrica es <b>conservativa</b>: el trabajo de A a B no depende del camino. Por eso se puede definir una energía potencial.</p>
-    <div class="formula">\[ W_{A\to B} = -\Delta U = U_A - U_B \qquad U = k\,\frac{q\,q_0}{r}\ \ (U=0\ \text{en}\ \infty) \qquad U_{\text{sist}} = \sum_{i&lt;j} k\,\frac{q_i\,q_j}{r_{ij}} \]</div>
-    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_{A\to B}\)</dt><dd>trabajo que hace la fuerza eléctrica al llevar la carga de A a B [J]</dd><dt>\(U_A,\ U_B\)</dt><dd>energía potencial en A y en B [J]</dd><dt>\(q,\ q_0\)</dt><dd>las dos cargas, con su signo [C]</dd><dt>\(r\)</dt><dd>distancia entre ellas [m]</dd><dt>\(U_{\text{sist}}\)</dt><dd>energía de todo el sistema: trabajo para armarlo trayendo las cargas desde el infinito</dd><dt>\(\sum_{i<j}\)</dt><dd>suma sobre cada <b>par</b> de cargas una sola vez</dd><dt>\(r_{ij}\)</dt><dd>distancia entre las cargas \(i\) y \(j\) [m]</dd></dl></details>
-    <p class="key">Regla práctica: si la carga se mueve <b>a favor</b> de la fuerza eléctrica, el campo hace trabajo positivo y \(U\) <b>baja</b>. En contra de la fuerza, \(U\) sube. Ojo con las cargas negativas: la fuerza es opuesta a \(\vec E\).</p>
-    <p class="note">\(U_{\text{sist}}\) es la "energía de formación": el trabajo para traer las cargas desde el infinito, contando cada par una sola vez.</p>
-    <div class="watch"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=260" target="_blank" rel="noopener">02a · 04:20 Campo uniforme y signos del trabajo</a><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=575" target="_blank" rel="noopener">02a · 09:35 Sistema de cargas</a></div>
+    <p class="lead2">Hasta acá trabajamos con fuerzas y campos, que son vectores: hay que cuidar componentes y sentidos. En esta unidad cambiamos de herramienta y pasamos a la <b>energía</b>, que es un número con signo. Muchos problemas (cuánto trabajo cuesta mover una carga, con qué velocidad llega una partícula) salen mucho más fácil así.</p>
 
+    <h4>1. Trabajo y fuerzas conservativas: el punto de partida</h4>
+    <p>Cuando una fuerza empuja a una partícula de A a B, hace un <b>trabajo</b>: la suma, a lo largo del camino, de la fuerza por cada pedacito de desplazamiento (solo cuenta la parte de la fuerza que va en la dirección del movimiento).</p>
+    <div class="formula">\[ W_{A\to B} = \int_A^B \vec F\cdot d\vec l = \int_A^B F\cos\varphi\,dl \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_{A\to B}\)</dt><dd>trabajo de la fuerza al ir de A a B [J]</dd><dt>\(\vec F\)</dt><dd>fuerza sobre la partícula [N]</dd><dt>\(d\vec l\)</dt><dd>pedacito de desplazamiento a lo largo del camino [m]</dd><dt>\(\varphi\)</dt><dd>ángulo entre la fuerza y el desplazamiento en cada punto</dd></dl></details>
+    <p>Hay fuerzas especiales, las <b>conservativas</b>, en las que ese trabajo <b>no depende del camino</b>: solo importa dónde empezás y dónde terminás. La gravedad es una; la fuerza eléctrica (con cargas quietas) también. Para esas fuerzas se puede definir una <b>energía potencial</b> \(U\), un número que depende solo de la posición, tal que el trabajo es lo que esa energía disminuye:</p>
+    <div class="formula">\[ W_{A\to B} = U_A - U_B = -\Delta U \qquad\qquad \Delta K = -\Delta U \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U_A,\ U_B\)</dt><dd>energía potencial en A y en B [J]</dd><dt>\(\Delta U\)</dt><dd>variación de energía potencial, final menos inicial: \(U_B - U_A\)</dd><dt>\(\Delta K\)</dt><dd>variación de energía cinética \(\big(\tfrac12mv^2\big)\) [J]</dd></dl></details>
+    <p>La segunda igualdad es la conservación de la energía: si solo actúa la fuerza eléctrica, lo que la partícula pierde de energía potencial lo gana de cinética (y al revés). Es lo que se usa para sacar velocidades.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si la fuerza es conservativa, el trabajo que realiza es la diferencia entre las energías potenciales de la partícula en cada uno de esos puntos: el trabajo que efectúa la fuerza para llevarla desde A hasta B es menos la variación de energía potencial. Si ese trabajo es positivo, entonces la energía potencial de la partícula disminuye durante su desplazamiento, porque U sub A es mayor que U sub B.”</p><footer><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=131" target="_blank" rel="noopener">▶ 02a · 02:11</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. La analogía con la gravedad</h4>
+    <p>Pensá en una pelota que cae: la gravedad la empuja para abajo, hace trabajo positivo, y la energía potencial gravitatoria baja (y la pelota gana velocidad). Si la tirás para arriba, va en contra de la gravedad, el trabajo de la gravedad es negativo y la energía potencial sube. Con la carga eléctrica es igual: el campo eléctrico hace el papel de la gravedad, y "bajar" es moverse a favor de la fuerza eléctrica.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando una pelota cae desde un punto de mayor altura hacia otro de menor altura, la fuerza de la gravedad efectúa un trabajo positivo y la energía potencial gravitatoria de la pelota disminuye. Cuando se lanza la pelota hacia arriba, la energía potencial va a aumentar. Lo importante es que el trabajo de la fuerza gravitatoria es el mismo para cualquier trayectoria entre A y B, por tratarse de una fuerza conservativa.”</p><footer><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=192" target="_blank" rel="noopener">▶ 02a · 03:12</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. En un campo uniforme: los cuatro casos</h4>
+    <p>Entre dos placas paralelas el campo es uniforme, así que la fuerza sobre una carga \(q_0\) es constante: \(F = q_0E\). El trabajo para recorrer una distancia \(d\) a lo largo del campo es fuerza por distancia, \(W = q_0Ed\). Con eso, según el signo de la carga y hacia dónde se mueva, hay cuatro casos, y conviene saberlos de memoria porque es una pregunta típica (de hecho son las preguntas 1 y 2 del 1er teórico 2025):</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Carga</th><th>Se mueve…</th><th>Trabajo del campo</th><th>Energía potencial</th></tr></thead>
+      <tbody>
+        <tr><td>positiva</td><td>a favor de \(\vec E\)</td><td>positivo</td><td><b>baja</b></td></tr>
+        <tr><td>positiva</td><td>en contra de \(\vec E\)</td><td>negativo</td><td><b>sube</b></td></tr>
+        <tr><td>negativa</td><td>a favor de \(\vec E\)</td><td>negativo</td><td><b>sube</b></td></tr>
+        <tr><td>negativa</td><td>en contra de \(\vec E\)</td><td>positivo</td><td><b>baja</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="key">Regla práctica: si la carga se mueve <b>a favor</b> de la fuerza eléctrica, el campo hace trabajo positivo y \(U\) <b>baja</b>. En contra de la fuerza, \(U\) sube. Ojo con las cargas negativas: la fuerza es opuesta a \(\vec E\).</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si la carga negativa se desplaza en dirección contraria al campo eléctrico, el campo va a realizar un trabajo positivo sobre la carga y la energía potencial disminuye. Como regla general, la energía potencial aumenta si la carga de prueba se mueve en dirección opuesta a la fuerza eléctrica, y disminuye si se mueve en la misma dirección que la fuerza eléctrica.”</p><footer><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=386" target="_blank" rel="noopener">▶ 02a · 06:26</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Dos cargas puntuales</h4>
+    <p>Ahora el campo no es uniforme (es el de una carga \(q\)), así que hay que integrar. La cuenta está en la demostración de abajo; el resultado es:</p>
+    <div class="formula">\[ U = k\,\frac{q\,q_0}{r} \qquad (U = 0\ \text{cuando}\ r\to\infty) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U\)</dt><dd>energía potencial del par de cargas [J]</dd><dt>\(q,\ q_0\)</dt><dd>las dos cargas, <b>con su signo</b> [C]</dd><dt>\(r\)</dt><dd>distancia entre ellas [m] (sin elevar al cuadrado: no es Coulomb)</dd><dt>\(k\)</dt><dd>constante de Coulomb ≈ 9×10⁹ N·m²/C²</dd></dl></details>
+    <p>Cómo leerla:</p>
+    <ul>
+      <li><b>Cargas del mismo signo:</b> \(U&gt;0\). Se repelen, así que para acercarlas hay que empujar (hacer trabajo): esa energía queda "guardada". Si las soltás, se alejan y la devuelven como velocidad.</li>
+      <li><b>Cargas de signo contrario:</b> \(U&lt;0\). Se atraen; para separarlas hasta el infinito hay que darles energía.</li>
+      <li>El <b>cero</b> se elige con las cargas infinitamente lejos. Por eso \(U\) es el trabajo que haría el campo si \(q_0\) se fuera desde \(r\) hasta el infinito.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si las cargas tienen el mismo signo, la interacción será de repulsión: el trabajo va a ser positivo y la energía potencial positiva. Siempre se define la energía potencial en relación a algún punto de referencia donde U sea cero: esto ocurre cuando las cargas se encuentran muy alejadas, cuando r tiende a infinito. Si las cargas tienen signos contrarios, la interacción es de atracción y la energía potencial es negativa. La energía potencial es una propiedad compartida de las dos cargas: es consecuencia de la interacción entre esos dos cuerpos.”</p><footer><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=514" target="_blank" rel="noopener">▶ 02a · 08:34</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · energía potencial de dos cargas</b>
       <ol class="steps">
-        <li>\(q_0\) se mueve de \(r_a\) a \(r_b\) en el campo de \(q\). Solo cuenta el desplazamiento radial: \(\vec F\cdot d\vec l = F\cos\varphi\,dl = F\,dr\).</li>
-        <li>\(W_{a\to b} = \displaystyle\int_{r_a}^{r_b} \frac{kqq_0}{r^2}\,dr = kqq_0\Big(\frac{1}{r_a}-\frac{1}{r_b}\Big)\): no depende del camino, solo de los extremos.</li>
-        <li>Como \(W = U_a - U_b\), se define \(U = \dfrac{kqq_0}{r}\) con \(U(\infty) = 0\). Signos iguales: \(U&gt;0\) (hay que hacer trabajo para acercarlas). Distintos: \(U&lt;0\).</li>
+        <li>\(q_0\) se mueve de \(r_a\) a \(r_b\) en el campo de \(q\). La fuerza es radial, así que de cada pedacito del camino solo cuenta la parte radial: \(\vec F\cdot d\vec l = F\cos\varphi\,dl = F\,dr\).</li>
+        <li>\(W_{a\to b} = \displaystyle\int_{r_a}^{r_b} \frac{kqq_0}{r^2}\,dr = kqq_0\Big[-\frac1r\Big]_{r_a}^{r_b} = kqq_0\Big(\frac{1}{r_a}-\frac{1}{r_b}\Big)\). Solo aparecen los extremos: no depende del camino.</li>
+        <li>Como \(W = U_a - U_b\), se reconoce \(U = \dfrac{kqq_0}{r}\), con \(U(\infty) = 0\). Signos iguales: \(U&gt;0\) (hay que hacer trabajo para acercarlas). Distintos: \(U&lt;0\).</li>
       </ol>
     </div>
 
-        <figure class="slides" data-k="energia">
+    <h4>5. Varias cargas: la energía de formación</h4>
+    <p>Si tenés varias cargas, también hay energía guardada en <b>la configuración</b>: es el trabajo que hay que hacer para traerlas una por una desde el infinito hasta donde están. Traés la primera: gratis (no hay nada). La segunda: cuesta la energía del par 1-2. La tercera: cuesta la de los pares 1-3 y 2-3. Y así. En total, la suma de la energía de <b>cada par</b>, contado una sola vez:</p>
+    <div class="formula">\[ U_{\text{sist}} = \sum_{i&lt;j} k\,\frac{q_i\,q_j}{r_{ij}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U_{\text{sist}}\)</dt><dd>energía de todo el sistema (energía de formación) [J]</dd><dt>\(\sum_{i&lt;j}\)</dt><dd>suma sobre cada <b>par</b> de cargas una sola vez (el par 1-2 no se vuelve a contar como 2-1)</dd><dt>\(q_i,\ q_j\)</dt><dd>las cargas de cada par, con su signo [C]</dd><dt>\(r_{ij}\)</dt><dd>distancia entre las cargas \(i\) y \(j\) [m]</dd></dl></details>
+    <p class="ex"><b>Ejemplo:</b> tres cargas iguales \(q\) en los vértices de un triángulo equilátero de lado \(a\) tienen tres pares, todos a distancia \(a\): \(U = 3kq^2/a\). Es el Intensivo 4.2, el primer ejercicio del práctico de abajo.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“También hay energía potencial en la estructura de todas las cargas. Supongamos que se encuentren en el infinito y las vamos acercando de a una. La energía potencial total es la suma de las energías de interacción para cada par de cargas. En la sumatoria, i menor que j indica que cada par se toma en cuenta sólo una vez, y no se permite que i sea igual a j, porque implicaría la interacción de una carga consigo misma. Esta energía se denomina también energía de formación del sistema.”</p><footer><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=635" target="_blank" rel="noopener">▶ 02a · 10:35</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="watch"><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=260" target="_blank" rel="noopener">02a · 04:20 Campo uniforme y signos del trabajo</a><a href="https://drive.google.com/file/d/1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3/view?t=575" target="_blank" rel="noopener">02a · 09:35 Sistema de cargas</a></div>
+<figure class="slides" data-k="energia">
       <figcaption><b>Filminas de la cátedra</b> · Analogía con la gravitatoria (73–76) · <b>los cuatro casos en campo uniforme</b> (carga + o −, a favor o en contra de E) y la regla general (77–82) · dos cargas puntuales, radial y por cualquier camino (83–84) · gráficos U(r) según los signos (85–86) · varias cargas (87).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="73" aria-label="Filmina 73"><img src="media/filminas/f073.webp" alt="Filmina 73 de Pérez Lucero y Lazarte" loading="lazy"><span>73</span></button><button type="button" class="sl" data-n="74" aria-label="Filmina 74"><img src="media/filminas/f074.webp" alt="Filmina 74 de Pérez Lucero y Lazarte" loading="lazy"><span>74</span></button><button type="button" class="sl" data-n="75" aria-label="Filmina 75"><img src="media/filminas/f075.webp" alt="Filmina 75 de Pérez Lucero y Lazarte" loading="lazy"><span>75</span></button><button type="button" class="sl" data-n="76" aria-label="Filmina 76"><img src="media/filminas/f076.webp" alt="Filmina 76 de Pérez Lucero y Lazarte" loading="lazy"><span>76</span></button><button type="button" class="sl" data-n="77" aria-label="Filmina 77"><img src="media/filminas/f077.webp" alt="Filmina 77 de Pérez Lucero y Lazarte" loading="lazy"><span>77</span></button><button type="button" class="sl" data-n="78" aria-label="Filmina 78"><img src="media/filminas/f078.webp" alt="Filmina 78 de Pérez Lucero y Lazarte" loading="lazy"><span>78</span></button><button type="button" class="sl" data-n="79" aria-label="Filmina 79"><img src="media/filminas/f079.webp" alt="Filmina 79 de Pérez Lucero y Lazarte" loading="lazy"><span>79</span></button><button type="button" class="sl" data-n="80" aria-label="Filmina 80"><img src="media/filminas/f080.webp" alt="Filmina 80 de Pérez Lucero y Lazarte" loading="lazy"><span>80</span></button><button type="button" class="sl" data-n="81" aria-label="Filmina 81"><img src="media/filminas/f081.webp" alt="Filmina 81 de Pérez Lucero y Lazarte" loading="lazy"><span>81</span></button><button type="button" class="sl" data-n="82" aria-label="Filmina 82"><img src="media/filminas/f082.webp" alt="Filmina 82 de Pérez Lucero y Lazarte" loading="lazy"><span>82</span></button><button type="button" class="sl" data-n="83" aria-label="Filmina 83"><img src="media/filminas/f083.webp" alt="Filmina 83 de Pérez Lucero y Lazarte" loading="lazy"><span>83</span></button><button type="button" class="sl" data-n="84" aria-label="Filmina 84"><img src="media/filminas/f084.webp" alt="Filmina 84 de Pérez Lucero y Lazarte" loading="lazy"><span>84</span></button><button type="button" class="sl" data-n="85" aria-label="Filmina 85"><img src="media/filminas/f085.webp" alt="Filmina 85 de Pérez Lucero y Lazarte" loading="lazy"><span>85</span></button><button type="button" class="sl" data-n="86" aria-label="Filmina 86"><img src="media/filminas/f086.webp" alt="Filmina 86 de Pérez Lucero y Lazarte" loading="lazy"><span>86</span></button><button type="button" class="sl" data-n="87" aria-label="Filmina 87"><img src="media/filminas/f087.webp" alt="Filmina 87 de Pérez Lucero y Lazarte" loading="lazy"><span>87</span></button></div>
     </figure>
 
     <h3 id="t-potencial">Potencial eléctrico <span class="src">· 2.1</span></h3>
-    <p>Es la energía potencial por unidad de carga. Es un <b>escalar</b> y se mide en volts (1 V = 1 J/C).</p>
-    <div class="formula">\[ V = \frac{U}{q_0} \qquad V_{\text{puntual}} = k\,\frac{q}{r} \qquad V_P = k\sum_i \frac{q_i}{r_i} \qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div>
-    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V\)</dt><dd>potencial eléctrico: energía por unidad de carga [V = J/C]</dd><dt>\(U\)</dt><dd>energía potencial de la carga de prueba [J]</dd><dt>\(q_0\)</dt><dd>carga de prueba [C]</dd><dt>\(q,\ q_i\)</dt><dd>cargas que generan el potencial, con su signo [C]</dd><dt>\(r,\ r_i\)</dt><dd>distancia de cada carga al punto P [m]</dd><dt>\(V_B - V_A\)</dt><dd>diferencia de potencial entre B y A [V]</dd><dt>\(d\vec l\)</dt><dd>pequeño desplazamiento a lo largo del camino de A a B [m]</dd></dl></details>
+    <p class="lead2">El potencial es a la energía potencial lo que el campo es a la fuerza: se divide por la carga de prueba para que el resultado dependa solo del lugar y no de qué carga pongas. Y tiene una gran ventaja sobre el campo: es un <b>escalar</b>, se suma sin vectores.</p>
+
+    <h4>1. Definición: energía por unidad de carga</h4>
+    <div class="formula">\[ V = \frac{U}{q_0} \qquad\qquad 1\ \text{V} = 1\ \tfrac{\text{J}}{\text{C}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V\)</dt><dd>potencial eléctrico en el punto [V, volt]</dd><dt>\(U\)</dt><dd>energía potencial que tendría la carga de prueba en ese punto [J]</dd><dt>\(q_0\)</dt><dd>carga de prueba [C]</dd></dl></details>
+    <p>Si en un punto el potencial es 100 V, una carga de 1 C ahí tiene 100 J de energía potencial; una de 2 C, 200 J. Lo que tiene sentido físico, igual que con la altura, es la <b>diferencia</b> de potencial entre dos puntos (lo que mide un voltímetro): el cero se elige.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Se define el potencial eléctrico en un punto como la energía potencial por unidad de carga de prueba asociada a ese punto. El potencial eléctrico es una magnitud escalar y se mide en volt, en honor a Alessandro Volta: un volt es un joule sobre un coulomb. La diferencia de potencial entre dos puntos A y B es el trabajo realizado por la fuerza eléctrica cuando una unidad de carga se desplaza desde A hacia B. El instrumento que la mide se llama voltímetro.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1" target="_blank" rel="noopener">▶ 02b · 00:01</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. Diferencia de potencial y su relación con el campo</h4>
+    <p>Dividiendo \(W = U_A - U_B\) por \(q_0\), el trabajo por unidad de carga es la diferencia de potencial. Y escribiendo el trabajo como la integral de la fuerza (\(\vec F = q_0\vec E\)), queda la relación entre potencial y campo:</p>
+    <div class="formula">\[ \frac{W_{A\to B}}{q_0} = V_A - V_B \qquad\qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_{A\to B}/q_0\)</dt><dd>trabajo del campo por unidad de carga al ir de A a B [J/C = V]</dd><dt>\(V_A,\ V_B\)</dt><dd>potencial en A y en B [V]</dd><dt>\(\vec E\)</dt><dd>campo eléctrico a lo largo del camino [V/m]</dd><dt>\(d\vec l\)</dt><dd>pedacito de desplazamiento de A hacia B [m]</dd></dl></details>
+    <p>El signo menos dice algo importante: <b>si te movés a favor del campo, el potencial baja</b>. El campo siempre apunta de potenciales altos a bajos, como el agua que corre cuesta abajo. Una carga positiva suelta va hacia potencial menor; una negativa, hacia potencial mayor.</p>
+    <p>Dos consecuencias que se usan todo el tiempo en el práctico:</p>
+    <ul>
+      <li><b>Campo uniforme</b> (entre placas): la integral es campo por distancia, \(|\Delta V| = E\,d\). Por eso el campo también se mide en V/m.</li>
+      <li><b>Partícula acelerada:</b> si parte del reposo y solo actúa el campo, toda la energía potencial perdida se vuelve cinética: \(\tfrac12 m v^2 = |q\,\Delta V|\). De ahí sale el <b>electronvolt</b>: la energía que gana un electrón al atravesar 1 V, \(1\ \text{eV} = 1{,}6\times10^{-19}\) J.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Vemos que el trabajo para llevar la carga desde A hasta B por unidad de carga de prueba es el potencial de A menos el potencial de B. Si expresamos el trabajo como la integral del producto escalar entre la fuerza y el desplazamiento, podemos reemplazar la fuerza por el campo eléctrico por la carga de prueba. Al dividir por q0, la diferencia de potencial entre los puntos es la integral entre dichos puntos de E punto diferencial de l; cambiando los límites de integración aparece el signo menos.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=66" target="_blank" rel="noopener">▶ 02b · 01:06</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Potencial de una carga puntual y de varias</h4>
+    <div class="formula">\[ V_{\text{puntual}} = k\,\frac{q}{r} \qquad\qquad V_P = k\sum_i \frac{q_i}{r_i} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_{\text{puntual}}\)</dt><dd>potencial a distancia \(r\) de una carga puntual [V]</dd><dt>\(q,\ q_i\)</dt><dd>cargas que generan el potencial, <b>con su signo</b> [C]</dd><dt>\(r,\ r_i\)</dt><dd>distancia de cada carga al punto P [m], siempre positiva</dd><dt>\(V_P\)</dt><dd>potencial total en P: suma de los de cada carga [V]</dd></dl></details>
     <p class="key">En el práctico: el potencial se suma <b>con signo</b> y sin vectores. Con campo uniforme, \(|\Delta V| = E\,d\). Una partícula que parte del reposo: \(\tfrac12 m v^2 = |q\,\Delta V|\).</p>
+    <p class="trap"><b>Error típico:</b> usar \(r^2\) (eso es el campo, no el potencial), o tratar de sumar potenciales "con dirección". El potencial de cada carga es un número: positivo si la carga es positiva, negativo si es negativa, y se suman como números. Por eso el punto medio entre una \(+q\) y una \(-q\) tiene \(V = 0\) aunque el campo ahí no sea cero.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si la carga tiene signo positivo los potenciales van a ser positivos, y si la carga tiene signo negativo los potenciales van a ser negativos; siempre las distancias son positivas, tomadas desde la carga hacia el punto. Cuando se trata de un conjunto de cargas puntiformes, el potencial en P va a ser la sumatoria de cada una de las cargas dividida la distancia al punto. Es muy importante tener en cuenta los signos de las cargas, porque es una suma algebraica de valores.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=193" target="_blank" rel="noopener">▶ 02b · 03:13</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Distribuciones continuas</h4>
+    <p>Igual que con el campo, se parte la carga en \(dq\) y se suma: \(V = k\displaystyle\int \frac{dq}{r}\). Pero es <b>mucho más fácil</b> que con el campo, porque no hay componentes que proyectar ni simetrías que buscar: cada \(dq\) aporta un número. Los casos del programa:</p>
+    <ul>
+      <li><b>Anillo, en el eje:</b> todos los \(dq\) están a la misma distancia \(r = \sqrt{x^2+a^2}\), así que sale directo \(V = kQ/\sqrt{x^2+a^2}\).</li>
+      <li><b>Hilo infinito:</b> se integra el campo que ya sabemos por Gauss y aparece un logaritmo. Ojo: no se puede poner el cero en el infinito (daría infinito), así que solo se calculan diferencias, o se elige un punto de referencia.</li>
+      <li><b>Esfera conductora:</b> afuera, como una carga puntual; adentro, constante (porque el campo es cero y no hay trabajo para moverse adentro).</li>
+      <li><b>Esfera no conductora:</b> afuera igual; adentro una parábola en \(r\).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En el anillo, por el teorema de Pitágoras r es la raíz cuadrada de a cuadrado más x cuadrado. Tomamos el potencial en P de todos los diferenciales de carga: la constante de Coulomb por la integral del diferencial de q sobre r. Todos los puntos del anillo se encuentran a la misma distancia r del punto P, entonces podemos sacar r fuera de la integral, y la integral del diferencial de q es la carga total.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=513" target="_blank" rel="noopener">▶ 02b · 08:33</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Por ley de Gauss sabemos que el campo radial de un hilo o de un cilindro es proporcional a lambda e inversamente proporcional a la distancia. Si llevamos esta expresión a la integral obtenemos una expresión logarítmica para la diferencia de potencial entre dos puntos A y B. El cero no está definido, eso es importante: tenemos que elegir un punto cualquiera, hacer una conexión a tierra y definir en ese punto el potencial cero.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=321" target="_blank" rel="noopener">▶ 02b · 05:21</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="tbl"><table>
       <thead><tr><th>Caso</th><th>Potencial</th></tr></thead>
       <tbody>
@@ -1065,161 +1139,85 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
     <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(V\)</dt><dd>potencial [V]</dd><dt>\(Q\)</dt><dd>carga total [C]</dd><dt>\(R\)</dt><dd>radio de la esfera [m]</dd><dt>\(r\)</dt><dd>distancia al centro, o al hilo [m]</dd><dt>\(\lambda\)</dt><dd>carga por metro del hilo [C/m]</dd><dt>\(r_A,\ r_B\)</dt><dd>distancias de A y B al hilo [m]</dd><dt>\(a,\ x\)</dt><dd>radio del anillo y distancia sobre su eje [m]</dd><dt>\(p\)</dt><dd>momento dipolar [C·m]</dd><dt>\(\theta\)</dt><dd>ángulo entre \(\vec p\) y la recta al punto</dd><dt>\(\sigma\)</dt><dd>carga por m² del plano [C/m²]</dd><dt>\(V_0\)</dt><dd>potencial sobre el plano (el cero se elige) [V]</dd></dl></details></div>
     <div class="deriv"><b>Demostración · potencial de la esfera conductora</b>
       <ol class="steps">
-        <li>Afuera: \(V(r) = -\displaystyle\int_\infty^r \frac{kQ}{r'^2}\,dr' = \frac{kQ}{r}\).</li>
-        <li>Adentro \(E = 0\), entonces no hay diferencia de potencial entre dos puntos internos: \(V\) es constante e igual al de la superficie, \(kQ/R\).</li>
+        <li>Afuera, el campo es el de una carga puntual. Tomando el cero en el infinito: \(V(r) = -\displaystyle\int_\infty^r \frac{kQ}{r'^2}\,dr' = \frac{kQ}{r}\).</li>
+        <li>Adentro \(E = 0\): mover una carga entre dos puntos internos no cuesta trabajo, así que no hay diferencia de potencial. \(V\) es constante e igual al de la superficie, \(kQ/R\) (no es cero: el error típico es confundir \(E = 0\) con \(V = 0\)).</li>
         <li>Gráficos: \(V\) plano hasta \(R\) y después cae como \(1/r\); \(E\) es cero hasta \(R\), salta a \(kQ/R^2\) y cae como \(1/r^2\). Observación: \(V_{\text{sup}} = E_{\text{sup}}\,R\).</li>
       </ol>
     </div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Para un punto dentro de la esfera, el campo es cero, entonces no hay fuerza, y el trabajo para llevar una carga entre dos puntos internos vale cero: la diferencia de potencial es cero, o en otras palabras, el potencial es una constante dentro de la esfera conductora. El campo es cero en el interior, la función se hace discontinua, toma un valor máximo en el radio y decrece según 1 sobre r cuadrado. El potencial es constante hasta el radio y luego decrece según 1 sobre r.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=579" target="_blank" rel="noopener">▶ 02b · 09:39</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · potencial del dipolo</b>
       <ol class="steps">
-        <li>Superposición de dos puntuales: \(V = kq\Big(\dfrac{1}{r_+} - \dfrac{1}{r_-}\Big) = kq\,\dfrac{r_- - r_+}{r_+ r_-}\).</li>
-        <li>Lejos: \(r_- - r_+ \approx d\cos\theta\) y \(r_+ r_- \approx r^2\), entonces \(V \approx \dfrac{kqd\cos\theta}{r^2} = \dfrac{kp\cos\theta}{r^2}\).</li>
+        <li>Superposición de dos puntuales (sumando con signo): \(V = kq\Big(\dfrac{1}{r_+} - \dfrac{1}{r_-}\Big) = kq\,\dfrac{r_- - r_+}{r_+ r_-}\).</li>
+        <li>Lejos del dipolo, las dos distancias son casi iguales: \(r_- - r_+ \approx d\cos\theta\) (la diferencia de caminos) y \(r_+ r_- \approx r^2\). Entonces \(V \approx \dfrac{kqd\cos\theta}{r^2} = \dfrac{kp\cos\theta}{r^2}\).</li>
+        <li>Sobre la mediatriz (\(\theta = 90°\)) da cero: cada punto está a la misma distancia de la \(+q\) y de la \(-q\).</li>
       </ol>
     </div>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1" target="_blank" rel="noopener">02b · 00:01 Definición de potencial</a><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=579" target="_blank" rel="noopener">02b · 09:39 Esfera conductora y gráficos V(r)</a></div>
-
-        <figure class="slides" data-k="potencial">
+<figure class="slides" data-k="potencial">
       <figcaption><b>Filminas de la cátedra</b> · Definición y unidades (89) · carga puntual (90) · distribuciones continuas (91) · línea infinita o cilindro (92) · línea finita (93) · anillo (94) · <b>esfera conductora y no conductora</b>, con los gráficos V(r) (95–97).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="89" aria-label="Filmina 89"><img src="media/filminas/f089.webp" alt="Filmina 89 de Pérez Lucero y Lazarte" loading="lazy"><span>89</span></button><button type="button" class="sl" data-n="90" aria-label="Filmina 90"><img src="media/filminas/f090.webp" alt="Filmina 90 de Pérez Lucero y Lazarte" loading="lazy"><span>90</span></button><button type="button" class="sl" data-n="91" aria-label="Filmina 91"><img src="media/filminas/f091.webp" alt="Filmina 91 de Pérez Lucero y Lazarte" loading="lazy"><span>91</span></button><button type="button" class="sl" data-n="92" aria-label="Filmina 92"><img src="media/filminas/f092.webp" alt="Filmina 92 de Pérez Lucero y Lazarte" loading="lazy"><span>92</span></button><button type="button" class="sl" data-n="93" aria-label="Filmina 93"><img src="media/filminas/f093.webp" alt="Filmina 93 de Pérez Lucero y Lazarte" loading="lazy"><span>93</span></button><button type="button" class="sl" data-n="94" aria-label="Filmina 94"><img src="media/filminas/f094.webp" alt="Filmina 94 de Pérez Lucero y Lazarte" loading="lazy"><span>94</span></button><button type="button" class="sl" data-n="95" aria-label="Filmina 95"><img src="media/filminas/f095.webp" alt="Filmina 95 de Pérez Lucero y Lazarte" loading="lazy"><span>95</span></button><button type="button" class="sl" data-n="96" aria-label="Filmina 96"><img src="media/filminas/f096.webp" alt="Filmina 96 de Pérez Lucero y Lazarte" loading="lazy"><span>96</span></button><button type="button" class="sl" data-n="97" aria-label="Filmina 97"><img src="media/filminas/f097.webp" alt="Filmina 97 de Pérez Lucero y Lazarte" loading="lazy"><span>97</span></button></div>
     </figure>
   </div>
   </div>
   <div class="part" data-part="practico">
-    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
-  <div class="sheet problem">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · energía de formación de un sistema de cargas</div>
     <h3>Problema E · Intensivo 4.2 · energía de formación</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/b02.webp" target="_blank" rel="noopener"><img src="media/intensivo/b02.webp" alt="Enunciado del ejercicio 4.2" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.2 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 2.2.1 y 2.2.4</p>
+    <p>Tres cargas \(q = 1\ \mu\text{C}\) se colocan en los vértices de un triángulo equilátero de lado \(a = 20\) cm. Determinar el valor de la energía potencial mutua del sistema.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Contá los pares de cargas: cada par aporta \(kq_iq_j/r_{ij}\). ¿Cuántos pares hay entre tres cargas, y a qué distancia está cada uno?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Pares:</b> con tres cargas hay tres pares (1-2, 1-3, 2-3). Como el triángulo es equilátero, los tres están a la misma distancia \(a\).</li>
+        <li><b>Energía de cada par:</b> \(U_{\text{par}} = k\dfrac{q\cdot q}{a} = 9\times10^9\cdot\dfrac{(10^{-6})^2}{0{,}2} = 0{,}045\) J.</li>
+        <li><b>Total:</b> \(U = 3\cdot0{,}045 = 0{,}135\) J. Es positiva porque las tres cargas son del mismo signo: para juntarlas hubo que empujar en contra de la repulsión.</li>
+        <li><b>Lo conceptual:</b> no se cuenta "cada carga con las otras dos" (serían 6 términos y daría el doble). Cada par, una sola vez: por eso la suma lleva \(i&lt;j\).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/b03.webp" target="_blank" rel="noopener"><img src="media/intensivo/b03.webp" alt="Resolución de la cátedra, ejercicio 4.2, página 1" loading="lazy"></a>
       <div class="answer">U = 0,135 J</div>
     </div></details>
   </div>
 
-  <div class="sheet problem">
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · potencial en 3D y trabajo para mover una carga</div>
     <h3>Problema F · Intensivo 4.3 · potencial en 3D y trabajo</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/b04.webp" target="_blank" rel="noopener"><img src="media/intensivo/b04.webp" alt="Enunciado del ejercicio 4.3" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 4.3 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Cuadernillo 2.2.2 y 2.2.5</p>
+    <p>Una carga puntual positiva \(q = 50\ \mu\text{C}\) está en el punto P = (0; 10 cm; 0). Hallar el potencial eléctrico en A = (0; 10 cm; 10 cm) y en B = (10 cm; −10 cm; 20 cm). ¿Cómo y cuánto será el intercambio de energía para trasladar una carga \(q' = 1\ \mu\text{C}\) desde A hasta B?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El potencial solo necesita la <b>distancia</b> de la carga al punto (no vectores): restá coordenadas y usá Pitágoras en 3D. El trabajo del campo es \(q'(V_A - V_B)\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Distancia P-A:</b> A − P = (0; 0; 10 cm), así que \(r_A = 0{,}1\) m. <b>Potencial:</b> \(V_A = 9\times10^9\cdot\dfrac{50\times10^{-6}}{0{,}1} = 4{,}5\times10^6\) V.</li>
+        <li><b>Distancia P-B:</b> B − P = (10; −20; 20) cm, así que \(r_B = \sqrt{0{,}1^2+0{,}2^2+0{,}2^2} = \sqrt{0{,}09} = 0{,}3\) m. \(V_B = 9\times10^9\cdot\dfrac{50\times10^{-6}}{0{,}3} = 1{,}5\times10^6\) V.</li>
+        <li><b>Trabajo del campo</b> al llevar \(q'\) de A a B: \(W = q'(V_A - V_B) = 10^{-6}\cdot3\times10^6 = 3\) J.</li>
+        <li><b>Cómo es el intercambio:</b> el trabajo es positivo, así que lo hace el campo solo (no hay que empujar): la carga positiva va de potencial alto a bajo, alejándose de \(q\), que la repele. Su energía potencial baja \(\Delta U = -3\) J y, si nada la frena, se convierte en energía cinética.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/b05.webp" target="_blank" rel="noopener"><img src="media/intensivo/b05.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 1" loading="lazy"></a><a class="pg" href="media/intensivo/b06.webp" target="_blank" rel="noopener"><img src="media/intensivo/b06.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 2" loading="lazy"></a><a class="pg" href="media/intensivo/b07.webp" target="_blank" rel="noopener"><img src="media/intensivo/b07.webp" alt="Resolución de la cátedra, ejercicio 4.3, página 3" loading="lazy"></a>
       <div class="answer">V_A = 4,5 × 10⁶ V · V_B = 1,5 × 10⁶ V · W = 3 J, ΔU = −3 J</div>
     </div></details>
   </div>
 
-  <div class="sheet problem">
-    <h3>Intensivo 5.5 · Protón acelerado entre placas</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 5.5 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <figure class="enun"><a class="pg" href="media/intensivo/b08.webp" target="_blank" rel="noopener"><img src="media/intensivo/b08.webp" alt="Enunciado del ejercicio 5.5" loading="lazy"></a></figure>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
-      <a class="pg" href="media/intensivo/b09.webp" target="_blank" rel="noopener"><img src="media/intensivo/b09.webp" alt="Resolución de la cátedra, ejercicio 5.5, página 1" loading="lazy"></a>
-      <div class="answer">v ≈ 1,4 × 10⁵ m/s</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
-    <h3>Intensivo 6.4 · Potencial y campo de un dipolo en su eje</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.4 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <p>Un dipolo eléctrico consta de dos cargas iguales y opuestas separadas una distancia \(2a\). Calcule el potencial eléctrico y el campo eléctrico en un punto P sobre el eje x, localizado a una distancia x del centro del dipolo.</p>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
-      <a class="pg" href="media/intensivo/b11.webp" target="_blank" rel="noopener"><img src="media/intensivo/b11.webp" alt="Resolución de la cátedra, ejercicio 6.4, página 1" loading="lazy"></a>
-      <div class="answer">E_P = kq[1/(a+x)² + 1/(a−x)²] · V_P = kq[1/(a+x) − 1/(a−x)]</div>
-    </div></details>
-  </div>
-
-  <div class="sheet problem">
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · placas paralelas y partícula acelerada (salió en el 1er parcial 2025)</div>
     <h3>Problema C · 1er parcial práctico 2025 (Maglione)</h3>
     <img src="media/parcial2025-p2.jpg" alt="Enunciado: dos placas de 100 cm², separadas 3 mm, carga |Q| = 100 pC. a) |ΔV| entre placas. b) Rapidez con que llega a la placa negativa un protón soltado desde el reposo en la positiva (m = 1,67·10⁻²⁷ kg)." loading="lazy">
     <p class="src">03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg</p>
     <details class="hint"><summary>Pista</summary><div class="inner">Entre dos placas \(E = \sigma/\varepsilon_0\) y es uniforme, entonces \(\Delta V = E\,d\). Para b) usá conservación de la energía.</div></details>
-    <details><summary>Resolución <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
+    <details><summary>Resolución paso a paso <span class="own">(no hay resolución oficial: la armamos nosotros)</span></summary><div class="inner">
       <ol class="steps">
-        <li>\(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\).</li>
-        <li>\(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
-        <li>a) \(|\Delta V| = E\,d = 1130\cdot 0{,}003 \approx 3{,}39\ \text{V}\). (Con capacitores da igual: \(C = \varepsilon_0 A/d\), \(\Delta V = Q/C\).)</li>
-        <li>b) \(\tfrac12 m v^2 = e\,|\Delta V|\ \Rightarrow\ v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} \approx 2{,}55\times10^4\ \text{m/s}\).</li>
+        <li><b>Densidad de carga:</b> \(\sigma = Q/A = 100\times10^{-12} / 0{,}01 = 1{,}0\times10^{-8}\ \text{C/m}^2\) (100 cm² = 0,01 m²).</li>
+        <li><b>Campo entre placas</b> (dos láminas con \(\pm\sigma\), Tema 3): \(E = \sigma/\varepsilon_0 = 1{,}0\times10^{-8}/8{,}85\times10^{-12} \approx 1130\ \text{N/C}\).</li>
+        <li>a) <b>Diferencia de potencial</b> en campo uniforme: \(|\Delta V| = E\,d = 1130\cdot 0{,}003 \approx 3{,}39\ \text{V}\). (Con capacitores da igual: \(C = \varepsilon_0 A/d\), \(\Delta V = Q/C\).)</li>
+        <li>b) <b>Energía:</b> el protón (positivo) va de la placa + a la −, de potencial alto a bajo: pierde energía potencial \(e\,|\Delta V|\) y la gana como cinética. \(\tfrac12 m v^2 = e\,|\Delta V|\ \Rightarrow\ v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} \approx 2{,}55\times10^4\ \text{m/s}\).</li>
       </ol>
       <div class="answer">|ΔV| ≈ 3,39 V · v ≈ 2,55·10⁴ m/s</div>
     </div></details>
   </div>
-      <div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.1.1</h3>
-    <a class="pg" href="media/cuadernillo/c2-1-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-1-1.webp" alt="Ejercicio 2.1.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Resuelto en el cuadernillo (la solución está en la imagen).</p>
+    <p class="more-link">Los demás ejercicios de este tema (Intensivo 5.5 y 6.4, cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t4">Todos los prácticos · Tema 4</a>.</p>
   </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.1</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-1.webp" alt="Ejercicio 2.2.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Mismo ejercicio que el <b>Intensivo 4.2</b>, resuelto más arriba en este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.2</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-2.webp" alt="Ejercicio 2.2.2 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Mismo ejercicio que el <b>Intensivo 4.3</b>, resuelto más arriba en este tema.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.3</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-3.webp" alt="Ejercicio 2.2.3 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Es el <b>4.1</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.4</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-4.webp" alt="Ejercicio 2.2.4 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Igual al 2.2.1 (Intensivo 4.2).</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.5</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-5.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-5.webp" alt="Ejercicio 2.2.5 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Igual al 2.2.2 (Intensivo 4.3).</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.6</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-6.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-6.webp" alt="Ejercicio 2.2.6 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Es el <b>4.7</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.7</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-7.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-7.webp" alt="Ejercicio 2.2.7 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.9</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-9.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-9.webp" alt="Ejercicio 2.2.9 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.13</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-13.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-13.webp" alt="Ejercicio 2.2.13 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.14</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-14.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-14.webp" alt="Ejercicio 2.2.14 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.15</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-15.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-15.webp" alt="Ejercicio 2.2.15 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 1.3.3</h3>
-    <a class="pg" href="media/cuadernillo/c1-3-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-3.webp" alt="Ejercicio 1.3.3 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. (opcional)</p>
-  </div>
-
-    <div class="subpart">Guía de Rocchietti con resoluciones</div>
-  <div class="sheet problem">
-    <h3>Guía de Rocchietti · Sección 4 · Trabajo y potencial en el campo eléctrico</h3>
-    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
-    <div class="pages"><a class="pg" href="media/rocchietti/r15L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r15L.webp" alt="Guía de Rocchietti, página 15L" loading="lazy"></a><a class="pg" href="media/rocchietti/r15R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r15R.webp" alt="Guía de Rocchietti, página 15R" loading="lazy"></a><a class="pg" href="media/rocchietti/r16L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16L.webp" alt="Guía de Rocchietti, página 16L" loading="lazy"></a></div>
-    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
-      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">PDF completo</a></p>
-      <div class="pages"><a class="pg" href="media/calvo/b01.webp" target="_blank" rel="noopener"><img src="media/calvo/b01.webp" alt="Resolución manuscrita de Calvo, foto b01" loading="lazy"></a><a class="pg" href="media/calvo/b02.webp" target="_blank" rel="noopener"><img src="media/calvo/b02.webp" alt="Resolución manuscrita de Calvo, foto b02" loading="lazy"></a><a class="pg" href="media/calvo/b03.webp" target="_blank" rel="noopener"><img src="media/calvo/b03.webp" alt="Resolución manuscrita de Calvo, foto b03" loading="lazy"></a><a class="pg" href="media/calvo/b04.webp" target="_blank" rel="noopener"><img src="media/calvo/b04.webp" alt="Resolución manuscrita de Calvo, foto b04" loading="lazy"></a><a class="pg" href="media/calvo/b05.webp" target="_blank" rel="noopener"><img src="media/calvo/b05.webp" alt="Resolución manuscrita de Calvo, foto b05" loading="lazy"></a></div>
-    </div></details>
-  </div>
-  </div>
-  <div class="part" data-part="lab">
+<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet"><p class="note" style="margin:0">Este tema no tiene experiencia propia. En el Lab II el electróforo sirve de ejemplo: al levantar la placa cargada se hace trabajo contra la atracción y aumenta la energía potencial del sistema.</p></div>
   </div>
@@ -1229,18 +1227,25 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   <div class="sec-head"><h2>Tema 5 · Equipotenciales y gradiente</h2><span class="tag">punto 2.2 · 2.3 · clase 02b</span></div>
   <div class="part" data-part="teoria">
     <div class="part-h">① Teoría</div>
-    <figure class="podcast" data-k="ep5">
+<figure class="podcast" data-k="ep5">
       <figcaption><b>🎧 Podcast · episodio 5</b> <span class="src">· 6 min</span><br><span class="pd">Equipotenciales y por qué E es perpendicular, conductores, efecto de las puntas, el gradiente y su deducción, el ejemplo del anillo y el ejercicio 6.1.</span></figcaption>
       <audio controls preload="none" src="media/podcast/tema-5-gradiente.mp3"></audio>
     </figure>
   <div class="sheet">
     <h3 id="t-equi">Superficies equipotenciales y conductores <span class="src">· 2.2</span></h3>
-    <p>Todos sus puntos tienen el mismo \(V\): mover una carga sobre ellas no cuesta trabajo, por eso las líneas de campo son <b>siempre perpendiculares</b> a las equipotenciales.</p>
-    <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
-    <figure class="clip">
-      <video src="media/equipotenciales.mp4" controls preload="metadata" playsinline></video>
-      <figcaption>Lazarte, 02b 13:56 a 15:35 · Equipotenciales y por qué son perpendiculares al campo.</figcaption>
-    </figure>
+    <p class="lead2">Así como las líneas de campo sirven para "ver" el campo, las superficies equipotenciales sirven para "ver" el potencial. Y entre las dos hay una relación fija, que es lo central de este punto: <b>siempre se cortan en ángulo recto</b>.</p>
+
+    <h4>1. Qué es una equipotencial</h4>
+    <p>Es una superficie formada por todos los puntos que tienen <b>el mismo potencial</b>. La mejor imagen son las curvas de nivel de un mapa de montaña: cada curva une los puntos de la misma altura. Caminar sobre una curva de nivel no te hace subir ni bajar; moverse sobre una equipotencial no cambia la energía potencial de una carga, y por lo tanto <b>el campo no hace trabajo</b>.</p>
+    <p>De ahí sale la propiedad clave. Si moverte sobre la superficie no cuesta trabajo, el campo no puede tener ninguna componente a lo largo de la superficie (si la tuviera, empujaría y haría trabajo). Entonces el campo es <b>perpendicular</b> a la equipotencial en cada punto. En el mapa: la pendiente más empinada siempre es perpendicular a las curvas de nivel, y el agua baja por ahí.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Las superficies equipotenciales están formadas por puntos que tienen todos el mismo potencial. En el caso de una carga positiva puntiforme, las líneas de campo son radiales salientes y las superficies equipotenciales son esferas. Como la energía potencial no cambia a medida que una carga de prueba se traslada sobre la superficie equipotencial, el campo eléctrico no realiza trabajo sobre esa carga. De aquí se deduce que el campo tiene que ser perpendicular a la superficie en cada punto.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=836" target="_blank" rel="noopener">▶ 02b · 13:56</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p>Dos detalles que suelen preguntar:</p>
+    <ul>
+      <li>Donde las equipotenciales (dibujadas a saltos iguales de voltaje, por ejemplo cada 10 V) están más <b>juntas</b>, el campo es más <b>intenso</b>: el potencial cambia rápido en poca distancia. Como curvas de nivel apretadas en un cerro empinado.</li>
+      <li>Dos equipotenciales distintas <b>nunca se cortan</b>: un punto no puede tener dos potenciales.</li>
+    </ul>
+
+    <h4>2. Las configuraciones que hay que saber dibujar</h4>
     <div class="tbl"><table>
       <thead><tr><th>Configuración</th><th>Líneas de campo</th><th>Equipotenciales</th></tr></thead>
       <tbody>
@@ -1251,27 +1256,62 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
         <tr><td>Conductor en equilibrio</td><td>perpendiculares a la superficie</td><td>todo el conductor es una equipotencial</td></tr>
       </tbody>
     </table></div>
+    <p>Para dibujarlas: primero las líneas de campo, después las equipotenciales cortando cada línea a 90°. En las placas paralelas quedan planos equiespaciados porque el campo es uniforme (\(\Delta V = E\,d\): a distancias iguales, saltos de potencial iguales).</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Siempre las líneas de campo eléctrico y las superficies equipotenciales son perpendiculares entre sí. Las líneas de campo son curvas que nacen en cargas positivas y terminan en negativas, en tanto que las superficies equipotenciales son superficies curvadas. En un dipolo, las líneas nacen en la carga positiva y terminan en la negativa, y las equipotenciales son superficies cerradas que están a distintos niveles de voltaje.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=901" target="_blank" rel="noopener">▶ 02b · 15:01</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Un conductor en equilibrio es una equipotencial</h4>
+    <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
+    <p>El razonamiento: si el campo en la superficie tuviera una parte tangente a ella, empujaría a los electrones libres a lo largo de la superficie y se moverían; eso contradice que esté en equilibrio. Entonces el campo en la superficie es perpendicular, la superficie es una equipotencial, y como adentro \(E = 0\), todo el volumen está al mismo potencial.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando todas las cargas están ubicadas en reposo sobre la superficie conductora, esa superficie es una equipotencial y el campo siempre tiene que ser perpendicular a ella. No puede existir una componente tangencial: produciría una fuerza que generaría un trabajo, las cargas se moverían, y eso violaría la naturaleza conservativa de los campos electrostáticos. La componente tangencial tiene que ser cero en todos los puntos de esa superficie.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=974" target="_blank" rel="noopener">▶ 02b · 16:14</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="clip">
+      <video src="media/equipotenciales.mp4" controls preload="metadata" playsinline></video>
+      <figcaption>Lazarte, 02b 13:56 a 15:35 · Equipotenciales y por qué son perpendiculares al campo.</figcaption>
+    </figure>
+    <p><b>El efecto de las puntas.</b> En un conductor con forma irregular, la carga no se reparte pareja: se acumula más en las zonas puntiagudas. Se ve con dos esferas de radios distintos unidas por un cable (quedan al mismo potencial):</p>
+    <div class="formula">\[ \frac{kQ_1}{R_1} = \frac{kQ_2}{R_2}\ \Rightarrow\ \sigma_1 R_1 = \sigma_2 R_2 \ \Rightarrow\ \sigma \propto \frac1R \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(Q_1,\ Q_2\)</dt><dd>carga de cada esfera [C]</dd><dt>\(R_1,\ R_2\)</dt><dd>radio de cada esfera [m]</dd><dt>\(\sigma_1,\ \sigma_2\)</dt><dd>densidad de carga en cada superficie, \(\sigma = Q/(4\pi R^2)\) [C/m²]</dd><dt>\(\propto\)</dt><dd>"es proporcional a"</dd></dl></details>
+    <p>La esfera chica (radio de curvatura chico, como una punta) queda con más densidad de carga, y como justo afuera \(E = \sigma/\varepsilon_0\), el campo en las puntas es mucho más intenso. Por eso funcionan los pararrayos: en la punta el campo es tan grande que ioniza el aire.</p>
+
     <div class="deriv"><b>Por qué E es perpendicular a la equipotencial (y a un conductor)</b>
       <p>Si una carga se mueve \(d\vec l\) sobre la superficie, \(dV = -\vec E\cdot d\vec l = 0\) para cualquier \(d\vec l\) tangente, entonces \(\vec E\perp d\vec l\). En un conductor, una componente tangencial movería las cargas y no habría equilibrio. En una cavidad sin carga dentro del conductor, si hubiera dos potenciales distintos habría flujo sin carga encerrada: contradicción con Gauss. Por eso adentro \(E = 0\) (jaula de Faraday).</p>
     </div>
-
-        <figure class="slides" data-k="equi">
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Supongamos una superficie equipotencial A, la de la cavidad, y un punto P que no está al mismo potencial. Entonces podría existir una superficie equipotencial B que contenga al punto P, y a través de una gaussiana podríamos determinar que el flujo del campo es distinto de cero. Pero como esa gaussiana no contiene ninguna carga encerrada, hay una contradicción: no queda otra que el potencial de P sea el mismo que el de la superficie de la cavidad.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1101" target="_blank" rel="noopener">▶ 02b · 18:21</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+<figure class="slides" data-k="equi">
       <figcaption><b>Filminas de la cátedra</b> · Equipotenciales de carga puntual, dipolo y placas (98–102) · <b>cavidad en un conductor</b>: adentro E = 0 aunque el conductor esté cargado (103).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="98" aria-label="Filmina 98"><img src="media/filminas/f098.webp" alt="Filmina 98 de Pérez Lucero y Lazarte" loading="lazy"><span>98</span></button><button type="button" class="sl" data-n="99" aria-label="Filmina 99"><img src="media/filminas/f099.webp" alt="Filmina 99 de Pérez Lucero y Lazarte" loading="lazy"><span>99</span></button><button type="button" class="sl" data-n="100" aria-label="Filmina 100"><img src="media/filminas/f100.webp" alt="Filmina 100 de Pérez Lucero y Lazarte" loading="lazy"><span>100</span></button><button type="button" class="sl" data-n="101" aria-label="Filmina 101"><img src="media/filminas/f101.webp" alt="Filmina 101 de Pérez Lucero y Lazarte" loading="lazy"><span>101</span></button><button type="button" class="sl" data-n="102" aria-label="Filmina 102"><img src="media/filminas/f102.webp" alt="Filmina 102 de Pérez Lucero y Lazarte" loading="lazy"><span>102</span></button><button type="button" class="sl" data-n="103" aria-label="Filmina 103"><img src="media/filminas/f103.webp" alt="Filmina 103 de Pérez Lucero y Lazarte" loading="lazy"><span>103</span></button></div>
     </figure>
 
     <h3 id="t-gradiente">Gradiente de potencial <span class="src">· 2.3</span></h3>
-    <p>Es el camino inverso a la integral: el campo se obtiene derivando el potencial.</p>
+    <p class="lead2">En el Tema 4 fuimos del campo al potencial <b>integrando</b>. El gradiente es el camino de vuelta: del potencial al campo <b>derivando</b>. Sirve muchísimo, porque el potencial (un escalar) es más fácil de calcular que el campo (un vector): primero sacás \(V\) sumando números, y después derivás para tener \(\vec E\).</p>
+
+    <h4>1. La idea en una dimensión</h4>
+    <p>Si el potencial solo depende de \(x\), la relación \(dV = -E\,dx\) dice directamente:</p>
+    <div class="formula">\[ E_x = -\frac{dV}{dx} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E_x\)</dt><dd>componente del campo en la dirección x [V/m]</dd><dt>\(dV/dx\)</dt><dd>cuánto cambia el potencial por cada metro que avanzás en x: la "pendiente" del potencial [V/m]</dd><dt>\(-\)</dt><dd>el campo apunta hacia donde el potencial <b>baja</b></dd></dl></details>
+    <p>Volviendo a la montaña: el potencial es la altura y el campo es la pendiente, pero apuntando cuesta abajo. Donde el potencial es plano (no cambia), el campo es cero, como adentro de un conductor.</p>
+    <p class="ex"><b>Ejemplo:</b> entre dos placas, con la negativa en \(x = 0\) y la positiva en \(x = x_0\), el potencial es \(V(x) = bx\). Derivando: \(E_x = -b\). El campo es constante (placas: uniforme) y apunta hacia \(-x\), de la placa positiva a la negativa, como tiene que ser. Es el Rocchietti 6.2 del práctico.</p>
+
+    <h4>2. En tres dimensiones: derivadas parciales y el operador nabla</h4>
+    <p>Si \(V\) depende de \(x\), \(y\) y \(z\), se hace lo mismo en cada dirección: para la componente \(x\) se deriva respecto de \(x\) dejando \(y\) y \(z\) quietas (eso es una <b>derivada parcial</b>, \(\partial\)). Las tres juntas forman el <b>gradiente</b>:</p>
     <div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\,\hat\imath + \frac{\partial V}{\partial y}\,\hat\jmath + \frac{\partial V}{\partial z}\,\hat k\right) \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico [V/m]</dd><dt>\(\nabla V\)</dt><dd>gradiente de V: vector que apunta hacia donde V crece más rápido</dd><dt>\(\partial V/\partial x\)</dt><dd>cuánto cambia V al moverse en x, con y y z fijas [V/m]</dd><dt>\(\hat\imath,\hat\jmath,\hat k\)</dt><dd>versores de los ejes x, y, z</dd><dt>\(\text{signo } -\)</dt><dd>E apunta hacia donde V <b>disminuye</b></dd></dl></details>
+    <p>\(\nabla\) (nabla) es un <b>operador</b>: una "máquina" que, aplicada a una función escalar como \(V\), devuelve un vector. Ese vector apunta hacia donde \(V\) sube más rápido, y su módulo es cuánto sube por metro en esa dirección. El campo es lo mismo dado vuelta.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Aplicando el concepto de diferencial de V igual a menos E punto diferencial de l para cada una de las direcciones, obtenemos que la componente del campo en la dirección x es menos la derivada de V en la dirección x. Es una derivada parcial, teniendo en cuenta que las otras variaciones de V en los ejes y y z son constantes. Lo mismo hacemos para las componentes y y z.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1290" target="_blank" rel="noopener">▶ 02b · 21:30</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
     <div class="deriv"><b>Demostración · de dV a E = −∇V</b>
       <ol class="steps">
-        <li>De la definición: \(dV = -\vec E\cdot d\vec l\).</li>
-        <li>En componentes: \(\vec E = E_x\hat\imath + E_y\hat\jmath + E_z\hat k\), \(d\vec l = dx\,\hat\imath + dy\,\hat\jmath + dz\,\hat k\), así que \(dV = -(E_x\,dx + E_y\,dy + E_z\,dz)\).</li>
-        <li>Moviéndose solo en \(x\): \(E_x = -\dfrac{\partial V}{\partial x}\) (derivada parcial: \(y\), \(z\) quietos). Igual para \(y\) y \(z\).</li>
+        <li>De la definición de diferencia de potencial, para un desplazamiento chiquito: \(dV = -\vec E\cdot d\vec l\).</li>
+        <li>En componentes: \(\vec E = E_x\hat\imath + E_y\hat\jmath + E_z\hat k\), \(d\vec l = dx\,\hat\imath + dy\,\hat\jmath + dz\,\hat k\), y el producto escalar es la suma de los productos componente a componente: \(dV = -(E_x\,dx + E_y\,dy + E_z\,dz)\).</li>
+        <li>Moviéndose solo en \(x\) (\(dy = dz = 0\)): \(dV = -E_x\,dx\), o sea \(E_x = -\dfrac{\partial V}{\partial x}\) (derivada parcial: \(y\), \(z\) quietos). Igual para \(y\) y \(z\).</li>
         <li>Juntando: \(\vec E = -\nabla V\). La <b>derivada direccional</b> \(dV/dl = \nabla V\cdot\hat u\) es máxima en la dirección de \(\nabla V\): el campo apunta hacia donde el potencial <b>baja</b> más rápido.</li>
       </ol>
     </div>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“El gradiente es un operador: aplicado a una función escalar da como resultado un vector. Por eso decimos que el gradiente de potencial cambiado de signo es el campo eléctrico. Veamos un ejemplo: el potencial de un anillo a una distancia x depende de la carga y es inversamente proporcional a la raíz cuadrada de x cuadrado más a cuadrado. Si tomamos la derivada de V con respecto a x y cambiamos el signo, obtenemos la componente del campo en la dirección x.”</p><footer><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1422" target="_blank" rel="noopener">▶ 02b · 23:42</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Gradiente y equipotenciales</h4>
+    <p>Si te movés sobre una equipotencial, \(V\) no cambia: la derivada direccional en esa dirección es cero, \(\nabla V\cdot\hat u = 0\). Eso quiere decir que el gradiente (y el campo) es perpendicular a la equipotencial. Es la misma conclusión del punto 2.2, ahora con matemática.</p>
+
+    <h4>4. Aplicaciones del programa</h4>
+    <p>El programa pide calcular el campo como gradiente en estos cuatro casos. En todos se parte del potencial del Tema 4 y se deriva; tiene que dar el mismo campo que salió integrando o con Gauss, y eso sirve de control.</p>
     <div class="tbl"><table>
       <thead><tr><th>Aplicación</th><th>Potencial</th><th>Campo = −derivada</th></tr></thead>
       <tbody>
@@ -1282,8 +1322,10 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
       </tbody>
     </table>
     <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(V\)</dt><dd>potencial [V]</dd><dt>\(E_r,\ E_x\)</dt><dd>componente del campo según r o según x [V/m]</dd><dt>\(dV/dr\)</dt><dd>derivada de V respecto de la distancia</dd><dt>\(q,\ Q\)</dt><dd>cargas [C]</dd><dt>\(a,\ x\)</dt><dd>radio del anillo y distancia sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>carga por m² [C/m²]</dd><dt>\(C,\ V_0\)</dt><dd>constantes: el cero de potencial que se elige</dd></dl></details></div>
+    <p class="ex"><b>El anillo, paso a paso:</b> \(V = kQ\,(x^2+a^2)^{-1/2}\). Derivando con la regla de la cadena: \(\dfrac{dV}{dx} = kQ\cdot\big(-\tfrac12\big)(x^2+a^2)^{-3/2}\cdot2x = -\dfrac{kQx}{(x^2+a^2)^{3/2}}\). Con el signo menos del gradiente: \(E_x = \dfrac{kQx}{(x^2+a^2)^{3/2}}\), exactamente lo que dio integrando en el Tema 2, y con mucho menos trabajo.</p>
+    <p class="trap"><b>Error típico:</b> olvidarse el signo menos (le pasa a Calvo en su resolución del 6.1). Control rápido: el campo tiene que apuntar hacia donde el potencial baja. Otro: en las derivadas parciales, tratar \(y\) como variable cuando derivás respecto de \(x\); las otras letras son constantes.</p>
     <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">02b · 19:24 Gradiente y operador nabla</a></div>
-      <figure class="slides" data-k="grad">
+<figure class="slides" data-k="grad">
       <figcaption><b>Filminas de la cátedra</b> · Del trabajo a \(\vec E=-\nabla V\) (104–105) · ejemplo: potencial y campo del anillo, calculando E como gradiente (106).</figcaption>
       <div class="strip"><button type="button" class="sl" data-n="104" aria-label="Filmina 104"><img src="media/filminas/f104.webp" alt="Filmina 104 de Pérez Lucero y Lazarte" loading="lazy"><span>104</span></button><button type="button" class="sl" data-n="105" aria-label="Filmina 105"><img src="media/filminas/f105.webp" alt="Filmina 105 de Pérez Lucero y Lazarte" loading="lazy"><span>105</span></button><button type="button" class="sl" data-n="106" aria-label="Filmina 106"><img src="media/filminas/f106.webp" alt="Filmina 106 de Pérez Lucero y Lazarte" loading="lazy"><span>106</span></button></div>
     </figure>
@@ -1291,55 +1333,67 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   <p class="note">Si el link no salta solo al minuto, adelantá el video a mano. Las transcripciones completas están en el repo, en <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/07-clases-grabadas/transcripciones" target="_blank" rel="noopener">07-clases-grabadas/transcripciones</a>.</p>
   </div>
   <div class="part" data-part="practico">
-    <div class="part-h">② Práctico <span>· intentalo antes de abrir la resolución</span></div>
-  <div class="sheet problem">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · campo a partir del potencial (gradiente en 3D)</div>
     <h3>Intensivo 6.1 · Campo a partir del potencial (gradiente)</h3>
-    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.1 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a> · es el mismo que el Rocchietti 6.1</p>
     <p>El potencial eléctrico en cierta región del espacio está dado por \(V = 3x^2y - 4xy - 5xy^2\) volts. Encuentre: a) el campo eléctrico; b) las componentes del campo eléctrico en el punto \((+1,\ 0,\ +2)\), con todas las distancias en metros.</p>
-    <details><summary>Resolución de la cátedra</summary><div class="inner">
+    <details class="hint"><summary>Pista</summary><div class="inner">Derivá \(V\) respecto de \(x\) tratando a \(y\) como un número fijo, y después respecto de \(y\) tratando a \(x\) como fijo. \(V\) no tiene \(z\). No te olvides del signo menos.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Derivada respecto de x</b> (\(y\) constante): \(\dfrac{\partial V}{\partial x} = 6xy - 4y - 5y^2\).</li>
+        <li><b>Derivada respecto de y</b> (\(x\) constante): \(\dfrac{\partial V}{\partial y} = 3x^2 - 4x - 10xy\).</li>
+        <li><b>Derivada respecto de z:</b> \(V\) no depende de \(z\), así que da 0.</li>
+        <li>a) <b>Campo:</b> \(\vec E = -\nabla V = -\big[(6xy - 4y - 5y^2)\,\hat\imath + (3x^2 - 4x - 10xy)\,\hat\jmath\big]\) V/m.</li>
+        <li>b) <b>En (1, 0, 2):</b> la primera da \(0 - 0 - 0 = 0\); la segunda, \(3 - 4 - 0 = -1\). Entonces \(\vec E = -(0\,\hat\imath - 1\,\hat\jmath) = +1\,\hat\jmath\) V/m. La \(z = 2\) no influye porque \(V\) no depende de \(z\).</li>
+        <li><b>Ojo con Calvo:</b> en su hoja calcula \(\nabla V\) y da \(-\hat\jmath\) como resultado, sin el signo menos del gradiente. El campo es \(+\hat\jmath\), como la cátedra.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
       <a class="pg" href="media/intensivo/b10.webp" target="_blank" rel="noopener"><img src="media/intensivo/b10.webp" alt="Resolución de la cátedra, ejercicio 6.1, página 1" loading="lazy"></a>
       <div class="answer">E = −[(6xy − 4y − 5y²) î + (3x² − 4x − 10xy) ĵ] · en (1, 0, 2): E = ĵ V/m</div>
     </div></details>
   </div>
-      <div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.8</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-8.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-8.webp" alt="Ejercicio 2.2.8 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.10</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-10.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-10.webp" alt="Ejercicio 2.2.10 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el cuadernillo. La parte b) es el Intensivo 2.10 del Tema 2.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.2.12</h3>
-    <a class="pg" href="media/cuadernillo/c2-2-12.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-12.webp" alt="Ejercicio 2.2.12 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. Usá la tabla de potenciales de la teoría para controlar.</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.3.1</h3>
-    <a class="pg" href="media/cuadernillo/c2-3-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-3-1.webp" alt="Ejercicio 2.3.1 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. (opcional)</p>
-  </div>
-  <div class="sheet problem mini">
-    <h3>Cuadernillo 2.3.2</h3>
-    <a class="pg" href="media/cuadernillo/c2-3-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-3-2.webp" alt="Ejercicio 2.3.2 del cuadernillo 2025" loading="lazy"></a>
-    <p class="res-note">Sin resolución en el material. (opcional)</p>
-  </div>
 
-    <div class="subpart">Guía de Rocchietti con resoluciones</div>
-  <div class="sheet problem">
-    <h3>Guía de Rocchietti · Secciones 5 y 6 · Equipotenciales, cálculo del potencial y gradiente</h3>
-    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
-    <div class="pages"><a class="pg" href="media/rocchietti/r16L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16L.webp" alt="Guía de Rocchietti, página 16L" loading="lazy"></a><a class="pg" href="media/rocchietti/r16R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16R.webp" alt="Guía de Rocchietti, página 16R" loading="lazy"></a><a class="pg" href="media/rocchietti/r17L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r17L.webp" alt="Guía de Rocchietti, página 17L" loading="lazy"></a><a class="pg" href="media/rocchietti/r17R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r17R.webp" alt="Guía de Rocchietti, página 17R" loading="lazy"></a><a class="pg" href="media/rocchietti/r18L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r18L.webp" alt="Guía de Rocchietti, página 18L" loading="lazy"></a></div>
-    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
-      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">PDF completo</a></p>
-      <div class="pages"><a class="pg" href="media/calvo/b05.webp" target="_blank" rel="noopener"><img src="media/calvo/b05.webp" alt="Resolución manuscrita de Calvo, foto b05" loading="lazy"></a><a class="pg" href="media/calvo/b06.webp" target="_blank" rel="noopener"><img src="media/calvo/b06.webp" alt="Resolución manuscrita de Calvo, foto b06" loading="lazy"></a><a class="pg" href="media/calvo/b07.webp" target="_blank" rel="noopener"><img src="media/calvo/b07.webp" alt="Resolución manuscrita de Calvo, foto b07" loading="lazy"></a><a class="pg" href="media/calvo/b08.webp" target="_blank" rel="noopener"><img src="media/calvo/b08.webp" alt="Resolución manuscrita de Calvo, foto b08" loading="lazy"></a><a class="pg" href="media/calvo/b09.webp" target="_blank" rel="noopener"><img src="media/calvo/b09.webp" alt="Resolución manuscrita de Calvo, foto b09" loading="lazy"></a><a class="pg" href="media/calvo/b10.webp" target="_blank" rel="noopener"><img src="media/calvo/b10.webp" alt="Resolución manuscrita de Calvo, foto b10" loading="lazy"></a><a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo, foto b11" loading="lazy"></a></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · gradiente en una dimensión</div>
+    <h3>Rocchietti 6.2 · Campo entre placas a partir de V(x)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 6.2 (página 32) · resuelto a mano por Calvo</p>
+    <p>Dos placas paralelas son perpendiculares al eje x. La placa negativa está en el plano yz y la placa positiva está en \(x = x_0\). El potencial en cualquier punto entre las placas (\(x &lt; x_0\)) está dado por \(V(x) = bx\), donde \(b\) es una constante. Encuentre una expresión para el campo eléctrico E entre las dos placas.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Es una dimensión: \(E_x = -dV/dx\). Después controlá que el sentido tenga lógica: ¿de qué placa a qué placa tiene que ir el campo?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Derivar:</b> \(\dfrac{dV}{dx} = b\). Como \(V\) solo depende de \(x\), las otras componentes son cero.</li>
+        <li><b>Campo:</b> \(E_x = -b\), o sea \(\vec E = -b\,\hat\imath\).</li>
+        <li><b>Control del sentido:</b> el potencial crece hacia \(x_0\) (la placa positiva), así que el campo apunta al revés, hacia \(-x\): de la placa positiva a la negativa. Correcto.</li>
+        <li><b>Control del módulo:</b> \(|E| = b\) es constante, como tiene que ser entre placas paralelas (campo uniforme). Además, como \(\Delta V = b\,x_0\) entre placas, \(E = \Delta V/x_0\): la fórmula \(|\Delta V| = E\,d\) de siempre.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 6.2, abajo de la hoja):</p>
+      <a class="pg" href="media/calvo/b10.webp" target="_blank" rel="noopener"><img src="media/calvo/b10.webp" alt="Resolución manuscrita de Calvo de los ejercicios 5.12, 6.1 y 6.2 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">E = −b î (uniforme, de la placa positiva a la negativa)</div>
     </div></details>
   </div>
+
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · gradiente en coordenadas radiales</div>
+    <h3>Rocchietti 6.3 · Campo de la esfera conductora derivando V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 6.3 (página 32) · resuelto a mano por Calvo</p>
+    <p>El potencial eléctrico dentro de un conductor esférico cargado de radio R está dado por \(V = kQ/R\) y fuera del conductor está dado por \(V = kQ/r\). Utilizando \(E_r = -dV/dr\), deduzca el campo eléctrico en ambas partes: a) dentro (\(r &lt; R\)) y b) fuera (\(r &gt; R\)) de esta distribución de carga.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Adentro, ¿de qué depende \(kQ/R\)? ¿Tiene \(r\)? Afuera escribí \(kQ/r\) como \(kQ\,r^{-1}\) y derivá.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>a) <b>Adentro:</b> \(V = kQ/R\) es una constante (no tiene \(r\): \(R\) es el radio fijo de la esfera). La derivada de una constante es cero, así que \(E_r = 0\). Es lo que sabíamos por Gauss: no hay campo dentro de un conductor.</li>
+        <li>b) <b>Afuera:</b> \(V = kQ\,r^{-1}\), entonces \(\dfrac{dV}{dr} = -kQ\,r^{-2}\) y \(E_r = -\dfrac{dV}{dr} = \dfrac{kQ}{r^2}\). Es el campo de una carga puntual, también como por Gauss.</li>
+        <li><b>Lo conceptual:</b> el potencial plano adentro implica campo cero; el potencial que baja afuera implica campo hacia afuera (si \(Q&gt;0\)). En el gráfico V(r), el campo es menos la pendiente, y por eso salta en \(r = R\): ahí la pendiente de V cambia de golpe.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 6.3, arriba de la hoja):</p>
+      <a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo de los ejercicios 6.3 y 6.4 de la guía de Rocchietti" loading="lazy"></a>
+      <div class="answer">Adentro E = 0 · afuera E = kQ/r² (radial)</div>
+    </div></details>
   </div>
-  <div class="part" data-part="lab">
+    <p class="more-link">Los demás ejercicios de este tema (cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t5">Todos los prácticos · Tema 5</a>.</p>
+  </div>
+<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet"><p class="note" style="margin:0">Del Lab I (video de campo eléctrico): las líneas de campo cortan <b>perpendicularmente</b> a las equipotenciales y llegan perpendiculares a la superficie de un conductor. Ficha en el <a href="#tema-2">Tema 2</a>.</p></div>
   </div>
@@ -1458,7 +1512,7 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
 </section>
 
 <section class="block" id="todos-practicos">
-  <div class="sec-head"><h2>Todos los prácticos de la Unidad I</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
+  <div class="sec-head"><h2>Todos los prácticos de las Unidades I y II</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
   <p class="lead">Acá está todo lo que hay en el material para cada tema: los ejercicios del intensivo que no quedaron arriba, los del cuadernillo 2025 de la cátedra (cada uno dice si tiene resolución y dónde) y las páginas de la guía de Rocchietti con las resoluciones a mano de Calvo. Hacelos después de los tres resueltos de cada tema.</p>
   <div class="part todos" data-part="practico" id="todos-t1">
     <div class="part-h">Tema 1 · Carga y ley de Coulomb <span>· <a href="#tema-1">volver a la teoría</a></span></div>
@@ -1633,6 +1687,147 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
     <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
       <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-01-03-coulomb-campo-gauss.pdf" target="_blank" rel="noopener">PDF completo</a></p>
       <div class="pages"><a class="pg" href="media/calvo/a12.webp" target="_blank" rel="noopener"><img src="media/calvo/a12.webp" alt="Resolución manuscrita de Calvo, foto a12" loading="lazy"></a><a class="pg" href="media/calvo/a13.webp" target="_blank" rel="noopener"><img src="media/calvo/a13.webp" alt="Resolución manuscrita de Calvo, foto a13" loading="lazy"></a><a class="pg" href="media/calvo/a14.webp" target="_blank" rel="noopener"><img src="media/calvo/a14.webp" alt="Resolución manuscrita de Calvo, foto a14" loading="lazy"></a><a class="pg" href="media/calvo/a15.webp" target="_blank" rel="noopener"><img src="media/calvo/a15.webp" alt="Resolución manuscrita de Calvo, foto a15" loading="lazy"></a><a class="pg" href="media/calvo/a16.webp" target="_blank" rel="noopener"><img src="media/calvo/a16.webp" alt="Resolución manuscrita de Calvo, foto a16" loading="lazy"></a><a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo, foto b11" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t4">
+    <div class="part-h">Tema 4 · Energía potencial y potencial eléctrico <span>· <a href="#tema-4">volver a la teoría</a></span></div>
+    <p class="note">El Intensivo 4.2, el 4.3 y el 1er parcial 2025 (placas) están resueltos paso a paso en el <a href="#tema-4">práctico del Tema 4</a>.</p>
+    <div class="subpart">Práctico intensivo de Pérez Lucero y Lazarte · con resolución de la cátedra</div>
+<div class="sheet problem">
+    <h3>Intensivo 5.5 · Protón acelerado entre placas</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 5.5 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <figure class="enun"><a class="pg" href="media/intensivo/b08.webp" target="_blank" rel="noopener"><img src="media/intensivo/b08.webp" alt="Enunciado del ejercicio 5.5" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b09.webp" target="_blank" rel="noopener"><img src="media/intensivo/b09.webp" alt="Resolución de la cátedra, ejercicio 5.5, página 1" loading="lazy"></a>
+      <div class="answer">v ≈ 1,4 × 10⁵ m/s</div>
+    </div></details>
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 6.4 · Potencial y campo de un dipolo en su eje</h3>
+    <p class="src">Fuente: Práctico intensivo de Pérez Lucero y Lazarte · <i>Energía potencial y potencial eléctrico</i>, ejercicio 6.4 · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/02-potencial-electrico.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <p>Un dipolo eléctrico consta de dos cargas iguales y opuestas separadas una distancia \(2a\). Calcule el potencial eléctrico y el campo eléctrico en un punto P sobre el eje x, localizado a una distancia x del centro del dipolo.</p>
+    <details><summary>Resolución de la cátedra</summary><div class="inner">
+      <a class="pg" href="media/intensivo/b11.webp" target="_blank" rel="noopener"><img src="media/intensivo/b11.webp" alt="Resolución de la cátedra, ejercicio 6.4, página 1" loading="lazy"></a>
+      <div class="answer">E_P = kq[1/(a+x)² + 1/(a−x)²] · V_P = kq[1/(a+x) − 1/(a−x)]</div>
+    </div></details>
+  </div>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.1.1</h3>
+    <a class="pg" href="media/cuadernillo/c2-1-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-1-1.webp" alt="Ejercicio 2.1.1 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Resuelto en el cuadernillo (la solución está en la imagen).</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.1</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-1.webp" alt="Ejercicio 2.2.1 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Mismo ejercicio que el <b>Intensivo 4.2</b>, resuelto en el <a href="#tema-4">práctico del Tema 4</a>.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.2</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-2.webp" alt="Ejercicio 2.2.2 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Mismo ejercicio que el <b>Intensivo 4.3</b>, resuelto en el <a href="#tema-4">práctico del Tema 4</a>.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.3</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-3.webp" alt="Ejercicio 2.2.3 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Es el <b>4.1</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.4</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-4.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-4.webp" alt="Ejercicio 2.2.4 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Igual al 2.2.1 (Intensivo 4.2).</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.5</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-5.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-5.webp" alt="Ejercicio 2.2.5 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Igual al 2.2.2 (Intensivo 4.3).</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.6</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-6.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-6.webp" alt="Ejercicio 2.2.6 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Es el <b>4.7</b> de la guía de Rocchietti: resolución de Calvo más abajo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.7</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-7.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-7.webp" alt="Ejercicio 2.2.7 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.9</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-9.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-9.webp" alt="Ejercicio 2.2.9 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.13</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-13.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-13.webp" alt="Ejercicio 2.2.13 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.14</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-14.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-14.webp" alt="Ejercicio 2.2.14 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.15</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-15.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-15.webp" alt="Ejercicio 2.2.15 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 1.3.3</h3>
+    <a class="pg" href="media/cuadernillo/c1-3-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c1-3-3.webp" alt="Ejercicio 1.3.3 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. (opcional)</p>
+  </div>
+<div class="subpart">Guía de Rocchietti con resoluciones</div>
+<div class="sheet problem">
+    <h3>Guía de Rocchietti · Sección 4 · Trabajo y potencial en el campo eléctrico</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
+    <div class="pages"><a class="pg" href="media/rocchietti/r15L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r15L.webp" alt="Guía de Rocchietti, página 15L" loading="lazy"></a><a class="pg" href="media/rocchietti/r15R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r15R.webp" alt="Guía de Rocchietti, página 15R" loading="lazy"></a><a class="pg" href="media/rocchietti/r16L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16L.webp" alt="Guía de Rocchietti, página 16L" loading="lazy"></a></div>
+    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
+      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">PDF completo</a></p>
+      <div class="pages"><a class="pg" href="media/calvo/b01.webp" target="_blank" rel="noopener"><img src="media/calvo/b01.webp" alt="Resolución manuscrita de Calvo, foto b01" loading="lazy"></a><a class="pg" href="media/calvo/b02.webp" target="_blank" rel="noopener"><img src="media/calvo/b02.webp" alt="Resolución manuscrita de Calvo, foto b02" loading="lazy"></a><a class="pg" href="media/calvo/b03.webp" target="_blank" rel="noopener"><img src="media/calvo/b03.webp" alt="Resolución manuscrita de Calvo, foto b03" loading="lazy"></a><a class="pg" href="media/calvo/b04.webp" target="_blank" rel="noopener"><img src="media/calvo/b04.webp" alt="Resolución manuscrita de Calvo, foto b04" loading="lazy"></a><a class="pg" href="media/calvo/b05.webp" target="_blank" rel="noopener"><img src="media/calvo/b05.webp" alt="Resolución manuscrita de Calvo, foto b05" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t5">
+    <div class="part-h">Tema 5 · Equipotenciales y gradiente <span>· <a href="#tema-5">volver a la teoría</a></span></div>
+    <p class="note">El Intensivo 6.1 y los 6.2 y 6.3 de Rocchietti están resueltos paso a paso en el <a href="#tema-5">práctico del Tema 5</a>. En la foto de Calvo del 6.1 falta el signo menos del gradiente: allá está explicado.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.8</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-8.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-8.webp" alt="Ejercicio 2.2.8 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.10</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-10.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-10.webp" alt="Ejercicio 2.2.10 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el cuadernillo. La parte b) es el Intensivo 2.10 del Tema 2.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.2.12</h3>
+    <a class="pg" href="media/cuadernillo/c2-2-12.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-2-12.webp" alt="Ejercicio 2.2.12 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. Usá la tabla de potenciales de la teoría para controlar.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.3.1</h3>
+    <a class="pg" href="media/cuadernillo/c2-3-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-3-1.webp" alt="Ejercicio 2.3.1 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. (opcional)</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 2.3.2</h3>
+    <a class="pg" href="media/cuadernillo/c2-3-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c2-3-2.webp" alt="Ejercicio 2.3.2 del cuadernillo 2025" loading="lazy"></a>
+    <p class="res-note">Sin resolución en el material. (opcional)</p>
+  </div>
+<div class="subpart">Guía de Rocchietti con resoluciones</div>
+<div class="sheet problem">
+    <h3>Guía de Rocchietti · Secciones 5 y 6 · Equipotenciales, cálculo del potencial y gradiente</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">Guía de problemas de Física II</a> (selección de Rubén Rocchietti). Los números del intensivo salen de esta guía. Algunas páginas comparten dos secciones.</p>
+    <div class="pages"><a class="pg" href="media/rocchietti/r16L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16L.webp" alt="Guía de Rocchietti, página 16L" loading="lazy"></a><a class="pg" href="media/rocchietti/r16R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r16R.webp" alt="Guía de Rocchietti, página 16R" loading="lazy"></a><a class="pg" href="media/rocchietti/r17L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r17L.webp" alt="Guía de Rocchietti, página 17L" loading="lazy"></a><a class="pg" href="media/rocchietti/r17R.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r17R.webp" alt="Guía de Rocchietti, página 17R" loading="lazy"></a><a class="pg" href="media/rocchietti/r18L.webp" target="_blank" rel="noopener"><img src="media/rocchietti/r18L.webp" alt="Guía de Rocchietti, página 18L" loading="lazy"></a></div>
+    <details><summary>Resoluciones de Calvo (a mano, 2022)</summary><div class="inner">
+      <p class="src">Fotos de las resoluciones de Agustín Calvo para esta sección, en orden. Las fotos de las puntas pueden traer el final de la sección anterior o el comienzo de la siguiente. <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/02-solucionarios/resoluciones-calvo-2022/guias-04-06-energia-potencial.pdf" target="_blank" rel="noopener">PDF completo</a></p>
+      <div class="pages"><a class="pg" href="media/calvo/b05.webp" target="_blank" rel="noopener"><img src="media/calvo/b05.webp" alt="Resolución manuscrita de Calvo, foto b05" loading="lazy"></a><a class="pg" href="media/calvo/b06.webp" target="_blank" rel="noopener"><img src="media/calvo/b06.webp" alt="Resolución manuscrita de Calvo, foto b06" loading="lazy"></a><a class="pg" href="media/calvo/b07.webp" target="_blank" rel="noopener"><img src="media/calvo/b07.webp" alt="Resolución manuscrita de Calvo, foto b07" loading="lazy"></a><a class="pg" href="media/calvo/b08.webp" target="_blank" rel="noopener"><img src="media/calvo/b08.webp" alt="Resolución manuscrita de Calvo, foto b08" loading="lazy"></a><a class="pg" href="media/calvo/b09.webp" target="_blank" rel="noopener"><img src="media/calvo/b09.webp" alt="Resolución manuscrita de Calvo, foto b09" loading="lazy"></a><a class="pg" href="media/calvo/b10.webp" target="_blank" rel="noopener"><img src="media/calvo/b10.webp" alt="Resolución manuscrita de Calvo, foto b10" loading="lazy"></a><a class="pg" href="media/calvo/b11.webp" target="_blank" rel="noopener"><img src="media/calvo/b11.webp" alt="Resolución manuscrita de Calvo, foto b11" loading="lazy"></a></div>
     </div></details>
   </div>
   </div>

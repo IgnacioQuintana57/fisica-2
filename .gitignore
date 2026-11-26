@@ -17,3 +17,4 @@ desktop.ini
 progreso/*.tmp
 # Nombre de este dispositivo para progreso/<dispositivo>/
 .device
+node_modules/

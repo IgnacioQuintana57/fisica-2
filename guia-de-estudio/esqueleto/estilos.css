@@ -1,0 +1,20 @@
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }

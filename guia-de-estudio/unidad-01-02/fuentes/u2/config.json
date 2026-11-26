@@ -1,0 +1,16 @@
+{
+  "temas": {
+    "4": "Energía potencial y potencial eléctrico",
+    "5": "Equipotenciales y gradiente"
+  },
+  "extra": {
+    "4": "<p class=\"note\">El Intensivo 4.2, el 4.3 y el 1er parcial 2025 (placas) están resueltos paso a paso en el <a href=\"#tema-4\">práctico del Tema 4</a>.</p>",
+    "5": "<p class=\"note\">El Intensivo 6.1 y los 6.2 y 6.3 de Rocchietti están resueltos paso a paso en el <a href=\"#tema-5\">práctico del Tema 5</a>. En la foto de Calvo del 6.1 falta el signo menos del gradiente: allá está explicado.</p>"
+  },
+  "videos": {
+    "02a": "1OzkRQZSXO_Z0l3WIveqF2bzZgCMtahX3",
+    "02b": "1Ipl2ayvanPgztweHgU98j46jmfn1carY"
+  },
+  "todos_titulo": "Todos los prácticos de las Unidades I y II",
+  "nav_texto": "Todos los prácticos"
+}

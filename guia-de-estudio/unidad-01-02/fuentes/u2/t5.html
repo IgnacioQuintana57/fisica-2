@@ -1,0 +1,104 @@
+<section class="block tema" id="tema-5">
+  <div class="sec-head"><h2>Tema 5 · Equipotenciales y gradiente</h2><span class="tag">punto 2.2 · 2.3 · clase 02b</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+{{PODCAST:ep5}}
+  <div class="sheet">
+    <h3 id="t-equi">Superficies equipotenciales y conductores <span class="src">· 2.2</span></h3>
+    <p class="lead2">Así como las líneas de campo sirven para "ver" el campo, las superficies equipotenciales sirven para "ver" el potencial. Y entre las dos hay una relación fija, que es lo central de este punto: <b>siempre se cortan en ángulo recto</b>.</p>
+
+    <h4>1. Qué es una equipotencial</h4>
+    <p>Es una superficie formada por todos los puntos que tienen <b>el mismo potencial</b>. La mejor imagen son las curvas de nivel de un mapa de montaña: cada curva une los puntos de la misma altura. Caminar sobre una curva de nivel no te hace subir ni bajar; moverse sobre una equipotencial no cambia la energía potencial de una carga, y por lo tanto <b>el campo no hace trabajo</b>.</p>
+    <p>De ahí sale la propiedad clave. Si moverte sobre la superficie no cuesta trabajo, el campo no puede tener ninguna componente a lo largo de la superficie (si la tuviera, empujaría y haría trabajo). Entonces el campo es <b>perpendicular</b> a la equipotencial en cada punto. En el mapa: la pendiente más empinada siempre es perpendicular a las curvas de nivel, y el agua baja por ahí.</p>
+{{Q 02b 13:56}}Las superficies equipotenciales están formadas por puntos que tienen todos el mismo potencial. En el caso de una carga positiva puntiforme, las líneas de campo son radiales salientes y las superficies equipotenciales son esferas. Como la energía potencial no cambia a medida que una carga de prueba se traslada sobre la superficie equipotencial, el campo eléctrico no realiza trabajo sobre esa carga. De aquí se deduce que el campo tiene que ser perpendicular a la superficie en cada punto.{{/Q}}
+    <p>Dos detalles que suelen preguntar:</p>
+    <ul>
+      <li>Donde las equipotenciales (dibujadas a saltos iguales de voltaje, por ejemplo cada 10 V) están más <b>juntas</b>, el campo es más <b>intenso</b>: el potencial cambia rápido en poca distancia. Como curvas de nivel apretadas en un cerro empinado.</li>
+      <li>Dos equipotenciales distintas <b>nunca se cortan</b>: un punto no puede tener dos potenciales.</li>
+    </ul>
+
+    <h4>2. Las configuraciones que hay que saber dibujar</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Configuración</th><th>Líneas de campo</th><th>Equipotenciales</th></tr></thead>
+      <tbody>
+        <tr><td>Carga puntual</td><td>radiales</td><td>esferas concéntricas (más juntas cerca de la carga)</td></tr>
+        <tr><td>Dipolo</td><td>de + a −, curvas</td><td>superficies cerradas alrededor de cada carga; la mediatriz es la equipotencial \(V = 0\)</td></tr>
+        <tr><td>Dos cargas iguales +</td><td>se separan, zona sin campo en el medio</td><td>alrededor de cada una y, lejos, una sola superficie que envuelve a las dos</td></tr>
+        <tr><td>Placas paralelas</td><td>rectas y paralelas (campo uniforme)</td><td>planos paralelos a las placas, equiespaciados</td></tr>
+        <tr><td>Conductor en equilibrio</td><td>perpendiculares a la superficie</td><td>todo el conductor es una equipotencial</td></tr>
+      </tbody>
+    </table></div>
+    <p>Para dibujarlas: primero las líneas de campo, después las equipotenciales cortando cada línea a 90°. En las placas paralelas quedan planos equiespaciados porque el campo es uniforme (\(\Delta V = E\,d\): a distancias iguales, saltos de potencial iguales).</p>
+{{Q 02b 15:01}}Siempre las líneas de campo eléctrico y las superficies equipotenciales son perpendiculares entre sí. Las líneas de campo son curvas que nacen en cargas positivas y terminan en negativas, en tanto que las superficies equipotenciales son superficies curvadas. En un dipolo, las líneas nacen en la carga positiva y terminan en la negativa, y las equipotenciales son superficies cerradas que están a distintos niveles de voltaje.{{/Q}}
+
+    <h4>3. Un conductor en equilibrio es una equipotencial</h4>
+    <p class="key">Un conductor en equilibrio es un volumen equipotencial: \(E = 0\) adentro y \(\vec E\) perpendicular a la superficie (si tuviera componente tangencial movería las cargas). En una cavidad sin carga tampoco hay campo: esa es la <b>jaula de Faraday</b> del laboratorio.</p>
+    <p>El razonamiento: si el campo en la superficie tuviera una parte tangente a ella, empujaría a los electrones libres a lo largo de la superficie y se moverían; eso contradice que esté en equilibrio. Entonces el campo en la superficie es perpendicular, la superficie es una equipotencial, y como adentro \(E = 0\), todo el volumen está al mismo potencial.</p>
+{{Q 02b 16:14}}Cuando todas las cargas están ubicadas en reposo sobre la superficie conductora, esa superficie es una equipotencial y el campo siempre tiene que ser perpendicular a ella. No puede existir una componente tangencial: produciría una fuerza que generaría un trabajo, las cargas se moverían, y eso violaría la naturaleza conservativa de los campos electrostáticos. La componente tangencial tiene que ser cero en todos los puntos de esa superficie.{{/Q}}
+{{CLIP:equipotenciales}}
+    <p><b>El efecto de las puntas.</b> En un conductor con forma irregular, la carga no se reparte pareja: se acumula más en las zonas puntiagudas. Se ve con dos esferas de radios distintos unidas por un cable (quedan al mismo potencial):</p>
+    <div class="formula">\[ \frac{kQ_1}{R_1} = \frac{kQ_2}{R_2}\ \Rightarrow\ \sigma_1 R_1 = \sigma_2 R_2 \ \Rightarrow\ \sigma \propto \frac1R \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(Q_1,\ Q_2\)</dt><dd>carga de cada esfera [C]</dd><dt>\(R_1,\ R_2\)</dt><dd>radio de cada esfera [m]</dd><dt>\(\sigma_1,\ \sigma_2\)</dt><dd>densidad de carga en cada superficie, \(\sigma = Q/(4\pi R^2)\) [C/m²]</dd><dt>\(\propto\)</dt><dd>"es proporcional a"</dd></dl></details>
+    <p>La esfera chica (radio de curvatura chico, como una punta) queda con más densidad de carga, y como justo afuera \(E = \sigma/\varepsilon_0\), el campo en las puntas es mucho más intenso. Por eso funcionan los pararrayos: en la punta el campo es tan grande que ioniza el aire.</p>
+
+    <div class="deriv"><b>Por qué E es perpendicular a la equipotencial (y a un conductor)</b>
+      <p>Si una carga se mueve \(d\vec l\) sobre la superficie, \(dV = -\vec E\cdot d\vec l = 0\) para cualquier \(d\vec l\) tangente, entonces \(\vec E\perp d\vec l\). En un conductor, una componente tangencial movería las cargas y no habría equilibrio. En una cavidad sin carga dentro del conductor, si hubiera dos potenciales distintos habría flujo sin carga encerrada: contradicción con Gauss. Por eso adentro \(E = 0\) (jaula de Faraday).</p>
+    </div>
+{{Q 02b 18:21}}Supongamos una superficie equipotencial A, la de la cavidad, y un punto P que no está al mismo potencial. Entonces podría existir una superficie equipotencial B que contenga al punto P, y a través de una gaussiana podríamos determinar que el flujo del campo es distinto de cero. Pero como esa gaussiana no contiene ninguna carga encerrada, hay una contradicción: no queda otra que el potencial de P sea el mismo que el de la superficie de la cavidad.{{/Q}}
+{{SLIDES:equi}}
+
+    <h3 id="t-gradiente">Gradiente de potencial <span class="src">· 2.3</span></h3>
+    <p class="lead2">En el Tema 4 fuimos del campo al potencial <b>integrando</b>. El gradiente es el camino de vuelta: del potencial al campo <b>derivando</b>. Sirve muchísimo, porque el potencial (un escalar) es más fácil de calcular que el campo (un vector): primero sacás \(V\) sumando números, y después derivás para tener \(\vec E\).</p>
+
+    <h4>1. La idea en una dimensión</h4>
+    <p>Si el potencial solo depende de \(x\), la relación \(dV = -E\,dx\) dice directamente:</p>
+    <div class="formula">\[ E_x = -\frac{dV}{dx} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E_x\)</dt><dd>componente del campo en la dirección x [V/m]</dd><dt>\(dV/dx\)</dt><dd>cuánto cambia el potencial por cada metro que avanzás en x: la "pendiente" del potencial [V/m]</dd><dt>\(-\)</dt><dd>el campo apunta hacia donde el potencial <b>baja</b></dd></dl></details>
+    <p>Volviendo a la montaña: el potencial es la altura y el campo es la pendiente, pero apuntando cuesta abajo. Donde el potencial es plano (no cambia), el campo es cero, como adentro de un conductor.</p>
+    <p class="ex"><b>Ejemplo:</b> entre dos placas, con la negativa en \(x = 0\) y la positiva en \(x = x_0\), el potencial es \(V(x) = bx\). Derivando: \(E_x = -b\). El campo es constante (placas: uniforme) y apunta hacia \(-x\), de la placa positiva a la negativa, como tiene que ser. Es el Rocchietti 6.2 del práctico.</p>
+
+    <h4>2. En tres dimensiones: derivadas parciales y el operador nabla</h4>
+    <p>Si \(V\) depende de \(x\), \(y\) y \(z\), se hace lo mismo en cada dirección: para la componente \(x\) se deriva respecto de \(x\) dejando \(y\) y \(z\) quietas (eso es una <b>derivada parcial</b>, \(\partial\)). Las tres juntas forman el <b>gradiente</b>:</p>
+    <div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\,\hat\imath + \frac{\partial V}{\partial y}\,\hat\jmath + \frac{\partial V}{\partial z}\,\hat k\right) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico [V/m]</dd><dt>\(\nabla V\)</dt><dd>gradiente de V: vector que apunta hacia donde V crece más rápido</dd><dt>\(\partial V/\partial x\)</dt><dd>cuánto cambia V al moverse en x, con y y z fijas [V/m]</dd><dt>\(\hat\imath,\hat\jmath,\hat k\)</dt><dd>versores de los ejes x, y, z</dd><dt>\(\text{signo } -\)</dt><dd>E apunta hacia donde V <b>disminuye</b></dd></dl></details>
+    <p>\(\nabla\) (nabla) es un <b>operador</b>: una "máquina" que, aplicada a una función escalar como \(V\), devuelve un vector. Ese vector apunta hacia donde \(V\) sube más rápido, y su módulo es cuánto sube por metro en esa dirección. El campo es lo mismo dado vuelta.</p>
+{{Q 02b 21:30}}Aplicando el concepto de diferencial de V igual a menos E punto diferencial de l para cada una de las direcciones, obtenemos que la componente del campo en la dirección x es menos la derivada de V en la dirección x. Es una derivada parcial, teniendo en cuenta que las otras variaciones de V en los ejes y y z son constantes. Lo mismo hacemos para las componentes y y z.{{/Q}}
+    <div class="deriv"><b>Demostración · de dV a E = −∇V</b>
+      <ol class="steps">
+        <li>De la definición de diferencia de potencial, para un desplazamiento chiquito: \(dV = -\vec E\cdot d\vec l\).</li>
+        <li>En componentes: \(\vec E = E_x\hat\imath + E_y\hat\jmath + E_z\hat k\), \(d\vec l = dx\,\hat\imath + dy\,\hat\jmath + dz\,\hat k\), y el producto escalar es la suma de los productos componente a componente: \(dV = -(E_x\,dx + E_y\,dy + E_z\,dz)\).</li>
+        <li>Moviéndose solo en \(x\) (\(dy = dz = 0\)): \(dV = -E_x\,dx\), o sea \(E_x = -\dfrac{\partial V}{\partial x}\) (derivada parcial: \(y\), \(z\) quietos). Igual para \(y\) y \(z\).</li>
+        <li>Juntando: \(\vec E = -\nabla V\). La <b>derivada direccional</b> \(dV/dl = \nabla V\cdot\hat u\) es máxima en la dirección de \(\nabla V\): el campo apunta hacia donde el potencial <b>baja</b> más rápido.</li>
+      </ol>
+    </div>
+{{Q 02b 23:42}}El gradiente es un operador: aplicado a una función escalar da como resultado un vector. Por eso decimos que el gradiente de potencial cambiado de signo es el campo eléctrico. Veamos un ejemplo: el potencial de un anillo a una distancia x depende de la carga y es inversamente proporcional a la raíz cuadrada de x cuadrado más a cuadrado. Si tomamos la derivada de V con respecto a x y cambiamos el signo, obtenemos la componente del campo en la dirección x.{{/Q}}
+
+    <h4>3. Gradiente y equipotenciales</h4>
+    <p>Si te movés sobre una equipotencial, \(V\) no cambia: la derivada direccional en esa dirección es cero, \(\nabla V\cdot\hat u = 0\). Eso quiere decir que el gradiente (y el campo) es perpendicular a la equipotencial. Es la misma conclusión del punto 2.2, ahora con matemática.</p>
+
+    <h4>4. Aplicaciones del programa</h4>
+    <p>El programa pide calcular el campo como gradiente en estos cuatro casos. En todos se parte del potencial del Tema 4 y se deriva; tiene que dar el mismo campo que salió integrando o con Gauss, y eso sirve de control.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Aplicación</th><th>Potencial</th><th>Campo = −derivada</th></tr></thead>
+      <tbody>
+        <tr><td>Carga puntual</td><td>\(V = kq/r\)</td><td>\(E_r = -\dfrac{dV}{dr} = \dfrac{kq}{r^2}\)</td></tr>
+        <tr><td>Anillo (en el eje)</td><td>\(V = \dfrac{kQ}{\sqrt{x^2+a^2}}\)</td><td>\(E_x = \dfrac{kQx}{(x^2+a^2)^{3/2}}\), igual que integrando</td></tr>
+        <tr><td>Línea de carga</td><td>\(V = -\dfrac{\lambda}{2\pi\varepsilon_0}\ln r + C\)</td><td>\(E_r = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td></tr>
+        <tr><td>Plano cargado</td><td>\(V = V_0 - \dfrac{\sigma}{2\varepsilon_0}x\)</td><td>\(E_x = \dfrac{\sigma}{2\varepsilon_0}\), constante</td></tr>
+      </tbody>
+    </table>
+    <details class="symbols"><summary>¿Qué es cada letra de la tabla?</summary><dl><dt>\(V\)</dt><dd>potencial [V]</dd><dt>\(E_r,\ E_x\)</dt><dd>componente del campo según r o según x [V/m]</dd><dt>\(dV/dr\)</dt><dd>derivada de V respecto de la distancia</dd><dt>\(q,\ Q\)</dt><dd>cargas [C]</dd><dt>\(a,\ x\)</dt><dd>radio del anillo y distancia sobre el eje [m]</dd><dt>\(\lambda\)</dt><dd>carga por metro [C/m]</dd><dt>\(\sigma\)</dt><dd>carga por m² [C/m²]</dd><dt>\(C,\ V_0\)</dt><dd>constantes: el cero de potencial que se elige</dd></dl></details></div>
+    <p class="ex"><b>El anillo, paso a paso:</b> \(V = kQ\,(x^2+a^2)^{-1/2}\). Derivando con la regla de la cadena: \(\dfrac{dV}{dx} = kQ\cdot\big(-\tfrac12\big)(x^2+a^2)^{-3/2}\cdot2x = -\dfrac{kQx}{(x^2+a^2)^{3/2}}\). Con el signo menos del gradiente: \(E_x = \dfrac{kQx}{(x^2+a^2)^{3/2}}\), exactamente lo que dio integrando en el Tema 2, y con mucho menos trabajo.</p>
+    <p class="trap"><b>Error típico:</b> olvidarse el signo menos (le pasa a Calvo en su resolución del 6.1). Control rápido: el campo tiene que apuntar hacia donde el potencial baja. Otro: en las derivadas parciales, tratar \(y\) como variable cuando derivás respecto de \(x\); las otras letras son constantes.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1Ipl2ayvanPgztweHgU98j46jmfn1carY/view?t=1164" target="_blank" rel="noopener">02b · 19:24 Gradiente y operador nabla</a></div>
+{{SLIDES:grad}}
+  </div>
+  <p class="note">Si el link no salta solo al minuto, adelantá el video a mano. Las transcripciones completas están en el repo, en <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/07-clases-grabadas/transcripciones" target="_blank" rel="noopener">07-clases-grabadas/transcripciones</a>.</p>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:5}}
+    <p class="more-link">Los demás ejercicios de este tema (cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t5">Todos los prácticos · Tema 5</a>.</p>
+  </div>
+{{LAB:5}}
+</section>

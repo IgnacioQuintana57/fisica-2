@@ -1,0 +1,105 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Carga y ley de Coulomb</h2><span class="tag">punto 1.1 · clase 01a</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+{{PODCAST:ep1}}
+  <div class="sheet" id="t-coulomb">
+    <h3>Carga y ley de Coulomb <span class="src">· 1.1</span></h3>
+    <p class="lead2">Toda la unidad arranca de una pregunta: ¿por qué dos cuerpos frotados se atraen o se repelen sin tocarse? La respuesta tiene tres partes: qué es la carga, cómo se carga un cuerpo y con qué fuerza se empujan dos cargas. Vamos en ese orden.</p>
+
+    <h4>1. De dónde sale la carga: el átomo</h4>
+    <p>La materia está hecha de átomos. En el <b>núcleo</b> están los protones (carga positiva) y los neutrones (sin carga), y alrededor, mucho más lejos, los electrones (carga negativa). El núcleo es diminuto: mide unos \(10^{-15}\) m, mientras que el átomo entero mide unos \(10^{-10}\) m. Es decir, el átomo es casi todo vacío.</p>
+    <p>Lo importante es esto: <b>el protón y el electrón tienen exactamente la misma cantidad de carga, con signo opuesto</b>. Esa cantidad se llama carga elemental \(e\). Lo que cambia muchísimo es la masa: el protón es unas 1.800 veces más pesado que el electrón. Por eso, cuando un cuerpo se carga, lo que se mueve son los <b>electrones</b> (los livianos, los de afuera), nunca los protones.</p>
+{{Q 01a 01:01}}Las cargas del electrón y del protón tienen la misma magnitud, aproximadamente 1,6 por 10 a la menos 19 coulomb. Cuando el átomo está neutro implica que tiene la misma cantidad de electrones que protones. Cuando se habla de un ion positivo es porque tiene un déficit de electrones, y cuando se habla de un ion negativo es porque tiene un exceso de electrones.{{/Q}}
+    <div class="tbl"><table>
+      <thead><tr><th>Partícula</th><th>Carga</th><th>Masa</th></tr></thead>
+      <tbody>
+        <tr><td>Protón</td><td>\(+e = +1{,}6\times10^{-19}\) C</td><td>\(1{,}67\times10^{-27}\) kg</td></tr>
+        <tr><td>Neutrón</td><td>0</td><td>\(1{,}67\times10^{-27}\) kg</td></tr>
+        <tr><td>Electrón</td><td>\(-e = -1{,}6\times10^{-19}\) C</td><td>\(9{,}11\times10^{-31}\) kg</td></tr>
+      </tbody>
+    </table></div>
+    <p>Entonces "cargar" un cuerpo es <b>desbalancear</b> sus electrones: si le sacás electrones queda positivo (le sobran protones); si le agregás, queda negativo.</p>
+
+    <h4>2. Dos propiedades de la carga que te pueden preguntar</h4>
+    <p><b>Se conserva.</b> La carga no se crea ni se destruye: solo pasa de un cuerpo a otro. Cuando frotás una varilla de plástico con lana, la varilla queda negativa y la lana positiva, con la misma cantidad: los electrones que ganó una son los que perdió la otra. La suma total sigue siendo cero.</p>
+    <p><b>Está cuantizada.</b> Como lo que se mueve son electrones enteros, la carga de cualquier cuerpo es siempre un número entero de veces \(e\). No existe "medio electrón".</p>
+    <div class="formula">\[ q = n\,e, \qquad n = 0,\ \pm1,\ \pm2,\ \dots \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(q\)</dt><dd>carga total del cuerpo [C]</dd><dt>\(n\)</dt><dd>número entero: cuántos electrones le sobran (\(n&lt;0\)) o le faltan (\(n&gt;0\))</dd><dt>\(e\)</dt><dd>carga elemental, \(1{,}6\times10^{-19}\) C</dd></dl></details>
+    <p class="ex"><b>Para dimensionar:</b> un cuerpo con \(q = 1\ \mu\text{C}\) tiene \(n = \dfrac{10^{-6}}{1{,}6\times10^{-19}} \approx 6{,}25\times10^{12}\) electrones de menos. Es muchísimo, por eso en la práctica la carga se trata como algo continuo.</p>
+{{Q 01a 02:03}}La carga eléctrica se conserva: la suma algebraica de todas las cargas eléctricas en cualquier sistema cerrado es una constante. Y otra propiedad muy importante es que la carga eléctrica está cuantizada: siempre le vamos a poder extraer o agregar cargas a un cuerpo, pero eso va a ser siempre un número entero de la carga del electrón, nunca un número fraccionario.{{/Q}}
+
+    <h4>3. Conductores, aislantes y las tres formas de cargar un cuerpo</h4>
+    <p>En un <b>conductor</b> (metales: cobre, aluminio) algunos electrones están libres y se mueven por todo el material. En un <b>aislante</b> (plástico, vidrio, nylon, telgopor) cada electrón queda atado a su átomo: si cargás un punto, la carga se queda ahí.</p>
+    <p>Hay tres maneras de cargar un cuerpo:</p>
+    <ol class="steps">
+      <li><b>Frotamiento:</b> al frotar dos materiales distintos, uno le arranca electrones al otro. Quedan con cargas iguales y opuestas.</li>
+      <li><b>Contacto:</b> un cuerpo cargado toca a otro y le pasa parte de su carga. Quedan los dos <b>con el mismo signo</b>, y por eso después se repelen.</li>
+      <li><b>Inducción:</b> se carga un conductor <b>sin tocarlo</b> con el cuerpo cargado. Es la que más preguntan, así que va paso a paso.</li>
+    </ol>
+    <div class="deriv"><b>Carga por inducción paso a paso</b>
+      <ol class="steps">
+        <li>Tenés una esfera metálica neutra sobre un soporte aislante. Le acercás (sin tocar) una varilla <b>negativa</b>.</li>
+        <li>Los electrones libres de la esfera son repelidos y se van al lado lejano; el lado cercano queda positivo. La esfera sigue neutra en total: solo se <b>separaron</b> las cargas.</li>
+        <li>Con la varilla todavía cerca, conectás la esfera a tierra (un cable, o el dedo). Los electrones del lado lejano, empujados por la varilla, se escapan a tierra.</li>
+        <li>Cortás la tierra <b>antes</b> de alejar la varilla. Ahora la esfera tiene electrones de menos.</li>
+        <li>Alejás la varilla: la carga positiva que quedó se reparte por toda la superficie de la esfera.</li>
+      </ol>
+      <p style="margin:6px 0 0">Resultado: la esfera queda con carga de <b>signo contrario</b> al de la varilla, y la varilla <b>no perdió nada</b> de su carga.</p>
+    </div>
+{{Q 01a 04:18}}Supongamos una esfera metálica descargada, apoyada a tierra a través de un soporte aislante. Le acercamos una varilla que tiene carga negativa. Estas cargas negativas repelen a los electrones de la esfera y atraen a las cargas positivas. Si después realizamos una conexión a tierra, esos electrones se dirigen hacia tierra. Sacamos el conductor y vemos que las cargas positivas quedan muy cerca de la varilla. Ahora sacamos la varilla y se produce una redistribución de carga: logramos cargar la esfera por inducción.{{/Q}}
+    <p class="trap"><b>Error típico:</b> decir que en la inducción "la varilla le pasa carga a la esfera". No: la varilla nunca toca, solo <b>empuja</b> electrones. La carga que gana la esfera viene de (o se va a) la tierra. Si alejás la varilla antes de cortar la tierra, los electrones vuelven y la esfera queda neutra.</p>
+    <p><b>¿Y los aislantes?</b> Un cuerpo cargado también atrae a un papelito o a una esferita de telgopor, aunque no sean conductores. Ahí no hay electrones libres que viajen, pero cada molécula se deforma un poquito: su nube de electrones se corre hacia un lado. Eso se llama <b>polarización</b>, y deja la cara cercana con el signo contrario al del cuerpo, por eso hay atracción. Es lo que se ve en el péndulo del Lab II.</p>
+
+    <h4>4. La ley de Coulomb: cuánta fuerza</h4>
+    <p>En 1784 Coulomb midió la fuerza entre dos esferitas cargadas con una <b>balanza de torsión</b>: una barra colgada de un hilo fino, con una esferita cargada en la punta. Al acercar otra esfera cargada, la fuerza hace girar la barra y retuerce el hilo; midiendo cuánto se retuerce se sabe cuánta fuerza hubo. Así encontró tres cosas:</p>
+    <ul>
+      <li>La fuerza es <b>proporcional al producto de las cargas</b>: si duplicás una de las cargas, la fuerza se duplica.</li>
+      <li>Es <b>inversamente proporcional al cuadrado de la distancia</b>: si alejás las cargas al doble, la fuerza baja a la cuarta parte.</li>
+      <li>Actúa sobre la <b>recta que une</b> las dos cargas: igual signo se repelen, distinto signo se atraen.</li>
+    </ul>
+    <p>Todo eso junto, para el módulo:</p>
+    <div class="formula">\[ F = k\,\frac{|q_1\,q_2|}{r^2}, \qquad k=\frac{1}{4\pi\varepsilon_0}\approx 9\times10^{9}\ \tfrac{\text{N m}^2}{\text{C}^2}, \qquad \varepsilon_0 = 8{,}85\times10^{-12}\ \tfrac{\text{C}^2}{\text{N m}^2} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F\)</dt><dd>módulo de la fuerza eléctrica entre las dos cargas [N]</dd><dt>\(q_1,\ q_2\)</dt><dd>las dos cargas puntuales [C] (en la fórmula del módulo van en valor absoluto)</dd><dt>\(r\)</dt><dd>distancia entre las cargas [m]</dd><dt>\(k\)</dt><dd>constante de Coulomb, ≈ 9×10⁹ N·m²/C²</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío, 8,85×10⁻¹² C²/(N·m²)</dd></dl></details>
+    <p>¿Por qué \(k\) se escribe con ese \(4\pi\varepsilon_0\) tan raro? Porque el \(4\pi\) es el área de una esfera de radio 1 (\(4\pi r^2\)): escrita así, la ley de Gauss del Tema 3 queda limpia, sin constantes sueltas. Para los cálculos usás \(k = 9\times10^9\) y listo.</p>
+    <p class="ex"><b>Para dimensionar:</b> dos cargas de 1 µC a 1 m se empujan con \(F = 9\times10^9\cdot\dfrac{10^{-6}\cdot10^{-6}}{1^2} = 9\times10^{-3}\) N, como el peso de un gramo. Con cargas de 1 C a 1 m serían \(9\times10^9\) N: un coulomb es una carga enorme, por eso en los problemas aparecen µC y nC.</p>
+{{Q 01a 05:22}}En el año 1784 Coulomb estableció que el módulo de la fuerza eléctrica entre cargas puntuales es directamente proporcional al producto de las cargas e inversamente proporcional al cuadrado de la distancia que las separa. K es la constante de Coulomb, que es igual a 1 sobre 4 pi épsilon cero, donde épsilon cero es la permitividad del vacío.{{/Q}}
+
+    <h4>5. La fuerza es un vector: forma vectorial y superposición</h4>
+    <p>El módulo no alcanza: en el práctico siempre piden el <b>vector</b> (módulo, dirección y sentido). La forma vectorial agrega un <b>versor</b>, que es una flechita de largo 1 que marca hacia dónde apunta la fuerza:</p>
+    <div class="formula">\[ \vec F_{1\to 2} = k\,\frac{q_1 q_2}{r_{12}^2}\,\hat r_{12} \qquad\qquad \vec F_{\text{sobre }q} = \sum_i k\,\frac{q\,q_i}{r_i^2}\,\hat r_i \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F_{1\to 2}\)</dt><dd>fuerza que hace la carga 1 sobre la carga 2 (vector) [N]</dd><dt>\(q_1 q_2\)</dt><dd>las cargas con su signo: si el producto es negativo, la fuerza se invierte (atracción)</dd><dt>\(r_{12}\)</dt><dd>distancia de la carga 1 a la 2 [m]</dd><dt>\(\hat r_{12}\)</dt><dd>versor (vector de largo 1) que apunta de la carga 1 hacia la 2</dd><dt>\(\sum_i\)</dt><dd>suma sobre todas las cargas \(q_i\) que actúan sobre \(q\) (superposición)</dd><dt>\(r_i,\ \hat r_i\)</dt><dd>distancia y versor desde cada \(q_i\) hasta \(q\)</dd></dl></details>
+    <p>Fijate que acá las cargas van <b>con su signo</b>. El truco es que el signo hace el trabajo solo: el versor siempre apunta "de la que empuja hacia la empujada"; si las cargas son del mismo signo el producto es positivo y la fuerza va en ese sentido (repulsión); si son de distinto signo el producto es negativo y la fuerza queda al revés (atracción). Y por la tercera ley de Newton, \(\vec F_{2\to1} = -\vec F_{1\to2}\).</p>
+    <p>El versor se arma así: \(\hat r = \dfrac{\vec r}{|\vec r\,|}\), donde \(\vec r\) = (posición de la carga que recibe la fuerza) − (posición de la que la hace). Por ejemplo, si \(q_1\) está en (0, 0) y \(q_2\) en (3, 4) m: \(\vec r_{12} = (3, 4)\), \(r_{12} = 5\) m y \(\hat r_{12} = (0{,}6;\ 0{,}8)\).</p>
+    <p><b>Principio de superposición:</b> si sobre una carga actúan varias, cada una hace su fuerza como si las otras no existieran, y la fuerza total es la <b>suma vectorial</b>. En la práctica es una receta:</p>
+    <ol class="steps">
+      <li>Dibujá cada fuerza por separado sobre la carga que te interesa (repulsión o atracción).</li>
+      <li>Calculá el módulo de cada una con Coulomb.</li>
+      <li>Descomponé cada una en \(x\) e \(y\) (con el ángulo o con el versor).</li>
+      <li>Sumá todas las \(x\) por un lado y todas las \(y\) por otro.</li>
+      <li>Si te piden el módulo: Pitágoras con las dos componentes.</li>
+    </ol>
+    <p>Antes de calcular, mirá si hay <b>simetría</b>: muchas veces dos componentes se cancelan y te ahorrás la mitad de las cuentas. Es lo que pasa en el ejemplo de la clase:</p>
+{{Q 01a 08:37}}Se desea calcular la fuerza resultante sobre una carga q de 4 microcoulomb debido a las interacciones con las cargas q1 y q2 de 2 microcoulomb. Esta carga está a la misma distancia de las cargas. Tomamos el efecto de q1 sobre q: como tienen signo idéntico producen una repulsión F1. Esta fuerza tiene una componente horizontal, F1x, y una vertical, F1y. Si tenemos en cuenta la interacción de q2 con q, por simetría las fuerzas en y son iguales y de signo opuesto, entonces se cancelan, y la fuerza en x se duplica. La fuerza resultante termina horizontal.{{/Q}}
+    <p>El Intensivo 1.3, el primer ejercicio del práctico de abajo, es exactamente esa idea con números.</p>
+    <p class="note">Datos que conviene tener a mano: protón \(m_p = 1{,}67\times10^{-27}\) kg, electrón \(m_e = 9{,}11\times10^{-31}\) kg, ambos con carga de módulo \(e = 1{,}6\times10^{-19}\) C. Prefijos: µ = 10⁻⁶, n = 10⁻⁹, p = 10⁻¹².</p>
+
+    <div class="deriv"><b>Cómo explicarlo en el coloquio</b>
+      <ol class="steps">
+        <li>Propiedades de la carga: dos signos, se conserva, está cuantizada (\(q = ne\)).</li>
+        <li>Conductores (electrones libres) y aislantes. Carga por frotamiento, contacto e inducción (con la secuencia de la puesta a tierra).</li>
+        <li>Coulomb (1784) con la balanza de torsión: proporcional al producto de las cargas, inversa al cuadrado de la distancia, sobre la recta que las une.</li>
+        <li>Forma vectorial y principio de superposición, con un ejemplo de tres cargas.</li>
+      </ol>
+    </div>
+    <div class="watch"><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=322" target="_blank" rel="noopener">01a · 05:22 Ley de Coulomb y balanza de torsión</a><a href="https://drive.google.com/file/d/1nWG-nZm6K5iFXGIbk4gWOFZQJODgbvs7/view?t=517" target="_blank" rel="noopener">01a · 08:37 Superposición, ejemplo</a></div>
+{{SLIDES:coulomb}}
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema (cuadernillo 2025 y guía de Rocchietti) están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>
