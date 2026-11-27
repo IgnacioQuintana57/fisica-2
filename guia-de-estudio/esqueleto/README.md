@@ -71,6 +71,7 @@ Cada guía tiene un botón **🖨️ PDF A4** en la barra de secciones (y en el 
 
 - Los desplegables salen abiertos ("¿Qué es cada letra?", pistas, resoluciones paso a paso).
 - Las **imágenes dentro de desplegables** (resoluciones de la cátedra y de Calvo) no se imprimen: queda una línea "↳ … en la guía digital". Las imágenes de enunciados (fuera de desplegables) sí. Por eso los enunciados nunca van adentro de un `<details>`.
+- Del práctico van solo los 3 ejercicios resueltos de cada tema: la sección final "Todos los prácticos" no se imprime nunca (ni aparece en el diálogo), se ve en la compu.
 - Sin barra, checks, podcast, videos ni links de "ver clase". Cada tema arranca en hoja nueva.
 - Todo vive en `imprimir.html` (CSS + JS). `add_print.py` lo inserta entre `<!--IMPRIMIR-->` y `<!--/IMPRIMIR-->`; si se cambia `imprimir.html`, se vuelve a correr sobre cada guía para actualizarla.
 

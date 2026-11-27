@@ -2140,7 +2140,8 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   if (window.__imprimir) return; window.__imprimir = true;
   var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
   var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
-  var sections = [].slice.call(document.querySelectorAll("main section.block[id]"));
+  var NUNCA = { "todos-practicos": 1 };             // en papel van solo los 3 resueltos de cada tema; el resto se ve en la compu
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]")).filter(function (s) { return !NUNCA[s.id]; });
   var title = (document.querySelector("h1") || {}).textContent || document.title;
   var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
 
@@ -2160,7 +2161,7 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   }).join("");
   var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
   dlg.innerHTML = '<form method="dialog">' +
-    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí.</p>' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí. Del práctico van solo los ejercicios resueltos de cada tema; la lista completa queda para la compu.</p>' +
     '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
     '<fieldset><legend>Incluir</legend>' +
     '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
@@ -2199,6 +2200,7 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
     if (!o.hints) mark(root, "p-no-hints");
     if (o.fil) mark(root, "p-filminas");
     sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    Object.keys(NUNCA).forEach(function (id) { var s = document.getElementById(id); if (s) mark(s, "p-excl"); });
     document.querySelectorAll("details").forEach(function (d) {
       var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
       if (/resoluci/i.test(label)) mark(d, "p-res");
