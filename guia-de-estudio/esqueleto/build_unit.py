@@ -138,4 +138,8 @@ if "/* teoría desarrollada" not in out:
     out = out.replace("</style>", (HERE / "estilos.css").read_text(encoding="utf8") + "</style>", 1)
 
 PAGE.write_text(out, encoding="utf8")
+
+# botón "PDF A4" para imprimir la guía (esqueleto/imprimir.html)
+import add_print
+add_print.apply(PAGE)
 print("listo:", PAGE, "| temas", TEMAS, "| destacados:", len(featured), "| grupos al final:", len(groups))

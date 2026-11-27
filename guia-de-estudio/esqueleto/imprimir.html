@@ -1,0 +1,242 @@
+<!--IMPRIMIR-->
+<style id="imprimir-css">
+/* ---------- Imprimir / PDF A4 (esqueleto/imprimir.html, se inserta con add_print.py) ---------- */
+.print-btn { flex: none; font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.print-btn:hover { filter: brightness(1.1); }
+#imprimir-dlg { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); font-family: var(--f-body); }
+#imprimir-dlg::backdrop { background: rgba(10, 16, 30, .45); }
+#imprimir-dlg form { padding: 18px 20px 16px; }
+#imprimir-dlg h2 { font-size: 21px; margin: 0 0 4px; }
+#imprimir-dlg .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px 10px; }
+#imprimir-dlg legend { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+#imprimir-dlg label { display: flex; gap: 8px; align-items: baseline; font-size: 15px; padding: 3px 0; cursor: pointer; }
+#imprimir-dlg .cols { columns: 2 170px; column-gap: 14px; }
+#imprimir-dlg .cols label { break-inside: avoid; }
+#imprimir-dlg .mini { font-family: var(--f-mono); font-size: 12px; display: flex; gap: 10px; margin-top: 4px; }
+#imprimir-dlg .mini button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+#imprimir-dlg .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg .acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+#imprimir-dlg .acts .st { flex: 1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 120px; }
+#imprimir-dlg .acts button { font-family: var(--f-mono); font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+#imprimir-dlg .acts button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#imprimir-dlg .acts button:disabled { opacity: .6; cursor: wait; }
+.p-only { display: none; }
+
+@page { size: A4 portrait; margin: 15mm 13mm 16mm; }
+
+@media print {
+  html:root, html:root[data-theme] {
+    --bg: #fff; --grid: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #c9d1de;
+    --accent: #1f4fb0; --accent-soft: #eaf0fc; --pos: #b42318; --neg: #1f4fb0;
+    --ok: #17663a; --ok-soft: #e8f5ee; --bad: #a3221b; --bad-soft: #fcebea; --hot: #9a4a07; --hot-soft: #fdf3e4;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { font-size: 13.5px; line-height: 1.45; }
+  body::before { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+
+  /* lo que en papel no sirve */
+  nav.tabs, #avance-box, .seen, .seen-row, figure.podcast, figure.clip, audio, video, .watch, #lb, .lb,
+  .print-btn, #imprimir-dlg, .more-link, body > footer, .quiz-item .btns, .p-excl, .p-hide { display: none !important; }
+  html:not(.p-filminas) figure.slides { display: none !important; }
+  .p-only { display: block; }
+
+  /* resoluciones escaneadas (imágenes dentro de los desplegables): fuera; el texto queda */
+  details img, details a.pg, details .pages, details .strip { display: none !important; }
+  details.p-solo-img { display: none !important; }
+  .p-ref { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; }
+  html.p-no-hints details.hint { display: none !important; }
+  html.p-no-res details.p-res, html.p-no-res .answer, html.p-no-res .p-ref { display: none !important; }
+
+  /* desplegables abiertos y sin caja */
+  details { border: 0 !important; background: none !important; margin: 6px 0 !important; border-radius: 0; }
+  details > summary { padding: 0 0 2px !important; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: default; }
+  details > summary::before { content: none !important; }
+  details .inner { padding: 0 0 0 10px !important; border-left: 2px solid var(--line); overflow: visible !important; }
+  details.hint > summary { color: var(--hot); }
+  .symbols summary { border: 0 !important; padding: 0 !important; display: block !important; }
+  .symbols dl { margin: 2px 0 !important; padding: 4px 0 4px 10px !important; border: 0 !important; border-left: 2px solid var(--line) !important; border-radius: 0 !important; gap: 2px 12px !important; background: none !important; }
+
+  /* tipografía para A4 */
+  header.top { padding: 0 0 4mm !important; }
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 21px !important; }
+  h3 { font-size: 16.5px !important; margin-top: 14px !important; }
+  h4 { font-size: 14.5px !important; margin-top: 14px !important; padding-top: 8px !important; }
+  .lead2, blockquote.clase, .ex, .trap, .note, .key, .lab-grid, table, .more-link, li { font-size: 13px !important; }
+  .lead2 { font-size: 14px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  section.block { padding: 0 !important; margin: 0 0 6mm; }
+  .sec-head { margin-bottom: 6px; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 10px !important; background: none !important; box-shadow: none !important; }
+  .sheet.problem { border: 1px solid var(--line) !important; border-radius: 6px !important; padding: 8px 10px !important; }
+  .sheet.problem.feat { border-color: var(--accent) !important; }
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .overview .sheet { border: 1px solid var(--line) !important; padding: 8px !important; border-radius: 6px !important; }
+
+  /* saltos de página */
+  section.tema, #repaso, #coloquio, #todos-practicos { break-before: page; }
+  #todos-practicos .part.todos ~ .part.todos { break-before: page; }
+  h2, h3, h4, .part-h, .feat-tag, summary, .sec-head { break-after: avoid; }
+  .formula, blockquote, figure, img, a.pg, .ex, .trap, .key, .lead2, details.symbols, details.hint, tr, .answer,
+  .problem.mini, .quiz-item, .outline li, ol.steps li, .lab-grid dd { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* fórmulas: sin barras de scroll */
+  .formula, .tbl, mjx-container { overflow: visible !important; max-width: none !important; }
+
+  /* imágenes de enunciados */
+  .problem img, a.pg img { width: auto !important; max-width: 100% !important; max-height: 115mm; margin: 4px 0 6px !important; object-fit: contain; border: 0 !important; }
+  .pages { display: block !important; }
+  .pages a.pg { display: block; text-align: center; margin: 0 0 4mm; }
+  .pages a.pg img { display: inline-block !important; max-width: 150mm !important; max-height: 228mm !important; border: 1px solid var(--line) !important; }
+
+  /* filminas (si se eligen): miniaturas en grilla */
+  figure.slides .strip { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; overflow: visible !important; }
+  figure.slides .sl { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  figure.slides .sl img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+  .quiz-item { grid-template-columns: 1fr !important; padding: 6px 0 !important; }
+}
+</style>
+<script>
+/* ---------- Imprimir / PDF A4: elegís qué secciones, se abren los desplegables, se sacan las resoluciones escaneadas ---------- */
+(function () {
+  if (window.__imprimir) return; window.__imprimir = true;
+  var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
+  var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]"));
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  // botón en la barra de secciones (o arriba de todo si la página no tiene barra)
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "print-btn"; btn.textContent = "🖨️ PDF A4";
+  btn.title = "Imprimir o guardar como PDF (A4)";
+  var bar = document.querySelector("nav.tabs .wrap");
+  if (bar) bar.insertBefore(btn, bar.firstChild);
+  else { btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:20"; document.body.appendChild(btn); }
+
+  var dlg = document.createElement("dialog"); dlg.id = "imprimir-dlg";
+  var secHtml = sections.map(function (s) {
+    var h = s.querySelector(".sec-head h2, h2"); var name = h ? h.textContent.replace(/\s+/g, " ").trim() : s.id;
+    var on = s.id in (saved.sec || {}) ? saved.sec[s.id] : !OFF[s.id];
+    return '<label><input type="checkbox" name="sec" value="' + s.id + '"' + (on ? " checked" : "") + '> ' + name.replace(/</g, "&lt;") + '</label>';
+  }).join("");
+  var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
+  dlg.innerHTML = '<form method="dialog">' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí.</p>' +
+    '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
+    '<fieldset><legend>Incluir</legend>' +
+    '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
+    '<label><input type="checkbox" name="hints"' + opt("hints", true) + '> Pistas</label>' +
+    '<label><input type="checkbox" name="fil"' + opt("fil", false) + '> Filminas (miniaturas)</label></fieldset>' +
+    '<p class="tip">En el diálogo de impresión elegí <b>Guardar como PDF</b> (o tu impresora), tamaño <b>A4</b> y activá <b>Gráficos de fondo</b> para que salgan los recuadros de color.</p>' +
+    '<div class="acts"><span class="st"></span><button type="button" value="cancel" class="no">Cancelar</button><button type="button" class="go">Imprimir</button></div></form>';
+  document.body.appendChild(dlg);
+  var st = dlg.querySelector(".st"), go = dlg.querySelector(".go");
+  dlg.querySelectorAll("[data-all]").forEach(function (b) {
+    b.onclick = function () { var v = b.dataset.all === "1"; dlg.querySelectorAll('input[name="sec"]').forEach(function (i) { i.checked = v; }); };
+  });
+  dlg.querySelector(".no").onclick = function () { dlg.close(); };
+
+  function open() {
+    if (window.self !== window.top) {           // dentro del portal o de un visor: imprimir en pestaña propia
+      var w = null; try { w = window.open(location.href.split("#")[0] + "#imprimir", "_blank"); } catch (e) {}
+      if (w) return;
+    }
+    st.textContent = ""; go.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  btn.addEventListener("click", open);
+
+  // ---- preparar la página para papel y deshacer después ----
+  var undo = [];
+  function mark(el, cls) { el.classList.add(cls); undo.push(function () { el.classList.remove(cls); }); }
+  function add(node, ref, before) { ref.parentNode.insertBefore(node, before ? ref : ref.nextSibling); undo.push(function () { node.remove(); }); }
+  function restore() { while (undo.length) undo.pop()(); }
+
+  function prepare(o) {
+    restore();
+    var root = document.documentElement;
+    mark(root, "imprimiendo");
+    if (!o.res) mark(root, "p-no-res");
+    if (!o.hints) mark(root, "p-no-hints");
+    if (o.fil) mark(root, "p-filminas");
+    sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    document.querySelectorAll("details").forEach(function (d) {
+      var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
+      if (/resoluci/i.test(label)) mark(d, "p-res");
+      if (!d.open) { d.open = true; undo.push(function () { d.open = false; }); }
+      if (!d.querySelector("img")) return;
+      var inner = d.cloneNode(true);
+      inner.querySelectorAll("summary, img, a.pg, .pages, .src").forEach(function (x) { x.remove(); });
+      var txt = inner.textContent.replace(/\s+/g, " ").trim();
+      var note = document.createElement("p"); note.className = "p-only p-ref";
+      if (txt.length < 30) {                     // solo fotos: se saca entero y queda una línea de referencia
+        mark(d, "p-solo-img");
+        note.textContent = "↳ " + (label.trim() || "Resolución") + ": escaneada, en la guía digital.";
+        add(note, d, false);
+      } else {                                   // texto propio + foto: queda el texto y una línea por la foto
+        d.querySelectorAll("a.pg, .pages").forEach(function (pg) {
+          if (pg.parentNode.closest(".pages")) return;
+          var prev = pg.previousElementSibling;
+          if (prev && (prev.matches("a.pg, .pages") || prev.classList.contains("p-ref"))) return;   // varias fotos seguidas: una sola línea
+          if (prev && prev.classList.contains("src") && /:\s*$/.test(prev.textContent)) mark(prev, "p-hide");
+          var n = note.cloneNode(); n.textContent = "↳ " + (prev && /:\s*$/.test(prev.textContent) ? prev.textContent.replace(/:\s*$/, "") : "Resolución escaneada") + ": en la guía digital.";
+          add(n, pg, true);
+        });
+      }
+    });
+    // encabezado de cada hoja con el título de la guía (Chrome 131+)
+    var css = document.createElement("style");
+    css.textContent = '@page { @top-left { content: "Física II · ' + title.replace(/["\\]/g, "").replace(/\s+/g, " ").trim() + '"; font: 9pt sans-serif; color: #6b7280; } @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #6b7280; } }';
+    add(css, document.head.lastChild, false);
+    // las imágenes con loading="lazy" que nunca se vieron no salen en el PDF: cargarlas antes
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { return i.offsetParent !== null || getComputedStyle(i).display !== "none"; })
+      .filter(function (i) { return !i.closest(".p-excl, details, html:not(.p-filminas) figure.slides"); });
+    var done = 0;
+    return Promise.all(imgs.map(function (i) {
+      i.loading = "eager";
+      var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+      return p.then(function () { done++; st.textContent = "Cargando imágenes " + done + "/" + imgs.length; });
+    })).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 150); }); }); });
+  }
+
+  function read() {
+    var f = dlg.querySelector("form");
+    var o = { sec: [].slice.call(f.querySelectorAll('input[name="sec"]:checked')).map(function (i) { return i.value; }),
+      res: f.res.checked, hints: f.hints.checked, fil: f.fil.checked };
+    var s = { res: o.res, hints: o.hints, fil: o.fil, sec: {} };
+    f.querySelectorAll('input[name="sec"]').forEach(function (i) { s.sec[i.value] = i.checked; });
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {}
+    return o;
+  }
+
+  go.onclick = function () {
+    var o = read();
+    if (!o.sec.length) { st.textContent = "Elegí al menos una sección"; return; }
+    go.disabled = true; st.textContent = "Preparando…";
+    prepare(o).then(function () {
+      dlg.close();
+      setTimeout(function () { window.print(); }, 50);
+    });
+  };
+  window.addEventListener("afterprint", function () { if (document.documentElement.classList.contains("imprimiendo")) setTimeout(restore, 300); });
+  // Ctrl+P sin pasar por el botón: imprime con la última configuración
+  window.addEventListener("beforeprint", function () {
+    if (!document.documentElement.classList.contains("imprimiendo")) { prepare(read()); }
+  });
+  // para generar el PDF sin diálogo (portal/pdf o pruebas): window.__prepararImpresion({...})
+  window.__prepararImpresion = function (o) {
+    o = o || {}; var base = read();
+    return prepare({ sec: o.sec || base.sec, res: o.res !== undefined ? o.res : base.res, hints: o.hints !== undefined ? o.hints : base.hints, fil: !!o.fil });
+  };
+  if (location.hash === "#imprimir") setTimeout(open, 300);
+})();
+</script>
+<!--/IMPRIMIR-->

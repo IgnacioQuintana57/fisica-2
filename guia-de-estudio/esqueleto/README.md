@@ -62,7 +62,17 @@ Queda como estaba (`{{LAB:N}}`).
    - No tiene que haber errores de MathJax.
    - En el celular el ancho tiene que ser 390.
    - Necesita `playwright` y `npm i mathjax@3.2.2` en la carpeta del script.
-6. Publicar el artifact de la página (con los archivos nuevos de `media/`), hacer commit y push.
+6. El armado ya le pone el botón **🖨️ PDF A4** (ver abajo). En una página armada a mano: `python3 guia-de-estudio/esqueleto/add_print.py unidad-XX/index.html`.
+7. Publicar el artifact de la página (con los archivos nuevos de `media/`), hacer commit y push.
+
+## Imprimir / PDF A4
+
+Cada guía tiene un botón **🖨️ PDF A4** en la barra de secciones (y en el portal, arriba a la derecha cuando estás en una guía). Abre un diálogo para elegir secciones y si van las pistas, las resoluciones escritas y las filminas; después imprime con el diálogo del navegador (Guardar como PDF o impresora, A4, con "Gráficos de fondo").
+
+- Los desplegables salen abiertos ("¿Qué es cada letra?", pistas, resoluciones paso a paso).
+- Las **imágenes dentro de desplegables** (resoluciones de la cátedra y de Calvo) no se imprimen: queda una línea "↳ … en la guía digital". Las imágenes de enunciados (fuera de desplegables) sí. Por eso los enunciados nunca van adentro de un `<details>`.
+- Sin barra, checks, podcast, videos ni links de "ver clase". Cada tema arranca en hoja nueva.
+- Todo vive en `imprimir.html` (CSS + JS). `add_print.py` lo inserta entre `<!--IMPRIMIR-->` y `<!--/IMPRIMIR-->`; si se cambia `imprimir.html`, se vuelve a correr sobre cada guía para actualizarla.
 
 ## Reglas que no se negocian
 

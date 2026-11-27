@@ -203,9 +203,10 @@
     });
   }
 
-  function frame(src, title, crumb) {
+  function frame(src, title, crumb, imprimir) {
     setCrumbs(crumb);
-    baract.innerHTML = '<a class="btn" href="' + src + '" target="_blank" rel="noopener">Abrir aparte ↗</a>';
+    baract.innerHTML = (imprimir ? '<a class="btn" href="' + src + '#imprimir" target="_blank" rel="noopener" title="Imprimir o guardar como PDF (A4)">🖨️ PDF A4</a> ' : '') +
+      '<a class="btn" href="' + src + '" target="_blank" rel="noopener">Abrir aparte ↗</a>';
     page('<div class="viewer"><iframe src="' + src + '" title="' + esc(title) + '"></iframe></div>', true);
   }
   function guides() { return FILES.filter(function (f) { return /^guia-de-estudio\/[^/]+\/index\.html$/.test(f.path) && !/\/plan\//.test(f.path); }); }
@@ -528,7 +529,7 @@
     if (path === "hoy") vHoy();
     else if (path === "plan") frame("/guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
     else if (path === "guias") vGuias();
-    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("/guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]]); }
+    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("/guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]], true); }
     else if (path.indexOf("unidad/") === 0) vUnidad(path.slice(7));
     else if (path === "clases") vClases();
     else if (path === "audios") vAudios();
