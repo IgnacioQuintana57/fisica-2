@@ -1,0 +1,108 @@
+{
+  "visto": {
+    "t-campo-electrico-1-2": {
+      "done": true,
+      "at": "2026-11-26T01:44:22.423Z",
+      "_t": 1795657462424
+    },
+    "d-carga-por-induccion-paso-a-paso": {
+      "done": true,
+      "at": "2026-11-28T00:53:23.690Z",
+      "_t": 1795827203694
+    },
+    "p-cuadernillo-1-1-1": {
+      "done": true,
+      "at": "2026-11-28T00:53:32.067Z",
+      "_t": 1795827212069
+    },
+    "p-cuadernillo-1-2-3": {
+      "done": true,
+      "at": "2026-11-28T00:53:33.231Z",
+      "_t": 1795827213234
+    },
+    "d-demostracion-disco-radio-r-densidad-y-plano-infinito": {
+      "done": true,
+      "at": "2026-11-28T00:53:52.951Z",
+      "_t": 1795827232953
+    },
+    "d-demostracion-hilo-largo-2a-densidad-en-la-mediatriz": {
+      "done": true,
+      "at": "2026-11-28T00:53:54.385Z",
+      "_t": 1795827234387
+    },
+    "d-demostracion-anillo-radio-a-carga-q-en-un-punto-del-eje": {
+      "done": true,
+      "at": "2026-11-28T00:53:55.699Z",
+      "_t": 1795827235701
+    },
+    "t-distribuciones-continuas": {
+      "done": true,
+      "at": "2026-11-28T00:53:59.454Z",
+      "_t": 1795827239455
+    },
+    "f-dipolo": {
+      "done": true,
+      "at": "2026-11-28T00:54:00.445Z",
+      "_t": 1795827240447
+    },
+    "p-problema-a-final-libre-2020": {
+      "done": true,
+      "at": "2026-11-28T00:55:29.503Z",
+      "_t": 1795827329505
+    },
+    "p-problema-b-1er-parcial-practico-2025-maglione": {
+      "done": true,
+      "at": "2026-11-28T00:55:32.421Z",
+      "_t": 1795827332423
+    },
+    "p-intensivo-2-3-punto-donde-el-campo-se-anula": {
+      "done": true,
+      "at": "2026-11-28T00:55:35.527Z",
+      "_t": 1795827335529
+    },
+    "a-ep3": {
+      "done": true,
+      "at": "2026-11-28T13:43:03.195Z",
+      "_t": 1795873383199
+    },
+    "v-ley-de-gauss": {
+      "done": true,
+      "at": "2026-11-28T15:28:39.015Z",
+      "_t": 1795879719017
+    },
+    "t-flujo-y-ley-de-gauss-1-3": {
+      "done": true,
+      "at": "2026-11-28T14:15:45.683Z",
+      "_t": 1795875345685
+    },
+    "f-flujo": {
+      "done": true,
+      "at": "2026-11-28T15:28:19.963Z",
+      "_t": 1795879699965
+    },
+    "t-aplicaciones-lo-que-se-pide-en-el-coloquio": {
+      "done": true,
+      "at": "2026-11-28T15:42:10.711Z",
+      "_t": 1795880530713
+    },
+    "d-demostracion-esfera-no-conductora-con-carga-en-volumen": {
+      "done": true,
+      "at": "2026-11-28T15:55:47.862Z",
+      "_t": 1795881347864
+    },
+    "f-aplic": {
+      "done": true,
+      "at": "2026-11-28T16:11:30.712Z",
+      "_t": 1795882290715
+    },
+    "v-esfera-conductora": {
+      "done": true,
+      "at": "2026-11-28T16:12:18.021Z",
+      "_t": 1795882338023
+    },
+    "d-forma-diferencial-de-la-ley-de-gauss": {
+      "_borrado": true,
+      "_t": 1795883835231
+    }
+  }
+}
