@@ -14,6 +14,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { exec } from "node:child_process";
 import { sync } from "./sync.mjs";
+import { wrapGuide } from "./wrap-guide.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROG = path.join(ROOT, "progreso");
@@ -117,7 +118,6 @@ function readBody(req) {
 }
 
 // ---------- archivos ----------
-const SHIM = '<script src="/portal/claude-shim.js" data-ns="%NS%"></script>\n';
 async function serveFile(req, res, rel) {
   const full = path.resolve(ROOT, rel);
   if (!full.startsWith(ROOT + path.sep) && full !== ROOT) return send(res, 403, "Fuera del repo");
@@ -131,9 +131,8 @@ async function serveFile(req, res, rel) {
   const relPosix = path.relative(ROOT, full).split(path.sep).join("/");
   const g = relPosix.match(/^guia-de-estudio\/([^/]+)\/index\.html$/);
   if (g) {
-    const html = (await fsp.readFile(full, "utf8"))
-      .replace("Guardado en línea · se sincroniza entre tus dispositivos", "Guardado en el repo · progreso/" + DEVICE + "/ · se junta al sincronizar");
-    return send(res, 200, SHIM.replace("%NS%", g[1]) + html, type);
+    const html = wrapGuide(await fsp.readFile(full, "utf8"), g[1], "Guardado en esta compu · se sube al sincronizar");
+    return send(res, 200, html, type);
   }
 
   const range = req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range);

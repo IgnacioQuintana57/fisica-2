@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node portal/server.mjs",
     "lan": "node portal/server.mjs --lan",
-    "sync": "node portal/sync.mjs"
+    "sync": "node portal/sync.mjs",
+    "build": "node portal/build.mjs"
   },
   "engines": {
     "node": ">=18"

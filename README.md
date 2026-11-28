@@ -6,34 +6,31 @@ Repo de estudio para rendir Física II libre. Plan 2005, 12 unidades.
 
 Todo el repo en una sola página: el plan del día con sus checks, las guías, cada unidad con su material (clases, transcripción, podcast, prácticos, resoluciones, lab), los audios y un visor para PDF, imágenes y .md.
 
+### Online (tablet, celu, cualquier compu)
+
+**https://ignacioquintana57.github.io/fisica-2/**
+
+Se publica solo con cada push a `main` (workflow `.github/workflows/pages.yml`). En la tablet: Chrome → ⋮ → *Agregar a la pantalla principal* y queda como app.
+
+Para que se guarde lo que tildás: abajo en el menú, **Conectar GitHub**, una vez por dispositivo. Pide un token *fine-grained* con acceso solo a `fisica-2` y permiso **Contents: Read and write** (que venza después del examen). Lo tildado se sube a `progreso/<dispositivo>/` a los pocos segundos; si no hay internet queda en el navegador y se sube cuando vuelve. Sin token igual podés estudiar, pero lo que tildes queda solo en ese navegador.
+
+### En la compu, local
+
 ```bash
 git pull
 npm start        # abre http://localhost:4321
-npm run lan      # para usarlo también desde la tablet o el celu (misma wifi)
 ```
 
-En Windows también sirve doble clic en `estudiar.cmd` (en Mac, `estudiar.command`). Solo necesita Node 18 o más, sin `npm install`.
+En Windows también sirve doble clic en `estudiar.cmd`. Solo necesita Node 18 o más, sin `npm install`. Lo tildado queda en `progreso/<compu>/`; el botón **⟳ Sincronizar** (o `npm run sync`) lo sube y trae lo nuevo.
 
-**En la tablet (Android, sin la compu):** el portal corre en la tablet misma con Termux. Se instala una vez:
+Cada dispositivo escribe solo en su carpeta de `progreso/` y el portal junta todas quedándose con lo último que tocaste, así que no hay conflictos entre la compu, la tablet y la web.
 
-1. Instalá **Termux** desde F-Droid (la versión de Play Store está vieja y no anda).
-2. En GitHub creá un token: Settings → Developer settings → Personal access tokens → *Fine-grained*, con acceso solo a `fisica-2` y permiso **Contents: Read and write**.
-3. En Termux:
-   ```sh
-   pkg update && pkg install -y git nodejs-lts
-   git config --global credential.helper store
-   git clone --depth 1 https://github.com/IgnacioQuintana57/fisica-2 ~/fisica-2
-   sh ~/fisica-2/portal/termux.sh
-   ```
-   El clone pide usuario (`IgnacioQuintana57`) y contraseña: ahí va el **token**. Queda guardado. Ocupa unos 750 MB.
+<details><summary>Otras formas (sin internet en la tablet: Termux · misma wifi: npm run lan)</summary>
 
-Para estudiar: abrí Termux y escribí `estudiar`. Trae lo nuevo del repo si hay internet y abre el portal en Chrome. Sin internet funciona igual con lo que ya tiene. Con *Agregar a la pantalla principal* en Chrome queda como app (Termux tiene que estar abierto atrás).
+**Termux (Android, funciona sin internet):** Termux desde F-Droid, después `pkg install -y git nodejs-lts`, `git config --global credential.helper store`, `git clone --depth 1 https://github.com/IgnacioQuintana57/fisica-2 ~/fisica-2` y `sh ~/fisica-2/portal/termux.sh`. Para estudiar: `estudiar`.
 
-**Sincronizar:** el botón ⟳ del menú sube lo que tildaste y trae lo nuevo (guías nuevas, material). En la compu, lo mismo o `npm run sync`. Cada dispositivo guarda su avance en su propia carpeta (`progreso/<dispositivo>/`) y el portal junta todo quedándose con lo último que tocaste, así que nunca hay conflictos.
-
-**En la tablet con la compu prendida (misma wifi):** también podés correr `npm run lan` en la compu y tocar *Abrir en la tablet* para escanear un QR. Ojo: así cualquiera en esa wifi puede abrirlo.
-
-Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso/`. Sincronizá seguido (botón ⟳): así Claude ve tu avance y reacomoda el plan.
+**Misma wifi:** `npm run lan` en la compu y *Abrir en la tablet* muestra un QR.
+</details>
 
 ## El examen (en orden)
 
@@ -55,7 +52,7 @@ Lo que tildás (en el portal, en el plan o en las guías) se guarda en `progreso
 | `07-clases-grabadas/` | Índice de videos (los videos quedan en Drive) |
 | `08-otros/` | Material suelto |
 | `guia-de-estudio/` | La guía propia tema por tema (`unidad-01-02/`) y el plan vigente al 17/12 (`plan/`) |
-| `portal/` | El portal de estudio (`npm start`) |
+| `portal/` | El portal de estudio (`npm start` local, o publicado en GitHub Pages) |
 | `progreso/` | Lo que fuiste tildando |
 
 ## Índices

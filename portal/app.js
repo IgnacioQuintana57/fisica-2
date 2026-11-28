@@ -12,7 +12,7 @@
   function ext(p) { var m = /\.([a-z0-9]+)$/i.exec(p); return m ? m[1].toLowerCase() : ""; }
   function base(p) { return p.split("/").pop(); }
   function dir(p) { return p.split("/").slice(0, -1).join("/"); }
-  function url(p) { return "/" + p.split("/").map(encodeURIComponent).join("/"); }
+  function url(p) { return p.split("/").map(encodeURIComponent).join("/"); }
   function nice(p) {
     var b = base(p).replace(/\.[^.]+$/, "");
     if (b === "index" || b === "README") b = base(dir(p)) + (b === "README" ? " · README" : "");
@@ -46,7 +46,9 @@
 
   // ---------- datos ----------
   function loadManifest() {
-    return fetch("/api/manifest").then(function (r) { return r.json(); }).then(function (list) {
+    return F2Store.ready().then(function (st) { if (st.mode === "github") throw 0; return fetch("api/manifest", { cache: "no-store" }); }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return fetch("portal/files.json", { cache: "no-store" }).then(function (r) { return r.json(); }); })
+      .then(function (list) {
       FILES = list.filter(function (f) { return !/^portal\//.test(f.path) && !/^progreso\//.test(f.path) && f.path !== "package.json" && !/\/media\/(?!podcast\/)/.test(f.path); })
         .sort(function (a, b) { return a.path.localeCompare(b.path, "es", { numeric: true }); });
       BYPATH = {}; list.forEach(function (f) { BYPATH[f.path] = f; });
@@ -54,14 +56,14 @@
   }
   function loadProgress() {
     return Promise.all([
-      fetch("/api/db/plan").then(function (r) { return r.json(); }).catch(function () { return {}; }),
-      fetch("/api/db/unidad-01-02").then(function (r) { return r.json(); }).catch(function () { return {}; })
+      F2Store.read("plan").catch(function () { return {}; }),
+      F2Store.read("unidad-01-02").catch(function () { return {}; })
     ]).then(function (r) { PROG.plan = r[0] || {}; PROG.guia = r[1] || {}; renderSideFoot(); });
   }
   // Lee el calendario y el programa directamente del plan (guia-de-estudio/plan/index.html),
   // así hay una sola fuente de verdad.
   function loadPlan() {
-    return fetch("/guia-de-estudio/plan/index.html").then(function (r) { return r.text(); }).then(function (t) {
+    return fetch("guia-de-estudio/plan/index.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var a = t.indexOf("var UNITS = ["), b = t.indexOf("var state = {}");
       if (a < 0 || b < 0) return;
       try { PLAN = new Function(t.slice(a, b) + "\nreturn {UNITS: UNITS, PTYPES: PTYPES, LABS: LABS, DAYS: DAYS};")(); } catch (e) { console.warn("No pude leer el plan", e); }
@@ -196,9 +198,9 @@
       inp.onchange = function () {
         var key = inp.dataset.key, on = inp.checked;
         inp.closest(".it").classList.toggle("on", on);
-        fetch("/api/db/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(on ? { op: "set", col: "progreso", id: key, data: { done: true, at: new Date().toISOString() } } : { op: "delete", col: "progreso", id: key }) })
-          .then(function (r) { return r.json(); }).then(function (d) { PROG.plan = d; renderSideFoot(); })
-          .catch(function () { alert("No se pudo guardar. ¿Está corriendo el servidor del portal?"); });
+        F2Store.write("plan", on ? "set" : "delete", "progreso", key, on ? { done: true, at: new Date().toISOString() } : undefined)
+          .then(function (d) { PROG.plan = d; renderSideFoot(); })
+          .catch(function () { toast("No se pudo guardar.", true); });
       };
     });
   }
@@ -395,8 +397,8 @@
   function loadPdfjs() {
     if (!pdfjsP) pdfjsP = new Promise(function (ok, ko) {
       var sc = document.createElement("script");
-      sc.src = "/portal/vendor/pdfjs/pdf.min.js";
-      sc.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "/portal/vendor/pdfjs/pdf.worker.min.js"; ok(window.pdfjsLib); };
+      sc.src = "portal/vendor/pdfjs/pdf.min.js";
+      sc.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("portal/vendor/pdfjs/pdf.worker.min.js", location.href).href; ok(window.pdfjsLib); };
       sc.onerror = function () { pdfjsP = null; ko(new Error("No se pudo cargar el visor de PDF")); };
       document.head.appendChild(sc);
     });
@@ -527,9 +529,9 @@
     toggleMenu(false);
     if (path !== "hoy") dayOffset = 0;
     if (path === "hoy") vHoy();
-    else if (path === "plan") frame("/guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
+    else if (path === "plan") frame("guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
     else if (path === "guias") vGuias();
-    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("/guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]], true); }
+    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]], true); }
     else if (path.indexOf("unidad/") === 0) vUnidad(path.slice(7));
     else if (path === "clases") vClases();
     else if (path === "audios") vAudios();
@@ -560,15 +562,52 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, bad ? 9000 : 4500);
   }
   var INFO = {};
-  fetch("/api/info").then(function (r) { return r.json(); }).then(function (inf) {
-    INFO = inf || {};
+  function renderStoreButtons() {
+    var st = F2Store.status();
     var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    if (INFO.git && local) $("#syncBtn").hidden = false;
-    if (INFO.device === "tablet") $("#tabletBtn").hidden = true;
-  }).catch(function () {});
+    $("#syncBtn").hidden = !(st.mode === "server" && INFO.git && local);
+    $("#tabletBtn").hidden = st.mode !== "server" || INFO.device === "tablet";
+    var g = $("#ghBtn");
+    g.hidden = st.mode !== "github";
+    if (st.mode === "github") {
+      g.textContent = !st.connected ? "⚠ Conectar GitHub" : st.lastError ? "⚠ " + (st.pending ? st.pending + " sin subir" : "Revisar guardado") : st.pending ? "⟳ Subiendo " + st.pending + "…" : "✓ Guardado · " + st.device;
+      g.title = st.lastError || "";
+    }
+  }
+  F2Store.ready().then(function (st) {
+    if (st.mode === "server") return fetch("api/info").then(function (r) { return r.json(); }).then(function (inf) { INFO = inf || {}; });
+  }).catch(function () {}).then(renderStoreButtons);
+  F2Store.subscribe(function () {
+    renderStoreButtons();
+    loadProgress().then(function () { if (/^(#\/?(hoy)?)?$/.test(location.hash)) { var y = view.scrollTop; vHoy(); view.scrollTop = y; } });
+  });
+  $("#ghBtn").onclick = function () {
+    var st = F2Store.status(), dlg = $("#tablet");
+    dlg.innerHTML = '<h2>Guardar tu avance en GitHub</h2>' +
+      '<p class="muted" style="margin-top:0">Lo que tildás se sube a <code>progreso/' + esc(st.device) + '/</code> en el repo. Así lo ves en todos tus dispositivos y yo veo cómo venís. Se hace una sola vez por dispositivo.</p>' +
+      '<ol><li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a>.</li>' +
+      '<li>Repository access: <b>Only select repositories</b> → <code>' + esc(st.repo) + '</code>.</li>' +
+      '<li>Permissions → Repository → <b>Contents: Read and write</b>. Expiración: después del 17/12.</li>' +
+      '<li>Generalo, copialo y pegalo acá.</li></ol>' +
+      '<label class="lbl" for="ghTok">Token</label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:4px 0 10px">' +
+      '<label class="lbl" for="ghDev">Nombre de este dispositivo</label><input id="ghDev" value="' + esc(st.device) + '" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:4px 0 10px">' +
+      '<p id="ghMsg" class="muted" style="font-size:14px;min-height:1.4em">' + (st.connected ? "Este dispositivo ya está conectado." + (st.pending ? " " + st.pending + " cambios esperando para subir." : "") : "Sin token, lo que tildes queda solo en este navegador hasta que lo conectes.") + '</p>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' + (st.connected ? '<button class="btn" id="ghOut">Desconectar</button>' : "") + '<button class="btn" id="dlgClose">Cerrar</button><button class="btn pri" id="ghSave">Conectar</button></div>';
+    $("#dlgClose").onclick = function () { dlg.close(); };
+    if ($("#ghOut")) $("#ghOut").onclick = function () { F2Store.disconnect(); renderStoreButtons(); dlg.close(); };
+    $("#ghSave").onclick = function () {
+      var tok = $("#ghTok").value.trim(), dev = $("#ghDev").value.trim() || "tablet";
+      if (!tok && st.connected) { localStorage.setItem("f2-device", dev); dlg.close(); return; }
+      if (!tok) { $("#ghMsg").textContent = "Pegá el token."; return; }
+      $("#ghMsg").textContent = "Probando el token…";
+      F2Store.connect(tok, dev).then(function () { toast("Conectado: tu avance se guarda en GitHub."); renderStoreButtons(); dlg.close(); toggleMenu(false); })
+        .catch(function (e) { $("#ghMsg").textContent = "No funcionó: " + (e.status === 401 ? "el token no es válido." : e.message); });
+    };
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  };
   $("#syncBtn").onclick = function () {
     var b = $("#syncBtn"); b.disabled = true; b.textContent = "⟳ Sincronizando…";
-    fetch("/api/sync", { method: "POST" }).then(function (r) { return r.json(); }).then(function (r) {
+    fetch("api/sync", { method: "POST" }).then(function (r) { return r.json(); }).then(function (r) {
       if (r.ok) toast(r.subido ? "Avance subido y repo actualizado." : "Todo al día: no había nada nuevo para subir.");
       else toast("No se pudo sincronizar: " + r.error, true);
       return Promise.all([loadManifest(), loadProgress(), loadPlan()]).then(route);
@@ -579,7 +618,7 @@
   // ---------- abrir en la tablet ----------
   $("#tabletBtn").onclick = function () {
     var dlg = $("#tablet");
-    fetch("/api/info").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (inf) {
+    fetch("api/info").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (inf) {
       var here = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
       var h = '<h2>Abrir en la tablet</h2>';
       if (inf.lan && inf.urls && inf.urls.length) {

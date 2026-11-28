@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Física II">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="/portal/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/portal/icon-180.png">
+<link rel="manifest" href="portal/manifest.webmanifest">
+<link rel="apple-touch-icon" href="portal/icon-180.png">
 <title>Física II · Portal de estudio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fd6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/portal/style.css">
+<link rel="stylesheet" href="portal/style.css">
 </head>
 <body>
 <div class="app">
@@ -36,7 +36,7 @@
       <a href="#/archivos" data-r="archivos"><i>☰</i>Todos los archivos</a>
       <a href="#/notas" data-r="notas"><i>¶</i>Índices del repo</a>
     </nav>
-    <div class="sidefoot"><div id="sidefoot"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="syncBtn" hidden>⟳ Sincronizar</button><button type="button" class="btn" id="tabletBtn">Abrir en la tablet</button></div></div>
+    <div class="sidefoot"><div id="sidefoot"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="syncBtn" hidden>⟳ Sincronizar</button><button type="button" class="btn" id="ghBtn" hidden>Conectar GitHub</button><button type="button" class="btn" id="tabletBtn">Abrir en la tablet</button></div></div>
   </aside>
   <div class="main">
     <header class="bar">
@@ -51,9 +51,10 @@
 <div id="scrim" class="scrim" hidden></div>
 <dialog id="tablet" class="dlg"></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="/portal/vendor/marked.min.js"></script>
-<script src="/portal/vendor/qrcode.js"></script>
-<script src="/portal/unidades.js"></script>
-<script src="/portal/app.js"></script>
+<script src="portal/vendor/marked.min.js"></script>
+<script src="portal/vendor/qrcode.js"></script>
+<script src="portal/store.js"></script>
+<script src="portal/unidades.js"></script>
+<script src="portal/app.js"></script>
 </body>
 </html>
