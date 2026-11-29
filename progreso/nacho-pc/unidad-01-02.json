@@ -103,6 +103,26 @@
     "d-forma-diferencial-de-la-ley-de-gauss": {
       "_borrado": true,
       "_t": 1795883835231
+    },
+    "d-demostracion-energia-potencial-de-dos-cargas": {
+      "done": true,
+      "at": "2026-11-28T20:38:33.742Z",
+      "_t": 1795898313745
+    },
+    "t-energia-potencial-electrica": {
+      "done": true,
+      "at": "2026-11-28T20:44:53.312Z",
+      "_t": 1795898693315
+    },
+    "f-energia": {
+      "done": true,
+      "at": "2026-11-28T20:45:02.304Z",
+      "_t": 1795898702306
+    },
+    "t-potencial-electrico-2-1": {
+      "done": true,
+      "at": "2026-11-28T20:48:34.413Z",
+      "_t": 1795898914416
     }
   }
 }
