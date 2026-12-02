@@ -18,7 +18,8 @@ Cada tema es una `<section class="block tema" id="tema-N">` con tres partes, sie
    - **Cita de la clase** con `{{Q 01a 05:22}}texto{{/Q}}` (ver abajo).
    - Opcionales: `<p class="ex">` (ejemplo con números), `<p class="trap">` (error típico), `<p class="key">` (la regla para recordar) y `<p class="note">`.
 5. Demostraciones en `<div class="deriv"><b>Demostración · …</b><ol class="steps">…`, explicando **cada paso intermedio** (de dónde sale, qué se simplifica y por qué). Siempre terminan con un control: un caso límite o la comparación con otro método.
-6. `<div class="watch">` con los minutos clave del video, las filminas (`{{SLIDES:clave}}`) y los recortes (`{{CLIP:archivo}}`).
+6. **Filminas en grande dentro de la explicación**: cada subtítulo que tenga filminas de la cátedra lleva la(s) imagen(es) en grande justo después de su fórmula (o de su primer párrafo), con un epígrafe que dice qué mirar. Sobre todo en aplicaciones (Gauss, potencial de distribuciones, gradiente, casos de energía), que se estudian mejor desde el dibujo. Se listan en `fuentes/filminas.py` y se ponen con `python3 guia-de-estudio/esqueleto/add_filminas.py unidad-XX/index.html unidad-XX/fuentes/uN/t*.html unidad-XX/fuentes/filminas.py` (se abren en el mismo visor que la tira).
+7. `<div class="watch">` con los minutos clave del video, la tira con todas las filminas del punto (`{{SLIDES:clave}}`) y los recortes (`{{CLIP:archivo}}`).
 
 **Citas de las transcripciones** (`07-clases-grabadas/transcripciones/`): entre 4 y 8 por tema, de 2 a 5 oraciones cada una. Se corrige lo justo de Whisper ("efera" → "esfera", "Gaos" → "Gauss", números escritos bien) sin cambiar lo que dice el profesor. El minuto es el `[mm:ss]` del párrafo, y el ID del video va en `config.json` → `videos`.
 
@@ -62,8 +63,11 @@ Queda como estaba (`{{LAB:N}}`).
    - No tiene que haber errores de MathJax.
    - En el celular el ancho tiene que ser 390.
    - Necesita `playwright` y `npm i mathjax@3.2.2` en la carpeta del script.
-6. El armado ya le pone el botón **🖨️ PDF A4** (ver abajo). En una página armada a mano: `python3 guia-de-estudio/esqueleto/add_print.py unidad-XX/index.html`.
-7. Publicar el artifact de la página (con los archivos nuevos de `media/`), hacer commit y push.
+6. Autoevaluación: escribir `fuentes/autoeval.py` (tarjetas, V/F, múltiple opción, completar y relacionar; ver el de `unidad-01-02`) y correr
+   `python3 guia-de-estudio/esqueleto/add_autoeval.py unidad-XX/index.html unidad-XX/fuentes/autoeval.py`.
+   Priorizar preguntas de los teóricos y pregunteros reales (`03-parciales/teoricos/`, `04-coloquio/pregunteros/`), corrigiendo las respuestas que estén mal. No cambiar los `id` ya publicados.
+7. El armado ya le pone el botón **🖨️ PDF A4** (ver abajo). En una página armada a mano: `python3 guia-de-estudio/esqueleto/add_print.py unidad-XX/index.html`.
+8. Publicar el artifact de la página (con los archivos nuevos de `media/`), hacer commit y push.
 
 ## Imprimir / PDF A4
 
