@@ -276,6 +276,7 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
     <a href="#tema-4">4 · Potencial</a>
     <a href="#tema-5">5 · Equipot. y gradiente</a>
     <a href="#repaso">Repaso</a>
+    <a href="#vf">Autoevaluación</a>
     <a href="#clases">Clases grabadas</a>
     <a href="#todos-practicos">Todos los prácticos</a>
     <span id="avance" aria-live="polite"></span>
@@ -1405,9 +1406,11 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
 </section>
 
 <section class="block" id="vf">
-  <div class="sec-head"><h2>Autoevaluación</h2><span class="score" id="score">0 de 10</span></div>
-  <div class="sheet" id="quiz"></div>
-  <p class="note">Las preguntas 1 a 3 son del 1er teórico de Lazarte 2025. El resto siguen el mismo estilo.</p>
+  <div class="sec-head"><h2>Autoevaluación de las Unidades I y II</h2><span class="score" id="score">73 preguntas</span></div>
+  <p class="lead">Cinco formas de repasar lo mismo: <b>tarjetas</b> para memorizar definiciones y fórmulas, <b>verdadero o falso</b> como en el teórico, <b>múltiple opción</b> con cuentas cortas, <b>completar</b> eligiendo la palabra que falta y <b>relacionar</b> columnas. Lo que respondés queda guardado; con el filtro «Solo las que erré» repasás lo que falló.</p>
+  <div class="ae" id="ae"></div>
+  <p class="note">Las V/F marcadas «Teórico Lazarte 2025», «1er teórico 2024» o «Preguntero 1er parcial» salen de esos exámenes (<code>03-parciales/teoricos/</code> y <code>04-coloquio/pregunteros/</code>); cuando la respuesta del preguntero estaba mal, está corregida. El resto sigue el mismo estilo.</p>
+  <script type="application/json" id="ae-data">{"ns": "u1-2", "temas": {"1": "Coulomb", "2": "Campo", "3": "Gauss", "4": "Potencial", "5": "Equipot. y gradiente"}, "tarjetas": [{"id": "c-coulomb", "t": 1, "q": "¿Qué dice la ley de Coulomb?", "a": "La fuerza entre dos cargas puntuales es \\(F = k\\,\\dfrac{|q_1 q_2|}{r^2}\\), sobre la recta que las une: repulsiva si tienen el mismo signo, atractiva si son de signo opuesto."}, {"id": "c-cuant", "t": 1, "q": "¿Qué significa que la carga está cuantizada?", "a": "Toda carga es un múltiplo entero de la carga elemental: \\(q = n\\,e\\) con \\(e = 1{,}6\\times10^{-19}\\ \\text{C}\\)."}, {"id": "c-conserv", "t": 1, "q": "Principio de conservación de la carga", "a": "En un sistema aislado la carga neta no cambia: no se crea ni se destruye, solo se transfiere de un cuerpo a otro."}, {"id": "c-cargar", "t": 1, "q": "¿Cuáles son las tres formas de cargar un cuerpo?", "a": "Frotamiento (se transfieren electrones entre materiales distintos), contacto (se reparte la carga al tocarse) e inducción (se acerca un cuerpo cargado sin tocar, se conecta a tierra, se desconecta y recién después se aleja)."}, {"id": "c-super", "t": 1, "q": "Principio de superposición", "a": "La fuerza total sobre una carga es la <b>suma vectorial<\/b> de las fuerzas que le hace cada una de las otras por separado: \\(\\vec F = \\sum_i \\vec F_i\\). Lo mismo vale para el campo."}, {"id": "c-k", "t": 1, "q": "¿Cuánto valen \\(k\\) y \\(\\varepsilon_0\\)?", "a": "\\(k = \\dfrac{1}{4\\pi\\varepsilon_0} \\approx 8{,}99\\times10^{9}\\ \\text{N·m}^2/\\text{C}^2\\) y \\(\\varepsilon_0 \\approx 8{,}85\\times10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)\\)."}, {"id": "c-defE", "t": 2, "q": "Definición de campo eléctrico", "a": "\\(\\vec E = \\dfrac{\\vec F}{q_0}\\): la fuerza por unidad de carga sobre una carga de prueba positiva y muy pequeña (que no altere las cargas que generan el campo). Unidad: N/C = V/m."}, {"id": "c-Epunt", "t": 2, "q": "Campo de una carga puntual", "a": "\\(\\vec E = k\\,\\dfrac{q}{r^2}\\,\\hat r\\): radial, saliente si \\(q>0\\) y entrante si \\(q \\lt 0\\). Cae como \\(1/r^2\\)."}, {"id": "c-lineas", "t": 2, "q": "Reglas de las líneas de campo", "a": "Salen de las cargas positivas y llegan a las negativas; en cada punto son tangentes a \\(\\vec E\\); donde están más juntas el campo es más intenso; nunca se cruzan."}, {"id": "c-p", "t": 2, "q": "Momento dipolar eléctrico", "a": "\\(\\vec p = q\\,\\vec d\\): módulo carga por distancia, apunta de la carga negativa a la positiva. Unidad C·m."}, {"id": "c-dipolo", "t": 2, "q": "Dipolo en un campo uniforme: fuerza, torque y energía", "a": "Fuerza neta nula. Torque \\(\\vec\\tau = \\vec p\\times\\vec E\\) (\\(\\tau = pE\\sin\\varphi\\)) que tiende a alinear \\(\\vec p\\) con \\(\\vec E\\). Energía \\(U = -\\vec p\\cdot\\vec E = -pE\\cos\\varphi\\): mínima (equilibrio estable) con \\(\\varphi = 0\\)."}, {"id": "c-hilo", "t": 2, "q": "Campo de un hilo infinito con densidad λ", "a": "\\(E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\, r} = \\dfrac{2k\\lambda}{r}\\), radial y perpendicular al hilo. Cae como \\(1/r\\)."}, {"id": "c-anillo", "t": 2, "q": "Campo en el eje de un anillo de radio a con carga Q", "a": "\\(E_x = \\dfrac{kQx}{(x^2+a^2)^{3/2}}\\). En el centro (\\(x=0\\)) vale cero; lejos (\\(x\\gg a\\)) se parece al de una carga puntual, \\(kQ/x^2\\)."}, {"id": "c-flujo", "t": 3, "q": "¿Qué es el flujo eléctrico?", "a": "Cuánto campo atraviesa una superficie: \\(\\Phi = \\int \\vec E\\cdot d\\vec A\\). Para superficie plana y campo uniforme, \\(\\Phi = EA\\cos\\varphi\\). Unidad N·m²/C."}, {"id": "c-gauss", "t": 3, "q": "Enunciado de la ley de Gauss", "a": "El flujo del campo a través de cualquier superficie cerrada es igual a la carga neta encerrada sobre \\(\\varepsilon_0\\): \\(\\oint \\vec E\\cdot d\\vec A = \\dfrac{Q_{\\text{enc}}}{\\varepsilon_0}\\)."}, {"id": "c-gaussuso", "t": 3, "q": "¿Cuándo sirve Gauss para calcular el campo?", "a": "Cuando hay simetría (esférica, cilíndrica o plana) y se puede elegir una superficie gaussiana donde \\(E\\) sea constante y perpendicular a la superficie (o paralelo, y entonces no aporta flujo)."}, {"id": "c-esfcond", "t": 3, "q": "Esfera conductora con carga Q: E(r)", "a": "\\(E = 0\\) adentro (\\(r \\lt R\\)), toda la carga queda en la superficie; afuera \\(E = kQ/r^2\\), como si fuera puntual."}, {"id": "c-esfnocond", "t": 3, "q": "Esfera no conductora con carga uniforme Q: E(r)", "a": "Adentro \\(E = \\dfrac{kQ\\,r}{R^3}\\) (crece lineal con \\(r\\)); afuera \\(E = kQ/r^2\\). El máximo está en la superficie."}, {"id": "c-planos", "t": 3, "q": "Plano aislante vs. plano conductor", "a": "Lámina no conductora: \\(E = \\dfrac{\\sigma}{2\\varepsilon_0}\\) a cada lado. Superficie de un conductor: \\(E = \\dfrac{\\sigma}{\\varepsilon_0}\\) (adentro del conductor el campo es cero, así que todo el flujo sale por una tapa)."}, {"id": "c-divergencia", "t": 3, "q": "Forma diferencial de la ley de Gauss", "a": "Con el teorema de la divergencia: \\(\\nabla\\cdot\\vec E = \\dfrac{\\rho}{\\varepsilon_0}\\). Es una de las ecuaciones de Maxwell."}, {"id": "c-U2", "t": 4, "q": "Energía potencial de dos cargas puntuales", "a": "\\(U = k\\,\\dfrac{q_1 q_2}{r}\\), con \\(U = 0\\) en el infinito. Positiva si las cargas son del mismo signo (costó juntarlas), negativa si son opuestas."}, {"id": "c-WU", "t": 4, "q": "Relación entre el trabajo del campo y la energía potencial", "a": "\\(W_{\\text{campo}} = -\\Delta U\\). Si el campo hace trabajo positivo, la energía potencial baja. Un agente externo que mueve la carga sin acelerarla hace \\(W_{\\text{ext}} = +\\Delta U\\)."}, {"id": "c-V", "t": 4, "q": "Definición de potencial eléctrico", "a": "Energía potencial por unidad de carga: \\(V = \\dfrac{U}{q_0}\\). Diferencia de potencial: \\(V_b - V_a = -\\int_a^b \\vec E\\cdot d\\vec l\\). Unidad: volt = J/C."}, {"id": "c-Vpunt", "t": 4, "q": "Potencial de una carga puntual y de varias", "a": "\\(V = k\\,\\dfrac{q}{r}\\) (cero en el infinito). Para varias cargas se <b>suman algebraicamente<\/b>, con su signo: \\(V = k\\sum q_i/r_i\\). Es un escalar."}, {"id": "c-formacion", "t": 4, "q": "Energía de formación de un sistema de cargas", "a": "Trabajo para traer las cargas una por una desde el infinito: \\(U = k\\sum_{i \\lt j} \\dfrac{q_i q_j}{r_{ij}}\\) (un término por cada par)."}, {"id": "c-eV", "t": 4, "q": "¿Qué es un electrón-volt?", "a": "La energía que gana un electrón al atravesar una diferencia de potencial de 1 V: \\(1\\ \\text{eV} = 1{,}6\\times10^{-19}\\ \\text{J}\\)."}, {"id": "c-equi", "t": 5, "q": "¿Qué es una superficie equipotencial?", "a": "El conjunto de puntos con el mismo potencial. Mover una carga sobre ella no cuesta trabajo, por eso el campo es siempre perpendicular a la superficie."}, {"id": "c-conductor", "t": 5, "q": "Conductor en equilibrio electrostático: las cuatro propiedades", "a": "1) \\(E = 0\\) adentro. 2) La carga en exceso queda en la superficie. 3) Justo afuera, \\(\\vec E\\) es perpendicular a la superficie. 4) Todo el conductor es una equipotencial (adentro V es constante e igual al de la superficie)."}, {"id": "c-grad", "t": 5, "q": "Relación entre campo y potencial (gradiente)", "a": "\\(\\vec E = -\\nabla V = -\\left(\\dfrac{\\partial V}{\\partial x}\\hat\\imath + \\dfrac{\\partial V}{\\partial y}\\hat\\jmath + \\dfrac{\\partial V}{\\partial z}\\hat k\\right)\\). El campo apunta hacia donde el potencial <b>disminuye<\/b> más rápido."}, {"id": "c-grad1d", "t": 5, "q": "Gradiente en una dimensión", "a": "\\(E_x = -\\dfrac{dV}{dx}\\). En un campo uniforme entre placas: \\(E = \\dfrac{\\Delta V}{d}\\)."}, {"id": "c-puntas", "t": 5, "q": "Poder de las puntas", "a": "En un conductor de forma irregular la densidad de carga y el campo son mayores donde el radio de curvatura es menor (en las puntas). Por eso funcionan los pararrayos."}, {"id": "c-Vesfera", "t": 5, "q": "Potencial de una esfera conductora con carga Q", "a": "Afuera \\(V = kQ/r\\); adentro y en la superficie es constante, \\(V = kQ/R\\). El campo adentro es cero pero el potencial <b>no<\/b>."}], "vf": [{"id": "laz1", "t": 4, "src": "Teórico Lazarte 2025", "v": false, "q": "Si una carga negativa se mueve en sentido opuesto al campo eléctrico, el campo realiza trabajo negativo sobre ella.", "e": "Sobre una carga negativa la fuerza es opuesta a \\(\\vec E\\). Si se mueve en sentido opuesto a \\(\\vec E\\), se mueve a favor de la fuerza: el trabajo es positivo."}, {"id": "laz2", "t": 4, "src": "Teórico Lazarte 2025", "v": true, "q": "En ese mismo caso, la energía potencial de la carga disminuye.", "e": "Trabajo del campo positivo implica \\(\\Delta U\\) negativo: la energía potencial baja."}, {"id": "laz3", "t": 5, "src": "Teórico Lazarte 2025", "v": true, "q": "Una carga puntual en equilibrio electrostático dentro de un conductor hueco cargado no experimenta fuerza neta.", "e": "Dentro de la cavidad de un conductor (sin cargas adentro) el campo es cero: es la jaula de Faraday."}, {"id": "fb-neg-afavor", "t": 4, "src": "Preguntero 1er parcial", "v": true, "q": "Una carga puntual negativa se desplaza en el mismo sentido que el campo eléctrico. El campo realiza trabajo negativo sobre ella y su energía potencial aumenta.", "e": "La fuerza sobre la carga negativa apunta contra \\(\\vec E\\) y el desplazamiento va a favor de \\(\\vec E\\): trabajo negativo, \\(\\Delta U = -W > 0\\)."}, {"id": "fb-prueba-sacar", "t": 2, "src": "Preguntero 1er parcial", "v": false, "q": "Si se saca la carga de prueba, el campo eléctrico en ese punto desaparece.", "e": "El campo lo generan las otras cargas; la carga de prueba solo sirve para medirlo. Sin ella el campo sigue estando."}, {"id": "fb-prueba-neg", "t": 2, "src": "Preguntero 1er parcial", "v": false, "q": "La carga de prueba con la que se define el campo debe ser puntual, negativa y pequeña.", "e": "Por convención es <b>positiva<\/b> (así \\(\\vec E\\) tiene el sentido de la fuerza). Sí debe ser puntual y pequeña."}, {"id": "fb-prueba-chica", "t": 2, "src": "Preguntero 1er parcial", "v": true, "q": "La carga de prueba tiende a cero (sin llegar a cero) para no distorsionar el campo que se quiere medir.", "e": "Se toma el límite \\(q_0\\to0\\) para que la carga de prueba no mueva las cargas que generan el campo."}, {"id": "fb-prueba-e", "t": 2, "src": "Preguntero 1er parcial", "v": false, "q": "La carga de prueba mínima es la del electrón.", "e": "La definición usa un límite matemático \\(q_0 \\to 0\\); no se pide una carga física concreta, y además el electrón es negativo."}, {"id": "fb-induccion", "t": 1, "src": "Preguntero 1er parcial", "v": false, "q": "Al acercar (sin tocar) una varilla con exceso de electrones a una esfera metálica descargada y aislada, los electrones libres de la esfera se desplazan hacia la zona cercana a la varilla.", "e": "La varilla negativa <b>repele<\/b> a los electrones: se van al lado opuesto y del lado de la varilla queda carga positiva. Como la esfera está aislada, tampoco se van a tierra."}, {"id": "fb-cond-homog", "t": 5, "src": "Preguntero 1er parcial", "v": false, "q": "En un conductor de forma arbitraria con carga Q en equilibrio, Q se distribuye en forma homogénea sobre su superficie.", "e": "Solo en la esfera es uniforme. En una forma irregular la carga se acumula donde el radio de curvatura es menor (las puntas)."}, {"id": "fb-cond-V", "t": 5, "src": "Preguntero 1er parcial", "v": true, "q": "En ese mismo conductor cargado, el potencial en su interior no es nulo.", "e": "Adentro \\(E = 0\\), así que \\(V\\) es constante e igual al de la superficie, que no es cero. (Algunas versiones del preguntero dicen «es nulo: V»; está mal)."}, {"id": "fb-cond-normal", "t": 5, "src": "Preguntero 1er parcial", "v": true, "q": "Las líneas de campo eléctrico son normales a la superficie de un conductor en equilibrio.", "e": "Si \\(\\vec E\\) tuviera componente tangencial, movería las cargas libres por la superficie y no habría equilibrio."}, {"id": "fb-cond-trabajo", "t": 5, "src": "Preguntero 1er parcial", "v": false, "q": "Se requiere realizar un trabajo positivo para mover una carga positiva sobre la superficie de un conductor en equilibrio.", "e": "La superficie es una equipotencial: \\(W = q\\,\\Delta V = 0\\)."}, {"id": "fb-dip-torque", "t": 2, "src": "Preguntero 1er parcial", "v": false, "q": "En un dipolo en un campo uniforme, el torque es mínimo cuando el momento dipolar y el campo son perpendiculares.", "e": "\\(\\tau = pE\\sin\\varphi\\): con \\(\\varphi = 90°\\) el torque es <b>máximo<\/b>. Es nulo con \\(\\vec p\\) paralelo o antiparalelo a \\(\\vec E\\)."}, {"id": "fb-dip-estable", "t": 2, "src": "Preguntero 1er parcial", "v": false, "q": "En el equilibrio estable de un dipolo en un campo uniforme, el momento dipolar es perpendicular al campo.", "e": "El equilibrio estable es con \\(\\vec p\\) paralelo a \\(\\vec E\\) (\\(U = -pE\\), mínima)."}, {"id": "fb-anillo", "t": 4, "src": "Examen teórico 2020", "v": false, "q": "En el centro de un anillo de radio R uniformemente cargado con carga Q, el potencial es nulo y el campo también.", "e": "El campo sí es cero (cada elemento tiene otro opuesto que lo cancela), pero el potencial es escalar y todos los elementos están a distancia R: \\(V = kQ/R\\)."}, {"id": "t24-campos", "t": 4, "src": "1er teórico 2024", "v": true, "q": "En un punto llegan dos campos de igual módulo E cuyos potenciales tienen igual valor absoluto y signo opuesto. El potencial resultante es nulo, cualquiera sea la dirección de los dos campos.", "e": "El potencial es escalar: \\(V = V_1 + V_2 = 0\\) siempre. La dirección de los campos solo afecta al campo resultante (puede valer \\(0\\), \\(2E\\), \\(\\sqrt2\\,E\\)…)."}, {"id": "p-flujo-radio", "t": 3, "v": false, "q": "El flujo eléctrico a través de una esfera gaussiana que rodea una carga puntual se duplica si se duplica el radio de la esfera.", "e": "El flujo es \\(Q/\\varepsilon_0\\): depende solo de la carga encerrada, no del radio ni de la forma."}, {"id": "p-flujo0", "t": 3, "v": false, "q": "Si el flujo neto a través de una superficie cerrada es cero, adentro no hay ninguna carga.", "e": "Lo que tiene que ser cero es la carga <b>neta<\/b>: puede haber \\(+q\\) y \\(-q\\) adentro."}, {"id": "p-gauss-E", "t": 3, "v": false, "q": "El campo \\(\\vec E\\) que aparece en la ley de Gauss es solo el campo producido por las cargas encerradas.", "e": "Es el campo <b>total<\/b>. Las cargas de afuera también producen campo sobre la superficie, pero su flujo neto es cero."}, {"id": "p-gauss-punt", "t": 3, "v": false, "q": "La ley de Gauss solo vale para cargas puntuales.", "e": "Vale para cualquier distribución. Lo que hace falta para <i>usarla<\/i> y despejar \\(E\\) es simetría."}, {"id": "p-esf-V0", "t": 5, "v": false, "q": "Dentro de una esfera conductora cargada en equilibrio el campo es cero y el potencial también es cero.", "e": "El campo es cero pero el potencial es constante e igual a \\(kQ/R\\), el de la superficie."}, {"id": "p-plano", "t": 3, "v": true, "q": "El campo de un plano infinito cargado no depende de la distancia al plano.", "e": "\\(E = \\sigma/2\\varepsilon_0\\), constante a cualquier distancia."}, {"id": "p-tangentes", "t": 5, "v": false, "q": "Las líneas de campo eléctrico son tangentes a las superficies equipotenciales.", "e": "Son perpendiculares: moverse sobre una equipotencial no requiere trabajo, así que \\(\\vec E\\) no puede tener componente a lo largo de ella."}, {"id": "p-dip-U", "t": 2, "v": true, "q": "La energía potencial de un dipolo en un campo uniforme es mínima cuando \\(\\vec p\\) es paralelo a \\(\\vec E\\).", "e": "\\(U = -pE\\cos\\varphi\\) es mínima (\\(-pE\\)) para \\(\\varphi = 0\\): equilibrio estable."}, {"id": "p-V-vect", "t": 4, "v": false, "q": "El potencial eléctrico de un conjunto de cargas puntuales se obtiene sumando vectorialmente los potenciales de cada una.", "e": "El potencial es escalar: se suma algebraicamente, con el signo de cada carga."}, {"id": "p-esf-lineal", "t": 3, "v": true, "q": "Dentro de una esfera no conductora uniformemente cargada el campo crece linealmente con r.", "e": "\\(E = kQr/R^3\\): lineal hasta la superficie, después cae como \\(1/r^2\\)."}, {"id": "p-V0E0", "t": 4, "v": false, "q": "En un punto donde el potencial es cero, el campo eléctrico necesariamente es cero.", "e": "En el punto medio de un dipolo \\(V = 0\\) pero \\(\\vec E\\) apunta hacia la carga negativa y no es cero."}, {"id": "p-E0V0", "t": 4, "v": false, "q": "En un punto donde el campo es cero, el potencial necesariamente es cero.", "e": "En el punto medio entre dos cargas iguales \\(+q\\) el campo se anula, pero \\(V = 2kq/(d/2) \\neq 0\\)."}, {"id": "p-tercera", "t": 1, "v": false, "q": "Si se acerca una tercera carga, cambia la fuerza que se ejercen entre sí las dos primeras.", "e": "La fuerza entre cada par depende solo de ese par (Coulomb). Lo que cambia es la fuerza <b>total<\/b> sobre cada carga, por superposición."}, {"id": "p-equi-cortan", "t": 5, "v": true, "q": "Dos superficies equipotenciales de distinto potencial nunca se cortan.", "e": "Un punto no puede tener dos valores de potencial a la vez."}], "mo": [{"id": "m-dist2", "t": 1, "q": "Si se duplica la distancia entre dos cargas puntuales, la fuerza entre ellas:", "ops": ["Se reduce a la mitad", "Se reduce a la cuarta parte", "Se duplica", "No cambia"], "ok": 1, "e": "\\(F\\propto 1/r^2\\): con \\(2r\\) queda \\(F/4\\)."}, {"id": "m-medio", "t": 1, "q": "Dos cargas iguales \\(+q\\) están separadas una distancia \\(d\\). ¿Cuánto vale la fuerza sobre una tercera carga \\(q_3\\) ubicada en el punto medio?", "ops": ["\\(2kqq_3/d^2\\)", "\\(8kqq_3/d^2\\)", "Cero", "\\(4kqq_3/d^2\\)"], "ok": 2, "e": "Las dos fuerzas tienen igual módulo y sentido opuesto: se cancelan."}, {"id": "m-induccion", "t": 1, "q": "Se acerca (sin tocar) una varilla negativa a una esfera metálica neutra y aislada, se conecta la esfera a tierra, se desconecta la tierra y recién después se aleja la varilla. La esfera queda:", "ops": ["Negativa", "Positiva", "Neutra", "Positiva solo mientras está la varilla"], "ok": 1, "e": "La varilla empuja electrones de la esfera hacia tierra. Al cortar la tierra antes de retirar la varilla, esos electrones no vuelven: queda con carga positiva (carga por inducción)."}, {"id": "m-NC", "t": 2, "q": "La unidad N/C del campo eléctrico es equivalente a:", "ops": ["V·m", "J/C", "V/m", "C/m²"], "ok": 2, "e": "\\(E = -dV/dx\\) → volt sobre metro. (J/C es el volt, la unidad del potencial)."}, {"id": "m-cuadrado", "t": 2, "q": "Cuatro cargas iguales \\(+q\\) están en los vértices de un cuadrado. En el centro del cuadrado:", "ops": ["E = 0 y V = 0", "E = 0 y V ≠ 0", "E ≠ 0 y V = 0", "E ≠ 0 y V ≠ 0"], "ok": 1, "e": "Los campos de vértices opuestos se cancelan de a pares, pero los potenciales (escalares, todos positivos) se suman: \\(V = 4kq/r\\)."}, {"id": "m-dipF", "t": 2, "q": "Un dipolo está en un campo eléctrico uniforme formando un ángulo de 30° con \\(\\vec E\\). Entonces:", "ops": ["Fuerza neta ≠ 0 y torque = 0", "Fuerza neta = 0 y torque ≠ 0", "Fuerza neta ≠ 0 y torque ≠ 0", "Fuerza neta = 0 y torque = 0"], "ok": 1, "e": "En campo uniforme \\(q\\vec E\\) y \\(-q\\vec E\\) se cancelan, pero forman un par: \\(\\tau = pE\\sin30° \\neq 0\\)."}, {"id": "m-hilo", "t": 2, "q": "El módulo del campo de un hilo infinito uniformemente cargado, a distancia \\(r\\), es proporcional a:", "ops": ["\\(1/r^2\\)", "\\(1/r\\)", "\\(r\\)", "No depende de \\(r\\)"], "ok": 1, "e": "\\(E = \\lambda/(2\\pi\\varepsilon_0 r)\\)."}, {"id": "m-anillo-lejos", "t": 2, "q": "En el eje de un anillo de radio \\(a\\) y carga \\(Q\\), muy lejos (\\(x \\gg a\\)), el campo vale aproximadamente:", "ops": ["\\(kQ/a^2\\)", "\\(kQ/x^2\\)", "\\(kQ/x\\)", "Cero"], "ok": 1, "e": "\\(kQx/(x^2+a^2)^{3/2} \\to kQx/x^3 = kQ/x^2\\): desde lejos el anillo se ve como una carga puntual."}, {"id": "m-semiaro", "t": 2, "src": "1er teórico 2024", "q": "Un hilo semicircular de radio \\(a\\) tiene densidad lineal \\(\\lambda\\) uniforme. El módulo del campo en el centro del semicírculo es:", "ops": ["\\(\\dfrac{\\lambda}{2\\pi\\varepsilon_0 a}\\)", "\\(\\dfrac{\\lambda}{4\\pi\\varepsilon_0 a}\\)", "Cero, por simetría", "\\(\\dfrac{\\lambda}{\\varepsilon_0 a}\\)"], "ok": 0, "e": "Las componentes a lo largo del diámetro se cancelan y las perpendiculares se suman: \\(E = \\int_0^\\pi \\frac{k\\lambda a\\,d\\theta}{a^2}\\sin\\theta = \\frac{2k\\lambda}{a} = \\frac{\\lambda}{2\\pi\\varepsilon_0 a}\\), en el eje de simetría, alejándose del arco si \\(\\lambda>0\\)."}, {"id": "m-cubo", "t": 3, "q": "Una carga \\(q\\) está en el centro de un cubo. El flujo a través de <b>una<\/b> de sus caras es:", "ops": ["\\(q/\\varepsilon_0\\)", "\\(q/(6\\varepsilon_0)\\)", "\\(q/(4\\pi\\varepsilon_0)\\)", "Cero"], "ok": 1, "e": "El flujo total es \\(q/\\varepsilon_0\\) y por simetría se reparte igual entre las seis caras."}, {"id": "m-neto0", "t": 3, "q": "Una superficie cerrada encierra \\(+3\\ \\mu\\text{C}\\) y \\(-3\\ \\mu\\text{C}\\). El flujo neto que la atraviesa es:", "ops": ["\\(6\\ \\mu\\text{C}/\\varepsilon_0\\)", "Cero", "\\(3\\ \\mu\\text{C}/\\varepsilon_0\\)", "Depende de dónde estén las cargas"], "ok": 1, "e": "Solo importa la carga neta encerrada, que es cero. Ojo: el campo sobre la superficie no es cero."}, {"id": "m-lamina", "t": 3, "q": "El campo de una lámina infinita <b>no conductora<\/b> con densidad \\(\\sigma\\) es:", "ops": ["\\(\\sigma/\\varepsilon_0\\)", "\\(\\sigma/(2\\varepsilon_0)\\)", "\\(\\sigma/(4\\pi\\varepsilon_0)\\)", "\\(2\\sigma/\\varepsilon_0\\)"], "ok": 1, "e": "La gaussiana (cilindro que atraviesa la lámina) tiene dos tapas con flujo: \\(2EA = \\sigma A/\\varepsilon_0\\)."}, {"id": "m-R2", "t": 3, "q": "Una esfera no conductora tiene carga uniforme. Si \\(E_R\\) es el campo en la superficie, en \\(r = R/2\\) el campo vale:", "ops": ["\\(4E_R\\)", "\\(E_R/4\\)", "\\(E_R/2\\)", "\\(E_R\\)"], "ok": 2, "e": "Adentro \\(E = kQr/R^3\\) es lineal en \\(r\\): a la mitad del radio, la mitad del campo."}, {"id": "m-cavidad", "t": 3, "q": "Una esfera conductora hueca tiene carga \\(Q\\) y no hay ninguna carga en la cavidad. El campo en la cavidad es:", "ops": ["\\(kQ/r^2\\)", "\\(kQ/R^2\\)", "Cero", "Depende del espesor de la cáscara"], "ok": 2, "e": "Gaussiana dentro de la cavidad: no encierra carga y por simetría \\(E = 0\\). Es el blindaje electrostático."}, {"id": "m-Wext", "t": 4, "q": "Un agente externo trae una carga \\(q\\) desde el infinito, sin acelerarla, hasta un punto de potencial \\(V\\). El trabajo que hace es:", "ops": ["\\(-qV\\)", "\\(qV\\)", "\\(V/q\\)", "Cero, porque el campo es conservativo"], "ok": 1, "e": "\\(W_{\\text{ext}} = \\Delta U = q(V - 0) = qV\\)."}, {"id": "m-triang", "t": 4, "q": "Tres cargas iguales \\(q\\) en los vértices de un triángulo equilátero de lado \\(a\\). La energía para formar el sistema es:", "ops": ["\\(kq^2/a\\)", "\\(3kq^2/a\\)", "\\(9kq^2/a\\)", "\\(3kq^2/a^2\\)"], "ok": 1, "e": "Hay tres pares, cada uno con \\(kq^2/a\\)."}, {"id": "m-eV", "t": 4, "q": "Un electrón parte del reposo y es acelerado por una diferencia de potencial de 100 V. Su energía cinética final es:", "ops": ["100 J", "\\(1{,}6\\times10^{-17}\\) J", "\\(1{,}6\\times10^{-21}\\) J", "\\(6{,}25\\times10^{20}\\) J"], "ok": 1, "e": "\\(K = |e|\\,\\Delta V = 100\\ \\text{eV} = 100\\times1{,}6\\times10^{-19}\\ \\text{J}\\)."}, {"id": "m-dipmedio", "t": 4, "q": "En el punto medio entre una carga \\(+q\\) y una \\(-q\\):", "ops": ["V = 0 y E = 0", "V = 0 y E ≠ 0, apuntando hacia \\(-q\\)", "V ≠ 0 y E = 0", "V = 0 y E ≠ 0, apuntando hacia \\(+q\\)"], "ok": 1, "e": "Los potenciales se cancelan (igual distancia, signo opuesto), pero los dos campos apuntan hacia \\(-q\\) y se suman."}, {"id": "m-campos24", "t": 4, "src": "1er teórico 2024", "q": "En un punto, dos fuentes distintas producen campos de igual módulo \\(E\\), y potenciales de igual valor absoluto pero signo opuesto. Entonces:", "ops": ["El potencial resultante es nulo solo si los campos son opuestos", "Si los campos tienen igual sentido, el campo y el potencial resultantes son nulos", "El potencial resultante es nulo; el campo resultante depende del ángulo entre los dos campos", "Si los campos no son colineales, el campo resultante no puede valer \\(\\sqrt2\\,E\\)"], "ok": 2, "e": "\\(V_1 + V_2 = 0\\) siempre. El campo resultante va de \\(0\\) (opuestos) a \\(2E\\) (mismo sentido); con 90° vale \\(\\sqrt2\\,E\\)."}, {"id": "m-gradx", "t": 5, "q": "El potencial en una región es \\(V(x) = 3x^2 - 2x\\) (V en volts, x en metros). En \\(x = 1\\ \\text{m}\\), \\(E_x\\) vale:", "ops": ["\\(4\\ \\text{V/m}\\)", "\\(-4\\ \\text{V/m}\\)", "\\(1\\ \\text{V/m}\\)", "\\(-6\\ \\text{V/m}\\)"], "ok": 1, "e": "\\(E_x = -dV/dx = -(6x - 2) = -4\\ \\text{V/m}\\) en \\(x = 1\\)."}, {"id": "m-angulo", "t": 5, "q": "¿Qué ángulo forma \\(\\vec E\\) con una superficie equipotencial?", "ops": ["0°", "45°", "90°", "Depende de la carga"], "ok": 2, "e": "Siempre perpendicular: si tuviera una componente sobre la superficie, mover una carga por ella costaría trabajo."}, {"id": "m-Vcentro", "t": 5, "q": "Una esfera conductora de radio \\(R\\) tiene carga \\(Q\\). El potencial en su centro es:", "ops": ["Cero", "\\(kQ/R\\)", "\\(kQ/R^2\\)", "Infinito"], "ok": 1, "e": "Adentro \\(E = 0\\) y el potencial es constante, igual al de la superficie."}, {"id": "m-placas", "t": 5, "q": "Entre dos placas paralelas separadas 2 cm hay una diferencia de potencial de 100 V. El campo entre ellas es:", "ops": ["50 V/m", "200 V/m", "5000 V/m", "2 V/m"], "ok": 2, "e": "\\(E = \\Delta V/d = 100/0{,}02 = 5000\\ \\text{V/m}\\)."}, {"id": "m-sentidoE", "t": 5, "q": "El campo eléctrico apunta en la dirección en que el potencial:", "ops": ["Aumenta más rápido", "Disminuye más rápido", "Se mantiene constante", "Vale cero"], "ok": 1, "e": "\\(\\vec E = -\\nabla V\\): el gradiente apunta hacia donde \\(V\\) crece; el signo menos lo da vuelta."}, {"id": "m-puntas", "t": 5, "q": "En un conductor cargado con forma de gota, la densidad superficial de carga es mayor:", "ops": ["En la parte más redondeada", "En la punta", "Igual en toda la superficie", "Adentro del conductor"], "ok": 1, "e": "Poder de las puntas: \\(\\sigma\\) y \\(E\\) crecen donde el radio de curvatura es chico."}], "completar": [{"id": "k-cuant", "t": 1, "q": "La carga está [[0]]: toda carga es un múltiplo entero de [[1]]. Además se [[2]]: en un sistema aislado la carga neta no cambia.", "blanks": [{"ops": ["inducida", "cuantizada", "polarizada"], "ok": 1}, {"ops": ["k = 9×10⁹ N·m²/C²", "ε₀ = 8,85×10⁻¹² C²/N·m²", "e = 1,6×10⁻¹⁹ C"], "ok": 2}, {"ops": ["cuantiza", "conserva", "polariza"], "ok": 1}]}, {"id": "k-lineas", "t": 2, "q": "Las líneas de campo salen de las cargas [[0]] y llegan a las [[1]]; donde están más juntas el campo es [[2]], y nunca [[3]].", "blanks": [{"ops": ["negativas", "positivas"], "ok": 1}, {"ops": ["positivas", "negativas"], "ok": 1}, {"ops": ["más débil", "más intenso", "nulo"], "ok": 1}, {"ops": ["se curvan", "se cruzan", "terminan"], "ok": 1}]}, {"id": "k-dipolo", "t": 2, "q": "Un dipolo en un campo uniforme siente una fuerza neta [[0]] y un torque que tiende a [[1]]. Su equilibrio estable es con un ángulo de [[2]] entre p y E.", "blanks": [{"ops": ["igual a qE", "igual a pE", "nula"], "ok": 2}, {"ops": ["alinear p con E", "poner p perpendicular a E", "trasladarlo en el sentido de E"], "ok": 0}, {"ops": ["90°", "180°", "0°"], "ok": 2}]}, {"id": "k-flujo", "t": 3, "q": "El flujo a través de una superficie cerrada depende solo de [[0]]; no depende de [[1]]. Si la carga es negativa, el flujo es [[2]].", "blanks": [{"ops": ["el área de la superficie", "la carga neta encerrada", "el campo en la superficie"], "ok": 1}, {"ops": ["la carga encerrada", "la forma ni del tamaño de la superficie", "ε₀"], "ok": 1}, {"ops": ["positivo (saliente)", "cero", "negativo (entrante)"], "ok": 2}]}, {"id": "k-hilo", "t": 3, "q": "Para el hilo infinito se elige una gaussiana [[0]] coaxial. Por las tapas el flujo es [[1]] porque el campo es [[2]] a ellas, y queda E·2πrL = λL/ε₀.", "blanks": [{"ops": ["cilíndrica", "esférica", "cúbica"], "ok": 0}, {"ops": ["λ/ε₀", "máximo", "cero"], "ok": 2}, {"ops": ["perpendicular", "paralelo"], "ok": 1}]}, {"id": "k-conductor", "t": 3, "q": "Dentro de un conductor en equilibrio el campo es [[0]], y por Gauss la carga en exceso se ubica [[1]].", "blanks": [{"ops": ["cero", "kQ/r²", "σ/ε₀"], "ok": 0}, {"ops": ["en el centro", "uniforme en el volumen", "en la superficie"], "ok": 2}]}, {"id": "k-V", "t": 4, "q": "El potencial es una magnitud [[0]]; el de varias cargas se obtiene con una suma [[1]]. Su unidad es el [[2]].", "blanks": [{"ops": ["vectorial", "escalar"], "ok": 1}, {"ops": ["vectorial", "algebraica"], "ok": 1}, {"ops": ["joule", "volt = N/C", "volt = J/C"], "ok": 2}]}, {"id": "k-afavor", "t": 4, "q": "Si una carga positiva se mueve a favor del campo, el campo hace trabajo [[0]], su energía potencial [[1]] y se mueve hacia potenciales [[2]].", "blanks": [{"ops": ["negativo", "nulo", "positivo"], "ok": 2}, {"ops": ["aumenta", "no cambia", "disminuye"], "ok": 2}, {"ops": ["mayores", "menores"], "ok": 1}]}, {"id": "k-Wext", "t": 4, "q": "Para traer una carga q desde el infinito hasta un punto de potencial V, sin acelerarla, un agente externo hace un trabajo [[0]]; el campo hace [[1]].", "blanks": [{"ops": ["−qV", "qV", "V/q"], "ok": 1}, {"ops": ["−qV", "cero", "qV"], "ok": 0}]}, {"id": "k-grad", "t": 5, "q": "Como E = −∇V, el campo apunta hacia donde el potencial [[0]] y es [[1]] a las superficies equipotenciales.", "blanks": [{"ops": ["vale cero", "disminuye", "aumenta"], "ok": 1}, {"ops": ["paralelo", "tangente", "perpendicular"], "ok": 2}]}, {"id": "k-esfV", "t": 5, "q": "Dentro de una esfera conductora con carga Q el campo es [[0]] y el potencial es [[1]] e igual a [[2]].", "blanks": [{"ops": ["kQ/r²", "cero", "kQr/R³"], "ok": 1}, {"ops": ["constante", "cero", "proporcional a r"], "ok": 0}, {"ops": ["kQ/R²", "kQ/R", "0"], "ok": 1}]}], "relacionar": [{"id": "r-campos", "t": 3, "q": "Relacioná cada distribución de carga con el módulo de su campo.", "pares": [["Carga puntual \\(q\\), a distancia \\(r\\)", "\\(kq/r^2\\)"], ["Hilo infinito \\(\\lambda\\)", "\\(\\lambda/(2\\pi\\varepsilon_0 r)\\)"], ["Lámina no conductora \\(\\sigma\\)", "\\(\\sigma/(2\\varepsilon_0)\\)"], ["Junto a la superficie de un conductor con \\(\\sigma\\)", "\\(\\sigma/\\varepsilon_0\\)"], ["Dentro de una esfera no conductora (\\(r \\lt R\\))", "\\(kQr/R^3\\)"], ["Eje de un anillo, a distancia \\(x\\)", "\\(kQx/(x^2+a^2)^{3/2}\\)"]], "e": "Fijate el exponente de \\(r\\): puntual \\(1/r^2\\), hilo \\(1/r\\), plano no depende de \\(r\\)."}, {"id": "r-pot", "t": 4, "q": "Relacioná cada caso con su potencial (cero en el infinito, salvo las placas).", "pares": [["Carga puntual", "\\(kq/r\\)"], ["Dentro de una esfera conductora", "\\(kQ/R\\)"], ["Entre placas paralelas (campo uniforme)", "\\(\\Delta V = Ed\\)"], ["Eje de un anillo", "\\(kQ/\\sqrt{x^2+a^2}\\)"], ["Dipolo, lejos", "\\(kp\\cos\\theta/r^2\\)"]], "e": "El potencial siempre tiene una potencia de \\(r\\) menos que el campo correspondiente."}, {"id": "r-unid", "t": 2, "q": "Relacioná cada magnitud con su unidad en el SI.", "pares": [["Campo eléctrico", "N/C = V/m"], ["Potencial", "V = J/C"], ["Flujo eléctrico", "N·m²/C"], ["Momento dipolar", "C·m"], ["\\(\\varepsilon_0\\)", "C²/(N·m²)"], ["Densidad superficial \\(\\sigma\\)", "C/m²"]]}, {"id": "r-dipolo", "t": 2, "q": "Dipolo en un campo uniforme: relacioná el ángulo entre \\(\\vec p\\) y \\(\\vec E\\) con lo que pasa.", "pares": [["\\(\\varphi = 0°\\)", "Equilibrio estable, \\(U = -pE\\)"], ["\\(\\varphi = 180°\\)", "Equilibrio inestable, \\(U = +pE\\)"], ["\\(\\varphi = 90°\\)", "Torque máximo \\(pE\\), \\(U = 0\\)"]], "e": "\\(\\tau = pE\\sin\\varphi\\) y \\(U = -pE\\cos\\varphi\\)."}, {"id": "r-gauss", "t": 3, "q": "Relacioná cada distribución con la superficie gaussiana que conviene.", "pares": [["Esfera cargada (conductora o no)", "Esfera concéntrica de radio \\(r\\)"], ["Hilo infinito", "Cilindro coaxial de radio \\(r\\) y largo \\(L\\)"], ["Lámina infinita", "Cilindro (o caja) que atraviesa la lámina, con tapas paralelas a ella"], ["Punto dentro del material de un conductor", "Cualquier superficie dentro del conductor: \\(E=0\\), \\(Q_{\\text{enc}}=0\\)"]]}, {"id": "r-cargar", "t": 1, "q": "Relacioná cada forma de cargar un cuerpo con lo que ocurre.", "pares": [["Frotamiento", "Pasan electrones de un material a otro; quedan con cargas opuestas"], ["Contacto", "Se reparte la carga; quedan con carga del mismo signo"], ["Inducción con tierra", "Sin tocar; el cuerpo queda con carga de signo opuesto al inductor"], ["Polarización de un aislante", "No hay carga neta: solo se separan las cargas dentro de cada molécula"]]}]}</script>
 </section>
 
 <section class="block" id="coloquio">
@@ -1855,47 +1858,6 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
 </footer>
 
 <script>
-(function () {
-  var items = [
-    ["Si una carga negativa se mueve en sentido opuesto al campo eléctrico, el campo realiza trabajo negativo sobre ella.", false, "Sobre una carga negativa la fuerza es opuesta a E. Si se mueve en sentido opuesto a E, se mueve a favor de la fuerza: el trabajo es positivo."],
-    ["En ese mismo caso, la energía potencial de la carga disminuye.", true, "Trabajo del campo positivo implica ΔU negativo: la energía potencial baja."],
-    ["Una carga puntual en equilibrio electrostático dentro de un conductor hueco cargado no experimenta fuerza neta.", true, "Dentro de la cavidad de un conductor (sin cargas adentro) el campo es cero: es la jaula de Faraday."],
-    ["El flujo eléctrico a través de una esfera gaussiana que rodea una carga puntual se duplica si se duplica el radio de la esfera.", false, "El flujo es Q/ε₀: depende solo de la carga encerrada, no del radio ni de la forma."],
-    ["Dentro de una esfera conductora cargada en equilibrio el campo es cero y el potencial también es cero.", false, "El campo es cero pero el potencial es constante e igual a kQ/R, el de la superficie."],
-    ["El campo de un plano infinito cargado no depende de la distancia al plano.", true, "E = σ/2ε₀, constante a cualquier distancia."],
-    ["Las líneas de campo eléctrico son tangentes a las superficies equipotenciales.", false, "Son perpendiculares: moverse sobre una equipotencial no requiere trabajo, así que E no puede tener componente a lo largo de ella."],
-    ["La energía potencial de un dipolo en un campo uniforme es mínima cuando p es paralelo a E.", true, "U = −pE cos φ es mínima (−pE) para φ = 0: equilibrio estable."],
-    ["El potencial eléctrico de un conjunto de cargas puntuales se obtiene sumando vectorialmente los potenciales de cada una.", false, "El potencial es escalar: se suma algebraicamente, con el signo de cada carga."],
-    ["Dentro de una esfera no conductora uniformemente cargada el campo crece linealmente con r.", true, "E = kQr/R³: lineal hasta la superficie, después cae como 1/r²."]
-  ];
-  var box = document.getElementById("quiz"), scoreEl = document.getElementById("score"), ok = 0, done = 0;
-  items.forEach(function (it, i) {
-    var row = document.createElement("div"); row.className = "quiz-item";
-    var txt = document.createElement("div"); txt.textContent = (i + 1) + ". " + it[0];
-    var btns = document.createElement("div"); btns.className = "btns";
-    var fb = document.createElement("div"); fb.className = "fb"; fb.hidden = true;
-    ["V", "F"].forEach(function (lab) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = lab; b.id = "q" + i + lab;
-      b.setAttribute("aria-label", (lab === "V" ? "Verdadero" : "Falso") + ", afirmación " + (i + 1));
-      b.addEventListener("click", function () {
-        if (row.dataset.answered) return;
-        row.dataset.answered = "1"; done++;
-        var right = (lab === "V") === it[1];
-        if (right) ok++;
-        b.className = right ? "right" : "wrong";
-        if (!right) btns.querySelector("#q" + i + (it[1] ? "V" : "F")).className = "right";
-        fb.innerHTML = (right ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + it[2];
-        fb.hidden = false;
-        scoreEl.textContent = ok + " de " + items.length + (done === items.length ? " · terminado" : "");
-      });
-      btns.appendChild(b);
-    });
-    row.appendChild(txt); row.appendChild(btns); row.appendChild(fb); box.appendChild(row);
-  });
-  scoreEl.textContent = "0 de " + items.length;
-})();
-</script>
-<script>
 /* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
 (function () {
   const LS = "fisica2-u1-2-visto";
@@ -2028,6 +1990,432 @@ blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot);
   })();
 })();
 </script>
+
+<!--AUTOEVAL-->
+<style id="autoeval-css">
+/* ---------- Autoevaluación (esqueleto/autoeval.html, se inserta con add_autoeval.py) ---------- */
+.ae-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.ae-tabs button { font-family: var(--f-mono); font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.ae-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-tabs button .n { font-size: 11.5px; opacity: .8; }
+.ae-tools { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.ae-tools .lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ae-tools .chipbtn { font: inherit; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-tools .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ae-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ae-tools .reset { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.ae-panel[hidden] { display: none !important; }
+.ae-empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+.ae-q { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ae-q:last-child { border-bottom: 0; }
+.ae-q[hidden] { display: none !important; }
+.ae-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ae-meta .st-ok { color: var(--ok); font-weight: 600; }
+.ae-meta .st-bad { color: var(--bad); font-weight: 600; }
+.ae-txt { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ae-txt mjx-container, .ae-op mjx-container, .ae-right mjx-container, .ae-card mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.ae-vf { display: flex; gap: 6px; }
+.ae-vf button, .ae-op, .ae-check { font-family: var(--f-body); font-size: 15.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-vf button { font-family: var(--f-mono); font-weight: 600; width: 92px; height: 38px; }
+.ae-ops { display: grid; gap: 6px; }
+.ae-op { text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-op .l { font-family: var(--f-mono); font-weight: 600; color: var(--muted); flex: none; }
+.ae-op span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ae-vf button:hover, .ae-op:hover, .ae-check:hover { border-color: var(--accent); }
+.ae-q.answered .ae-vf button, .ae-q.answered .ae-op { cursor: default; }
+.ae-q.answered .ae-vf button:hover, .ae-q.answered .ae-op:hover { border-color: var(--line); }
+.ae-vf button.right, .ae-op.right, select.right { background: var(--ok-soft); border-color: var(--ok) !important; color: var(--ok); }
+.ae-vf button.wrong, .ae-op.wrong, select.wrong { background: var(--bad-soft); border-color: var(--bad) !important; color: var(--bad); }
+.ae-q select { font: inherit; font-size: 15px; max-width: 100%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); }
+.ae-fill { line-height: 2.1; overflow-wrap: anywhere; }
+.ae-check { font-family: var(--f-mono); font-size: 13.5px; padding: 6px 14px; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+.ae-left .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.ae-left .row span { min-width: 0; overflow-wrap: anywhere; }
+.ae-left select { flex: none; }
+.ae-right { margin: 0; padding: 0; list-style: none; }
+.ae-right li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-right li b { font-family: var(--f-mono); color: var(--accent); flex: none; }
+.ae-fb { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.ae-fb b.r { color: var(--ok); }
+.ae-fb b.w { color: var(--bad); }
+.ae-fb a { white-space: nowrap; }
+.ae-fb .again { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+/* tarjetas */
+.ae-card { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px 18px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--line); }
+.ae-card[hidden] { display: none !important; }
+.ae-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ae-card .side { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ae-card .face { font-size: 18px; overflow-wrap: anywhere; }
+.ae-card .front { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.3; }
+.ae-card .back { display: none; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ae-card.flipped .back { display: block; }
+.ae-card .tap { margin-top: auto; font-size: 13px; color: var(--muted); }
+.ae-card.flipped .tap { display: none; }
+.ae-card.k-1 { border-color: var(--ok); }
+.ae-card.k-0 { border-color: var(--bad); }
+.ae-fc-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ae-fc-ctrl button { font-family: var(--f-mono); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-fc-ctrl .no { border-color: var(--bad); color: var(--bad); }
+.ae-fc-ctrl .si { border-color: var(--ok); color: var(--ok); }
+.ae-fc-ctrl .cnt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: auto; }
+.ae-fc-list { display: none; }
+@media (max-width: 560px) {
+  .ae-match { grid-template-columns: minmax(0, 1fr); }
+  .ae-right { order: -1; }
+  .ae-vf button { width: 72px; }
+  .ae-card .front { font-size: 19px; }
+  .ae-fc-ctrl .cnt { margin-left: 0; width: 100%; }
+}
+@media print {
+  .ae-tabs, .ae-tools, .ae-fc, .ae-check, .ae-fb .again { display: none !important; }
+  .ae-panel, .ae-panel[hidden], .ae-q[hidden] { display: block !important; }
+  .ae-panel::before { content: attr(data-title); display: block; font-family: var(--f-display); font-weight: 600; font-size: 15pt; margin: 4mm 0 2mm; }
+  .ae-fc-list { display: block; }
+  .ae-fc-list .ae-q { break-inside: avoid; }
+  .ae-q { break-inside: avoid; padding: 2mm 0 !important; }
+  .ae-fb { display: none !important; }
+  .ae-vf button { width: 48px; height: 26px; }
+  .ae-op { padding: 2px 8px; }
+}
+</style>
+<script>
+/* Autoevaluación: datos en <script type="application/json" id="ae-data"> dentro de section#vf.
+   Respuestas guardadas en localStorage y en la base del artifact (colección "autoeval"). */
+(function () {
+  var dataEl = document.getElementById("ae-data"), root = document.getElementById("ae");
+  if (!dataEl || !root) return;
+  var D = JSON.parse(dataEl.textContent);
+  var LS = "fisica2-" + D.ns + "-autoeval";
+  var st = {};             // id -> {ok:bool, a:any} | fc: {k:0|1}
+  var col = null;
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  var TABS = [
+    ["fc", "Tarjetas", D.tarjetas || []],
+    ["vf", "V o F", D.vf || []],
+    ["mo", "Múltiple opción", D.mo || []],
+    ["co", "Completar", D.completar || []],
+    ["re", "Relacionar", D.relacionar || []]
+  ].filter(function (t) { return t[2].length; });
+  var LET = "abcdefghij";
+  var filt = { tema: "all", wrong: false }, cur = TABS[0][0];
+  var allQ = [];           // {tab, id, el, tema, render()}
+  try { var sv = JSON.parse(localStorage.getItem(LS + "-ui") || "{}"); if (sv.tab && TABS.some(function (t) { return t[0] === sv.tab; })) cur = sv.tab; if (sv.tema) filt.tema = sv.tema; } catch (e) {}
+  function saveUi() { try { localStorage.setItem(LS + "-ui", JSON.stringify({ tab: cur, tema: filt.tema })); } catch (e) {} }
+
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function temaName(t) { return (D.temas && D.temas[t]) || ("Tema " + t); }
+  function repasar(t) { return ' <a href="#tema-' + t + '">↪ repasar Tema ' + t + '</a>'; }
+  function typeset(el) {
+    var M = window.MathJax;
+    if (!M) return;
+    var go = function () { if (M.typesetPromise) M.typesetPromise([el]).catch(function (e) { console.warn(e); }); };
+    if (M.startup && M.startup.promise) M.startup.promise.then(go); else go();
+  }
+
+  function save(id, v) {
+    if (v === null) delete st[id]; else st[id] = v;
+    try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+    refreshCounts();
+    if (!col) return;
+    (v === null ? col.doc(id).delete() : col.doc(id).set(Object.assign({ at: new Date().toISOString() }, v)))
+      .catch(function (e) { console.warn("autoeval: no se pudo guardar", e); });
+  }
+
+  /* ---------- armado ---------- */
+  var tabsBar = h("div", "ae-tabs"); tabsBar.setAttribute("role", "tablist");
+  var tools = h("div", "ae-tools");
+  root.appendChild(tabsBar); root.appendChild(tools);
+  var panels = {};
+  TABS.forEach(function (t) {
+    var b = h("button"); b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
+    b.innerHTML = t[1] + ' <span class="n"></span>';
+    b.addEventListener("click", function () { cur = t[0]; saveUi(); show(); });
+    tabsBar.appendChild(b);
+    var p = h("div", "ae-panel sheet"); p.dataset.tab = t[0]; p.dataset.title = t[1]; p.setAttribute("role", "tabpanel");
+    panels[t[0]] = p; root.appendChild(p);
+  });
+
+  // filtros
+  tools.appendChild(h("span", "lbl", "Tema"));
+  var temaBtns = [];
+  ["all"].concat(Object.keys(D.temas || {})).forEach(function (k) {
+    var b = h("button", "chipbtn", k === "all" ? "Todos" : k); b.type = "button";
+    b.title = k === "all" ? "Todos los temas" : temaName(k);
+    b.addEventListener("click", function () { filt.tema = k; saveUi(); show(); });
+    b.dataset.k = k; temaBtns.push(b); tools.appendChild(b);
+  });
+  var wl = h("label"); var wc = h("input"); wc.type = "checkbox";
+  wc.addEventListener("change", function () { filt.wrong = wc.checked; show(); });
+  wl.appendChild(wc); wl.appendChild(document.createTextNode(" Solo las que erré / no sé"));
+  tools.appendChild(wl);
+  var rs = h("button", "reset", "Borrar respuestas de esta pestaña"); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!confirm("¿Borrar las respuestas guardadas de esta pestaña?")) return;
+    allQ.filter(function (q) { return q.tab === cur; }).forEach(function (q) { if (st[q.id]) save(q.id, null); q.render(); });
+    if (cur === "fc") fcGo(0);
+    show();
+  });
+  tools.appendChild(rs);
+
+  function meta(q, tab) {
+    var m = h("div", "ae-meta");
+    m.innerHTML = '<span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span>' + (q.src ? '<span>· ' + q.src + '</span>' : '') + '<span class="stx"></span>';
+    return m;
+  }
+  function setStatus(wrap, s) {
+    var x = wrap.querySelector(".stx"); if (!x) return;
+    x.className = "stx " + (s ? (s.ok ? "st-ok" : "st-bad") : "");
+    x.textContent = s ? (s.ok ? "✓ bien" : "✗ a repasar") : "";
+    wrap.classList.toggle("answered", !!s);
+  }
+  function feedback(wrap, ok, e, t, id, onAgain) {
+    var fb = wrap.querySelector(".ae-fb"); if (!fb) { fb = h("div", "ae-fb"); wrap.appendChild(fb); }
+    fb.innerHTML = (ok ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + (e || "") + repasar(t);
+    var ag = h("button", "again", "volver a intentar"); ag.type = "button";
+    ag.addEventListener("click", function () { save(id, null); onAgain(); show(); });
+    fb.appendChild(ag);
+    fb.hidden = false; typeset(fb);
+  }
+  function clearFb(wrap) { var fb = wrap.querySelector(".ae-fb"); if (fb) { fb.hidden = true; fb.innerHTML = ""; } }
+
+  /* V o F */
+  (D.vf || []).forEach(function (q, i) {
+    var id = "vf-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var bx = h("div", "ae-vf"), bs = {};
+    [["V", true, "Verdadero"], ["F", false, "Falso"]].forEach(function (o) {
+      var b = h("button", "", o[0]); b.type = "button"; b.setAttribute("aria-label", o[2] + ", afirmación " + (i + 1));
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: o[1] === q.v, a: o[1] }); render(); show(); });
+      bs[o[0]] = b; bx.appendChild(b);
+    });
+    w.appendChild(bx);
+    function render() {
+      var s = st[id]; bs.V.className = bs.F.className = "";
+      if (s) { (s.a ? bs.V : bs.F).className = s.ok ? "right" : "wrong"; if (!s.ok) (q.v ? bs.V : bs.F).className = "right"; feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.vf && panels.vf.appendChild(w);
+    allQ.push({ tab: "vf", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Múltiple opción */
+  (D.mo || []).forEach(function (q, i) {
+    var id = "mo-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var ops = h("div", "ae-ops"), bs = [];
+    q.ops.forEach(function (o, j) {
+      var b = h("button", "ae-op", '<span class="l">' + LET[j] + ')</span><span>' + o + '</span>'); b.type = "button";
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: j === q.ok, a: j }); render(); show(); });
+      bs.push(b); ops.appendChild(b);
+    });
+    w.appendChild(ops);
+    function render() {
+      var s = st[id]; bs.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      if (s) { bs[s.a] && bs[s.a].classList.add(s.ok ? "right" : "wrong"); bs[q.ok].classList.add("right"); feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.mo && panels.mo.appendChild(w);
+    allQ.push({ tab: "mo", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Completar: texto con [[0]], [[1]]… y blanks [{ops:[], ok:n}] (opciones en texto plano) */
+  (D.completar || []).forEach(function (q, i) {
+    var id = "co-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    var sels = [];
+    var html = (i + 1) + ". " + q.q.replace(/\[\[(\d+)\]\]/g, function (_, n) { return '<span class="slot" data-n="' + n + '"></span>'; });
+    var p = h("p", "ae-txt ae-fill", html); w.appendChild(p);
+    p.querySelectorAll(".slot").forEach(function (sl) {
+      var b = q.blanks[+sl.dataset.n], s = document.createElement("select");
+      s.setAttribute("aria-label", "Espacio " + (+sl.dataset.n + 1));
+      s.appendChild(new Option("elegí…", ""));
+      b.ops.forEach(function (o, j) { s.appendChild(new Option(o, String(j))); });
+      sl.appendChild(s); sels[+sl.dataset.n] = s;
+    });
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Completá todos los espacios antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, k) { return v === q.blanks[k].ok; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, k) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[k]); sel.classList.add(s.a[k] === q.blanks[k].ok ? "right" : "wrong"); }
+        else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var sol = s.ok ? "" : "Lo correcto: " + q.blanks.map(function (b) { return "<b>" + b.ops[b.ok] + "</b>"; }).join(" · ") + ". ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.co && panels.co.appendChild(w);
+    allQ.push({ tab: "co", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Relacionar: pares [[izq, der], …]; la columna derecha se muestra en orden fijo q.orden (o mezclado estable) */
+  function stableShuffle(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = 0; for (var c = 0; c < seed.length; c++) x = (x * 31 + seed.charCodeAt(c)) >>> 0;
+    for (var j = n - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  (D.relacionar || []).forEach(function (q, i) {
+    var id = "re-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var order = stableShuffle(q.pares.length, q.id);       // posición en la columna derecha -> índice del par
+    var letterOf = {}; order.forEach(function (pi, pos) { letterOf[pi] = pos; });
+    var grid = h("div", "ae-match"), left = h("div", "ae-left"), right = h("ol", "ae-right");
+    order.forEach(function (pi, pos) { right.appendChild(h("li", "", "<b>" + LET[pos].toUpperCase() + "</b><span>" + q.pares[pi][1] + "</span>")); });
+    var sels = q.pares.map(function (par, pi) {
+      var row = h("div", "row", "<span>" + par[0] + "</span>"), s = document.createElement("select");
+      s.setAttribute("aria-label", "Pareja para la fila " + (pi + 1));
+      s.appendChild(new Option("—", ""));
+      order.forEach(function (_, pos) { s.appendChild(new Option(LET[pos].toUpperCase(), String(pos))); });
+      row.appendChild(s); left.appendChild(row); return s;
+    });
+    grid.appendChild(left); grid.appendChild(right); w.appendChild(grid);
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Elegí una letra para cada fila antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, pi) { return v === letterOf[pi]; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, pi) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[pi]); sel.classList.add(s.a[pi] === letterOf[pi] ? "right" : "wrong"); } else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var n = sels.filter(function (_, pi) { return s.a[pi] === letterOf[pi]; }).length;
+        var sol = s.ok ? "" : n + " de " + sels.length + " bien. Lo correcto: " + q.pares.map(function (p, pi) { return LET[letterOf[pi]].toUpperCase(); }).join(" · ") + " (en el orden de las filas). ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.re && panels.re.appendChild(w);
+    allQ.push({ tab: "re", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Tarjetas */
+  var fcIdx = 0, fcCards = [], fcVisible = [];
+  if (panels.fc) {
+    var fcBox = h("div", "ae-fc"); panels.fc.appendChild(fcBox);
+    var list = h("div", "ae-fc-list"); panels.fc.appendChild(list);   // versión impresa
+    (D.tarjetas || []).forEach(function (q, i) {
+      var id = "fc-" + q.id;
+      var c = h("div", "ae-card"); c.tabIndex = 0; c.setAttribute("role", "button"); c.hidden = true;
+      c.innerHTML = '<div class="side"><span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span><span class="kk"></span></div>' +
+        '<div class="face front">' + q.q + '</div><div class="face back">' + q.a + '</div><div class="tap">Tocá la tarjeta para ver la respuesta</div>';
+      var flip = function () { c.classList.toggle("flipped"); };
+      c.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; flip(); });
+      c.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } });
+      fcBox.appendChild(c);
+      function render() {
+        var s = st[id]; c.classList.remove("k-0", "k-1"); var kk = c.querySelector(".kk");
+        if (s) { c.classList.add("k-" + s.k); kk.textContent = s.k ? "✓ la sabía" : "✗ a repasar"; } else kk.textContent = "";
+      }
+      render(); fcCards.push({ id: id, el: c, tema: String(q.t), render: render });
+      allQ.push({ tab: "fc", id: id, el: c, tema: String(q.t), render: render, fc: true });
+      var pq = h("div", "ae-q", '<div class="ae-meta"><span>Tema ' + q.t + '</span></div><p class="ae-txt"><b>' + q.q + '</b></p><p class="ae-txt">' + q.a + '</p>');
+      list.appendChild(pq);
+    });
+    var ctrl = h("div", "ae-fc-ctrl");
+    var bPrev = h("button", "", "‹"), bNo = h("button", "no", "✗ No la sabía"), bSi = h("button", "si", "✓ La sabía"), bNext = h("button", "", "›"), bMix = h("button", "", "Mezclar"), cnt = h("span", "cnt");
+    [bPrev, bNo, bSi, bNext, bMix].forEach(function (b) { b.type = "button"; ctrl.appendChild(b); });
+    bPrev.setAttribute("aria-label", "Tarjeta anterior"); bNext.setAttribute("aria-label", "Tarjeta siguiente");
+    ctrl.appendChild(cnt); fcBox.appendChild(ctrl);
+    var mark = function (k) { var c = fcVisible[fcIdx]; if (!c) return; save(c.id, { k: k, ok: !!k }); c.render(); fcGo(fcIdx + 1); };
+    bNo.addEventListener("click", function () { mark(0); });
+    bSi.addEventListener("click", function () { mark(1); });
+    bPrev.addEventListener("click", function () { fcGo(fcIdx - 1); });
+    bNext.addEventListener("click", function () { fcGo(fcIdx + 1); });
+    bMix.addEventListener("click", function () {
+      for (var j = fcCards.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = fcCards[j]; fcCards[j] = fcCards[k]; fcCards[k] = t; }
+      fcCards.forEach(function (c) { fcBox.insertBefore(c.el, ctrl); });
+      show(); fcGo(0);
+    });
+    fcBox.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") fcGo(fcIdx + 1); if (ev.key === "ArrowLeft") fcGo(fcIdx - 1); });
+    var x0 = null;
+    fcBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fcBox.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) fcGo(fcIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  function fcGo(i) {
+    fcCards.forEach(function (c) { c.el.hidden = true; c.el.classList.remove("flipped"); });
+    var n = fcVisible.length;
+    if (!n) { cnt && (cnt.textContent = "No hay tarjetas con este filtro"); return; }
+    fcIdx = ((i % n) + n) % n;
+    fcVisible[fcIdx].el.hidden = false;
+    var sab = fcVisible.filter(function (c) { return st[c.id] && st[c.id].k; }).length;
+    cnt.textContent = (fcIdx + 1) + " de " + n + " · sabidas " + sab;
+  }
+
+  function pass(q) {
+    if (filt.tema !== "all" && q.tema !== filt.tema) return false;
+    if (filt.wrong) { var s = st[q.id]; if (!s || s.ok) return false; }
+    return true;
+  }
+  function show() {
+    tabsBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === cur ? "true" : "false"); });
+    temaBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === filt.tema); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== cur; });
+    rs.textContent = cur === "fc" ? "Borrar marcas de las tarjetas" : "Borrar respuestas de esta pestaña";
+    allQ.forEach(function (q) { if (!q.fc) q.el.hidden = !pass(q); });
+    if (panels.fc) { var prev = fcVisible[fcIdx]; fcVisible = fcCards.filter(pass); var k = fcVisible.indexOf(prev); if (cur === "fc") fcGo(k < 0 ? 0 : k); }
+    Object.keys(panels).forEach(function (k) {
+      if (k === "fc") return;
+      var em = panels[k].querySelector(".ae-empty");
+      var any = allQ.some(function (q) { return q.tab === k && !q.el.hidden; });
+      if (!any && !em) { em = h("div", "ae-empty", "No hay preguntas con este filtro."); panels[k].appendChild(em); }
+      if (em) em.hidden = any;
+    });
+    refreshCounts();
+  }
+  function refreshCounts() {
+    var tot = 0, ok = 0, ans = 0;
+    TABS.forEach(function (t) {
+      var qs = allQ.filter(function (q) { return q.tab === t[0]; });
+      var a = qs.filter(function (q) { return st[q.id]; }), g = a.filter(function (q) { return st[q.id].ok; });
+      var b = tabsBar.querySelector('[data-tab="' + t[0] + '"] .n');
+      if (b) b.textContent = t[0] === "fc" ? g.length + "/" + qs.length : (a.length ? g.length + "/" + a.length : qs.length);
+      if (t[0] !== "fc") { tot += qs.length; ok += g.length; ans += a.length; }
+    });
+    var sc = document.getElementById("score");
+    var fc = allQ.filter(function (q) { return q.fc; }), fs = fc.filter(function (q) { return st[q.id] && st[q.id].k; }).length;
+    if (sc) sc.textContent = ok + " bien de " + ans + " respondidas · " + tot + " preguntas" + (fc.length ? " · tarjetas " + fs + "/" + fc.length : "");
+  }
+
+  show();
+  typeset(root);
+
+  // sincronización con la base del artifact
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db"); if (!db) return;
+      col = db.collection("autoeval");
+      col.onSnapshot(function (snap) {
+        var docs = snap.docs || snap, nst = {};
+        docs.forEach(function (d) { var v = typeof d.data === "function" ? d.data() : d.data; if (v) { delete v.at; nst[d.id] = v; } });
+        // lo local que todavía no subió se mantiene
+        Object.keys(st).forEach(function (k) { if (!(k in nst)) nst[k] = st[k]; });
+        st = nst; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+        allQ.forEach(function (q) { q.render(); }); show();
+      }, function (e) { console.warn(e); });
+      // subir lo que había solo en este navegador
+      Object.keys(st).forEach(function (k) { col.doc(k).set(Object.assign({ at: new Date().toISOString() }, st[k])).catch(function () {}); });
+    } catch (e) { console.warn("autoeval sin base:", e); col = null; }
+  })();
+})();
+</script>
+<!--/AUTOEVAL-->
 
 <!--IMPRIMIR-->
 <style id="imprimir-css">

@@ -1,0 +1,425 @@
+<!--AUTOEVAL-->
+<style id="autoeval-css">
+/* ---------- Autoevaluación (esqueleto/autoeval.html, se inserta con add_autoeval.py) ---------- */
+.ae-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.ae-tabs button { font-family: var(--f-mono); font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.ae-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-tabs button .n { font-size: 11.5px; opacity: .8; }
+.ae-tools { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.ae-tools .lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ae-tools .chipbtn { font: inherit; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-tools .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ae-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ae-tools .reset { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.ae-panel[hidden] { display: none !important; }
+.ae-empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+.ae-q { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ae-q:last-child { border-bottom: 0; }
+.ae-q[hidden] { display: none !important; }
+.ae-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ae-meta .st-ok { color: var(--ok); font-weight: 600; }
+.ae-meta .st-bad { color: var(--bad); font-weight: 600; }
+.ae-txt { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ae-txt mjx-container, .ae-op mjx-container, .ae-right mjx-container, .ae-card mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.ae-vf { display: flex; gap: 6px; }
+.ae-vf button, .ae-op, .ae-check { font-family: var(--f-body); font-size: 15.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-vf button { font-family: var(--f-mono); font-weight: 600; width: 92px; height: 38px; }
+.ae-ops { display: grid; gap: 6px; }
+.ae-op { text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-op .l { font-family: var(--f-mono); font-weight: 600; color: var(--muted); flex: none; }
+.ae-op span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ae-vf button:hover, .ae-op:hover, .ae-check:hover { border-color: var(--accent); }
+.ae-q.answered .ae-vf button, .ae-q.answered .ae-op { cursor: default; }
+.ae-q.answered .ae-vf button:hover, .ae-q.answered .ae-op:hover { border-color: var(--line); }
+.ae-vf button.right, .ae-op.right, select.right { background: var(--ok-soft); border-color: var(--ok) !important; color: var(--ok); }
+.ae-vf button.wrong, .ae-op.wrong, select.wrong { background: var(--bad-soft); border-color: var(--bad) !important; color: var(--bad); }
+.ae-q select { font: inherit; font-size: 15px; max-width: 100%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); }
+.ae-fill { line-height: 2.1; overflow-wrap: anywhere; }
+.ae-check { font-family: var(--f-mono); font-size: 13.5px; padding: 6px 14px; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+.ae-left .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.ae-left .row span { min-width: 0; overflow-wrap: anywhere; }
+.ae-left select { flex: none; }
+.ae-right { margin: 0; padding: 0; list-style: none; }
+.ae-right li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-right li b { font-family: var(--f-mono); color: var(--accent); flex: none; }
+.ae-fb { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.ae-fb b.r { color: var(--ok); }
+.ae-fb b.w { color: var(--bad); }
+.ae-fb a { white-space: nowrap; }
+.ae-fb .again { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+/* tarjetas */
+.ae-card { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px 18px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--line); }
+.ae-card[hidden] { display: none !important; }
+.ae-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ae-card .side { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ae-card .face { font-size: 18px; overflow-wrap: anywhere; }
+.ae-card .front { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.3; }
+.ae-card .back { display: none; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ae-card.flipped .back { display: block; }
+.ae-card .tap { margin-top: auto; font-size: 13px; color: var(--muted); }
+.ae-card.flipped .tap { display: none; }
+.ae-card.k-1 { border-color: var(--ok); }
+.ae-card.k-0 { border-color: var(--bad); }
+.ae-fc-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ae-fc-ctrl button { font-family: var(--f-mono); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-fc-ctrl .no { border-color: var(--bad); color: var(--bad); }
+.ae-fc-ctrl .si { border-color: var(--ok); color: var(--ok); }
+.ae-fc-ctrl .cnt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: auto; }
+.ae-fc-list { display: none; }
+@media (max-width: 560px) {
+  .ae-match { grid-template-columns: minmax(0, 1fr); }
+  .ae-right { order: -1; }
+  .ae-vf button { width: 72px; }
+  .ae-card .front { font-size: 19px; }
+  .ae-fc-ctrl .cnt { margin-left: 0; width: 100%; }
+}
+@media print {
+  .ae-tabs, .ae-tools, .ae-fc, .ae-check, .ae-fb .again { display: none !important; }
+  .ae-panel, .ae-panel[hidden], .ae-q[hidden] { display: block !important; }
+  .ae-panel::before { content: attr(data-title); display: block; font-family: var(--f-display); font-weight: 600; font-size: 15pt; margin: 4mm 0 2mm; }
+  .ae-fc-list { display: block; }
+  .ae-fc-list .ae-q { break-inside: avoid; }
+  .ae-q { break-inside: avoid; padding: 2mm 0 !important; }
+  .ae-fb { display: none !important; }
+  .ae-vf button { width: 48px; height: 26px; }
+  .ae-op { padding: 2px 8px; }
+}
+</style>
+<script>
+/* Autoevaluación: datos en <script type="application/json" id="ae-data"> dentro de section#vf.
+   Respuestas guardadas en localStorage y en la base del artifact (colección "autoeval"). */
+(function () {
+  var dataEl = document.getElementById("ae-data"), root = document.getElementById("ae");
+  if (!dataEl || !root) return;
+  var D = JSON.parse(dataEl.textContent);
+  var LS = "fisica2-" + D.ns + "-autoeval";
+  var st = {};             // id -> {ok:bool, a:any} | fc: {k:0|1}
+  var col = null;
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  var TABS = [
+    ["fc", "Tarjetas", D.tarjetas || []],
+    ["vf", "V o F", D.vf || []],
+    ["mo", "Múltiple opción", D.mo || []],
+    ["co", "Completar", D.completar || []],
+    ["re", "Relacionar", D.relacionar || []]
+  ].filter(function (t) { return t[2].length; });
+  var LET = "abcdefghij";
+  var filt = { tema: "all", wrong: false }, cur = TABS[0][0];
+  var allQ = [];           // {tab, id, el, tema, render()}
+  try { var sv = JSON.parse(localStorage.getItem(LS + "-ui") || "{}"); if (sv.tab && TABS.some(function (t) { return t[0] === sv.tab; })) cur = sv.tab; if (sv.tema) filt.tema = sv.tema; } catch (e) {}
+  function saveUi() { try { localStorage.setItem(LS + "-ui", JSON.stringify({ tab: cur, tema: filt.tema })); } catch (e) {} }
+
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function temaName(t) { return (D.temas && D.temas[t]) || ("Tema " + t); }
+  function repasar(t) { return ' <a href="#tema-' + t + '">↪ repasar Tema ' + t + '</a>'; }
+  function typeset(el) {
+    var M = window.MathJax;
+    if (!M) return;
+    var go = function () { if (M.typesetPromise) M.typesetPromise([el]).catch(function (e) { console.warn(e); }); };
+    if (M.startup && M.startup.promise) M.startup.promise.then(go); else go();
+  }
+
+  function save(id, v) {
+    if (v === null) delete st[id]; else st[id] = v;
+    try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+    refreshCounts();
+    if (!col) return;
+    (v === null ? col.doc(id).delete() : col.doc(id).set(Object.assign({ at: new Date().toISOString() }, v)))
+      .catch(function (e) { console.warn("autoeval: no se pudo guardar", e); });
+  }
+
+  /* ---------- armado ---------- */
+  var tabsBar = h("div", "ae-tabs"); tabsBar.setAttribute("role", "tablist");
+  var tools = h("div", "ae-tools");
+  root.appendChild(tabsBar); root.appendChild(tools);
+  var panels = {};
+  TABS.forEach(function (t) {
+    var b = h("button"); b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
+    b.innerHTML = t[1] + ' <span class="n"></span>';
+    b.addEventListener("click", function () { cur = t[0]; saveUi(); show(); });
+    tabsBar.appendChild(b);
+    var p = h("div", "ae-panel sheet"); p.dataset.tab = t[0]; p.dataset.title = t[1]; p.setAttribute("role", "tabpanel");
+    panels[t[0]] = p; root.appendChild(p);
+  });
+
+  // filtros
+  tools.appendChild(h("span", "lbl", "Tema"));
+  var temaBtns = [];
+  ["all"].concat(Object.keys(D.temas || {})).forEach(function (k) {
+    var b = h("button", "chipbtn", k === "all" ? "Todos" : k); b.type = "button";
+    b.title = k === "all" ? "Todos los temas" : temaName(k);
+    b.addEventListener("click", function () { filt.tema = k; saveUi(); show(); });
+    b.dataset.k = k; temaBtns.push(b); tools.appendChild(b);
+  });
+  var wl = h("label"); var wc = h("input"); wc.type = "checkbox";
+  wc.addEventListener("change", function () { filt.wrong = wc.checked; show(); });
+  wl.appendChild(wc); wl.appendChild(document.createTextNode(" Solo las que erré / no sé"));
+  tools.appendChild(wl);
+  var rs = h("button", "reset", "Borrar respuestas de esta pestaña"); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!confirm("¿Borrar las respuestas guardadas de esta pestaña?")) return;
+    allQ.filter(function (q) { return q.tab === cur; }).forEach(function (q) { if (st[q.id]) save(q.id, null); q.render(); });
+    if (cur === "fc") fcGo(0);
+    show();
+  });
+  tools.appendChild(rs);
+
+  function meta(q, tab) {
+    var m = h("div", "ae-meta");
+    m.innerHTML = '<span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span>' + (q.src ? '<span>· ' + q.src + '</span>' : '') + '<span class="stx"></span>';
+    return m;
+  }
+  function setStatus(wrap, s) {
+    var x = wrap.querySelector(".stx"); if (!x) return;
+    x.className = "stx " + (s ? (s.ok ? "st-ok" : "st-bad") : "");
+    x.textContent = s ? (s.ok ? "✓ bien" : "✗ a repasar") : "";
+    wrap.classList.toggle("answered", !!s);
+  }
+  function feedback(wrap, ok, e, t, id, onAgain) {
+    var fb = wrap.querySelector(".ae-fb"); if (!fb) { fb = h("div", "ae-fb"); wrap.appendChild(fb); }
+    fb.innerHTML = (ok ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + (e || "") + repasar(t);
+    var ag = h("button", "again", "volver a intentar"); ag.type = "button";
+    ag.addEventListener("click", function () { save(id, null); onAgain(); show(); });
+    fb.appendChild(ag);
+    fb.hidden = false; typeset(fb);
+  }
+  function clearFb(wrap) { var fb = wrap.querySelector(".ae-fb"); if (fb) { fb.hidden = true; fb.innerHTML = ""; } }
+
+  /* V o F */
+  (D.vf || []).forEach(function (q, i) {
+    var id = "vf-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var bx = h("div", "ae-vf"), bs = {};
+    [["V", true, "Verdadero"], ["F", false, "Falso"]].forEach(function (o) {
+      var b = h("button", "", o[0]); b.type = "button"; b.setAttribute("aria-label", o[2] + ", afirmación " + (i + 1));
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: o[1] === q.v, a: o[1] }); render(); show(); });
+      bs[o[0]] = b; bx.appendChild(b);
+    });
+    w.appendChild(bx);
+    function render() {
+      var s = st[id]; bs.V.className = bs.F.className = "";
+      if (s) { (s.a ? bs.V : bs.F).className = s.ok ? "right" : "wrong"; if (!s.ok) (q.v ? bs.V : bs.F).className = "right"; feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.vf && panels.vf.appendChild(w);
+    allQ.push({ tab: "vf", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Múltiple opción */
+  (D.mo || []).forEach(function (q, i) {
+    var id = "mo-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var ops = h("div", "ae-ops"), bs = [];
+    q.ops.forEach(function (o, j) {
+      var b = h("button", "ae-op", '<span class="l">' + LET[j] + ')</span><span>' + o + '</span>'); b.type = "button";
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: j === q.ok, a: j }); render(); show(); });
+      bs.push(b); ops.appendChild(b);
+    });
+    w.appendChild(ops);
+    function render() {
+      var s = st[id]; bs.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      if (s) { bs[s.a] && bs[s.a].classList.add(s.ok ? "right" : "wrong"); bs[q.ok].classList.add("right"); feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.mo && panels.mo.appendChild(w);
+    allQ.push({ tab: "mo", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Completar: texto con [[0]], [[1]]… y blanks [{ops:[], ok:n}] (opciones en texto plano) */
+  (D.completar || []).forEach(function (q, i) {
+    var id = "co-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    var sels = [];
+    var html = (i + 1) + ". " + q.q.replace(/\[\[(\d+)\]\]/g, function (_, n) { return '<span class="slot" data-n="' + n + '"></span>'; });
+    var p = h("p", "ae-txt ae-fill", html); w.appendChild(p);
+    p.querySelectorAll(".slot").forEach(function (sl) {
+      var b = q.blanks[+sl.dataset.n], s = document.createElement("select");
+      s.setAttribute("aria-label", "Espacio " + (+sl.dataset.n + 1));
+      s.appendChild(new Option("elegí…", ""));
+      b.ops.forEach(function (o, j) { s.appendChild(new Option(o, String(j))); });
+      sl.appendChild(s); sels[+sl.dataset.n] = s;
+    });
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Completá todos los espacios antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, k) { return v === q.blanks[k].ok; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, k) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[k]); sel.classList.add(s.a[k] === q.blanks[k].ok ? "right" : "wrong"); }
+        else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var sol = s.ok ? "" : "Lo correcto: " + q.blanks.map(function (b) { return "<b>" + b.ops[b.ok] + "</b>"; }).join(" · ") + ". ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.co && panels.co.appendChild(w);
+    allQ.push({ tab: "co", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Relacionar: pares [[izq, der], …]; la columna derecha se muestra en orden fijo q.orden (o mezclado estable) */
+  function stableShuffle(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = 0; for (var c = 0; c < seed.length; c++) x = (x * 31 + seed.charCodeAt(c)) >>> 0;
+    for (var j = n - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  (D.relacionar || []).forEach(function (q, i) {
+    var id = "re-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var order = stableShuffle(q.pares.length, q.id);       // posición en la columna derecha -> índice del par
+    var letterOf = {}; order.forEach(function (pi, pos) { letterOf[pi] = pos; });
+    var grid = h("div", "ae-match"), left = h("div", "ae-left"), right = h("ol", "ae-right");
+    order.forEach(function (pi, pos) { right.appendChild(h("li", "", "<b>" + LET[pos].toUpperCase() + "</b><span>" + q.pares[pi][1] + "</span>")); });
+    var sels = q.pares.map(function (par, pi) {
+      var row = h("div", "row", "<span>" + par[0] + "</span>"), s = document.createElement("select");
+      s.setAttribute("aria-label", "Pareja para la fila " + (pi + 1));
+      s.appendChild(new Option("—", ""));
+      order.forEach(function (_, pos) { s.appendChild(new Option(LET[pos].toUpperCase(), String(pos))); });
+      row.appendChild(s); left.appendChild(row); return s;
+    });
+    grid.appendChild(left); grid.appendChild(right); w.appendChild(grid);
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Elegí una letra para cada fila antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, pi) { return v === letterOf[pi]; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, pi) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[pi]); sel.classList.add(s.a[pi] === letterOf[pi] ? "right" : "wrong"); } else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var n = sels.filter(function (_, pi) { return s.a[pi] === letterOf[pi]; }).length;
+        var sol = s.ok ? "" : n + " de " + sels.length + " bien. Lo correcto: " + q.pares.map(function (p, pi) { return LET[letterOf[pi]].toUpperCase(); }).join(" · ") + " (en el orden de las filas). ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.re && panels.re.appendChild(w);
+    allQ.push({ tab: "re", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Tarjetas */
+  var fcIdx = 0, fcCards = [], fcVisible = [];
+  if (panels.fc) {
+    var fcBox = h("div", "ae-fc"); panels.fc.appendChild(fcBox);
+    var list = h("div", "ae-fc-list"); panels.fc.appendChild(list);   // versión impresa
+    (D.tarjetas || []).forEach(function (q, i) {
+      var id = "fc-" + q.id;
+      var c = h("div", "ae-card"); c.tabIndex = 0; c.setAttribute("role", "button"); c.hidden = true;
+      c.innerHTML = '<div class="side"><span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span><span class="kk"></span></div>' +
+        '<div class="face front">' + q.q + '</div><div class="face back">' + q.a + '</div><div class="tap">Tocá la tarjeta para ver la respuesta</div>';
+      var flip = function () { c.classList.toggle("flipped"); };
+      c.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; flip(); });
+      c.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } });
+      fcBox.appendChild(c);
+      function render() {
+        var s = st[id]; c.classList.remove("k-0", "k-1"); var kk = c.querySelector(".kk");
+        if (s) { c.classList.add("k-" + s.k); kk.textContent = s.k ? "✓ la sabía" : "✗ a repasar"; } else kk.textContent = "";
+      }
+      render(); fcCards.push({ id: id, el: c, tema: String(q.t), render: render });
+      allQ.push({ tab: "fc", id: id, el: c, tema: String(q.t), render: render, fc: true });
+      var pq = h("div", "ae-q", '<div class="ae-meta"><span>Tema ' + q.t + '</span></div><p class="ae-txt"><b>' + q.q + '</b></p><p class="ae-txt">' + q.a + '</p>');
+      list.appendChild(pq);
+    });
+    var ctrl = h("div", "ae-fc-ctrl");
+    var bPrev = h("button", "", "‹"), bNo = h("button", "no", "✗ No la sabía"), bSi = h("button", "si", "✓ La sabía"), bNext = h("button", "", "›"), bMix = h("button", "", "Mezclar"), cnt = h("span", "cnt");
+    [bPrev, bNo, bSi, bNext, bMix].forEach(function (b) { b.type = "button"; ctrl.appendChild(b); });
+    bPrev.setAttribute("aria-label", "Tarjeta anterior"); bNext.setAttribute("aria-label", "Tarjeta siguiente");
+    ctrl.appendChild(cnt); fcBox.appendChild(ctrl);
+    var mark = function (k) { var c = fcVisible[fcIdx]; if (!c) return; save(c.id, { k: k, ok: !!k }); c.render(); fcGo(fcIdx + 1); };
+    bNo.addEventListener("click", function () { mark(0); });
+    bSi.addEventListener("click", function () { mark(1); });
+    bPrev.addEventListener("click", function () { fcGo(fcIdx - 1); });
+    bNext.addEventListener("click", function () { fcGo(fcIdx + 1); });
+    bMix.addEventListener("click", function () {
+      for (var j = fcCards.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = fcCards[j]; fcCards[j] = fcCards[k]; fcCards[k] = t; }
+      fcCards.forEach(function (c) { fcBox.insertBefore(c.el, ctrl); });
+      show(); fcGo(0);
+    });
+    fcBox.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") fcGo(fcIdx + 1); if (ev.key === "ArrowLeft") fcGo(fcIdx - 1); });
+    var x0 = null;
+    fcBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fcBox.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) fcGo(fcIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  function fcGo(i) {
+    fcCards.forEach(function (c) { c.el.hidden = true; c.el.classList.remove("flipped"); });
+    var n = fcVisible.length;
+    if (!n) { cnt && (cnt.textContent = "No hay tarjetas con este filtro"); return; }
+    fcIdx = ((i % n) + n) % n;
+    fcVisible[fcIdx].el.hidden = false;
+    var sab = fcVisible.filter(function (c) { return st[c.id] && st[c.id].k; }).length;
+    cnt.textContent = (fcIdx + 1) + " de " + n + " · sabidas " + sab;
+  }
+
+  function pass(q) {
+    if (filt.tema !== "all" && q.tema !== filt.tema) return false;
+    if (filt.wrong) { var s = st[q.id]; if (!s || s.ok) return false; }
+    return true;
+  }
+  function show() {
+    tabsBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === cur ? "true" : "false"); });
+    temaBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === filt.tema); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== cur; });
+    rs.textContent = cur === "fc" ? "Borrar marcas de las tarjetas" : "Borrar respuestas de esta pestaña";
+    allQ.forEach(function (q) { if (!q.fc) q.el.hidden = !pass(q); });
+    if (panels.fc) { var prev = fcVisible[fcIdx]; fcVisible = fcCards.filter(pass); var k = fcVisible.indexOf(prev); if (cur === "fc") fcGo(k < 0 ? 0 : k); }
+    Object.keys(panels).forEach(function (k) {
+      if (k === "fc") return;
+      var em = panels[k].querySelector(".ae-empty");
+      var any = allQ.some(function (q) { return q.tab === k && !q.el.hidden; });
+      if (!any && !em) { em = h("div", "ae-empty", "No hay preguntas con este filtro."); panels[k].appendChild(em); }
+      if (em) em.hidden = any;
+    });
+    refreshCounts();
+  }
+  function refreshCounts() {
+    var tot = 0, ok = 0, ans = 0;
+    TABS.forEach(function (t) {
+      var qs = allQ.filter(function (q) { return q.tab === t[0]; });
+      var a = qs.filter(function (q) { return st[q.id]; }), g = a.filter(function (q) { return st[q.id].ok; });
+      var b = tabsBar.querySelector('[data-tab="' + t[0] + '"] .n');
+      if (b) b.textContent = t[0] === "fc" ? g.length + "/" + qs.length : (a.length ? g.length + "/" + a.length : qs.length);
+      if (t[0] !== "fc") { tot += qs.length; ok += g.length; ans += a.length; }
+    });
+    var sc = document.getElementById("score");
+    var fc = allQ.filter(function (q) { return q.fc; }), fs = fc.filter(function (q) { return st[q.id] && st[q.id].k; }).length;
+    if (sc) sc.textContent = ok + " bien de " + ans + " respondidas · " + tot + " preguntas" + (fc.length ? " · tarjetas " + fs + "/" + fc.length : "");
+  }
+
+  show();
+  typeset(root);
+
+  // sincronización con la base del artifact
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db"); if (!db) return;
+      col = db.collection("autoeval");
+      col.onSnapshot(function (snap) {
+        var docs = snap.docs || snap, nst = {};
+        docs.forEach(function (d) { var v = typeof d.data === "function" ? d.data() : d.data; if (v) { delete v.at; nst[d.id] = v; } });
+        // lo local que todavía no subió se mantiene
+        Object.keys(st).forEach(function (k) { if (!(k in nst)) nst[k] = st[k]; });
+        st = nst; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+        allQ.forEach(function (q) { q.render(); }); show();
+      }, function (e) { console.warn(e); });
+      // subir lo que había solo en este navegador
+      Object.keys(st).forEach(function (k) { col.doc(k).set(Object.assign({ at: new Date().toISOString() }, st[k])).catch(function () {}); });
+    } catch (e) { console.warn("autoeval sin base:", e); col = null; }
+  })();
+})();
+</script>
+<!--/AUTOEVAL-->
