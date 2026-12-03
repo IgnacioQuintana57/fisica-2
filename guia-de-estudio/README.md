@@ -4,6 +4,7 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 
 - **Plan y avance** (tildable): https://claude.ai/artifact/U9pu4Yqp9a8m7gC88vTd6c (`plan/index.html`)
 - Unidades I y II: https://claude.ai/artifact/2Uw864kJm1JG8JjA85okxH (`unidad-01-02/index.html`)
+- Unidad III: en el portal (`unidad-03/index.html`). Se arma entera con `python3 guia-de-estudio/unidad-03/fuentes/gen_pagina.py`.
 
 ## Esqueleto para las próximas unidades
 

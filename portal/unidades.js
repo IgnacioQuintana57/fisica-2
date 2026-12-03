@@ -29,6 +29,7 @@ window.UNIDADES = [
   {
     n: "3", titulo: "Propiedades eléctricas de la materia y capacitores", bloque: 1, romano: ["III"],
     puntos: ["3.1 Conductores", "3.2 Dieléctricos (9/42)", "3.3 Capacidad", "3.4 Energía (5/42)"],
+    guia: "guia-de-estudio/unidad-03/index.html",
     clases: ["07-clases-grabadas/transcripciones/03a_InduccionElectrostatica.md", "07-clases-grabadas/transcripciones/03b_Dielectricos.md"],
     practico: [],
     resueltos: ["02-solucionarios/resoluciones-calvo-2022/guias-07-12-dielectricos-capacitores.pdf"],

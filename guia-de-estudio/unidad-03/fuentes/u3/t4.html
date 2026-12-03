@@ -1,0 +1,151 @@
+<section class="block tema" id="tema-4">
+  <div class="sec-head"><h2>Tema 4 · Dieléctricos y los tres vectores</h2><span class="tag">punto 3.2 · clase 03b · el tema de la unidad que más sale en el coloquio (9/42)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="sheet" id="t-dielectricos">
+    <h3>Dieléctricos. Coeficiente dieléctrico. Campo de ruptura <span class="src">· 3.2</span></h3>
+    <p class="lead2">Hasta acá entre las placas había vacío. En los capacitores de verdad hay un aislante: papel, plástico, cerámica. Ese material no conduce, pero tampoco es indiferente al campo: sus moléculas se deforman o se orientan y <b>debilitan el campo</b> adentro. Resultado: con la misma carga hay menos tensión, así que la capacidad sube. Este tema explica cuánto y por qué. Lo dejamos al final porque se apoya en todo lo anterior (capacidad y energía), igual que en la clase.</p>
+
+    <h4>1. Qué es un dieléctrico y para qué se pone</h4>
+    <p>Un dieléctrico es un material no conductor. En un capacitor cumple tres funciones:</p>
+    <ul>
+      <li><b>Separar</b> las placas mecánicamente (si no, se tocarían: ¡se atraen!).</li>
+      <li><b>Aguantar más tensión</b> sin que salte una chispa (el límite es su rigidez dieléctrica, punto 6).</li>
+      <li><b>Aumentar la capacidad</b> en un factor \(K\), el coeficiente dieléctrico o permitividad relativa.</li>
+    </ul>
+    <p>\(K\) se define experimentalmente comparando el mismo capacitor con y sin el material:</p>
+    <div class="formula">\[ K = \varepsilon_r = \frac{C}{C_0} \ \ge 1 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(K\) o \(\varepsilon_r\)</dt><dd>coeficiente dieléctrico o permitividad relativa del material [adimensional]</dd><dt>\(C\)</dt><dd>capacidad con el dieléctrico llenando todo el espacio entre placas [F]</dd><dt>\(C_0\)</dt><dd>capacidad del mismo capacitor en vacío [F]</dd></dl></details>
+    <p>Algunos valores (a 20 °C): vacío 1 (por definición), aire 1,00059 (por eso aire ≈ vacío), teflón 2,1, polietileno 2,25, mica 3–6, vidrio 5–10, agua 80,4 y el titanato de estroncio 310.</p>
+{{Q 03b 00:01}}Los dieléctricos son materiales no conductores. Cumplen tres funciones fundamentales: se emplean para separar los conductores que forman el capacitor, aumentar la diferencia de potencial entre esos conductores, donde el límite es la ruptura del dieléctrico, y aumentar la capacidad eléctrica, según un coeficiente que se llama coeficiente dieléctrico o permitividad relativa del material, épsilon r o K. Esta K no es la constante que utilizamos en la ley de Coulomb, hay que tener cuidado.{{/Q}}
+    <p class="trap"><b>Error típico:</b> confundir la \(K\) del dieléctrico con la \(k = 9\times10^9\) de Coulomb. Para evitarlo, mucha gente escribe \(\varepsilon_r\) o \(K_e\).</p>
+
+    <h4>2. El experimento de Faraday con el capacitor desconectado</h4>
+    <p>Cargás un capacitor en vacío a una tensión \(V_0\) (queda con \(Q = C_0V_0\)), <b>lo desconectás</b> y metés el dieléctrico llenando todo el espacio. Como no hay batería, la carga de las placas no tiene a dónde ir: \(Q\) queda fija. Lo que mide el voltímetro es que la tensión baja:</p>
+    <div class="formula">\[ V = \frac{V_0}{K} \qquad E = \frac{E_0}{K} \qquad C = \frac{Q}{V} = K\,C_0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_0, E_0\)</dt><dd>tensión y campo entre placas antes de meter el dieléctrico [V, V/m]</dd><dt>\(V, E\)</dt><dd>tensión y campo con el dieléctrico [V, V/m]</dd><dt>\(K\)</dt><dd>coeficiente dieléctrico [adimensional]</dd><dt>\(C_0, C\)</dt><dd>capacidad sin y con dieléctrico [F]</dd></dl></details>
+    <p>El campo baja en la misma proporción que la tensión porque \(E = V/d\) y \(d\) no cambió. Que la tensión baje con la carga fija es justamente que la capacidad sube.</p>
+{{Q 03b 03:09}}Luego se saca la fuente de alimentación, los capacitores quedan cargados y se agrega un dieléctrico. Lo que se aprecia con un voltímetro es que esa nueva diferencia de potencial es menor: V sub cero sobre K. En este experimento Q permanece constante porque, al no estar la batería, las cargas no tienen a dónde ir, entonces quedan almacenadas en la placa. Lo que ocurre en el dieléctrico es un fenómeno que se conoce como polarización del dieléctrico.{{/Q}}
+
+    <h4>3. Por qué baja el campo: la carga inducida</h4>
+    <p>En las caras del dieléctrico pegadas a las placas aparece carga: negativa junto a la placa positiva y positiva junto a la negativa. Es la <b>carga inducida</b> (o ligada), con densidad \(\sigma_i\). Funciona como un segundo capacitor dado vuelta adentro del primero, que resta campo:</p>
+    <div class="deriv"><b>Demostración · densidad de carga inducida</b>
+      <ol class="steps">
+        <li><b>Sin dieléctrico</b> solo está la carga libre de las placas: \(E_0 = \sigma/\varepsilon_0\).</li>
+        <li><b>Con dieléctrico</b> se suman las dos capas: libre \(\sigma\) e inducida \(-\sigma_i\) (signo opuesto): \(E = \dfrac{\sigma - \sigma_i}{\varepsilon_0}\).</li>
+        <li><b>Por el experimento</b> \(E = E_0/K = \dfrac{\sigma}{K\varepsilon_0}\).</li>
+        <li><b>Igualando:</b> \(\sigma - \sigma_i = \dfrac{\sigma}{K} \Rightarrow \sigma_i = \sigma\left(1 - \dfrac1K\right)\).</li>
+        <li><b>Control:</b> si \(K = 1\) (vacío), \(\sigma_i = 0\). Si \(K\to\infty\), \(\sigma_i \to \sigma\) y el campo adentro se anula: el material se comportaría como un conductor. Siempre \(\sigma_i &lt; \sigma\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \sigma_i = \sigma\left(1 - \frac{1}{K}\right) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\sigma\)</dt><dd>densidad de carga libre en las placas, \(Q/A\) [C/m²]</dd><dt>\(\sigma_i\)</dt><dd>densidad de carga inducida (ligada) en las caras del dieléctrico [C/m²]</dd><dt>\(K\)</dt><dd>coeficiente dieléctrico</dd></dl></details>
+{{Q 03b 06:19}}Podemos deducir que la densidad superficial de carga inducida es la densidad superficial de carga libre por 1 menos 1 sobre la permitividad relativa. Como este valor de K es siempre mayor que 1 cuando hay dieléctrico, sigma inducido siempre es menor que sigma. El sigma inducido tiene signo opuesto al de las placas: en la placa cargada positiva, el sigma inducido inmediatamente pegado al dieléctrico es negativo; del otro lado, en la placa negativa, es positivo.{{/Q}}
+
+    <h4>4. Permitividad absoluta: las fórmulas de siempre con \(\varepsilon\)</h4>
+    <p>Todo lo del vacío sigue valiendo si cambiás \(\varepsilon_0\) por la <b>permitividad absoluta</b> del material:</p>
+    <div class="formula">\[ \varepsilon = K\,\varepsilon_0 \qquad E = \frac{\sigma}{\varepsilon} \qquad C = \varepsilon\,\frac{A}{d} \qquad u = \frac12\,\varepsilon\,E^2 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon\)</dt><dd>permitividad absoluta del dieléctrico, mismas unidades que \(\varepsilon_0\) [C²/N·m²]</dd><dt>\(\sigma\)</dt><dd>densidad de carga <b>libre</b> [C/m²]</dd><dt>\(u\)</dt><dd>densidad de energía en el dieléctrico [J/m³]</dd></dl></details>
+    <p>Fijate que en \(E = \sigma/\varepsilon\) va la carga <b>libre</b>: la inducida ya está "adentro" de la \(\varepsilon\). Por eso conviene: nunca hace falta calcular \(\sigma_i\) para saber el campo.</p>
+{{Q 03b 07:19}}Al producto de épsilon cero por K se le llama la permitividad absoluta del dieléctrico. K es adimensional pero épsilon ya tiene las mismas unidades que épsilon cero, coulomb cuadrado sobre newton metro cuadrado. Entonces una expresión muy importante: el campo dentro de un dieléctrico es la densidad superficial de carga libre dividida la permitividad absoluta del dieléctrico. La capacidad es K por C sub cero y la densidad de energía es un medio de épsilon por E cuadrado.{{/Q}}
+
+    <h4>5. Desconectado o conectado: los dos experimentos</h4>
+    <p>Es la comparación que más se pregunta. Todo depende de qué queda fijo:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Se mete un dieléctrico \(K\)</th><th>\(Q\)</th><th>\(C\)</th><th>\(V\)</th><th>\(E\)</th><th>\(U\)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Desconectado</b> (\(Q\) fija)</td><td>igual</td><td>\(\times K\)</td><td>\(\div K\)</td><td>\(\div K\)</td><td>\(\div K\)</td></tr>
+        <tr><td><b>Conectado</b> (\(V\) fija)</td><td>\(\times K\)</td><td>\(\times K\)</td><td>igual</td><td>igual</td><td>\(\times K\)</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Desconectado</b>, la energía \(Q^2/2C\) baja porque \(C\) sube. ¿A dónde fue? El campo hizo trabajo: <b>tira del dieléctrico hacia adentro</b>. Si lo acercás al borde, se mete solo. <b>Conectado</b>, la batería le manda más carga para sostener \(V_0\), y la energía \(\tfrac12CV^2\) sube: la pone la batería.</p>
+{{Q 03b 09:30}}La diferencia de potencial, y por lo tanto el campo eléctrico entre las placas, disminuyen de acuerdo a 1 sobre K, y la energía y la densidad de energía disminuyen también en la misma proporción. ¿Por qué disminuye esa energía? Porque el campo eléctrico realiza un trabajo para atraer el dieléctrico. Si hiciéramos este experimento, veríamos que al acercarnos con el dieléctrico aparece una fuerza de atracción que lo empuja hacia el interior del capacitor.{{/Q}}
+{{Q 03b 10:37}}V sub cero permanece constante a medida que ingresa el dieléctrico, y la capacidad aumenta K veces C sub cero. Para que esto ocurra no queda otra que las cargas en las placas aumenten, y aumentan porque el capacitor le pide más cargas a la fuente para mantener V sub cero constante. Y también hay un aumento de energía y de densidad de energía, porque ahora tenemos más cargas.{{/Q}}
+
+    <h4>6. Rigidez dieléctrica (campo de ruptura)</h4>
+    <p>Todo aislante deja de serlo si el campo es demasiado grande: los electrones se arrancan de las moléculas y el material conduce de golpe (una chispa, un rayo, un capacitor quemado). El campo máximo que aguanta es su <b>rigidez dieléctrica</b> \(E_r\). En un capacitor plano, la tensión máxima es:</p>
+    <div class="formula">\[ V_{\max} = E_r\,d \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E_r\)</dt><dd>rigidez dieléctrica o campo de ruptura del material [V/m]</dd><dt>\(d\)</dt><dd>espesor del dieléctrico [m]</dd><dt>\(V_{\max}\)</dt><dd>tensión máxima antes de la ruptura [V]</dd></dl></details>
+    <p>El aire seco aguanta \(3\times10^6\) V/m; los plásticos, diez veces más (policarbonato y poliéster, alrededor de \(3\) a \(7\times10^7\) V/m). Por eso un dieléctrico también deja poner las placas mucho más cerca sin que salte la chispa: otra forma de subir la capacidad.</p>
+{{Q 03b 10:37}}La rigidez dieléctrica es el máximo valor de campo eléctrico al que se puede someter un material aislante sin que ocurra la ruptura, o sea, sin que ese material se vuelva un conductor. La rigidez dieléctrica del aire seco es 3 por 10 a la 6 volt por metro.{{/Q}}
+    <p class="trap"><b>Error típico:</b> con <b>dos dieléctricos en serie</b> (3.2.3 del cuadernillo), sumar \(E_{r1}d_1 + E_{r2}d_2\). Los dos no pueden llegar a su ruptura a la vez, porque sus campos están atados (\(K_1E_1 = K_2E_2\), punto 4 de la hoja siguiente). Se rompe primero uno, y ese limita.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=1" target="_blank" rel="noopener">03b · 00:01 Qué es un dieléctrico y K</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=189" target="_blank" rel="noopener">03b · 03:09 Capacitor desconectado</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=379" target="_blank" rel="noopener">03b · 06:19 Carga inducida</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=506" target="_blank" rel="noopener">03b · 08:26 Los dos experimentos</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=637" target="_blank" rel="noopener">03b · 10:37 Rigidez dieléctrica</a></div>
+    <figure class="slides" data-k="dielectricos">
+      <figcaption><b>Filminas de la cátedra</b> · Para qué sirven y tabla de K (126–127) · el experimento de Faraday con el electrómetro (128) · carga inducida (129) · permitividad absoluta (130) · desconectado y conectado (131–132) · rigidez dieléctrica (133).</figcaption>
+      <div class="strip">{{STRIP:126-133}}</div>
+    </figure>
+  </div>
+
+  <div class="sheet" id="t-polarizacion">
+    <h3>Teoría molecular, polarización y los vectores E, P y D <span class="src">· 3.2</span></h3>
+    <p class="lead2">La hoja anterior describe <b>qué</b> pasa. Esta explica <b>por qué</b>, mirando las moléculas, y termina en lo que el coloquio pide sí o sí: los tres vectores eléctricos y la ley de Gauss generalizada.</p>
+
+    <h4>1. El modelo molecular: moléculas polares y no polares</h4>
+    <ul>
+      <li><b>Moléculas polares</b> (agua, NaCl, NO₂): ya son dipolos, con la carga positiva corrida hacia un lado. Sin campo apuntan para cualquier lado y se cancelan. Con campo, el torque \(\vec p\times\vec E\) de la Unidad I las tiende a alinear. La agitación térmica impide que se alineen del todo.</li>
+      <li><b>Moléculas no polares</b>: sin campo, la nube de electrones está centrada en el núcleo. El campo la corre un poco y la molécula se vuelve un <b>dipolo inducido</b>.</li>
+    </ul>
+    <p>En los dos casos, adentro del material las cargas de dipolos vecinos se compensan, pero en las dos caras queda una capa de carga sin compensar: esa es la carga inducida \(\sigma_i\). Se llama <b>ligada</b> porque está atada a las moléculas y no puede irse (a diferencia de la carga <b>libre</b> que se pone o se saca de las placas).</p>
+{{Q 03b 13:52}}Las moléculas que no son polares se convierten en dipolos en presencia de un campo eléctrico, y a esta redistribución de carga dentro de las moléculas se la denomina dipolo inducido. Ya sea con moléculas polares o no polares, la redistribución de carga causada por el campo origina la formación de una capa de carga ligada sobre cada superficie del material dieléctrico. Estas cargas no tienen libertad de movimiento porque están unidas a las moléculas, y a esta redistribución se la llama polarización. Se les llama cargas ligadas para diferenciarlas de las cargas libres que se agregan o retiran de las placas conductoras del capacitor.{{/Q}}
+
+    <h4>2. El vector polarización \(\vec P\)</h4>
+    <p>Para medir "cuán polarizado" está el material se suman todos los momentos dipolares y se divide por el volumen:</p>
+    <div class="formula">\[ \vec P = \frac{\sum_j \vec p_j}{\text{Vol}} \qquad |\vec P| = \frac{Q_i\,d}{A\,d} = \sigma_i \qquad [\text{C/m}^2] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec P\)</dt><dd>vector polarización: momento dipolar por unidad de volumen [C/m²]</dd><dt>\(\vec p_j\)</dt><dd>momento dipolar de cada molécula, \(q_j\vec l_j\) [C·m]</dd><dt>\(\text{Vol}\)</dt><dd>volumen del dieléctrico, \(A\,d\) [m³]</dd><dt>\(Q_i\)</dt><dd>carga inducida total en una cara, \(\sigma_iA\) [C]</dd><dt>\(\sigma_i\)</dt><dd>densidad de carga inducida [C/m²]</dd></dl></details>
+    <p>El truco de la cuenta: sumar todos los dipolos de la placa de dieléctrico es lo mismo que un solo dipolo gigante, con carga \(Q_i\) en una cara y \(-Q_i\) en la otra, separadas \(d\). Se simplifica la \(d\) y queda que <b>el módulo de \(\vec P\) es la densidad de carga inducida</b>. Su sentido es el de los dipolos: de la cara negativa a la positiva, o sea el mismo que \(\vec E\).</p>
+    <p>Y su flujo: \(\vec P\) nace en la carga inducida negativa (la que está pegada a la placa \(+\)). Una gaussiana que encierra esa cara da \(\oint\vec P\cdot d\vec S = -q_i\).</p>
+{{Q 03b 14:55}}La polarización de un dieléctrico sumergido en un campo eléctrico es la suma de todos los momentos dipolares establecidos por unidad de volumen de material dieléctrico. Es un vector que va en la misma dirección y el mismo sentido que el campo eléctrico. Como del lado izquierdo está menos sigma i y del lado derecho más sigma i, el vector P va de menos a más.{{/Q}}
+
+    <h4>3. Ley de Gauss generalizada y el vector desplazamiento \(\vec D\)</h4>
+    <p>Gauss sigue valiendo con dieléctricos, pero la carga encerrada ahora incluye la inducida, que en general no conocés. La idea es armar un vector cuyo flujo dependa <b>solo de la carga libre</b>, que es la que vos controlás.</p>
+    <div class="deriv"><b>Demostración · de Gauss para \(\vec E\) a Gauss para \(\vec D\)</b>
+      <ol class="steps">
+        <li><b>Gauss para \(\vec E\)</b>, con una gaussiana que encierra la placa positiva y la cara del dieléctrico pegada a ella: \(\oint\vec E\cdot d\vec S = \dfrac{q - q_i}{\varepsilon_0}\). Encierra la libre \(q\) y la inducida \(-q_i\).</li>
+        <li><b>Flujo de \(\vec P\)</b> por la misma superficie: \(\oint\vec P\cdot d\vec S = -q_i\).</li>
+        <li><b>Multiplicar</b> el paso 1 por \(\varepsilon_0\): \(\oint\varepsilon_0\vec E\cdot d\vec S = q - q_i = q + \oint\vec P\cdot d\vec S\).</li>
+        <li><b>Pasar el flujo de \(\vec P\)</b> al otro lado y juntar las integrales: \(\oint(\varepsilon_0\vec E + \vec P)\cdot d\vec S = q\).</li>
+        <li><b>Definir</b> \(\vec D = \varepsilon_0\vec E + \vec P\). Queda \(\oint\vec D\cdot d\vec S = q_{\text{libre}}\).</li>
+        <li><b>Control:</b> en vacío \(\vec P = 0\), \(\vec D = \varepsilon_0\vec E\) y se recupera el Gauss de siempre.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \vec D = \varepsilon_0\,\vec E + \vec P \qquad\qquad \oint_S \vec D\cdot d\vec S = q_{\text{libre}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec D\)</dt><dd>vector desplazamiento eléctrico (o excitación eléctrica) [C/m²]</dd><dt>\(\vec E\)</dt><dd>campo eléctrico total, debido a la carga libre y a la inducida [V/m]</dd><dt>\(\vec P\)</dt><dd>vector polarización [C/m²]</dd><dt>\(q_{\text{libre}}\)</dt><dd>carga libre encerrada por la superficie \(S\) (no cuenta la inducida) [C]</dd></dl></details>
+    <p>Leelo así: <b>\(\vec D\) "solo ve" la carga libre</b>. En el capacitor plano, \(D\cdot S = \sigma S\), así que \(D = \sigma\), con o sin dieléctrico, sea cual sea el material. Es la generalización del campo para medios materiales; por analogía con el magnetismo (Unidad IX) también se llama excitación eléctrica.</p>
+{{Q 03b 19:24}}Agarremos épsilon cero y lo multiplicamos a ambos miembros de esta igualdad. Aparece épsilon cero por E por diferencial de S igual a q menos q inducida. Pero menos q inducido es P por diferencial de S, entonces sumamos y obtenemos una nueva integral que en su integrando tiene un vector que ahora se llama desplazamiento eléctrico, igual a épsilon cero por E más P. Este vector desplazamiento eléctrico es una generalización del campo eléctrico cuando estamos en presencia de un dieléctrico; también se le llama excitación eléctrica.{{/Q}}
+{{Q 03b 20:29}}Entonces el flujo de este vector D a través de una superficie cerrada depende directamente de la carga libre a la que están sometidas las placas de ese capacitor. La integral de E por diferencial de S, la integral de P por diferencial de S y la integral de D por diferencial de S constituyen la ley de Gauss generalizada.{{/Q}}
+
+    <h4>4. Las relaciones entre los tres vectores</h4>
+    <p>En un dieléctrico común (lineal e isótropo) los tres vectores son paralelos y proporcionales. Partiendo de \(P = \sigma_i = \sigma(1 - 1/K)\) y \(\sigma = \varepsilon E = K\varepsilon_0E\):</p>
+    <div class="formula">\[ \vec P = \varepsilon_0\,(K - 1)\,\vec E = \varepsilon_0\,\chi_r\,\vec E = \chi\,\vec E \qquad \vec D = K\varepsilon_0\,\vec E = \varepsilon\,\vec E \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\chi_r = K - 1\)</dt><dd>susceptibilidad eléctrica relativa [adimensional]</dd><dt>\(\chi = \varepsilon_0\chi_r\)</dt><dd>susceptibilidad eléctrica absoluta [C²/N·m², igual que \(\varepsilon_0\)]</dd><dt>\(\varepsilon = K\varepsilon_0\)</dt><dd>permitividad absoluta [C²/N·m²]</dd></dl></details>
+    <p>La susceptibilidad mide cuánto "responde" el material: el vacío tiene \(\chi_r = 0\) (no se polariza), el aire casi cero, el agua 79. En el capacitor plano queda todo muy simple, y es la tabla que conviene tener en la cabeza para el coloquio:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Vector</th><th>En el capacitor plano</th><th>Depende de</th></tr></thead>
+      <tbody>
+        <tr><td>\(D\)</td><td>\(\sigma\)</td><td>solo la carga libre</td></tr>
+        <tr><td>\(P\)</td><td>\(\sigma_i = \sigma(1 - 1/K)\)</td><td>solo la carga inducida</td></tr>
+        <tr><td>\(\varepsilon_0 E\)</td><td>\(\sigma - \sigma_i = \sigma/K\)</td><td>la carga neta (libre menos inducida)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Y se ve que \(D = \varepsilon_0E + P\): \(\sigma = \sigma/K + \sigma(1 - 1/K)\). ✓</p>
+{{Q 03b 22:51}}Epsilon r menos 1 toma el nombre de chi sub r, que se llama susceptibilidad relativa del material, también adimensional: al valor de épsilon r hay que quitarle uno. Si multiplicamos chi sub r por épsilon cero obtenemos la susceptibilidad eléctrica absoluta, que tiene las mismas unidades que épsilon cero. Entonces una forma de encontrar la polarización de un dieléctrico es buscar la susceptibilidad eléctrica absoluta del material y multiplicarla por el campo eléctrico establecido entre las placas.{{/Q}}
+
+    <h4>5. Dos dieléctricos uno al lado del otro</h4>
+    <p>Si entre las placas hay dos láminas apiladas (3.2.7 del cuadernillo, 10.1 de Rocchietti), aplicá Gauss para \(\vec D\) con una gaussiana que tenga una tapa en el metal y otra en cada lámina: encierra siempre la misma carga libre. Entonces <b>\(D\) es el mismo en las dos láminas</b>, y el campo no:</p>
+    <div class="formula">\[ D = \sigma \quad\Rightarrow\quad E_1 = \frac{\sigma}{K_1\varepsilon_0},\ \ E_2 = \frac{\sigma}{K_2\varepsilon_0} \qquad V = E_1d_1 + E_2d_2 \qquad \frac1C = \frac{d_1}{K_1\varepsilon_0A} + \frac{d_2}{K_2\varepsilon_0A} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(K_1, K_2\)</dt><dd>coeficientes de cada lámina</dd><dt>\(d_1, d_2\)</dt><dd>espesores [m]</dd><dt>\(E_1, E_2\)</dt><dd>campo en cada lámina [V/m]</dd><dt>\(A\)</dt><dd>área de las placas [m²]</dd></dl></details>
+    <p>Es igual que dos capacitores en serie, uno por lámina. El campo es más grande en el material de \(K\) más chico: ese es el que se rompe primero. (En general, en la superficie de separación se conservan la componente normal de \(\vec D\) y la tangencial de \(\vec E\): es el opcional 3.3.1.)</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=768" target="_blank" rel="noopener">03b · 12:48 Modelo molecular</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=895" target="_blank" rel="noopener">03b · 14:55 Vector polarización</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=1023" target="_blank" rel="noopener">03b · 17:03 Gauss generalizada</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=1164" target="_blank" rel="noopener">03b · 19:24 Vector D</a><a href="https://drive.google.com/file/d/1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS/view?t=1311" target="_blank" rel="noopener">03b · 21:51 Susceptibilidad</a></div>
+    <figure class="slides" data-k="polarizacion">
+      <figcaption><b>Filminas de la cátedra</b> · Modelo molecular (134) · polarización (135) · Gauss generalizada paso a paso (136–138) · campo con dieléctrico (139) · polarización y susceptibilidad (140).</figcaption>
+      <div class="strip">{{STRIP:134-140}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:4}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t4">Todos los prácticos · Tema 4</a>.</p>
+  </div>
+{{LAB:4}}
+</section>

@@ -1,0 +1,20 @@
+{
+  "temas": {
+    "1": "Conductores en campos eléctricos",
+    "2": "Capacidad y capacitores",
+    "3": "Energía en un capacitor",
+    "4": "Dieléctricos y los tres vectores"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El 3.2.1 y el 3.2.12 del cuadernillo y el 9.5 de Rocchietti están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">El Final libre 2020 (P3), el 3.2.5 y el 3.2.6 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>. El 3.2.4 es el 11.10 de Rocchietti: Calvo lo resuelve en la foto c08.</p>",
+    "3": "<p class=\"note\">El 3.1.1 y el 3.2.18 del cuadernillo y el 12.11 de Rocchietti están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>. Ojo: en la solución de la cátedra del 3.1.1 la energía total final está mal copiada (allá está explicado).</p>",
+    "4": "<p class=\"note\">El 3.2.2, el 3.2.3 y el 3.2.7 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-4\">práctico del Tema 4</a>. La resolución de Calvo del 10.2 (= 3.2.3) tiene un error: allá está explicado.</p>"
+  },
+  "videos": {
+    "03a": "1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl",
+    "03b": "1DvLX5-A9JQN85i0ZlIREPWduJIrL2pKS"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad III",
+  "nav_texto": "Prácticos U-III"
+}

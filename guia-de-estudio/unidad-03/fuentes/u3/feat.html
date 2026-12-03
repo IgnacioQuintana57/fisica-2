@@ -1,0 +1,232 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · repartir cargas en conductores con Gauss</div>
+    <h3>Cuadernillo 3.2.1 · Esfera y cascarón conductores</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.1 · es el 8.1 de la guía de Rocchietti, resuelto a mano por Calvo</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-1.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-1.webp" alt="Enunciado del 3.2.1: esfera conductora maciza de radio a con carga 2Q, dentro de un cascarón conductor de radios b y c con carga −Q. Calcular el campo en las regiones 1 a 4 y la distribución de carga en el cascarón." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Una gaussiana esférica por región. Donde la gaussiana cae dentro del metal, el campo es cero: usalo para saber cuánta carga tiene que haber en la pared interior del cascarón.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Qué hay.</b> La esfera maciza es conductora: su carga \(2Q\) está toda en su superficie (\(r = a\)). El cascarón tiene \(-Q\) repartida entre su pared interior (\(r = b\)) y la exterior (\(r = c\)). Todo tiene simetría esférica: \(E\) es radial y solo depende de \(r\).</li>
+        <li><b>Región 1 (\(r &lt; a\)), dentro de la esfera.</b> Es metal en equilibrio: \(E_1 = 0\). (Con Gauss: la gaussiana no encierra carga, porque toda está en la superficie.)</li>
+        <li><b>Región 2 (\(a &lt; r &lt; b\)), el hueco.</b> La gaussiana encierra \(2Q\): \(E_2\cdot4\pi r^2 = 2Q/\varepsilon_0 \Rightarrow E_2 = \dfrac{2Q}{4\pi\varepsilon_0r^2} = \dfrac{2kQ}{r^2}\), hacia afuera.</li>
+        <li><b>Región 3 (\(b &lt; r &lt; c\)), adentro del metal del cascarón.</b> \(E_3 = 0\). Entonces la gaussiana encierra carga neta cero: \(2Q + Q_b = 0 \Rightarrow Q_b = -2Q\) en la pared interior.</li>
+        <li><b>Carga de la pared exterior.</b> El cascarón tiene en total \(-Q\): \(Q_b + Q_c = -Q \Rightarrow Q_c = -Q + 2Q = +Q\).</li>
+        <li><b>Región 4 (\(r &gt; c\)).</b> La gaussiana encierra todo: \(2Q - Q = Q\). \(E_4 = \dfrac{Q}{4\pi\varepsilon_0r^2} = \dfrac{kQ}{r^2}\), hacia afuera.</li>
+        <li><b>Control.</b> El campo es cero en los metales y salta en cada superficie cargada. Desde afuera, el conjunto se ve como una carga puntual \(Q\): la neta total. La pared interior "copia" la carga de adentro con signo opuesto, como en el experimento de Faraday.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (guía de Rocchietti 8.1, arriba de la foto):</p>
+      <a class="pg" href="media/calvo/c01.webp" target="_blank" rel="noopener"><img src="media/calvo/c01.webp" alt="Resolución manuscrita de Calvo de los ejercicios 8.1 y 8.2 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(E_1 = 0\) · \(E_2 = 2kQ/r^2\) · \(E_3 = 0\) · \(E_4 = kQ/r^2\) · cascarón: \(-2Q\) en \(r = b\) y \(+Q\) en \(r = c\)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · campo disruptivo en un conductor</div>
+    <h3>Rocchietti 9.5 · ¿Aguanta 4 µC una esfera de 10 cm?</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 9.5 (página 19) · resuelto a mano por Calvo</p>
+    <p>Una esfera conductora de 10 cm de radio, ¿puede tener una carga de 4 µC en el aire sin producirse una descarga? La rigidez dieléctrica del aire es \(E_r = 3\times10^6\) V/m.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El campo es máximo justo en la superficie de la esfera. Compará ese campo con \(E_r\), o calculá la carga máxima que lo hace llegar a \(E_r\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Dónde se rompe.</b> Afuera de la esfera el campo es el de una carga puntual, \(kQ/r^2\), que es más grande cuanto más cerca. El peor lugar es la superficie, \(r = R\).</li>
+        <li><b>Campo con 4 µC.</b> \(E = \dfrac{kQ}{R^2} = \dfrac{9\times10^9\cdot4\times10^{-6}}{0{,}1^2} = 3{,}6\times10^6\) V/m.</li>
+        <li><b>Comparar.</b> \(3{,}6\times10^6 &gt; 3\times10^6\): el aire se rompe. <b>No</b>, salta la descarga.</li>
+        <li><b>Otra forma (la de Calvo).</b> \(Q_{\max} = 4\pi\varepsilon_0R^2E_r = \dfrac{0{,}01\cdot3\times10^6}{9\times10^9} \approx 3{,}3\times10^{-6}\) C. Como 4 µC > 3,3 µC, no entra.</li>
+        <li><b>Control.</b> El potencial máximo de esa esfera sería \(V_{\max} = E_rR = 300\) kV. Con una esfera de radio el doble, \(Q_{\max}\) se cuadruplica: por eso los Van de Graaff usan esferas grandes.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 9.5, arriba de la foto):</p>
+      <a class="pg" href="media/calvo/c03.webp" target="_blank" rel="noopener"><img src="media/calvo/c03.webp" alt="Resolución manuscrita de Calvo de los ejercicios 9.4 a 9.8 de Rocchietti" loading="lazy"></a>
+      <div class="answer">No: con 4 µC el campo en la superficie es \(3{,}6\times10^6\) V/m. La carga máxima es \(\approx 3{,}3\) µC.</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · generador de Van de Graaff</div>
+    <h3>Cuadernillo 3.2.12 · Tiempo de carga de un Van de Graaff</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.12 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-12.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-12.webp" alt="Enunciado del 3.2.12: esfera de Van de Graaff de 2 m de diámetro, corriente de carga 10 µA, ¿cuánto tarda en llegar al potencial disruptivo, con campo de ruptura 3 × 10⁶ V/m en la superficie?" loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero, la carga máxima (igual que en el ejercicio anterior). Después, corriente = carga por unidad de tiempo, y la corriente es constante.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Datos.</b> Diámetro 2 m → \(R = 1\) m. \(I = 10\ \mu\text{A} = 10^{-5}\) A. \(E_r = 3\times10^6\) V/m.</li>
+        <li><b>Carga máxima.</b> En la superficie \(E = kQ/R^2\). Con \(E = E_r\): \(Q_{\max} = \dfrac{E_rR^2}{k} = \dfrac{3\times10^6\cdot1}{8{,}99\times10^9} = 3{,}34\times10^{-4}\) C.</li>
+        <li><b>Tiempo.</b> La correa lleva carga a ritmo constante: \(Q = I\,t \Rightarrow t = \dfrac{Q_{\max}}{I} = \dfrac{3{,}34\times10^{-4}}{10^{-5}} = 33{,}4\) s.</li>
+        <li><b>Potencial disruptivo</b> (lo que el enunciado llama así): \(V_{\max} = E_rR = 3\times10^6\) V \(= 3\) MV.</li>
+        <li><b>Control.</b> Unidades: C / (C/s) = s. Orden de magnitud razonable: medio minuto para llegar a megavolts con microamperes.</li>
+      </ol>
+      <div class="answer">\(Q_{\max} \approx 3{,}3\times10^{-4}\) C · \(t \approx 33\) s · \(V_{\max} = 3\) MV</div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · el problema tipo P2 del final (capacitor con dieléctrico)</div>
+    <h3>Final libre 2020 · P3 · Capacitor plano, se desconecta y se mete un dieléctrico</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">final libre 2020</a>, V2 T1 P3 · el mismo problema salió en el <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-regular.jpg" target="_blank" rel="noopener">final regular 2020</a> · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/final-libre-2020-p3.webp" target="_blank" rel="noopener"><img src="media/examenes/final-libre-2020-p3.webp" alt="Enunciado: capacitor plano, S = 20 cm², separación 2 mm, se conecta a 20 V. a) C0, b) Q0. Luego se desconecta y se coloca un dieléctrico Ke = 3,5 que ocupa todo el espacio: c) C', d) Q', e) ΔV'." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Lo que importa es la palabra <b>desconecta</b>: a partir de ahí la carga queda fija. Todo lo demás sale de \(C = KC_0\) y \(V = Q/C\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Unidades.</b> \(S = 20\ \text{cm}^2 = 20\times10^{-4}\ \text{m}^2 = 2\times10^{-3}\ \text{m}^2\). \(\Delta x = 2\ \text{mm} = 2\times10^{-3}\) m.</li>
+        <li><b>a) Capacidad en vacío.</b> \(C_0 = \varepsilon_0\dfrac{S}{\Delta x} = 8{,}85\times10^{-12}\cdot\dfrac{2\times10^{-3}}{2\times10^{-3}} = 8{,}85\times10^{-12}\) F \(= 8{,}85\) pF.</li>
+        <li><b>b) Carga.</b> Conectado a 20 V: \(Q_0 = C_0\,\Delta V = 8{,}85\times10^{-12}\cdot20 = 1{,}77\times10^{-10}\) C \(= 177\) pC.</li>
+        <li><b>c) Capacidad con dieléctrico.</b> Llena todo el espacio: \(C' = K_eC_0 = 3{,}5\cdot8{,}85 = 31{,}0\) pF.</li>
+        <li><b>d) Carga.</b> Se desconectó antes de meter el dieléctrico: la carga no tiene a dónde ir. \(Q' = Q_0 = 177\) pC.</li>
+        <li><b>e) Tensión.</b> \(\Delta V' = \dfrac{Q'}{C'} = \dfrac{1{,}77\times10^{-10}}{3{,}10\times10^{-11}} = 5{,}71\) V, que es \(20/3{,}5\).</li>
+        <li><b>Control.</b> Con la fuente desconectada, \(Q\) fija, \(C\times K\), \(V\div K\): la tabla del Tema 4. Si en el examen te dicen "se mantiene conectado", cambia todo: \(V' = 20\) V y \(Q' = K Q_0 = 620\) pC.</li>
+      </ol>
+      <div class="answer">\(C_0 = 8{,}85\) pF · \(Q_0 = 177\) pC · \(C' = 31{,}0\) pF · \(Q' = 177\) pC · \(\Delta V' = 5{,}71\) V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · capacitores en serie</div>
+    <h3>Cuadernillo 3.2.5 · Tres capacitores en serie con una batería de 6 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.5 · es el 12.2 de la guía de Rocchietti, resuelto a mano por Calvo</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-5.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-5.webp" alt="Enunciado del 3.2.5: capacitores de 2, 3 y 4 µF en serie con una batería de 6 V. a) carga del de 3 µF, b) diferencia de potencial en el de 4 µF." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">En serie todos tienen la misma carga: la del equivalente.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Equivalente.</b> \(\dfrac{1}{C_{eq}} = \dfrac12 + \dfrac13 + \dfrac14 = \dfrac{6 + 4 + 3}{12} = \dfrac{13}{12}\ \mu\text{F}^{-1} \Rightarrow C_{eq} = \dfrac{12}{13} = 0{,}923\ \mu\text{F}\). Más chica que la menor (2 µF), como tiene que ser.</li>
+        <li><b>a) Carga.</b> "Cuando la corriente deja de fluir" quiere decir que ya se cargaron. \(Q = C_{eq}V = 0{,}923\cdot6 = 5{,}54\ \mu\text{C}\), y es la misma en los tres: la del de 3 µF es 5,54 µC.</li>
+        <li><b>b) Tensión en el de 4 µF.</b> \(V_4 = Q/C_4 = 5{,}54/4 = 1{,}38\) V.</li>
+        <li><b>Control.</b> \(V_2 = 5{,}54/2 = 2{,}77\) V, \(V_3 = 5{,}54/3 = 1{,}85\) V. Suma: \(2{,}77 + 1{,}85 + 1{,}38 = 6{,}0\) V ✓. El más chico se lleva más tensión.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 12.2, abajo de la foto):</p>
+      <a class="pg" href="media/calvo/c08.webp" target="_blank" rel="noopener"><img src="media/calvo/c08.webp" alt="Resolución manuscrita de Calvo de los ejercicios 11.10, 12.1 y 12.2 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(C_{eq} = 0{,}923\) µF · \(Q_3 = 5{,}54\) µC · \(V_4 = 1{,}38\) V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · desconectar y reconectar (se conserva la carga)</div>
+    <h3>Cuadernillo 3.2.6 · Dos capacitores reconectados con placas opuestas</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.6 · es el 12.7 de Rocchietti, pero allá con 12 V (Calvo lo resuelve con 12 V: da 9,6 µC y 14,4 µC)</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-6.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-6.webp" alt="Enunciado del 3.2.6: C1 = 4 µF y C2 = 6 µF se cargan en paralelo a 10 V, se desconectan y se reconectan con la placa positiva de cada uno unida a la negativa del otro. ¿Carga final de cada uno?" loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Después de desconectar no hay batería: la carga de cada par de placas unidas se conserva. Sumala con su signo.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Antes.</b> En paralelo a 10 V: \(Q_1 = 4\cdot10 = 40\ \mu\text{C}\), \(Q_2 = 6\cdot10 = 60\ \mu\text{C}\).</li>
+        <li><b>Reconexión.</b> Un cable une la placa \(+40\) de \(C_1\) con la placa \(-60\) de \(C_2\): ese conductor tiene en total \(40 - 60 = -20\ \mu\text{C}\). El otro cable une \(-40\) con \(+60\): \(+20\ \mu\text{C}\).</li>
+        <li><b>Queda un paralelo.</b> Los dos capacitores comparten los mismos dos conductores, así que tienen la misma tensión, y la carga \(20\ \mu\text{C}\) se reparte: \(V = \dfrac{20}{4 + 6} = 2\) V.</li>
+        <li><b>Cargas finales.</b> \(q_1 = 4\cdot2 = 8\ \mu\text{C}\), \(q_2 = 6\cdot2 = 12\ \mu\text{C}\).</li>
+        <li><b>Control.</b> \(8 + 12 = 20\) ✓. Energía antes: \(\tfrac12\cdot4\cdot100 + \tfrac12\cdot6\cdot100 = 500\ \mu\text{J}\); después: \(\tfrac12\cdot10\cdot4 = 20\ \mu\text{J}\). Se perdió casi toda, en calor y radiación al reacomodarse (Tema 3).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo del 12.7 de Rocchietti (con 12 V en vez de 10 V):</p>
+      <a class="pg" href="media/calvo/c12.webp" target="_blank" rel="noopener"><img src="media/calvo/c12.webp" alt="Resolución manuscrita de Calvo de los ejercicios 12.7 y 12.8 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(V = 2\) V · \(q_1 = 8\) µC · \(q_2 = 12\) µC (con 12 V: 9,6 µC y 14,4 µC)</div>
+    </div></details>
+  </div>
+<!--FEAT3-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · energía antes y después de un dieléctrico (resuelto por la cátedra)</div>
+    <h3>Cuadernillo 3.1.1 · Dos capacitores en paralelo, dieléctrico en uno</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.1.1 · resuelto en el cuadernillo, <b>con un error en el último renglón</b></p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-1-1-enunciado.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-1-1-enunciado.webp" alt="Enunciado del 3.1.1: dos capacitores idénticos de 2 µF en paralelo se cargan a 25 V y se desconectan; en uno se introduce un dieléctrico εr = 4. Calcular cargas, tensiones y energías antes y después." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Después de desconectar, los dos siguen en paralelo entre sí: misma tensión, y la carga total (100 µC) se conserva y se reparte según las nuevas capacidades.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Antes.</b> Iguales y en paralelo: \(Q_1 = Q_2 = C_0V_0 = 2\cdot25 = 50\ \mu\text{C}\).</li>
+        <li><b>b) Energías antes.</b> \(W_1 = W_2 = \tfrac12C_0V_0^2 = \tfrac12\cdot2\times10^{-6}\cdot625 = 625\ \mu\text{J}\). Total: \(1250\ \mu\text{J}\).</li>
+        <li><b>c) Después.</b> \(C_1 = \varepsilon_rC_0 = 8\ \mu\text{F}\), \(C_2 = 2\ \mu\text{F}\). Carga total conservada: \(Q_1' + Q_2' = 100\ \mu\text{C}\). Misma tensión: \(Q_1'/8 = Q_2'/2 \Rightarrow Q_1' = 4Q_2'\). Entonces \(5Q_2' = 100\): \(Q_2' = 20\ \mu\text{C}\), \(Q_1' = 80\ \mu\text{C}\).</li>
+        <li><b>d) Tensión.</b> \(V = \dfrac{100\ \mu\text{C}}{(8 + 2)\ \mu\text{F}} = 10\) V. En fórmula: \(V = \dfrac{2V_0}{\varepsilon_r + 1}\).</li>
+        <li><b>e) Energías después.</b> \(W_1' = \tfrac12Q_1'V = \tfrac12\cdot80\cdot10 = 400\ \mu\text{J}\), \(W_2' = \tfrac12\cdot20\cdot10 = 100\ \mu\text{J}\). Total: <b>500 µJ</b>.</li>
+        <li><b>Control y el error.</b> La solución de la cátedra termina escribiendo "\(W_T = W_1 + W_2 = 1250\ \mu J\)": copió el total de antes. El total después es \(400 + 100 = 500\ \mu\text{J}\). Bajó 750 µJ, y tiene que bajar: con la carga fija, meter un dieléctrico baja la energía porque el campo <b>tira del dieléctrico hacia adentro</b> y hace trabajo (Tema 4, punto 5).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (en el cuadernillo):</p>
+      <a class="pg" href="media/cuadernillo/c3-1-1-solucion.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-1-1-solucion.webp" alt="Resolución del ejercicio 3.1.1 en el cuadernillo de la cátedra" loading="lazy"></a>
+      <div class="answer">Antes: 50 µC y 50 µC, 1250 µJ · Después: 80 µC y 20 µC, 10 V, 400 + 100 = 500 µJ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · energía y trabajo al separar las placas</div>
+    <h3>Rocchietti 12.11 · Separar las placas al doble con la batería desconectada</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 12.11 (página 23) · resuelto a mano por Calvo</p>
+    <p>Un condensador de placas paralelas tiene sus placas de área \(A\) separadas una distancia \(d\) y está cargado con una diferencia de potencial \(V\). La batería de carga se desconecta y las placas se alejan hasta dejarlas separadas una distancia \(2d\). Deducir, en función de \(A\), \(d\) y \(V\): a) la nueva diferencia de potencial; b) la energía almacenada final e inicial; c) el trabajo necesario para separar las placas.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Desconectada: \(Q\) fija. Escribí la energía como \(Q^2/2C\) y mirá qué le pasa a \(C\) al duplicar \(d\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Lo fijo.</b> \(Q = CV = \dfrac{\varepsilon_0A}{d}V\), y no cambia porque no hay batería.</li>
+        <li><b>a) Nueva tensión.</b> \(C' = \dfrac{\varepsilon_0A}{2d} = \dfrac C2\). \(V' = \dfrac{Q}{C'} = 2V\). (El campo \(E = \sigma/\varepsilon_0\) no cambió, pero ahora recorre el doble de distancia.)</li>
+        <li><b>b) Energías.</b> Inicial: \(U_i = \tfrac12CV^2 = \dfrac{\varepsilon_0AV^2}{2d}\). Final: \(U_f = \dfrac{Q^2}{2C'} = \dfrac{Q^2}{C} = 2U_i = \dfrac{\varepsilon_0AV^2}{d}\).</li>
+        <li><b>c) Trabajo.</b> No hay batería ni pérdidas, así que todo el aumento de energía lo pusiste vos al tirar de las placas: \(W = U_f - U_i = \dfrac{\varepsilon_0AV^2}{2d}\).</li>
+        <li><b>Control con la fuerza.</b> Por el Tema 3, punto 4, la atracción es \(F = \dfrac{Q^2}{2\varepsilon_0A}\), constante. \(W = F\cdot d = \dfrac{Q^2d}{2\varepsilon_0A} = \dfrac{\varepsilon_0^2A^2V^2}{d^2}\cdot\dfrac{d}{2\varepsilon_0A} = \dfrac{\varepsilon_0AV^2}{2d}\) ✓. Mismo resultado por los dos caminos.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 12.11, en el medio de la foto; él mismo marca como "mal" su primer intento de la parte c y la rehace):</p>
+      <a class="pg" href="media/calvo/c11.webp" target="_blank" rel="noopener"><img src="media/calvo/c11.webp" alt="Resolución manuscrita de Calvo de los ejercicios 12.10 a 12.12 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(V' = 2V\) · \(U_i = \varepsilon_0AV^2/2d\) · \(U_f = \varepsilon_0AV^2/d\) · \(W = \varepsilon_0AV^2/2d\)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · trabajo para sacar un dieléctrico</div>
+    <h3>Cuadernillo 3.2.18 · Extraer la mica de un capacitor cargado</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.18 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-18.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-18.webp" alt="Enunciado del 3.2.18: capacitor plano de 2 nF con dieléctrico de mica εr = 5, cargado a 100 V y desconectado. a) Trabajo para extraer la mica. b) Tensión después de extraerla." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Es el 3.1.1 al revés. La carga queda fija; el trabajo que hacés es la diferencia de energías.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Antes.</b> Con mica, \(C = 2\) nF a 100 V: \(Q = CV = 2\times10^{-9}\cdot100 = 2\times10^{-7}\) C \(= 200\) nC. Energía: \(U_i = \tfrac12CV^2 = \tfrac12\cdot2\times10^{-9}\cdot10^4 = 10^{-5}\) J \(= 10\ \mu\text{J}\).</li>
+        <li><b>Sin la mica.</b> \(C_0 = C/\varepsilon_r = 0{,}4\) nF. La carga sigue siendo 200 nC.</li>
+        <li><b>b) Tensión.</b> \(V_0 = Q/C_0 = 2\times10^{-7}/4\times10^{-10} = 500\) V. Subió \(\varepsilon_r\) veces.</li>
+        <li><b>Energía después.</b> \(U_f = \dfrac{Q^2}{2C_0} = \dfrac{(2\times10^{-7})^2}{2\cdot4\times10^{-10}} = 5\times10^{-5}\) J \(= 50\ \mu\text{J}\).</li>
+        <li><b>a) Trabajo.</b> \(W = U_f - U_i = 50 - 10 = 40\ \mu\text{J}\). Es positivo: hay que tirar de la mica, porque el campo la atrae hacia adentro.</li>
+        <li><b>Control.</b> Con carga fija, \(U \propto 1/C\): sacar un dieléctrico de \(\varepsilon_r = 5\) multiplica la energía por 5 (10 → 50 µJ) ✓.</li>
+      </ol>
+      <div class="answer">a) \(W = 40\ \mu\text{J}\) · b) \(V = 500\) V</div>
+    </div></details>
+  </div>
+<!--FEAT4-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · carga inducida y susceptibilidad</div>
+    <h3>Cuadernillo 3.2.2 · Placas con acrílico: σ libre, σ inducida y susceptibilidad</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.2 · es el 9.3 de la guía de Rocchietti, resuelto a mano por Calvo</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-2.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-2.webp" alt="Enunciado del 3.2.2: placas de 100 cm² con 100 pC y −100 pC, con una placa de acrílico entre ellas. a) σ libre, b) σ inducida, c) susceptibilidad relativa, d) susceptibilidad absoluta." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">El \(K\) del acrílico sale de tabla: Calvo usa \(K = 4\) (la tabla de la guía); la filmina 127 tiene el plexiglás con \(K = 3{,}4\). Después todo es \(\sigma_i = \sigma(1 - 1/K)\) y \(\chi_r = K - 1\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Carga libre.</b> \(A = 100\ \text{cm}^2 = 10^{-2}\ \text{m}^2\). \(\sigma = \dfrac{q}{A} = \dfrac{100\times10^{-12}}{10^{-2}} = 10^{-8}\ \text{C/m}^2\).</li>
+        <li><b>b) Carga inducida</b> (con \(K = 4\), como Calvo): \(\sigma_i = \sigma\left(1 - \dfrac1K\right) = 10^{-8}\cdot\dfrac34 = 7{,}5\times10^{-9}\ \text{C/m}^2\), de signo opuesto a la placa vecina.</li>
+        <li><b>c) Susceptibilidad relativa.</b> \(\chi_r = K - 1 = 3\).</li>
+        <li><b>d) Susceptibilidad absoluta.</b> \(\chi = \varepsilon_0\chi_r = 8{,}85\times10^{-12}\cdot3 = 2{,}66\times10^{-11}\ \text{C}^2/\text{N·m}^2\).</li>
+        <li><b>Extra (lo que Calvo agrega).</b> \(E_0 = \sigma/\varepsilon_0 = 1130\) N/C; con el acrílico \(E = E_0/K = 282{,}5\) N/C; el campo de las cargas inducidas es \(E_i = \sigma_i/\varepsilon_0 = 847{,}5\) N/C, y \(1130 - 847{,}5 = 282{,}5\) ✓. Además \(D = \sigma = 10^{-8}\) C/m² y \(P = \sigma_i\).</li>
+        <li><b>Con la tabla de la filmina</b> (\(K = 3{,}4\)): \(\sigma_i = 7{,}06\times10^{-9}\) C/m², \(\chi_r = 2{,}4\), \(\chi = 2{,}12\times10^{-11}\). En el examen te dan el \(K\); el método es el mismo.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 9.3, abajo de la foto):</p>
+      <a class="pg" href="media/calvo/c02.webp" target="_blank" rel="noopener"><img src="media/calvo/c02.webp" alt="Resolución manuscrita de Calvo de los ejercicios 9.1 a 9.3 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(\sigma = 10^{-8}\) C/m² · con \(K = 4\): \(\sigma_i = 7{,}5\times10^{-9}\) C/m², \(\chi_r = 3\), \(\chi = 2{,}66\times10^{-11}\) C²/N·m²</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · rigidez dieléctrica con dos materiales (la resolución de Calvo está mal)</div>
+    <h3>Cuadernillo 3.2.3 · Tensión máxima con teflón y acetato</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.3 · es el 10.2 de la guía de Rocchietti; Calvo lo resuelve con un error</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-3.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-3.webp" alt="Enunciado del 3.2.3: máxima diferencia de potencial entre dos placas con una lámina de teflón de 1,5 mm y una de acetato de celulosa de 2,5 mm llenando el espacio." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Las láminas están en serie: \(D\) es el mismo en las dos, así que \(K_1E_1 = K_2E_2\). No pueden llegar a su ruptura al mismo tiempo. Fijate cuál llega primero. Datos de tabla (los que usa Calvo): teflón \(K = 2{,}1\), \(E_r = 16{,}9\) MV/m; acetato \(K = 7{,}5\), \(E_r = 7{,}86\) MV/m.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Qué une a los dos campos.</b> Gauss para \(\vec D\): la carga libre es la misma para las dos láminas, entonces \(D_1 = D_2\), o sea \(K_1E_1 = K_2E_2\). \(E_1 = \dfrac{K_2}{K_1}E_2 = \dfrac{7{,}5}{2{,}1}E_2 = 3{,}57\,E_2\). El teflón (\(K\) chico) tiene más campo.</li>
+        <li><b>Probar con el acetato al límite.</b> Si \(E_2 = 7{,}86\) MV/m, entonces \(E_1 = 3{,}57\cdot7{,}86 = 28{,}1\) MV/m, más que los 16,9 que aguanta el teflón. El teflón ya se rompió antes: <b>el que limita es el teflón</b>.</li>
+        <li><b>Teflón al límite.</b> \(E_1 = 16{,}9\) MV/m y \(E_2 = \dfrac{2{,}1}{7{,}5}\cdot16{,}9 = 4{,}73\) MV/m (menos que su ruptura: el acetato está bien).</li>
+        <li><b>Tensión máxima.</b> \(V = E_1d_1 + E_2d_2 = 16{,}9\times10^6\cdot1{,}5\times10^{-3} + 4{,}73\times10^6\cdot2{,}5\times10^{-3} = 25\,350 + 11\,830 \approx 37\,200\) V.</li>
+        <li><b>El error de Calvo.</b> Él suma \(E_{r1}d_1 + E_{r2}d_2 = 45\,000\) V, como si las dos láminas pudieran estar al límite a la vez. Eso viola \(K_1E_1 = K_2E_2\): con 45 kV el teflón ya se habría perforado.</li>
+        <li><b>Control.</b> Con 37 kV el teflón está justo en su ruptura y el acetato queda por debajo de la suya (4,73 &lt; 7,86 MV/m) ✓. Y \(K_1E_1 = 2{,}1\cdot16{,}9 = 35{,}5 = 7{,}5\cdot4{,}73 = K_2E_2\) ✓.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 10.2, arriba de la foto; el planteo de sumar las dos rupturas es el error):</p>
+      <a class="pg" href="media/calvo/c05.webp" target="_blank" rel="noopener"><img src="media/calvo/c05.webp" alt="Resolución manuscrita de Calvo de los ejercicios 10.2 y 10.3 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(V_{\max} \approx 37\) kV (se rompe primero el teflón). No 45 kV.</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · E y D en dos dieléctricos apilados</div>
+    <h3>Cuadernillo 3.2.7 · Capacitor con dos láminas de dieléctrico</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 3.2.7 · sin resolución en el material: la de abajo es nuestra (el 10.1 de Rocchietti, parecido, lo resuelve Calvo en la foto c04)</p>
+    <figure class="enun"><a class="pg" href="media/cuadernillo/c3-2-7.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/c3-2-7.webp" alt="Enunciado del 3.2.7: láminas de 10⁻² m² separadas por dos dieléctricos, uno de 10⁻⁴ m con Ke = 3 y otro de 2·10⁻⁴ m con Ke = 4. a) Capacidad. b) E y D en cada dieléctrico con 100 V. c) Gráfico." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Son dos capacitores en serie, uno por lámina. Y \(D = \sigma\) en las dos.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Capacidad.</b> Dos capacitores en serie con la misma área: \(\dfrac1C = \dfrac{d_1}{K_1\varepsilon_0A} + \dfrac{d_2}{K_2\varepsilon_0A} = \dfrac{1}{\varepsilon_0A}\left(\dfrac{10^{-4}}{3} + \dfrac{2\times10^{-4}}{4}\right) = \dfrac{8{,}33\times10^{-5}}{8{,}85\times10^{-14}}\). Queda \(C = 1{,}06\times10^{-9}\) F \(\approx 1{,}06\) nF.</li>
+        <li><b>Carga con 100 V.</b> \(Q = CV = 1{,}06\times10^{-7}\) C, y \(\sigma = Q/A = 1{,}06\times10^{-5}\) C/m².</li>
+        <li><b>b) D.</b> Gauss para \(\vec D\): \(D = \sigma = 1{,}06\times10^{-5}\) C/m² <b>en las dos láminas</b>, perpendicular a las placas, de la positiva a la negativa.</li>
+        <li><b>b) E.</b> \(E_1 = \dfrac{D}{K_1\varepsilon_0} = \dfrac{1{,}06\times10^{-5}}{3\cdot8{,}85\times10^{-12}} = 4{,}0\times10^5\) V/m. \(E_2 = \dfrac{D}{K_2\varepsilon_0} = 3{,}0\times10^5\) V/m.</li>
+        <li><b>Control.</b> \(E_1d_1 + E_2d_2 = 40 + 60 = 100\) V ✓. El campo es mayor en la lámina de \(K\) menor, y la más gruesa se lleva más tensión.</li>
+        <li><b>c) Gráfico.</b> Dibujá \(\vec D\) con el mismo largo en las dos láminas y \(\vec E\) más largo en la de \(K = 3\). Si querés agregar \(\vec P = \vec D - \varepsilon_0\vec E\): \(P_1 = 7{,}1\times10^{-6}\) y \(P_2 = 8{,}0\times10^{-6}\) C/m², todos en el mismo sentido.</li>
+      </ol>
+      <div class="answer">\(C \approx 1{,}06\) nF · \(D = 1{,}06\times10^{-5}\) C/m² en las dos · \(E_1 = 400\) kV/m · \(E_2 = 300\) kV/m</div>
+    </div></details>
+  </div>

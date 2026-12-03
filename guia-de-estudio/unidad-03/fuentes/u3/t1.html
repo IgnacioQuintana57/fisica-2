@@ -1,0 +1,60 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Conductores en campos eléctricos</h2><span class="tag">punto 3.1 · clase 03a (00:00–07:30)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="sheet" id="t-conductores">
+    <h3>Conductores en campos eléctricos. Inducción electrostática <span class="src">· 3.1</span></h3>
+    <p class="lead2">En la Unidad I viste con Gauss que adentro de un conductor en equilibrio no hay campo. Ahora la pregunta es al revés: ¿qué hace un conductor cuando lo metés en un campo que viene de afuera? Sus electrones libres se corren solos hasta que el campo adentro vale cero. Ese reacomodamiento se llama <b>inducción electrostática</b>, y con eso se explican tres cosas que pide el programa: el experimento de Faraday, el generador de Van de Graaff y la jaula de Faraday.</p>
+
+    <h4>1. Un conductor dentro de un campo: la inducción</h4>
+    <p>Un metal tiene electrones que se pueden mover libremente por todo el volumen. Si aparece un campo \(\vec E_0\) de afuera, empuja a esos electrones en sentido contrario al campo: se juntan en una cara y en la cara opuesta queda un déficit (carga positiva). Esas cargas separadas son las <b>cargas inducidas</b>, y generan su propio campo \(\vec E_{\text{ind}}\), que adentro del metal apunta al revés que \(\vec E_0\).</p>
+    <p>El movimiento sigue mientras quede campo adentro. Se frena exactamente cuando los dos se cancelan. Por eso el equilibrio se alcanza enseguida (en fracciones de nanosegundo) y siempre con el mismo resultado:</p>
+    <div class="formula">\[ \vec E_{\text{adentro}} = \vec E_0 + \vec E_{\text{ind}} = 0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E_0\)</dt><dd>campo externo, el que existía antes de poner el conductor [N/C]</dd><dt>\(\vec E_{\text{ind}}\)</dt><dd>campo que crean las cargas inducidas en la superficie del conductor [N/C]</dd><dt>\(\vec E_{\text{adentro}}\)</dt><dd>campo total en el material del conductor: en equilibrio, cero [N/C]</dd></dl></details>
+    <p>Fijate que la carga <b>neta</b> del conductor no cambió: si era neutro, sigue neutro. Solo se separó. Y la separación es en la <b>superficie</b>: con una gaussiana metida en el metal, donde \(E = 0\), el flujo es cero, así que la carga encerrada también. Afuera, el campo total llega <b>perpendicular</b> a la superficie, porque toda la superficie quedó a un mismo potencial.</p>
+{{Q 03a 01:03}}Luego introduce la esfera hacia la zona del interior de este recipiente y le coloca una tapa también metálica. Las líneas de campo eléctrico que genera la esfera conductora atraen a los electrones libres de los átomos del recipiente y de la tapa, y a su vez este campo eléctrico repele a las cargas positivas hacia el exterior. A este fenómeno se le llama inducción electrostática.{{/Q}}
+    <p><b>Conductor hueco con una carga adentro.</b> Es el caso del experimento de Faraday y conviene saberlo de memoria. Si en la cavidad hay una carga \(+q\) (sin tocar las paredes), una gaussiana dentro del metal que rodee la cavidad tiene flujo cero, así que encierra carga neta cero: en la pared interior aparece \(-q\). Como el conductor conserva su carga, en la superficie exterior aparece lo que falta:</p>
+    <div class="formula">\[ Q_{\text{int}} = -q \qquad\qquad Q_{\text{ext}} = Q_{\text{cond}} + q \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(q\)</dt><dd>carga puesta dentro de la cavidad, sin tocar las paredes [C]</dd><dt>\(Q_{\text{int}}\)</dt><dd>carga inducida en la superficie de la cavidad [C]</dd><dt>\(Q_{\text{ext}}\)</dt><dd>carga en la superficie exterior del conductor [C]</dd><dt>\(Q_{\text{cond}}\)</dt><dd>carga neta que tenía el conductor antes [C]</dd></dl></details>
+    <p class="key">Regla para el práctico: <b>cada superficie del conductor "ve" una gaussiana con carga encerrada cero</b>. Con eso se reparten las cargas en esferas y cascarones (el ejercicio 3.2.1 es exactamente esto).</p>
+
+    <h4>2. El experimento de Faraday: la prueba de Gauss</h4>
+    <p>Faraday tenía un balde metálico aislado de tierra y una esfera cargada colgada de un hilo aislante. Lo que hizo, en tres pasos:</p>
+    <ol class="steps">
+      <li><b>Mete la esfera sin tocar.</b> En la cara interior del balde se induce \(-Q\) y en la exterior \(+Q\) (lo del punto anterior).</li>
+      <li><b>Toca el fondo con la esfera.</b> Ahora la esfera y el balde son un solo conductor, y la superficie de la esfera pasa a ser parte de la pared interior.</li>
+      <li><b>Mide la esfera al sacarla:</b> está completamente descargada. Toda la carga pasó al exterior del balde.</li>
+    </ol>
+    <p>Eso es lo que predice Gauss: en equilibrio no puede quedar carga en la superficie de una cavidad vacía. Si la ley de Coulomb no fuera exactamente \(1/r^2\), Gauss no valdría y algo de carga quedaría en la esfera. Por eso el experimento "demuestra" Gauss y, con ella, Coulomb.</p>
+{{Q 03a 02:09}}Si la ley de Gauss es correcta, la carga neta en la superficie de la cavidad debe ser cero. La esfera pierde toda su carga. Si la carga de la esfera es Q, del lado exterior quedan las cargas con ese mismo valor Q. Después se puede repetir este experimento: saca la esfera, la carga, vuelve a introducirla, induce cargas y luego toca el lado interno, entonces transfiere cargas al lado exterior. Ahora tiene una carga 2Q, y así n veces.{{/Q}}
+    <p>¿Hasta cuándo se puede repetir? Hasta que el campo en la superficie exterior supera el <b>campo disruptivo del aire</b>, \(3\times10^{6}\) V/m: ahí el aire se vuelve conductor y salta una chispa. La <b>versión moderna</b> usa dos esferas concéntricas y un electrómetro entre ellas: si hubiera la menor carga en la superficie interior, el electrómetro la detectaría. Nunca detecta nada.</p>
+{{Q 03a 04:16}}Entre estas dos esferas, la del exterior y la del interior, existe un instrumento que se llama electrómetro, que es un instrumento sensible que detecta el movimiento de cantidades muy pequeñas de carga. Si la ley de Gauss es correcta nunca puede haber carga en la superficie interior. Es lo que observó Faraday: no se observa ningún flujo de carga, y así confirma la ley de Gauss y luego la de Coulomb, con bastante precisión.{{/Q}}
+
+    <h4>3. El generador electrostático de Van de Graaff</h4>
+    <p>Es el experimento de Faraday hecho máquina. Una correa aislante, movida por un motor, se carga por frotamiento abajo y sube la carga hasta <b>el interior</b> de una esfera metálica hueca. Ahí un peine la toma y, como en el paso 2 de Faraday, la carga se va sola a la superficie exterior. La ventaja es que la correa nunca tiene que "pelear" contra la carga ya acumulada: adentro el campo es cero. Así la esfera sigue cargándose mientras la correa gire.</p>
+    <p>¿Cuál es el límite? El mismo que antes: el campo en la superficie no puede pasar la rigidez dieléctrica del aire. Para una esfera de radio \(R\):</p>
+    <div class="formula">\[ E_{\text{sup}} = \frac{kQ}{R^2} \le E_r \;\Rightarrow\; Q_{\max} = \frac{E_r R^2}{k} = 4\pi\varepsilon_0 R^2 E_r \qquad V_{\max} = \frac{kQ_{\max}}{R} = E_r\,R \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E_r\)</dt><dd>rigidez dieléctrica (campo disruptivo) del aire, \(3\times10^6\) V/m</dd><dt>\(R\)</dt><dd>radio de la esfera [m]</dd><dt>\(Q_{\max}\)</dt><dd>carga máxima antes de que salten chispas [C]</dd><dt>\(V_{\max}\)</dt><dd>potencial máximo de la esfera respecto del infinito [V]</dd><dt>\(k\)</dt><dd>\(1/4\pi\varepsilon_0 \approx 9\times10^9\) N·m²/C²</dd></dl></details>
+    <p>Leela así: el potencial máximo crece con el radio. Por eso los generadores de verdad tienen esferas grandes, y por eso las puntas (radio chico) descargan antes: para un mismo potencial, el campo en la superficie es \(V/R\), enorme si \(R\) es chico. Es el <b>poder de las puntas</b> de la Unidad II.</p>
+    <p class="ex"><b>Ejemplo:</b> una esfera de \(R = 1\) m llega como mucho a \(V_{\max} = 3\times10^6 \cdot 1 = 3\) MV, con \(Q_{\max} = 3\times10^6\cdot1^2/9\times10^9 \approx 3{,}3\times10^{-4}\) C. Una de 10 cm, a 300 kV.</p>
+{{Q 03a 05:17}}En el generador electrostático de Van de Graaff, la esfera exterior con carga se reemplaza por una banda que transporta carga de manera continua al interior de una esfera hueca, y de allí la carga se distribuye a la parte externa. En la parte inferior hay una conexión a tierra que se encarga de retirar los electrones de la banda, y es muy importante que esté bien realizada. Se carga muy rápido hasta que no se supera el campo eléctrico disruptivo, y se utiliza como acelerador de partículas o para demostraciones de física.{{/Q}}
+
+    <h4>4. La jaula de Faraday: blindaje electrostático</h4>
+    <p>Ahora el conductor es una caja (o una malla) y el campo de afuera es uniforme. Las cargas inducidas se acomodan en las caras de la caja de modo que, <b>adentro</b>, su campo cancela el de afuera: el campo total en el interior es cero, aunque la caja esté vacía. Afuera, las líneas de campo se deforman y llegan perpendiculares a la caja.</p>
+    <p>Por eso un auto o un avión protege a los que están adentro de un rayo, y por eso los cables coaxiales tienen una malla metálica alrededor: los aparatos o las personas quedan aislados de los campos eléctricos de afuera.</p>
+{{Q 03a 06:26}}La jaula de Faraday constituye un blindaje electrostático. Es básicamente una caja conductora que, al estar inmersa en un campo eléctrico uniforme, el campo de las cargas que se inducen sobre la caja se combina con este campo uniforme para producir un campo total igual a cero dentro de la caja, como afirma la ley de Gauss. Se genera así un aislamiento electrostático que protege a las personas, los animales y los equipos eléctricos y electrónicos de las descargas eléctricas peligrosas.{{/Q}}
+    <p class="trap"><b>Error típico:</b> creer que la jaula también funciona al revés. Si la carga está <b>adentro</b> de la caja, en la cara exterior aparece carga (lo del punto 1) y afuera sí hay campo. Para blindar hacia afuera hay que conectar la caja a tierra.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=2" target="_blank" rel="noopener">03a · 00:02 Experimento de Faraday</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=195" target="_blank" rel="noopener">03a · 03:15 Campo disruptivo y versión moderna</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=317" target="_blank" rel="noopener">03a · 05:17 Van de Graaff</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=386" target="_blank" rel="noopener">03a · 06:26 Jaula de Faraday</a></div>
+    <figure class="slides" data-k="conductores">
+      <figcaption><b>Filminas de la cátedra</b> · Experimento de Faraday en tres pasos (109–111) · versión moderna con electrómetro (112) · Van de Graaff (113) · jaula de Faraday (114).</figcaption>
+      <div class="strip">{{STRIP:109-114}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

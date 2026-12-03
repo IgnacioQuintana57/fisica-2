@@ -1,0 +1,91 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Capacidad y capacitores</h2><span class="tag">punto 3.3 · clase 03a (07:27–24:25) · lo que más se toma en el práctico de esta unidad</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="sheet" id="t-capacidad">
+    <h3>Capacidad y capacitores <span class="src">· 3.3</span></h3>
+    <p class="lead2">Un capacitor es la forma más simple de <b>guardar carga</b> (y, como vas a ver en el Tema 3, energía): dos conductores separados, uno con \(+Q\) y otro con \(-Q\). La pregunta del tema es cuánta carga entra por cada volt que le aplicás. Ese número es la capacidad, y sale solo de la forma de los conductores y de lo que hay entre ellos.</p>
+
+    <h4>1. Qué es un capacitor y qué es la capacidad</h4>
+    <p>Dos conductores cualesquiera, aislados entre sí y con cargas iguales y opuestas, forman un capacitor. Entre ellos hay una diferencia de potencial \(V_{ab}\), y si duplicás la carga se duplica el campo, y con él la diferencia de potencial: \(Q\) y \(V_{ab}\) son proporcionales. La constante de proporcionalidad es la <b>capacidad</b>:</p>
+    <div class="formula">\[ C = \frac{Q}{V_{ab}} \qquad [\text{F}] = \frac{[\text{C}]}{[\text{V}]} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(C\)</dt><dd>capacidad o capacitancia [F, farad]</dd><dt>\(Q\)</dt><dd>carga de la placa positiva (en módulo) [C]</dd><dt>\(V_{ab}\)</dt><dd>diferencia de potencial entre los conductores, \(V_a - V_b\) [V]</dd></dl></details>
+    <p>Un farad es muchísimo: en la práctica se usan µF (\(10^{-6}\)), nF (\(10^{-9}\)) y pF (\(10^{-12}\)). Y algo que se pregunta siempre: la capacidad <b>no depende</b> de \(Q\) ni de \(V\). Si cargás más el capacitor, suben los dos juntos y el cociente queda igual. Depende de la geometría (área, distancia, radios) y del material entre las placas.</p>
+{{Q 03a 07:27}}Dos conductores cualesquiera que estén aislados uno del otro y que estén cargados con cargas de signo contrario forman un capacitor. La propiedad que caracteriza este elemento se llama capacidad o capacitancia y se define como la carga del conductor positivo dividido la diferencia de potencial establecida entre esos conductores. La capacidad se mide en farad, en honor a Michael Faraday, y un farad es igual a un coulomb sobre volt.{{/Q}}
+    <p class="trap"><b>Error típico:</b> sumar las cargas de las dos placas. La carga total del capacitor es \(+Q - Q = 0\); en \(C = Q/V\) va la carga de <b>una</b> placa.</p>
+
+    <h4>2. Capacitor plano</h4>
+    <p>Dos placas de área \(A\) separadas \(d\), con \(d\) chico comparado con el tamaño de las placas (así se desprecian los bordes). Es el caso de "dos láminas con cargas opuestas" de Gauss: entre las placas el campo es uniforme y afuera es cero.</p>
+    <div class="formula">\[ E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A} \qquad V_{ab} = E\,d = \frac{Q\,d}{\varepsilon_0 A} \qquad C = \frac{Q}{V_{ab}} = \varepsilon_0\,\frac{A}{d} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\sigma\)</dt><dd>densidad superficial de carga de una placa, \(Q/A\) [C/m²]</dd><dt>\(A\)</dt><dd>área de cada placa [m²]</dd><dt>\(d\)</dt><dd>distancia entre las placas [m]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío, \(8{,}85\times10^{-12}\) F/m (= C²/N·m²)</dd><dt>\(E\)</dt><dd>campo entre las placas, uniforme [V/m]</dd></dl></details>
+    <p>Leela así: más área, más capacidad (hay más lugar para la carga); más distancia, menos capacidad (para la misma carga, el mismo campo recorre más camino y da más voltaje). Con aire entre las placas el resultado es prácticamente el mismo que en vacío.</p>
+    <p class="ex"><b>Ejemplo (el 3.2.4 del cuadernillo):</b> \(A = 100\) cm² \(= 0{,}01\) m², \(d = 4\) mm. \(C = 8{,}85\times10^{-12}\cdot0{,}01/0{,}004 = 2{,}21\times10^{-11}\) F \(\approx 22\) pF. Cargado a 1200 V guarda \(Q = CV = 26{,}6\) nC.</p>
+{{Q 03a 08:35}}Por la ley de Gauss sabemos que el módulo de ese campo eléctrico es directamente proporcional a la densidad superficial de carga, sigma, que es q sobre área, y la diferencia de potencial entre las placas es el producto del campo eléctrico por la distancia entre ellas. Entonces la capacidad, que es q sobre la diferencia de potencial, resulta igual a épsilon cero, la permitividad del vacío que hay entre las placas, por el área dividido la distancia.{{/Q}}
+
+    <h4>3. Capacitor esférico</h4>
+    <p>Una esfera conductora de radio \(r_a\) con \(+Q\), adentro de un cascarón concéntrico de radio \(r_b\) con \(-Q\). Se calcula siempre igual que todos los capacitores: <b>Gauss para el campo, integral para la diferencia de potencial, cociente para la capacidad</b>.</p>
+    <div class="deriv"><b>Demostración · capacidad del capacitor esférico</b>
+      <ol class="steps">
+        <li><b>Campo.</b> Gaussiana esférica de radio \(r\) con \(r_a &lt; r &lt; r_b\): encierra \(+Q\) (el cascarón queda afuera). \(E\cdot4\pi r^2 = Q/\varepsilon_0 \Rightarrow E = \dfrac{Q}{4\pi\varepsilon_0 r^2}\), radial hacia afuera.</li>
+        <li><b>Diferencia de potencial.</b> \(V_a - V_b = \displaystyle\int_{r_a}^{r_b} E\,dr = \frac{Q}{4\pi\varepsilon_0}\left[-\frac1r\right]_{r_a}^{r_b} = \frac{Q}{4\pi\varepsilon_0}\left(\frac{1}{r_a} - \frac{1}{r_b}\right) = \frac{Q}{4\pi\varepsilon_0}\,\frac{r_b - r_a}{r_a r_b}\). Positiva, como tiene que ser: se va de la placa + a la −.</li>
+        <li><b>Capacidad.</b> \(C = \dfrac{Q}{V_a - V_b} = 4\pi\varepsilon_0\,\dfrac{r_a r_b}{r_b - r_a}\). La \(Q\) se simplifica: no depende de la carga.</li>
+        <li><b>Control 1:</b> si \(r_b \to \infty\), queda \(C = 4\pi\varepsilon_0 r_a\): la capacidad de una esfera sola (respecto del infinito).</li>
+        <li><b>Control 2:</b> si las esferas están muy cerca, \(r_b - r_a = d\) chico y \(r_a r_b \approx r^2\): \(C \approx \varepsilon_0\,4\pi r^2/d = \varepsilon_0 A/d\), el plano. Tiene sentido: de cerca, dos esferas casi pegadas parecen dos placas.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ C_{\text{esf}} = 4\pi\varepsilon_0\,\frac{r_a\,r_b}{r_b - r_a} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(r_a\)</dt><dd>radio de la esfera interior (la de \(+Q\)) [m]</dd><dt>\(r_b\)</dt><dd>radio interior del cascarón exterior (el de \(-Q\)) [m]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío [F/m]</dd></dl></details>
+{{Q 03a 10:42}}El capacitor esférico está formado por dos esferas, una esfera interior de radio ra cargada positivamente y una esfera exterior de radio rb cargada con carga menos Q. Vamos a elegir una superficie gaussiana de radio r. La integral de superficie del campo eléctrico a través de esa superficie cerrada es la carga neta encerrada sobre épsilon cero, de acuerdo a la ley de Gauss. La superficie de esa gaussiana es 4π r², el módulo de E es constante y sale fuera de la integral, por lo tanto el módulo del campo entre las dos esferas es Q sobre 4π épsilon cero r².{{/Q}}
+
+    <h4>4. Capacitor cilíndrico</h4>
+    <p>Un cilindro de radio \(r_a\) con \(+\lambda\) adentro de otro coaxial de radio \(r_b\) con \(-\lambda\), largo \(L\). Es un cable coaxial. Mismo método:</p>
+    <div class="deriv"><b>Demostración · capacidad del capacitor cilíndrico</b>
+      <ol class="steps">
+        <li><b>Campo.</b> Gaussiana cilíndrica coaxial de radio \(r\) y largo \(L\) entre los dos cilindros: \(E\cdot2\pi rL = \lambda L/\varepsilon_0 \Rightarrow E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\) (el del hilo infinito).</li>
+        <li><b>Diferencia de potencial.</b> \(V_a - V_b = \displaystyle\int_{r_a}^{r_b} \frac{\lambda}{2\pi\varepsilon_0 r}\,dr = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_b}{r_a}\). Ahora aparece un logaritmo porque el campo cae como \(1/r\).</li>
+        <li><b>Capacidad.</b> Con \(Q = \lambda L\): \(C = \dfrac{\lambda L}{\frac{\lambda}{2\pi\varepsilon_0}\ln(r_b/r_a)} = \dfrac{2\pi\varepsilon_0 L}{\ln(r_b/r_a)}\). Se van las \(\lambda\).</li>
+        <li><b>Control:</b> si el espacio entre cilindros es chico, \(r_b = r_a + d\) y \(\ln(1 + d/r_a) \approx d/r_a\): \(C \approx 2\pi\varepsilon_0 L r_a/d = \varepsilon_0 A/d\) con \(A = 2\pi r_a L\). Otra vez el plano.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ C_{\text{cil}} = \frac{2\pi\varepsilon_0\,L}{\ln(r_b/r_a)} \qquad \frac{C}{L} = \frac{2\pi\varepsilon_0}{\ln(r_b/r_a)}\ \ [\text{F/m}] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(L\)</dt><dd>largo de los cilindros [m]</dd><dt>\(r_a, r_b\)</dt><dd>radio del cilindro interior y del exterior [m]</dd><dt>\(\ln\)</dt><dd>logaritmo natural</dd><dt>\(C/L\)</dt><dd>capacidad por unidad de largo, cuando no te dan \(L\) [F/m]</dd></dl></details>
+{{Q 03a 13:47}}Ahora aplicamos la definición de capacidad, q sobre V ab. Como q depende de lambda y del largo, los lambdas se van a cancelar y nos va a quedar la expresión de capacidad, que tampoco depende ni de la carga ni de la diferencia de potencial aplicada, sí de la forma que tiene el capacitor: los dos radios y el largo del cilindro. Si no se conoce la longitud del cilindro, se puede tomar la capacidad por unidad de longitud, y esta expresión directamente nos da en farad sobre metro.{{/Q}}
+
+    <h4>5. Conexión en serie</h4>
+    <p>Los capacitores, uno detrás del otro, sin ninguna derivación entre ellos. Al conectar la batería pasa esto: la placa de arriba de \(C_1\) pierde electrones (queda \(+Q\)), esa carga atrae electrones a la placa de abajo de \(C_1\) (queda \(-Q\)), y esos electrones salen de la placa de arriba de \(C_2\), que queda \(+Q\)... Las placas del medio están aisladas del resto, así que su carga total sigue siendo cero. Resultado: <b>todos tienen la misma carga</b>, y los voltajes se suman.</p>
+    <div class="formula">\[ Q_1 = Q_2 = Q \qquad V = V_1 + V_2 = \frac{Q}{C_1} + \frac{Q}{C_2} \;\Rightarrow\; \frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \cdots \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(Q\)</dt><dd>carga de cada capacitor, la misma para todos [C]</dd><dt>\(V_1, V_2\)</dt><dd>tensión en cada capacitor [V]</dd><dt>\(V\)</dt><dd>tensión total aplicada a la serie [V]</dd><dt>\(C_{eq}\)</dt><dd>capacidad del capacitor único que reemplaza a la serie [F]</dd></dl></details>
+    <p>La capacidad equivalente es <b>menor que la menor</b> de la serie. Y el capacitor más chico es el que se lleva más voltaje (\(V_i = Q/C_i\)). Para dos capacitores sirve el atajo \(C_{eq} = C_1C_2/(C_1 + C_2)\); para tres o más, siempre la suma de inversos.</p>
+{{Q 03a 15:56}}Estas cargas negativas vienen atraídas desde la placa superior del capacitor 2, por lo cual esa placa superior de C2 se carga positivamente con más Q, y esta carga atrae a la negativa desde el terminal negativo de la fuente. Entonces lo que podemos ver es que en una conexión serie la magnitud de la carga es la misma en todos los capacitores: la carga se conserva, es la misma en C1 y en C2.{{/Q}}
+
+    <h4>6. Conexión en paralelo</h4>
+    <p>Todas las placas de arriba unidas por un cable y todas las de abajo por otro: cada grupo es un solo conductor, una equipotencial. Así que <b>todos tienen la misma tensión</b>, y cada uno se carga según su capacidad. La fuente entrega la suma de las cargas.</p>
+    <div class="formula">\[ V_1 = V_2 = V \qquad Q = Q_1 + Q_2 = (C_1 + C_2)\,V \;\Rightarrow\; C_{eq} = C_1 + C_2 + \cdots \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V\)</dt><dd>tensión aplicada, la misma en cada capacitor [V]</dd><dt>\(Q_1, Q_2\)</dt><dd>carga de cada capacitor, \(Q_i = C_iV\) [C]</dd><dt>\(Q\)</dt><dd>carga total que entrega la fuente [C]</dd></dl></details>
+    <p>Acá la equivalente es <b>mayor que la mayor</b>. Fijate que es al revés que con resistencias (Unidad V): los capacitores en paralelo se suman directo.</p>
+{{Q 03a 20:10}}La fuente, por principio de conservación de carga, tiene que entregar una carga Q mayúscula que sea la suma de las cargas Q1 y Q2. La carga del capacitor 1 vale C1 por V y la carga del capacitor 2 es C2 por V. Podemos sacar factor común V y vemos que Q total es C1 más C2 por V. Entonces la capacidad de una conexión paralelo es la suma de las capacidades: siempre la equivalente es más grande que la mayor de las capacidades que intervienen en ese paralelo.{{/Q}}
+
+    <h4>7. Redes mixtas: el método</h4>
+    <p>Se resuelven en dos pasadas:</p>
+    <ol class="steps">
+      <li><b>De adentro hacia afuera:</b> buscá un grupo que sea claramente serie o claramente paralelo, reemplazalo por su equivalente, redibujá y repetí hasta que quede uno solo.</li>
+      <li><b>De afuera hacia adentro:</b> con la tensión total sacás la carga del equivalente final, y vas "desarmando" para atrás: en un tramo serie, la carga es la misma; en un paralelo, la tensión es la misma.</li>
+      <li><b>Control:</b> en cada nudo, las cargas tienen que cerrar (lo que entra a un paralelo es la suma de lo de cada rama) y las tensiones de una serie tienen que sumar la total.</li>
+    </ol>
+    <p class="ex"><b>Ejemplo de la clase (filmina 121):</b> 6 µF y 12 µF en serie dan \(6\cdot12/18 = 4\) µF. Ese 4 µF queda en paralelo con 11 µF y 3 µF: \(4 + 11 + 3 = 18\) µF. Ese 18 µF en serie con 9 µF: \(18\cdot9/27 = 6\) µF. Toda la red equivale a 6 µF.</p>
+{{Q 03a 21:14}}Lo que siempre hay que hacer es encontrar el capacitor equivalente, e ir desde las ramas donde uno puede individualizar la conexión: por ejemplo, entre 6 µF y 12 µF, estos dos están conectados en serie, entonces los reemplazamos por su equivalente, que es 4 microfarad. Ese capacitor ahora queda en paralelo con 11 y con 3 microfarad; hacemos la suma y obtenemos 18 microfarad, que quedan en serie con 9 microfarad. El equivalente de estos dos en serie es 6 microfarad.{{/Q}}
+    <p class="trap"><b>Error típico:</b> en los ejercicios de "se desconecta y se reconecta" (3.2.6, Rocchietti 12.7 y 12.8) usar la tensión de la batería. Una vez desconectados, lo que se conserva es la <b>carga</b> de las placas que quedan unidas; la tensión final sale de repartir esa carga.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=447" target="_blank" rel="noopener">03a · 07:27 Capacitor y capacidad</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=515" target="_blank" rel="noopener">03a · 08:35 Capacitor plano</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=642" target="_blank" rel="noopener">03a · 10:42 Esférico</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=765" target="_blank" rel="noopener">03a · 12:45 Cilíndrico</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=892" target="_blank" rel="noopener">03a · 14:52 Serie</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1150" target="_blank" rel="noopener">03a · 19:10 Paralelo</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1274" target="_blank" rel="noopener">03a · 21:14 Red mixta</a></div>
+    <figure class="slides" data-k="capacitores">
+      <figcaption><b>Filminas de la cátedra</b> · Capacitor y capacidad (115) · plano (116) · esférico (117) · cilíndrico (118) · serie (119) · paralelo (120) · red mixta (121).</figcaption>
+      <div class="strip">{{STRIP:115-121}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

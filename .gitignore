@@ -21,3 +21,6 @@ node_modules/
 
 # Sitio armado para GitHub Pages
 _site/
+
+# Caché de Python
+__pycache__/

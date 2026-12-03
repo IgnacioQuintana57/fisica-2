@@ -1,0 +1,95 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Energía en un capacitor</h2><span class="tag">punto 3.4 · clase 03a (24:25–32:20) · salió 5 veces en 42 coloquios</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="sheet" id="t-energia-cap">
+    <h3>Energía almacenada en un capacitor <span class="src">· 3.4</span></h3>
+    <p class="lead2">Cargar un capacitor cuesta trabajo: cada carga nueva que llevás a la placa positiva es rechazada por la que ya está ahí. Ese trabajo no se pierde: queda guardado y se recupera cuando el capacitor se descarga (es lo que usa el flash de una cámara). En este tema se calcula cuánta energía es, dónde está guardada y qué fuerza se hacen las placas.</p>
+
+    <h4>1. El trabajo de cargarlo</h4>
+    <p>La idea clave es que el voltaje <b>no es constante</b> mientras cargás: arranca en cero y crece a medida que entra carga. Por eso no alcanza con "carga por voltaje"; hay que sumar de a poquito.</p>
+    <div class="deriv"><b>Demostración · energía de un capacitor</b>
+      <ol class="steps">
+        <li><b>Un momento cualquiera de la carga.</b> El capacitor tiene carga \(q\) (menor que la final \(Q\)) y tensión \(v = q/C\).</li>
+        <li><b>Llevar un poquito más.</b> Pasar un \(dq\) de la placa negativa a la positiva cuesta \(dW = v\,dq = \dfrac{q}{C}\,dq\): carga por diferencia de potencial, como en la Unidad II.</li>
+        <li><b>Sumar todo.</b> \(W = \displaystyle\int_0^Q \frac{q}{C}\,dq = \frac{1}{C}\left[\frac{q^2}{2}\right]_0^Q = \frac{Q^2}{2C}\).</li>
+        <li><b>Otras formas.</b> Con \(Q = CV\): \(\dfrac{Q^2}{2C} = \dfrac{C^2V^2}{2C} = \tfrac12 CV^2 = \tfrac12 QV\).</li>
+        <li><b>Control:</b> el gráfico \(v\) contra \(q\) es una recta de 0 a \(V\); el área bajo la recta es un triángulo, \(\tfrac12 QV\). Por eso aparece el ½: en promedio cargaste a la mitad del voltaje final.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ U = \frac{Q^2}{2C} = \frac12\,C\,V^2 = \frac12\,Q\,V \qquad [\text{J}] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U\)</dt><dd>energía potencial eléctrica guardada en el capacitor [J]</dd><dt>\(Q\)</dt><dd>carga de la placa positiva [C]</dd><dt>\(C\)</dt><dd>capacidad [F]</dd><dt>\(V\)</dt><dd>diferencia de potencial entre las placas [V]</dd></dl></details>
+    <p>Las tres son lo mismo, pero conviene elegir bien: si en el problema <b>la carga queda fija</b> (capacitor desconectado) usá \(Q^2/2C\); si <b>la tensión queda fija</b> (sigue conectado a la batería) usá \(\tfrac12 CV^2\). Así ves de un vistazo si la energía sube o baja cuando cambia \(C\).</p>
+{{Q 03a 25:35}}En ese momento el trabajo que se requiere para transferir un elemento adicional de carga diferencial de q es diferencial de W, v por diferencial de q. Entonces el trabajo total necesario para incrementar la carga del capacitor desde cero a un valor de carga Q mayúscula es la integral de cero hasta Q de 1 sobre C, q por diferencial de q, y eso nos da Q cuadrado sobre 2C. Este trabajo es el mismo que se recupera al descargarlo.{{/Q}}
+    <p><b>La analogía con el resorte.</b> \(U = \frac{1}{2}\frac{1}{C}Q^2\) tiene la misma forma que \(U = \tfrac12 kx^2\): la carga hace de estiramiento \(x\) y \(1/C\) hace de constante \(k\). Un capacitor chico es un resorte duro: cuesta mucho meterle carga.</p>
+{{Q 03a 26:43}}La forma que tiene esta expresión matemática permitió buscar una analogía con la mecánica: un capacitor con carga es el análogo eléctrico de un resorte estirado, que tiene una energía potencial de k por x al cuadrado sobre 2. Q es análogo a la elongación x, y 1 sobre C es análogo a la constante k del resorte.{{/Q}}
+
+    <h4>2. Dónde está la energía: la densidad de energía</h4>
+    <p>Mientras cargás, lo que va apareciendo entre las placas es el <b>campo</b>. Entonces es natural pensar que la energía está guardada en el campo, repartida en el volumen entre las placas. La energía por unidad de volumen es la densidad de energía:</p>
+    <div class="deriv"><b>Demostración · densidad de energía en el capacitor plano</b>
+      <ol class="steps">
+        <li><b>Volumen con campo:</b> entre las placas, \(\text{Vol} = A\,d\). Afuera el campo es cero.</li>
+        <li><b>Energía:</b> \(U = \tfrac12 CV^2\) con \(C = \varepsilon_0A/d\) y \(V = Ed\): \(U = \tfrac12\,\dfrac{\varepsilon_0A}{d}\,E^2d^2 = \tfrac12\varepsilon_0E^2\,(Ad)\).</li>
+        <li><b>Dividir por el volumen:</b> \(u = U/(Ad) = \tfrac12\varepsilon_0E^2\). Ya no aparece nada de la geometría: solo el campo en ese punto.</li>
+        <li><b>Control de unidades:</b> \(\varepsilon_0E^2\) → (C²/N·m²)(N²/C²) = N/m² = J/m³. Una energía por volumen.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ u = \frac{U}{\text{Vol}} = \frac12\,\varepsilon_0\,E^2 \qquad [\text{J/m}^3] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(u\)</dt><dd>densidad de energía del campo eléctrico [J/m³]</dd><dt>\(\varepsilon_0\)</dt><dd>permitividad del vacío [F/m]</dd><dt>\(E\)</dt><dd>módulo del campo en ese punto [V/m]</dd><dt>\(\text{Vol}\)</dt><dd>volumen donde hay campo [m³]</dd></dl></details>
+    <p>Aunque la sacamos del capacitor plano, <b>vale para cualquier campo eléctrico en vacío</b>, en cada punto. Si el campo no es uniforme, la energía total se calcula integrando: \(U = \int u\,d\text{Vol}\). Con un dieléctrico se cambia \(\varepsilon_0\) por \(\varepsilon\) (Tema 4).</p>
+{{Q 03a 28:47}}Se define la densidad de energía potencial eléctrica como la relación entre la energía potencial eléctrica almacenada y el volumen donde está contenido ese campo eléctrico. La energía es un medio de C por V cuadrado y el volumen es A por d. Reemplazamos la capacidad del capacitor plano, épsilon cero por A sobre d, y la diferencia de potencial con E por d, y obtenemos la densidad de energía eléctrica en el vacío, que es una expresión válida para cualquier configuración de campo eléctrico en este medio.{{/Q}}
+    <p class="note">De acá sale una idea que sorprende: el vacío puede tener energía. No hay materia, pero si hay campo, hay \(\tfrac12\varepsilon_0E^2\) joules por metro cúbico.</p>
+
+    <h4>3. Ejemplo resuelto: el capacitor esférico, de dos maneras</h4>
+    <p>Es el ejemplo de la filmina 124 y es un buen control de que todo cierra:</p>
+    <div class="deriv"><b>Demostración · energía del capacitor esférico</b>
+      <ol class="steps">
+        <li><b>Con la capacidad:</b> \(U = \dfrac{Q^2}{2C} = \dfrac{Q^2}{2}\cdot\dfrac{r_b - r_a}{4\pi\varepsilon_0 r_ar_b} = \dfrac{Q^2}{8\pi\varepsilon_0}\,\dfrac{r_b - r_a}{r_ar_b}\).</li>
+        <li><b>Con la densidad:</b> entre las esferas \(E = \dfrac{Q}{4\pi\varepsilon_0r^2}\), así que \(u = \tfrac12\varepsilon_0E^2 = \dfrac{Q^2}{32\pi^2\varepsilon_0r^4}\).</li>
+        <li><b>Integrar en cáscaras:</b> una cáscara de radio \(r\) y espesor \(dr\) tiene volumen \(4\pi r^2dr\). \(U = \displaystyle\int_{r_a}^{r_b}\frac{Q^2}{32\pi^2\varepsilon_0r^4}\,4\pi r^2\,dr = \frac{Q^2}{8\pi\varepsilon_0}\int_{r_a}^{r_b}\frac{dr}{r^2} = \frac{Q^2}{8\pi\varepsilon_0}\left(\frac1{r_a} - \frac1{r_b}\right)\).</li>
+        <li><b>Control:</b> \(\frac1{r_a} - \frac1{r_b} = \frac{r_b - r_a}{r_ar_b}\): da exactamente lo mismo. La energía "del capacitor" y la energía "del campo" son la misma cosa vista de dos formas.</li>
+      </ol>
+    </div>
+{{Q 03a 30:55}}Si reemplazamos el valor de capacidad obtenemos directamente la energía en joule. Otra forma de hacer el cálculo es tomar el campo eléctrico entre las esferas, que lo obtenemos a través de la ley de Gauss, calcular la densidad de energía eléctrica, u minúscula, como un medio de épsilon cero por E cuadrado, y por último hacer la integral en el volumen de esa densidad, entre ra y rb, que es donde existe el campo. Obtenemos el mismo valor de energía almacenada en el capacitor esférico.{{/Q}}
+
+    <h4>4. Fuerza entre las placas de un capacitor plano</h4>
+    <p>Las placas tienen cargas opuestas, así que se atraen. El programa pide calcular esa fuerza. Hay dos caminos y conviene saber los dos (el primero es el más corto; el segundo es el que se pide demostrar).</p>
+    <p><b>Camino 1, directo.</b> Cada placa siente <b>solo el campo de la otra</b> (una placa no se empuja a sí misma). El campo de una lámina sola es \(\sigma/2\varepsilon_0\), la mitad del campo total entre las placas. Entonces:</p>
+    <div class="formula">\[ F = Q\cdot\frac{\sigma}{2\varepsilon_0} = \frac{Q^2}{2\varepsilon_0A} = \frac12\,\varepsilon_0E^2\,A = u\,A \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F\)</dt><dd>fuerza de atracción entre las placas [N]</dd><dt>\(Q\)</dt><dd>carga de cada placa [C]</dd><dt>\(\sigma\)</dt><dd>\(Q/A\) [C/m²]</dd><dt>\(E\)</dt><dd>campo total entre las placas, \(\sigma/\varepsilon_0\) [V/m]</dd><dt>\(u\)</dt><dd>densidad de energía \(\tfrac12\varepsilon_0E^2\) [J/m³ = N/m²]</dd></dl></details>
+    <div class="deriv"><b>Demostración · por trabajos virtuales (carga constante)</b>
+      <ol class="steps">
+        <li><b>Desconectado:</b> la carga \(Q\) queda fija. Con la placa a una distancia \(x\), \(C(x) = \varepsilon_0A/x\) y \(U(x) = \dfrac{Q^2}{2C} = \dfrac{Q^2x}{2\varepsilon_0A}\).</li>
+        <li><b>Separar un \(dx\):</b> la energía aumenta \(dU = \dfrac{Q^2}{2\varepsilon_0A}\,dx\). Como no hay batería, ese aumento lo pagó tu mano: \(F_{\text{mano}}\,dx = dU\).</li>
+        <li><b>La fuerza eléctrica</b> es igual y opuesta a la de tu mano: \(F = -\dfrac{dU}{dx} = -\dfrac{Q^2}{2\varepsilon_0A}\). El signo menos dice que es de atracción (tiende a achicar \(x\)).</li>
+        <li><b>Control:</b> da lo mismo que el camino 1, y no depende de \(x\) (el campo entre placas no cambia al separarlas si la carga es fija).</li>
+      </ol>
+    </div>
+    <p>Fijate el último paso del camino 1: <b>la fuerza por unidad de área es igual a la densidad de energía</b>. La "presión" que tira de las placas son los mismos joules por metro cúbico de antes (N/m² = J/m³).</p>
+    <p class="trap"><b>Error típico:</b> hacer \(F = QE\) con el campo total \(\sigma/\varepsilon_0\). Da el doble. La placa no siente su propio campo.</p>
+    <p class="note">Este punto no está en la clase grabada de Lazarte. Sale del programa (3.4: "fuerzas de interacción en el interior de un capacitor plano"), del Sears-Zemansky y del 3.2.9 del cuadernillo y el 12.11 de Rocchietti.</p>
+
+    <h4>5. Qué pasa con la energía cuando cambiás algo</h4>
+    <p>Es la pregunta típica del teórico y del práctico. Todo se reduce a qué queda fijo:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Se duplica la separación \(d\)</th><th>\(C\)</th><th>\(Q\)</th><th>\(V\)</th><th>\(E\)</th><th>\(U\)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Desconectado</b> (\(Q\) fija)</td><td>÷2</td><td>igual</td><td>×2</td><td>igual</td><td>×2 (lo pagás vos, tirando de las placas)</td></tr>
+        <tr><td><b>Conectado</b> (\(V\) fija)</td><td>÷2</td><td>÷2</td><td>igual</td><td>÷2</td><td>÷2 (la batería recibe carga de vuelta)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Otro caso clásico: <b>conectar un capacitor cargado con uno descargado</b> (3.2.11 del cuadernillo). La carga se reparte y se conserva, pero la energía final siempre es <b>menor</b> que la inicial: la diferencia se pierde en los cables (calor) y en radiación durante el reacomodamiento. Lo mismo pasa en el 3.1.1 al meter el dieléctrico.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1465" target="_blank" rel="noopener">03a · 24:25 Energía en un capacitor</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1603" target="_blank" rel="noopener">03a · 26:43 Analogía con el resorte</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1727" target="_blank" rel="noopener">03a · 28:47 Densidad de energía</a><a href="https://drive.google.com/file/d/1CbCwDDn2mVaEzuhbFw9bVSi3kT32T1gl/view?t=1855" target="_blank" rel="noopener">03a · 30:55 Ejemplo esférico</a></div>
+    <figure class="slides" data-k="energia-cap">
+      <figcaption><b>Filminas de la cátedra</b> · Trabajo de carga y las tres formas de \(U\) (122) · densidad de energía (123) · el capacitor esférico de dos maneras (124).</figcaption>
+      <div class="strip">{{STRIP:122-124}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>
