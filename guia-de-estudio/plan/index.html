@@ -203,12 +203,12 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 
 <section id="calendario">
   <div class="head">
-    <div><h2>Calendario hasta el jueves 17/12</h2><p class="muted">Entre semana de <b>18:00 a 21:30</b>; sábados, domingos y el feriado del 8/12, <b>dos turnos</b> (9:30–13 y 15–19:30). Cada día va tema por tema: teoría → práctico → lab, y cierra explicando en voz alta lo que más sale en el coloquio. Lo que tildás acá también se tilda en Programa, Práctico y Laboratorio.</p></div>
+    <div><h2>Calendario hasta el jueves 17/12</h2><p class="muted">Rearmado el 5/12, con U1 y U2 terminadas. Entre semana <b>19:00 a 21:30</b>; el finde y los feriados del lunes 7 y martes 8, sesiones largas. Cada día tiene un <b>mínimo</b> (lo de la nota): si llegás a eso, el día está bien. Prioridad: lab y práctico primero, y para el coloquio los temas que más salen. Lo que tildás acá también se tilda en Programa, Práctico y Laboratorio.</p></div>
     <div><div class="muted" id="countdown"></div><button type="button" class="todaybtn" id="goToday">Ir a hoy</button></div>
   </div>
   <div class="legend">
-    <span style="--c:var(--accent)">Semana · 3 h 30</span>
-    <span style="--c:var(--cool)">Finde y feriado · 7 h</span>
+    <span style="--c:var(--accent)">Semana · 2 h 30</span>
+    <span style="--c:var(--cool)">Finde y feriado · 4 a 7 h</span>
     <span style="--c:var(--warm)">Simulacro</span>
     <span style="--c:var(--hot)">Previa · pedí el día si podés</span>
   </div>
@@ -342,31 +342,22 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
   ];
   // Calendario: [fecha ISO, tipo, título, [[hora, bloque, [items]]], nota]
   // items: "t:1.1" teoría · "c:1.3" lo explico · "p:P1" práctico · "l:I" ficha lab · "x:texto" tarea suelta
-  function W(teo, pra, cie) { return [["18:00–19:15", "Teoría", teo], ["19:30–20:45", "Práctico", pra], ["20:45–21:30", "Lab y cierre", cie]]; }
+  function W(teo, pra, cie) { return [["19:00–20:00", "Teoría", teo], ["20:00–21:00", "Práctico", pra], ["21:00–21:30", "Lab y cierre", cie]]; }
+  function H(b1, b2, b3) { return [["15:00–17:00", "Teoría", b1], ["17:15–19:00", "Práctico", b2], ["19:00–19:30", "Lab y cierre", b3]]; }
   function F(b1, b2, b3, b4, b5) { return [["09:30–11:30", "Turno mañana", b1], ["11:45–13:00", "Turno mañana", b2], ["15:00–17:00", "Turno tarde", b3], ["17:15–19:00", "Turno tarde", b4], ["19:00–19:30", "Cierre", b5]]; }
   var DAYS = [
-    ["2026-11-25", "sem", "U1 · Campo eléctrico y Gauss", W(["t:1.1", "t:1.2", "t:1.3"], ["p:P1", "x:Ejercicios A, B, D y G de la guía U1–2"], ["l:I", "c:1.3"])],
-    ["2026-11-26", "sem", "U2 · Potencial", W(["t:2.1", "t:2.2", "t:2.3"], ["x:Ejercicios E, F, C e I de la guía U1–2", "x:Completar P1 calculando también el potencial"], ["x:Equipotenciales del Lab I", "c:2.3"])],
-    ["2026-11-27", "sem", "U3 · Conductores y dieléctricos", W(["t:3.1", "t:3.2"], ["x:Ejercicios de dieléctricos de la guía de U3"], ["c:3.2"]), "Dieléctricos salió 9 veces en 42 coloquios: cerralo bien."],
-    ["2026-11-28", "finde", "U3 capacitores + U4 corriente", F(["t:3.3", "t:3.4"], ["p:P2"], ["t:4.1", "t:4.2", "t:4.3"], ["p:P3", "l:II", "l:III"], ["c:3.4", "c:4.2"])],
-    ["2026-11-29", "finde", "U5 · Circuitos", F(["t:5.1", "t:5.2"], ["p:P5"], ["t:5.3", "p:P4"], ["l:IV", "l:V", "l:VI", "l:VII"], ["c:5.2", "c:5.1"])],
-    ["2026-11-30", "sim", "Simulacro 1er parcial (U1–5)", [["18:00–20:00", "Simulacro", ["x:1er parcial 2025 con reloj y sin apuntes"]], ["20:00–20:45", "Corrección", ["x:Corregir y anotar qué falló y por qué"]], ["20:45–21:30", "Lab", ["x:Fichas de los labs I a VII de memoria"]]]],
-    ["2026-12-01", "sem", "U6 · Campo magnético", W(["t:6.1", "t:6.2", "t:6.3"], ["p:P6"], ["l:VIII", "c:6.3"])],
-    ["2026-12-02", "sem", "U7 · Lorentz y fuerza sobre conductores", W(["t:7.1", "t:7.2"], ["p:P7", "p:P9"], ["c:7.1"]), "Fuerza de Lorentz salió 10 veces en 42 coloquios."],
-    ["2026-12-03", "mesa", "U7 · Torque y momento magnético", W(["t:7.3"], ["p:P10"], ["x:Rehacer los errores del simulacro del lunes", "c:7.3"]), "Hoy es la 1ra mesa. No te presentás: si te inscribiste, quedás ausente y seguís con el plan."],
-    ["2026-12-04", "sem", "U8 · Faraday e inducción (1)", W(["t:8.1", "t:8.2", "t:8.3"], ["p:P8"], ["l:IX", "c:8.2"])],
-    ["2026-12-05", "finde", "U8 (2) + U9 materiales magnéticos", F(["t:8.4", "t:8.5", "t:8.6"], ["x:Ejercicios de autoinducción y RL de la guía U8"], ["t:9.1", "t:9.2", "t:9.3", "t:9.4"], ["x:Ejercicios de circuitos magnéticos (Hopkinson)"], ["c:8.4", "c:9.1"])],
-    ["2026-12-06", "sim", "Simulacro 2º parcial + repaso bloque 2", F(["x:2º parcial 2025 con reloj y sin apuntes"], ["x:Corregir y rehacer lo que falló"], ["x:Rehacer los problemas del bloque 1 que todavía no te salen"], ["c:6.1", "c:9.2", "c:8.1"], ["x:Fichas de los labs VIII y IX de memoria"]), "Día largo de domingo: simulacro a la mañana, repaso a la tarde."],
-    ["2026-12-07", "sem", "U10 · Corriente alterna (1)", W(["t:10.1", "t:10.2"], ["x:Ejercicios de reactancias de la guía U10"], ["c:10.2"])],
-    ["2026-12-08", "feriado", "U10 (2) + U11 ondas y Maxwell", F(["t:10.3", "t:10.4"], ["p:P11"], ["t:11.1", "t:11.2"], ["l:XI", "x:Ejercicios de ondas de la guía U11"], ["c:11.2", "c:10.3"]), "Feriado: sesión larga. Maxwell y corriente de desplazamiento es lo que más sale en el coloquio (10/42)."],
-    ["2026-12-09", "sem", "U11 · Maxwell diferencial y Poynting", W(["t:11.3", "t:11.4"], ["x:Ejercicios de ondas EM y vector de Poynting"], ["c:11.3", "c:11.4"])],
-    ["2026-12-10", "sem", "U12 · Óptica geométrica", W(["t:12.1", "t:12.2", "t:12.3"], ["x:Ejercicios de Snell y lentes delgadas de la guía U12"], ["c:12.3"]), "Confirmá con la cátedra si entra Acústica; si entra, la sumás el sábado."],
-    ["2026-12-11", "sem", "U12 · Interferencia, difracción, polarización", W(["t:12.4", "t:12.5", "t:12.6"], ["x:Ejercicios de Young y red de difracción"], ["l:X", "c:12.4"])],
-    ["2026-12-12", "finde", "Laboratorio completo + bloque 3", F(["x:Escrito de lab simulado: 3 prácticas al azar en 1 hora"], ["x:Corregir y completar las fichas flojas"], ["x:Problemas de finales sobre U10 a U12 con reloj", "x:Acústica (A.1–A.3 y lab XII), solo si entra"], ["c:11.1", "c:12.5", "x:2 temas del bloque 3 sorteados, en voz alta"], ["x:Armar un formulario de una hoja por bloque"])],
-    ["2026-12-13", "sim", "Simulacro final completo", [["09:30–10:30", "Lab", ["x:Escrito de lab: 3 prácticas al azar"]], ["10:45–13:00", "Práctico", ["x:Final libre 2020 con reloj (5 problemas)"]], ["15:00–16:30", "Corrección", ["x:Corregir el final y anotar los errores"]], ["16:45–18:30", "Coloquio", ["x:3 temas sorteados, uno por bloque, en voz alta y cronometrado"]], ["18:30–19:30", "Cierre", ["x:Lista de puntos débiles para los últimos 3 días"]]]],
-    ["2026-12-14", "previa", "Puntos débiles · bloque 1", W(["x:Rehacer los problemas que fallaste de U1 a U5"], ["x:Coloquio en voz alta: Gauss, dieléctricos, instrumentos"], ["x:Repasar fichas de los labs I a VII"]), "Si conseguís el día libre, sumá a la mañana el final regular 2020 con reloj."],
-    ["2026-12-15", "previa", "Puntos débiles · bloques 2 y 3", W(["x:Rehacer los problemas que fallaste de U6 a U12"], ["x:Coloquio en voz alta: Lorentz, Maxwell, materiales magnéticos"], ["x:Repasar fichas de los labs VIII a XI"]), "Si conseguís el día libre, a la mañana otro sorteo de 3 temas de coloquio."],
-    ["2026-12-16", "previa", "Repaso liviano y a dormir temprano", [["18:00–19:15", "Repaso", ["x:Leer los formularios de los 3 bloques"]], ["19:30–20:30", "Lab", ["x:Repasar todas las fichas de lab"]], ["20:30–21:00", "Cierre", ["x:Preparar DNI, libreta, calculadora, lápiz y regla"]]], "Nada nuevo hoy: repasar y cortar temprano."],
+    ["2026-12-05", "finde", "U3 · Conductores, dieléctricos y capacitores", H(["t:3.2", "t:3.3", "t:3.4", "x:3.1 conductores: solo lectura rápida"], ["p:P2", "x:2 o 3 ejercicios de capacitores de la guía U3"], ["l:II", "c:3.2"]), "Mínimo del día: dieléctricos (salió 9/42) y poder resolver un P2 de capacitor plano con dieléctrico. U1 y U2 ya están: tildalas en Programa."],
+    ["2026-12-06", "finde", "U4 corriente + U5 Kirchhoff", [["10:00–11:30", "Teoría", ["t:4.1", "t:4.2", "t:4.3"]], ["11:45–13:00", "Práctico", ["p:P3"]], ["15:00–16:30", "Teoría", ["t:5.1"]], ["16:45–18:15", "Práctico", ["p:P5"]], ["18:15–19:00", "Lab y cierre", ["l:III", "l:IV", "c:4.2"]]], "Mínimo del día: P3 (R de un alambre y R(T)) y un Kirchhoff de 2 mallas que te salga solo. U4 es corta, no te quedes ahí."],
+    ["2026-12-07", "feriado", "U5 instrumentos y RC + U6 campo magnético", F(["t:5.2", "t:5.3"], ["p:P4", "l:V", "l:VI", "l:VII"], ["t:6.1", "t:6.2", "t:6.3"], ["p:P6", "l:VIII"], ["c:5.2", "c:6.3"]), "Día completo. Mínimo: P4 (RC) y P6 (B de conductores paralelos) resueltos sin mirar, y las 4 fichas de lab de circuitos. Instrumentos salió 6/42 en coloquio."],
+    ["2026-12-08", "feriado", "U7 interacción magnética + U8 Faraday", F(["t:7.1", "t:7.2", "t:7.3"], ["p:P7", "p:P9", "p:P10"], ["t:8.1", "t:8.2", "t:8.3"], ["p:P8", "l:IX"], ["c:7.1", "c:8.2"]), "Día completo y el más importante: Lorentz es lo que más sale (10/42) y P7–P10 son 4 de los 11 tipos de problema. Si no llegás a 8.3, pasa al miércoles."],
+    ["2026-12-09", "sem", "U8 (2) · Autoinducción y RL", W(["t:8.4", "t:8.6", "x:8.5 energía magnética: solo la fórmula"], ["x:2 ejercicios de autoinducción o RL de la guía U8"], ["c:8.4"]), "Día corto: si quedó algo del martes, terminalo primero."],
+    ["2026-12-10", "sem", "U9 · Materiales magnéticos", W(["t:9.1", "t:9.2"], ["x:1 ejercicio de circuito magnético (Hopkinson), si te da"], ["c:9.1"]), "Mínimo: M, H, B y dia/para/ferro bien explicado (salió 7/42). 9.3 y 9.4, lectura rápida."],
+    ["2026-12-11", "sem", "U10 · Corriente alterna", W(["t:10.1", "t:10.2", "t:10.3"], ["p:P11"], ["c:10.2"]), "Mínimo: reactancias e impedancia de un RLC serie (P11). Potencia en alterna (10.4), solo la fórmula."],
+    ["2026-12-12", "finde", "U11 Maxwell + U12 óptica (lo esencial)", F(["t:11.2", "t:11.3"], ["t:11.1", "t:11.4", "l:XI"], ["t:12.4", "t:12.5", "t:12.6"], ["l:X", "x:12.1–12.3 óptica geométrica: Snell y lente delgada, lectura rápida"], ["c:11.2", "c:11.3"]), "Maxwell con corriente de desplazamiento salió 10/42: es el tema del bloque 3 a tener redondo. Óptica: priorizá interferencia (lab X). Si entra Acústica, la ves en la previa."],
+    ["2026-12-13", "sim", "Simulacro completo y decisión", [["09:30–10:30", "Lab", ["x:Escrito de lab: 3 prácticas al azar, de memoria"]], ["10:45–13:00", "Práctico", ["x:Final libre 2020 con reloj (5 problemas)"]], ["15:00–16:30", "Corrección", ["x:Corregir y anotar qué tipo de problema falló"]], ["16:45–18:30", "Coloquio", ["x:3 temas sorteados, uno por bloque, en voz alta"]], ["18:30–19:00", "Decisión", ["x:¿Aprobaría lab y 3 de 5 problemas? Si sí, vamos al 17. Si no, febrero."]]], "Punto de control honesto: si el simulacro sale muy mal, conviene ir a febrero con todo lo avanzado en vez de quemar la mesa."],
+    ["2026-12-14", "previa", "Puntos débiles · práctico", W(["x:Rehacer los tipos de problema que fallaste en el simulacro"], ["x:Un problema de cada tipo P1–P11 que todavía no tildaste"], ["x:Repasar fichas de lab I a VII"]), "Si conseguís el día libre, a la mañana el final regular 2020 con reloj."],
+    ["2026-12-15", "previa", "Puntos débiles · coloquio y lab", W(["x:Coloquio en voz alta: Gauss/dieléctricos, Lorentz, Maxwell"], ["x:Lo que falló del simulacro en teoría"], ["x:Repasar fichas de lab VIII a XI"]), "Si conseguís el día libre, a la mañana otro sorteo de 3 temas de coloquio."],
+    ["2026-12-16", "previa", "Repaso liviano y a dormir temprano", [["19:00–20:00", "Repaso", ["x:Leer el formulario de los 3 bloques"]], ["20:00–20:45", "Lab", ["x:Repasar todas las fichas de lab"]], ["20:45–21:00", "Cierre", ["x:Preparar DNI, libreta, calculadora, lápiz y regla"]]], "Nada nuevo hoy."],
     ["2026-12-17", "exam", "Examen: lab → práctico → coloquio", [], "¡Éxitos, Nacho!"]
   ];
 
@@ -415,7 +406,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 
     var today = new Date(), todayIso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
     var DN = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
-    var KIND = { sem: "Semana · 18 a 21:30", finde: "Finde · 2 turnos", feriado: "Feriado · 2 turnos", sim: "Simulacro", mesa: "Semana · 1ra mesa (no vas)", previa: "Previa · pedí el día si podés", exam: "Examen" };
+    var KIND = { sem: "Semana · 19 a 21:30", finde: "Finde", feriado: "Feriado · día completo", sim: "Simulacro", mesa: "Semana · 1ra mesa (no vas)", previa: "Previa · pedí el día si podés", exam: "Examen" };
     var INFO = {};
     UNITS.forEach(function (un) { un[3].forEach(function (it) { INFO[it[0]] = it[1].split(". ")[0].replace(/\.$/, ""); }); });
     PTYPES.forEach(function (p) { INFO[p[0]] = p[1]; });
