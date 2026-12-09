@@ -87,6 +87,7 @@ Qué hay en el repo, para qué sirve y **de qué Drive salió**. Los temas por u
 ### 06 · Laboratorio
 | Archivo | Qué es | Origen |
 |---|---|---|
+| `06-laboratorio/guia-laboratorios-2025-catedra.pdf` | **Guía oficial de trabajos prácticos de laboratorio 2025** (66 págs.): las 11 prácticas, objetivos, datos, circuitos y cuestionarios. Resumida en `guia-de-estudio/laboratorio/` | NACHO |
 | `06-laboratorio/informes-propios-2022/tp1-electrostatica-informe.pdf` | Tu informe del TP1 de Electrostática, com. 2.2 (2022) | DAN |
 | `06-laboratorio/tp1-electrostatica-2025-celeste/consignas-tp1.pdf` | Consignas del TP1 | CEL › Trabajos Prácticos com. 1.5 |
 | `06-laboratorio/tp1-electrostatica-2025-celeste/informe-grupo3-tp1.pdf` | Informe del grupo 3 del TP1 (2025) | ídem |

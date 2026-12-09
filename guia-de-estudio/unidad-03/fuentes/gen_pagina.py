@@ -79,7 +79,7 @@ mapa = '''<section class="block" id="mapa">
       <h3>🔬 Laboratorio</h3>
       <ul>
         <li><b>II</b> Electrostática: la parte de la jaula de Faraday es de esta unidad (ficha completa en la guía de las Unidades I y II).</li>
-        <li>El circuito RC (Lab VII) es de la Unidad V.</li>
+        <li><b>Lab 2</b> Capacitores (virtual): <a href="../laboratorio/index.html#lab-2">ficha</a>. El circuito RC (Lab 7) es de la Unidad V.</li>
       </ul>
     </div>
   </div>
@@ -158,7 +158,7 @@ LAB = {
   </div>''',
     2: '''<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
-  <div class="sheet"><p class="note" style="margin:0">No hay práctica de laboratorio de capacitores en esta unidad. El capacitor aparece en el <b>Lab VII · Circuito RC</b> (carga y descarga), que es de la Unidad V.</p></div>
+  <div class="sheet"><p class="note" style="margin:0">En la guía de laboratorios 2025 está el <b>Laboratorio virtual N° 2 · Capacitores</b> (simulador PhET): capacitor plano, qué pasa al variar el área y la separación conectado y desconectado, y conexión en serie y en paralelo. Ficha en las <a href="../laboratorio/index.html#lab-2">fichas de laboratorio</a>. El capacitor también aparece en el Lab 7 · Circuito RC (Unidad V).</p></div>
   </div>''',
     3: '''<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
@@ -166,7 +166,7 @@ LAB = {
   </div>''',
     4: '''<div class="part" data-part="lab">
     <div class="part-h">③ Laboratorio</div>
-  <div class="sheet"><p class="note" style="margin:0">No hay práctica de laboratorio de dieléctricos en la lista de labs de la cátedra.</p></div>
+  <div class="sheet"><p class="note" style="margin:0">El dieléctrico se ve en el <b>Laboratorio virtual N° 2 · Capacitores</b>: con la fuente conectada y desconectada, \\(K = E_0/E\\) desde los campos del simulador y el cociente de energías. Ver la <a href="../laboratorio/index.html#lab-2">ficha del Lab 2</a>.</p></div>
   </div>''',
 }
 

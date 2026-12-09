@@ -325,7 +325,7 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
       <tr><td><b>4.1</b> Corriente y resistencia</td><td>Corriente y sentido · \(J = nqv_d\) y cómo sacar \(n\) · resistividad y Ohm microscópica · \(\rho(T)\) y \(R(T)\) · \(R = \rho L/S\) y \(V = RI\) · <b>P3 del práctico</b></td><td>Semiconductores y superconductores · flujo radial · teoría de la conducción metálica (\(\tau\))</td></tr>
       <tr><td><b>4.2</b> Fem y Ohm generalizada</td><td>Todo: fem ideal y real · \(V_{ab} = \varepsilon \mp Ir\) · \(I = \varepsilon/(R + r)\) · diagrama de potencial · <b>3/42 en coloquio</b></td><td>—</td></tr>
       <tr><td><b>4.3</b> Energía y potencia</td><td>\(P = VI = I^2R = V^2/R\) y \(Q = Pt\) (lo pide el P5)</td><td>Potencia de una fuente · kWh · máxima transferencia y rendimiento (sale en V/F)</td></tr>
-      <tr><td><b>Lab III</b> Ley de Ohm</td><td>Objetivo, circuito con voltímetro y amperímetro, gráfico \(V\)–\(I\) y pendiente \(= R\)</td><td>—</td></tr>
+      <tr><td><b>Lab 3</b> Ley de Ohm</td><td>Objetivo, circuito con voltímetro y amperímetro, gráfico \(V\)–\(I\) y pendiente \(= R\)</td><td>—</td></tr>
     </table>
   </div>
   <div class="overview">
@@ -349,8 +349,8 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
     <div class="sheet">
       <h3>🔬 Laboratorio</h3>
       <ul>
-        <li><b>III</b> Ley de Ohm: la ficha está en el Tema 1.</li>
-        <li>Voltímetro y amperímetro por dentro (galvanómetro y ampliación de escala) son de la Unidad V, junto con las fichas IV a VII.</li>
+        <li><b>Lab 3</b> Ley de Ohm (en el plan figuraba como III): resumen en el Tema 1 y <a href="../laboratorio/index.html#lab-3">ficha completa</a>.</li>
+        <li>Kirchhoff, Wheatstone, potenciométrico y RC (labs 4 a 7) son de la Unidad V.</li>
       </ul>
     </div>
   </div>
@@ -532,14 +532,15 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
     <div class="part-h">③ Laboratorio</div>
   <div class="sheet">
     <h3>Lab III · Ley de Ohm <span class="prio must">SÍ O SÍ</span></h3>
-    <p class="note" style="margin-top:0">En el repo no hay consigna ni informe del Lab III (ver <code>PENDIENTES.md</code>). Esta ficha está armada con la teoría y con lo que se hace siempre en esta práctica: si conseguís la guía de laboratorio de la cátedra, comparala.</p>
+    <p class="note" style="margin-top:0">En la <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/guia-laboratorios-2025-catedra.pdf" target="_blank" rel="noopener">guía de laboratorios 2025</a> es el <b>Laboratorio N° 3</b> (páginas 24 a 35). La ficha completa, con los circuitos de la guía, está en las <a href="../laboratorio/index.html#lab-3">fichas de laboratorio</a>.</p>
+    <figure class="lab-fig" style="margin:10px 0"><img src="../laboratorio/media/lab3-circuito.webp" alt="Circuito del Lab 3: fuente E, amperímetro en serie con R y voltímetro en paralelo" loading="lazy" style="max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px"></figure>
     <ul>
-      <li><b>Objetivo.</b> Verificar la ley de Ohm \(V = RI\) en un resistor, medir su resistencia con el gráfico \(V\)–\(I\) y ver que un elemento como una lamparita no es óhmico.</li>
-      <li><b>Materiales.</b> Fuente de continua regulable, resistor (o varios), lamparita, voltímetro, amperímetro (o dos multímetros), cables y, a veces, un reóstato para variar la corriente.</li>
-      <li><b>Circuito.</b> Fuente, amperímetro y resistor <b>en serie</b>; voltímetro <b>en paralelo</b> con el resistor. El amperímetro tiene resistencia muy chica y el voltímetro muy grande, para no alterar lo que miden.</li>
-      <li><b>Procedimiento.</b> Se sube la tensión de la fuente en pasos y en cada uno se anotan \(V\) e \(I\) (una tabla de 6 a 10 puntos). Se repite con la lamparita.</li>
-      <li><b>Gráfico y fórmula.</b> \(V\) en función de \(I\): para el resistor es una recta que pasa por el origen y su <b>pendiente es \(R\)</b> (ajuste por cuadrados mínimos). Se compara con el valor nominal (código de colores) o el del óhmetro. Para la lamparita la curva se dobla: el filamento se calienta y \(R\) aumenta (\(R(T) = R_0[1 + \alpha\Delta T]\)).</li>
-      <li><b>Qué escribir si te lo toman.</b> El circuito dibujado con dónde va cada instrumento, la tabla, el gráfico con la recta, \(R\) con su error y la conclusión: óhmico (recta) o no óhmico (curva).</li>
+      <li><b>Objetivo (de la guía).</b> Verificar la ley de Ohm conectando baterías y resistores y midiendo corriente y caída de tensión; aplicar la ley de Ohm generalizada.</li>
+      <li><b>Materiales y datos.</b> Fuente de continua variable, \(R = 4700\ \Omega\), amperímetro, voltímetro, multímetro digital. Segunda parte: \(R_1 = 1000\), \(R_2 = 820\), \(R_3 = 4700\), \(R_4 = 1000\ \Omega\) con \(E = 6\) V.</li>
+      <li><b>Circuito.</b> Amperímetro <b>en serie</b> con \(R\), voltímetro <b>en paralelo</b>.</li>
+      <li><b>Qué se hace.</b> Para distintos \(E\) se miden \(V\) e \(I\); se grafica <b>\(V\) en función de \(I\)</b>: recta por el origen cuya <b>pendiente es \(R\)</b>, que se compara con el multímetro. Se determina la resistencia interna de la fuente (\(V_{ab} = E - Ir\)). Se invierte la polaridad: cambian los signos, no los módulos.</li>
+      <li><b>Segunda parte.</b> Serie, paralelo y mixto, midiendo y comparando con el cálculo. Serie: \(R_{eq} = 7520\ \Omega\) e \(I \approx 0{,}8\) mA.</li>
+      <li><b>Virtual.</b> V/F de resistencia (largo doble y sección a la mitad: \(R\) se <b>cuadruplica</b>), código de colores y un anexo de seguridad eléctrica (camino mano–mano, puesta a tierra de baja resistencia).</li>
     </ul>
   </div>
   </div>

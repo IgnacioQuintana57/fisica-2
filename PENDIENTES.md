@@ -2,25 +2,11 @@
 
 Los archivos grandes y las fotos ya están en el repo (ver `INDICE-ARCHIVOS.md`). Falta esto:
 
-## 1. Laboratorio (prioridad máxima)
+## 1. Laboratorio
 
-Del laboratorio solo está el TP1 (Electrostática). Faltan informes o consignas de:
+Resuelto en gran parte: está la **guía oficial de laboratorios 2025** (`06-laboratorio/guia-laboratorios-2025-catedra.pdf`) y las fichas de las 11 prácticas en `guia-de-estudio/laboratorio/`. La guía 2025 numera distinto que la lista vieja (que tenía 12, con "Video de campo eléctrico", "Ondas" y "Acústica"): ahora son 1 Electrostática, 2 Capacitores (virtual), 3 Ley de Ohm, 4 Kirchhoff, 5 Wheatstone, 6 Potenciométrico (virtual), 7 RC, 8 Faraday-Lenz, 9 Galvanómetro de tangentes, 10 Reflexión y refracción, 11 Interferencia y difracción (virtual).
 
-| Lab | Tema |
-|---|---|
-| I | Video de campo eléctrico |
-| III | Ley de Ohm |
-| IV | Reglas de Kirchhoff |
-| V | Puente de Wheatstone |
-| VI | Circuito potenciométrico |
-| VII | Circuito RC |
-| VIII | Galvanómetro de tangentes |
-| IX | Ley de Faraday |
-| X | Interferencia y difracción |
-| XI | Ondas |
-| XII | Acústica, tubo de Kundt |
-
-Pedírselos a Dante, a Calvo o a alguien que haya cursado hace poco. Si no aparecen, los armamos nosotros con la teoría y la guía de laboratorio de la cátedra.
+Sigue sirviendo conseguir **informes hechos** (con mediciones y gráficos reales) de los labs 3 a 11, para ver cómo quedan los resultados. Pedírselos a Dante, a Calvo o a alguien que haya cursado hace poco.
 
 ## 2. Pedir acceso
 
