@@ -1,0 +1,55 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Fuerza electromotriz y ley de Ohm generalizada</h2><span class="tag">punto 4.2 · clase 04 (14:30–23:40) · salió 3/42 en coloquio · base de Kirchhoff (U5)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Todo este tema es SÍ O SÍ.</b> Es corto y es la base de los circuitos de la Unidad V: qué es la fem, la fem real con resistencia interna (\(V_{ab} = \varepsilon - Ir\)), la ley de Ohm generalizada \(I = \varepsilon/(R + r)\) y el diagrama de potencial alrededor de un circuito, que es lo que piden dibujar en el coloquio.</div>
+  <div class="sheet" id="t-fem">
+    <h3>Fuerza electromotriz. Ley de Ohm generalizada. Diagrama de potencial <span class="src">· 4.2</span></h3>
+    <p class="lead2">Un cable solo no mantiene una corriente: las cargas irían del potencial alto al bajo hasta igualarlos, y listo. Para que circulen siempre hace falta algo que las vuelva a "subir" al potencial alto, como una bomba que sube el agua a un tanque. Eso es una fuente de fem. La pregunta del tema es qué tensión entrega de verdad una pila cuando le pedís corriente.</p>
+
+    <h4>1. La fem ideal: energía por unidad de carga <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una pila, un generador o una celda solar convierten otra energía (química, mecánica, luminosa) en energía potencial eléctrica. La <b>fuerza electromotriz</b> \(\varepsilon\) es el trabajo que hace la fuente por cada coulomb que hace pasar de su borne negativo al positivo. El nombre es histórico y engañoso: <b>no es una fuerza</b>, se mide en volts.</p>
+    <div class="formula">\[ \varepsilon = \frac{W_{\text{fuente}}}{q} = \int_b^a \vec E_N\cdot d\vec l \quad [\text{V}] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon\)</dt><dd>fuerza electromotriz de la fuente [V = J/C]</dd><dt>\(W_{\text{fuente}}\)</dt><dd>trabajo que hace la fuente sobre la carga \(q\) [J]</dd><dt>\(\vec E_N\)</dt><dd>campo no coulombiano (no electrostático) que crea la fuente adentro suyo, del borne − al + [V/m]</dd><dt>\(a, b\)</dt><dd>borne positivo y negativo</dd></dl></details>
+    <p>Adentro de la fuente hay dos campos. El <b>coulombiano</b> \(\vec E_C\), el de las cargas acumuladas en los bornes, que apunta de + a − como siempre. Y el <b>no coulombiano</b> \(\vec E_N\), el que viene de las reacciones químicas, que empuja las cargas positivas de − a +, "cuesta arriba". En una fuente ideal y en circuito abierto los dos se equilibran: \(\vec E_N = -\vec E_C\), no hay fuerza neta, y la diferencia de potencial entre bornes es exactamente la fem.</p>
+    <div class="formula">\[ \text{fem ideal:} \qquad V_{ab} = \varepsilon \quad\text{(abierto o cerrado)} \qquad\qquad \varepsilon = V_{ab} = IR \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_{ab}\)</dt><dd>diferencia de potencial entre bornes, \(V_a - V_b\) [V]</dd><dt>\(R\)</dt><dd>resistencia de carga conectada afuera [Ω]</dd><dt>\(I\)</dt><dd>corriente del circuito [A]</dd></dl></details>
+{{Q 04 15:08}}La fuerza electromotriz es energía por unidad de carga. Es un término inadecuado porque no se trata de una fuerza: su unidad es la misma que la diferencia de potencial, que es el volt. Los dispositivos que producen fem son las pilas, las baterías, los generadores eléctricos, las celdas solares, etcétera. Estos dispositivos convierten una forma de energía, química, mecánica, térmica, en energía potencial eléctrica. Una fem ideal mantiene la diferencia de potencial constante entre sus terminales independientemente de la corriente que pasa a través de ella.{{/Q}}
+    <p class="trap"><b>Cortocircuito:</b> conectar los bornes directamente con un cable (\(R \approx 0\)). Con una fuente ideal la corriente sería infinita; con una real la limita solo la resistencia interna (punto 2), y es enorme.</p>
+
+    <h4>2. La fem real: resistencia interna y ley de Ohm generalizada <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una pila de verdad tiene una <b>resistencia interna</b> \(r\) (el electrolito, los contactos), que además crece con el uso. Se dibuja como una fem ideal en serie con \(r\). Cuando circula corriente, parte de la fem se "pierde" adentro, en \(r\), y en los bornes queda menos:</p>
+    <div class="formula">\[ V_{ab} = \varepsilon - I\,r = I\,R \qquad\Rightarrow\qquad I = \frac{\varepsilon}{R + r} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(r\)</dt><dd>resistencia interna de la fuente [Ω]</dd><dt>\(R\)</dt><dd>resistencia de carga, la de afuera [Ω]</dd><dt>\(V_{ab}\)</dt><dd>tensión en bornes, la que marca un voltímetro conectado a la pila [V]</dd><dt>\(I\)</dt><dd>corriente, la que marca un amperímetro en serie [A]</dd></dl></details>
+    <p>La segunda es la <b>ley de Ohm generalizada</b>: la fem empuja la corriente contra todas las resistencias del circuito, las de afuera y la de adentro, que están en serie. Casos para leerla: con \(r = 0\) vuelve a \(I = \varepsilon/R\) y \(V_{ab} = \varepsilon\); en circuito abierto (\(I = 0\)) el voltímetro marca la fem; en cortocircuito (\(R = 0\)), \(I_{cc} = \varepsilon/r\) y \(V_{ab} = 0\). Ahora adentro de la pila \(E_C &lt; E_N\): sobra campo para empujar la corriente por \(r\).</p>
+{{Q 04 20:32}}Esta resistencia interna suele ir aumentando con el paso del tiempo. Vamos a conectar la pila a un circuito que tiene una carga R, medimos la diferencia de potencial entre los extremos a y b de la pila a través de un voltímetro conectado en paralelo y medimos la corriente del circuito con un amperímetro conectado en serie. Ahora la diferencia de potencial entre a y b es la fuerza electromotriz de la pila menos la caída de potencial en la resistencia interna, y esto es igual a la caída de potencial en la resistencia de carga.{{/Q}}
+    <p class="key"><b>Para medir \(\varepsilon\) y \(r\) de una pila</b> se necesitan dos mediciones (dos ecuaciones): por ejemplo, \(V_{ab}\) y \(I\) con dos cargas distintas. Es exactamente lo que piden el 4.2.13 y el 4.2.20.</p>
+
+    <h4>3. Fuente que recibe corriente: \(V_{ab} = \varepsilon + Ir\) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si en el circuito hay otra fuente más grande (un alternador cargando la batería del auto), la corriente entra a la batería por el borne + y sale por el −: va "al revés". Ahora la caída en \(r\) se <b>suma</b>: para meter corriente contra la fem hay que aplicar más tensión que la fem.</p>
+    <div class="formula">\[ \text{entregando corriente (descarga):}\ \ V_{ab} = \varepsilon - Ir \qquad\qquad \text{recibiendo corriente (carga):}\ \ V_{ab} = \varepsilon + Ir \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_{ab}\)</dt><dd>tensión en bornes de la batería [V]</dd><dt>\(\varepsilon, r\)</dt><dd>fem y resistencia interna de la batería [V], [Ω]</dd><dt>\(I\)</dt><dd>corriente por la batería, en módulo [A]</dd></dl></details>
+    <p class="key">Cómo saber cuál usar: si la corriente <b>sale por el borne +</b>, la fuente entrega energía y va el signo −. Si <b>entra por el +</b>, la fuente está recibiendo energía y va el +. Es la misma convención de signos que vas a usar en las mallas de Kirchhoff.</p>
+{{Q 04 28:19}}La corriente establecida en el circuito ahora se dirige hacia la batería: al terminal A pasa de A a B, sale de B y vuelve hacia el alternador, y ahora la corriente circula al revés. En este caso la diferencia de potencial entre los extremos a y b de la batería es la fuerza electromotriz más I por r.{{/Q}}
+
+    <h4>4. Cambios de potencial alrededor de un circuito <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Recorrer un circuito cerrado y anotar el potencial en cada punto es la forma más clara de entender todo lo anterior, y lo piden dibujar. Las reglas son solo dos: al atravesar una fem de − a + el potencial <b>sube</b> \(\varepsilon\); al atravesar una resistencia en el sentido de la corriente <b>baja</b> \(IR\). En los cables (resistencia cero), el potencial no cambia. Al volver al punto de partida, la suma tiene que dar cero:</p>
+    <div class="formula">\[ \varepsilon - I\,r - I\,R = 0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon\)</dt><dd>subida de potencial al cruzar la fem de − a + [V]</dd><dt>\(Ir\)</dt><dd>caída en la resistencia interna [V]</dd><dt>\(IR\)</dt><dd>caída en la resistencia de carga [V]</dd></dl></details>
+    <p class="ex"><b>Ejemplo de la clase (filmina 155):</b> batería de 12 V con \(r = 2\ \Omega\) y carga de 4 Ω, borne − a tierra (0 V). \(I = 12/(4 + 2) = 2\) A. Recorriendo: 0 V → sube 12 V en la fem → baja \(2\cdot2 = 4\) V en \(r\) → queda en <b>8 V</b> (lo que marca un voltímetro en bornes) → el cable no cambia nada → baja \(2\cdot4 = 8\) V en la carga → vuelve a 0 V. ✓</p>
+{{Q 04 22:39}}Entonces vamos a graficar los potenciales en función de las distancias del circuito. Comenzamos en el terminal negativo con 0 volt, viene la fem que aplica 12 volt hasta el terminal positivo, luego se mantiene constante, aparece la resistencia interna que produce una caída de potencial de 4 volt y en 8 se estabiliza, hasta que vuelve a encontrar la resistencia de 4 ohm, que produce una caída de 8 volt, y terminamos en 0 volt, el punto donde partimos.{{/Q}}
+    <p class="note">Esta suma igual a cero alrededor de un lazo es la <b>regla de las mallas de Kirchhoff</b> (Unidad V). Si este diagrama te sale, Kirchhoff es lo mismo con más ramas.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=860" target="_blank" rel="noopener">04 · 14:20 Fem ideal</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=971" target="_blank" rel="noopener">04 · 16:11 Campos coulombiano y no coulombiano</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1232" target="_blank" rel="noopener">04 · 20:32 Fem real y Ohm generalizada</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1294" target="_blank" rel="noopener">04 · 21:34 Diagrama de potencial</a></div>
+    <figure class="slides" data-k="fem">
+      <figcaption><b>Filminas de la cátedra</b> · Fem ideal (152–153) · fem real y Ohm generalizada (154) · cambios de potencial (155).</figcaption>
+      <div class="strip">{{STRIP:152-155}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

@@ -40,6 +40,7 @@ window.UNIDADES = [
   {
     n: "4", titulo: "Corriente eléctrica", bloque: 1, romano: ["IV"],
     puntos: ["4.1 Corriente y resistividad", "4.2 fem y Ohm generalizada (3/42)", "4.3 Joule"],
+    guia: "guia-de-estudio/unidad-04/index.html",
     clases: ["07-clases-grabadas/transcripciones/04_CorrienteElectrica.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/04-corriente-electrica.pdf"],
     resueltos: ["02-solucionarios/resoluciones-calvo-2022/guias-13-16-corriente-fem-joule.pdf"],

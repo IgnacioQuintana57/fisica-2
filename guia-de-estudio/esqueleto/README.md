@@ -2,6 +2,15 @@
 
 Formato que se usó para las Unidades I y II (`unidad-01-02/index.html`) y que se sigue para el resto. Las fuentes de esas dos unidades están en `unidad-01-02/fuentes/u1/` y `u2/`: son el mejor ejemplo para copiar.
 
+## Prioridades (desde la Unidad IV)
+
+Con poco tiempo para el examen, cada guía marca qué hay que saber sí o sí:
+
+- Arriba de la teoría de cada tema, un `<div class="prio-box must">` (o `read` si casi todo es para leer) que dice en dos líneas qué es SÍ O SÍ y qué es para tener en cuenta.
+- Cada `<h4>` termina con `<span class="prio must">SÍ O SÍ</span>` o `<span class="prio read">Para tener en cuenta</span>` (después del texto, para no romper las anclas de las filminas).
+- En "Qué se toma", una tabla `.prio-tab` por punto del programa y un recuadro "Si tenés una hora".
+- SÍ O SÍ = sale en el coloquio (salidores), es un tipo de problema del práctico (P1–P11) o es una ficha de lab. El CSS está en `unidad-04/fuentes/gen_pagina.py` (`PRIO_CSS`).
+
 ## Estructura de cada tema
 
 Cada tema es una `<section class="block tema" id="tema-N">` con tres partes, siempre en este orden: **① Teoría → ② Práctico → ③ Laboratorio**.

@@ -1,0 +1,151 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · el P3 del final: R desde la masa y a otra temperatura</div>
+    <h3>Final libre 2020 · Alambre de cobre de 500 g a 100 °C</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020</a>, problema V2 T2 P4 · el mismo problema salió en el final regular 2020 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/final-2020-p4.webp" target="_blank" rel="noopener"><img src="media/examenes/final-2020-p4.webp" alt="Enunciado: con 500 g de cobre electrolítico se arma un alambre cilíndrico de diámetro 0,1 mm. Datos: densidad 8,89 (dice kg/m³), resistividad 17,2 × 10⁻⁹ Ω·m, alfa 0,00393 1/°C a 20 °C. Calcular la resistencia a 100 °C." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">No te dan el largo: sale de la masa. Masa → volumen → largo (con la sección). Y fijate la unidad de la densidad: 8,89 kg/m³ sería un material más liviano que el aire.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Corregir el dato.</b> La densidad del cobre es \(8{,}89\) <b>g/cm³</b> \(= 8890\) kg/m³. El enunciado dice "kg/m³", es una errata: con 8,89 kg/m³ el alambre mediría 7000 km.</li>
+        <li><b>Volumen.</b> \(\text{Vol} = m/\delta = 0{,}5/8890 = 5{,}62\times10^{-5}\) m³.</li>
+        <li><b>Sección.</b> \(d = 0{,}1\) mm \(= 10^{-4}\) m: \(S = \pi d^2/4 = \pi(10^{-4})^2/4 = 7{,}85\times10^{-9}\) m².</li>
+        <li><b>Largo.</b> \(L = \text{Vol}/S = 5{,}62\times10^{-5}/7{,}85\times10^{-9} = 7161\) m. Unos 7 km de alambre muy fino: tiene sentido para medio kilo.</li>
+        <li><b>Resistencia a 20 °C.</b> \(R_{20} = \rho L/S = 17{,}2\times10^{-9}\cdot7161/7{,}85\times10^{-9} = 1{,}57\times10^4\ \Omega\).</li>
+        <li><b>A 100 °C.</b> \(R_{100} = R_{20}[1 + \alpha(100 - 20)] = 15\,683\,(1 + 0{,}00393\cdot80) = 15\,683\cdot1{,}314 = 2{,}06\times10^4\ \Omega\).</li>
+        <li><b>Control.</b> Subió un 31 %, lo esperable para un metal calentado 80 °C (\(\alpha\Delta T = 0{,}31\)). Atajo para verificar: \(R = \rho\,\text{Vol}/S^2\), da lo mismo sin calcular \(L\).</li>
+      </ol>
+      <div class="answer">\(L \approx 7{,}16\) km · \(R_{20} \approx 15{,}7\) kΩ · \(R_{100} \approx 20{,}6\) kΩ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · el P3 del parcial: largo desde R y R a 150 °C</div>
+    <h3>1er parcial 2025 · Cable de cobre de 15 Ω</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (reparcializado)</a>, problema 3 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/parcial-2025-p3.webp" target="_blank" rel="noopener"><img src="media/examenes/parcial-2025-p3.webp" alt="Enunciado: con cobre electrolítico se fabrica un cable de diámetro uniforme 1 mm cuya resistencia a 20 °C es 15 Ω. Resistividad 17,24 × 10⁻⁹, alfa 0,00393 1/°C, referencia 20 °C. a) Qué longitud debe tener. b) Qué resistencia tendría a 150 °C." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Despejá \(L\) de \(R = \rho L/S\). Para b), la referencia es 20 °C, así que \(\Delta T = 130\) °C.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Sección.</b> \(d = 1\) mm → \(S = \pi(0{,}5\times10^{-3})^2 = 7{,}85\times10^{-7}\) m².</li>
+        <li><b>a) Largo.</b> \(L = \dfrac{R\,S}{\rho} = \dfrac{15\cdot7{,}85\times10^{-7}}{17{,}24\times10^{-9}} = 683\) m.</li>
+        <li><b>b) A 150 °C.</b> \(R_{150} = 15\,[1 + 0{,}00393\,(150 - 20)] = 15\cdot1{,}511 = 22{,}7\ \Omega\).</li>
+        <li><b>Control.</b> Un cable de 1 mm de diámetro tiene unos 0,022 Ω por metro; 15 Ω son unos 680 m. ✓ Y a 150 °C la resistencia sube un 51 % (\(\alpha\Delta T = 0{,}51\)).</li>
+      </ol>
+      <div class="answer">a) \(L \approx 683\) m · b) \(R_{150} \approx 22{,}7\ \Omega\)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · corriente, velocidad de deriva y campo en el conductor</div>
+    <h3>Cuadernillo 4.1.1 · Hilo de plata con 90 C en 1 h 15 min</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio resuelto 4.1.1 (página 21) · la resolución de la cátedra tiene un error en d), ver abajo</p>
+    <p>Un hilo de plata de 1 mm de diámetro transporta una carga de 90 C en 1 h y 15 min. a) ¿Cuál es la intensidad de corriente? b) ¿Cuál es la velocidad de arrastre de los electrones? c) ¿Cuál es el campo eléctrico en el conductor? d) ¿Cuál es la diferencia de potencial entre dos puntos distantes 100 m? Considere un electrón de conducción por átomo. Datos de la plata: \(\rho = 1{,}47\times10^{-8}\ \Omega\cdot\)m, \(\delta = 10{,}5\) g/cm³, \(M = 108\) g/mol.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">a) \(I = q/t\). b) Primero \(n = N_A\delta/M\) (un electrón por átomo) y después \(v_d = I/(nSe)\). c) Ohm microscópica, \(E = \rho J\). d) Campo uniforme: \(V = EL\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Corriente.</b> \(t = 75\) min \(= 4500\) s. \(I = 90/4500 = 0{,}02\) A \(= 20\) mA.</li>
+        <li><b>Concentración de electrones.</b> \(n = \dfrac{N_A\,\delta}{M} = \dfrac{6{,}02\times10^{23}\cdot10{,}5}{108} = 5{,}85\times10^{22}\) por cm³ \(= 5{,}85\times10^{28}\) m⁻³.</li>
+        <li><b>Sección.</b> \(S = \pi(0{,}5\times10^{-3})^2 = 7{,}85\times10^{-7}\) m².</li>
+        <li><b>b) Velocidad de deriva.</b> \(v_d = \dfrac{I}{n\,S\,e} = \dfrac{0{,}02}{5{,}85\times10^{28}\cdot7{,}85\times10^{-7}\cdot1{,}6\times10^{-19}} = 2{,}72\times10^{-6}\) m/s. Menos de 3 micrómetros por segundo: la corriente es chica.</li>
+        <li><b>c) Campo.</b> \(E = \rho J = \rho\,I/S = 1{,}47\times10^{-8}\cdot0{,}02/7{,}85\times10^{-7} = 3{,}74\times10^{-4}\) V/m.</li>
+        <li><b>d) Tensión en 100 m.</b> \(V = E\,L = 3{,}74\times10^{-4}\cdot100 = 0{,}0374\) V \(= 37{,}4\) mV. <b>Error de la cátedra:</b> la solución impresa pone "\(V = EI = 3{,}74\cdot10^2\)": multiplica por la corriente en vez del largo y el exponente queda mal. Lo correcto es \(E\cdot L\).</li>
+        <li><b>Control.</b> Con Ohm macroscópica: \(R = \rho L/S = 1{,}47\times10^{-8}\cdot100/7{,}85\times10^{-7} = 1{,}87\ \Omega\), y \(V = RI = 1{,}87\cdot0{,}02 = 0{,}0374\) V. ✓</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (páginas 21 y 22 del cuadernillo):</p>
+      <a class="pg" href="media/cuadernillo/p25.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/p25.webp" alt="Página 21 del cuadernillo con el enunciado y la resolución de 4.1.1 a) y b)" loading="lazy"></a>
+      <a class="pg" href="media/cuadernillo/p26.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/p26.webp" alt="Página 22 del cuadernillo con la resolución de 4.1.1 c) y d)" loading="lazy"></a>
+      <div class="answer">a) \(0{,}02\) A · b) \(v_d \approx 2{,}7\times10^{-6}\) m/s · c) \(E \approx 3{,}7\times10^{-4}\) V/m · d) \(V \approx 37\) mV</div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · tensión en bornes y fem con resistencia interna</div>
+    <h3>Intensivo 15.2 · Batería con 10 V en bornes</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/04-corriente-electrica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a>, ejercicio 15.2 · es el 4.2.7 del cuadernillo y el 15.2 de Rocchietti · resuelto por la cátedra y por Calvo</p>
+    <p>a) ¿Cuál es la corriente en una resistencia de 5,6 Ω conectada a una batería con una resistencia interna de 0,2 Ω si el voltaje en los terminales de la batería es de 10 V? b) ¿Cuál es la fem de la batería?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">La tensión en bornes es la misma que la de la resistencia de afuera (están conectadas a los mismos puntos). Para la fem, sumá la caída en la interna.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Qué mide "voltaje en terminales".</b> \(V_{ab} = 10\) V es la tensión en los bornes, que es la misma que cae en la carga \(R\).</li>
+        <li><b>a) Corriente.</b> \(I = V_{ab}/R = 10/5{,}6 = 1{,}786\) A.</li>
+        <li><b>b) Fem.</b> \(\varepsilon = V_{ab} + Ir = 10 + 1{,}786\cdot0{,}2 = 10{,}36\) V. Lo mismo con Ohm generalizada: \(\varepsilon = I(R + r) = 1{,}786\cdot5{,}8 = 10{,}36\) V.</li>
+        <li><b>Control.</b> La fem es apenas mayor que la tensión en bornes, porque \(r\) es chica comparada con \(R\). (La cátedra redondea \(I\) a 1,78 A antes de multiplicar y le da 10,32 V; Calvo da 10,36 V.)</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (intensivo) y de Calvo:</p>
+      <a class="pg" href="media/intensivo/i11.webp" target="_blank" rel="noopener"><img src="media/intensivo/i11.webp" alt="Resolución de la cátedra del 15.2" loading="lazy"></a>
+      <a class="pg" href="media/calvo/c07.webp" target="_blank" rel="noopener"><img src="media/calvo/c07.webp" alt="Resolución manuscrita de Calvo de los ejercicios 15.2 a 15.4 de Rocchietti" loading="lazy"></a>
+      <div class="answer">a) \(I \approx 1{,}79\) A · b) \(\varepsilon \approx 10{,}36\) V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · batería que entrega y que recibe corriente</div>
+    <h3>Cuadernillo 4.2.13 · Batería con 8,5 V y con 11 V en bornes</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 4.2.13 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>La diferencia de potencial entre los terminales de una batería es de 8,5 V cuando por ella pasa una corriente de 3 A desde el terminal negativo al positivo. Cuando la corriente es de 2 A en sentido contrario, la diferencia de potencial se hace igual a 11 V. a) ¿Cuál es la resistencia interna de la batería? b) ¿Cuál es su fem?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Corriente de − a + por adentro: la batería entrega (\(V = \varepsilon - Ir\)). Al revés: la están cargando (\(V = \varepsilon + Ir\)). Dos ecuaciones, dos incógnitas.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Primer caso: entrega.</b> La corriente va por adentro de − a + y sale por el borne +: la batería se descarga. \(8{,}5 = \varepsilon - 3r\).</li>
+        <li><b>Segundo caso: recibe.</b> La corriente entra por el +: la batería se carga. \(11 = \varepsilon + 2r\).</li>
+        <li><b>a) Restar.</b> \(11 - 8{,}5 = 2r + 3r \Rightarrow 2{,}5 = 5r \Rightarrow r = 0{,}5\ \Omega\).</li>
+        <li><b>b) Fem.</b> \(\varepsilon = 8{,}5 + 3\cdot0{,}5 = 10\) V.</li>
+        <li><b>Control con la otra ecuación.</b> \(10 + 2\cdot0{,}5 = 11\) V. ✓ Tiene sentido: descargando, en bornes hay menos que la fem; cargando, más.</li>
+      </ol>
+      <div class="answer">a) \(r = 0{,}5\ \Omega\) · b) \(\varepsilon = 10\) V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · Ohm generalizada y diagrama de potencial</div>
+    <h3>Rocchietti 15.1 · Batería de 12 V que da 1,4 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 15.1 (página 25) · resuelto a mano por Calvo · el diagrama de potencial lo agregamos nosotros</p>
+    <p>Una batería con una fem de 12 V y una resistencia interna de 0,9 Ω se conecta a través de una resistencia de carga \(R\). Si la corriente en el circuito es de 1,4 A, ¿cuál es el valor de \(R\)? <i>Agregado:</i> dibujá el diagrama de potencial del circuito tomando el borne negativo a 0 V.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Ohm generalizada: \(I = \varepsilon/(R + r)\). Para el diagrama: sube \(\varepsilon\) en la fem, baja \(Ir\) en la interna, baja \(IR\) en la carga.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Ojo con el dato.</b> La guía impresa dice "9 Ω" de resistencia interna. Con eso sería \(R + r = 12/1{,}4 = 8{,}57\ \Omega\) y \(R\) daría negativa: es una errata por 0,9 Ω (así lo toma Calvo).</li>
+        <li><b>Resistencia total.</b> \(R + r = \varepsilon/I = 12/1{,}4 = 8{,}57\ \Omega\).</li>
+        <li><b>Carga.</b> \(R = 8{,}57 - 0{,}9 = 7{,}67\ \Omega\).</li>
+        <li><b>Diagrama de potencial.</b> Borne −: 0 V → la fem sube a 12 V → la interna baja \(Ir = 1{,}4\cdot0{,}9 = 1{,}26\) V → en el borne + hay \(V_{ab} = 10{,}74\) V → por el cable sigue en 10,74 V → la carga baja \(IR = 1{,}4\cdot7{,}67 = 10{,}74\) V → vuelve a 0 V. ✓</li>
+        <li><b>Control.</b> \(\varepsilon - Ir - IR = 12 - 1{,}26 - 10{,}74 = 0\): la suma alrededor del lazo da cero.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de Calvo (ejercicio 15.1, abajo de la foto):</p>
+      <a class="pg" href="media/calvo/c06.webp" target="_blank" rel="noopener"><img src="media/calvo/c06.webp" alt="Resolución manuscrita de Calvo de los ejercicios 14.8 y 15.1 de Rocchietti" loading="lazy"></a>
+      <div class="answer">\(R \approx 7{,}67\ \Omega\) · tensión en bornes \(10{,}74\) V · caída interna \(1{,}26\) V</div>
+    </div></details>
+  </div>
+<!--FEAT3-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 2 · energía de una resistencia que calienta agua</div>
+    <h3>Intensivo 16.6 · Calentador de inmersión de 500 W</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/04-corriente-electrica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a>, ejercicio 16.6 · es el 4.2.8 del cuadernillo · resuelto por la cátedra y por Calvo</p>
+    <p>Un calentador de inmersión de 500 W se sumerge en un recipiente que contiene 2 L de agua a 20 °C. a) ¿Cuánto tiempo se requerirá para llevar el agua a la temperatura de ebullición, suponiendo que el 80 % de la energía disponible es absorbida por el agua? b) ¿Cuánto tiempo más se requerirá para que se evapore por ebullición la mitad del agua? (\(c = 1\) cal/g·°C, \(L_v = 2260\) J/g.)</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">La potencia que llega al agua es \(0{,}8\cdot500 = 400\) W. Energía = potencia × tiempo, e igualás a \(mc\Delta T\) en a) y a \(mL_v\) en b).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Potencia útil.</b> \(P_{\text{útil}} = 0{,}8\cdot500 = 400\) W.</li>
+        <li><b>a) Calor para llegar a 100 °C.</b> \(Q = mc\Delta T = 2000\ \text{g}\cdot1\cdot80 = 160\,000\) cal \(= 668\,800\) J.</li>
+        <li><b>Tiempo.</b> \(t = Q/P_{\text{útil}} = 668\,800/400 = 1672\) s \(\approx 27{,}9\) min.</li>
+        <li><b>b) Evaporar la mitad.</b> \(Q_v = (1000\ \text{g})\cdot2260\ \text{J/g} = 2{,}26\times10^6\) J. \(t = 2{,}26\times10^6/400 = 5650\) s \(\approx 1\) h 34 min.</li>
+        <li><b>Control.</b> Evaporar cuesta mucho más que calentar: 1 kg de agua necesita 2260 kJ para evaporarse y solo 335 kJ para calentarse 80 °C.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (intensivo):</p>
+      <a class="pg" href="media/intensivo/i13.webp" target="_blank" rel="noopener"><img src="media/intensivo/i13.webp" alt="Resolución de la cátedra del 16.6" loading="lazy"></a>
+      <div class="answer">a) \(t \approx 1672\) s \(\approx 28\) min · b) \(t \approx 5650\) s \(\approx 1\) h 34 min más</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 2 · fem y resistencia interna desde la potencia</div>
+    <h3>Cuadernillo 4.2.20 · Pila con la misma potencia en 2 Ω y en 0,5 Ω</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 4.2.20 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Una pila se conecta primero a una resistencia exterior \(R_1 = 2\ \Omega\) y después a otra \(R_2 = 0{,}5\ \Omega\). Hallar la fem de la pila y su resistencia interna, si se sabe que en cada uno de estos casos la potencia disipada en el circuito exterior es la misma e igual a 2,54 W.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Con cada \(R\) y la potencia sacás la corriente (\(P = I^2R\)). Después, Ohm generalizada en los dos casos.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Corrientes.</b> \(I_1 = \sqrt{P/R_1} = \sqrt{2{,}54/2} = 1{,}127\) A y \(I_2 = \sqrt{2{,}54/0{,}5} = 2{,}254\) A.</li>
+        <li><b>Ohm generalizada dos veces.</b> \(\varepsilon = I_1(R_1 + r) = I_2(R_2 + r)\): \(1{,}127(2 + r) = 2{,}254(0{,}5 + r)\).</li>
+        <li><b>Despejar \(r\).</b> \(2{,}254 + 1{,}127r = 1{,}127 + 2{,}254r \Rightarrow 1{,}127 = 1{,}127r \Rightarrow r = 1\ \Omega\).</li>
+        <li><b>Fem.</b> \(\varepsilon = 1{,}127\cdot(2 + 1) = 3{,}38\) V.</li>
+        <li><b>Control elegante.</b> De \(\dfrac{\varepsilon^2R_1}{(R_1 + r)^2} = \dfrac{\varepsilon^2R_2}{(R_2 + r)^2}\) sale \(r^2 = R_1R_2\), o sea \(r = \sqrt{2\cdot0{,}5} = 1\ \Omega\). Las dos cargas quedan una a cada lado de la de máxima transferencia (\(R = r\)).</li>
+      </ol>
+      <div class="answer">\(r = 1\ \Omega\) · \(\varepsilon \approx 3{,}38\) V</div>
+    </div></details>
+  </div>

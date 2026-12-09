@@ -1,0 +1,101 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Corriente, resistividad y resistencia</h2><span class="tag">punto 4.1 · clase 04 (00:00–14:30 y 31:30–35:27) · es el P3 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ de este tema:</b> definición de corriente y su sentido, \(J = nqv_d\), resistividad, \(\rho(T)\) y \(R(T)\), \(R = \rho L/S\) y la ley de Ohm. Con eso sale el <b>P3 del final</b> (resistencia de un alambre de cobre desde la masa o el largo, y a otra temperatura). <b>Para tener en cuenta:</b> el flujo radial y la teoría de la conducción metálica (una leída).</div>
+  <div class="sheet" id="t-corriente">
+    <h3>Intensidad de corriente. Modelo clásico de conducción <span class="src">· 4.1</span></h3>
+    <p class="lead2">Hasta acá todo era electrostática: cargas quietas y campo cero adentro de los conductores. Ahora conectamos una pila a un cable. Aparece un campo adentro del metal, los electrones libres empiezan a avanzar despacio en una dirección y eso es una corriente. La pregunta del tema es cuánta carga pasa, a qué velocidad avanza, y qué tanto se opone el material.</p>
+
+    <h4>1. Qué es la corriente y para dónde va <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Sin campo, los electrones libres de un metal se mueven al azar, muy rápido (del orden de \(10^6\) m/s), pero en todas las direcciones: no hay un flujo neto. Cuando aplicás una diferencia de potencial aparece un campo \(\vec E\) adentro del conductor, y encima de ese movimiento al azar se suma un corrimiento lento en una dirección. Ese flujo neto de carga es la corriente.</p>
+    <p>La <b>intensidad de corriente</b> es la carga que atraviesa una sección del conductor por unidad de tiempo:</p>
+    <div class="formula">\[ i = \frac{dq}{dt} \quad [\text{A}] = \frac{[\text{C}]}{[\text{s}]} \qquad\qquad \Delta q = \int_{t_1}^{t_2} i\,dt \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(i\)</dt><dd>intensidad de corriente [A, ampere]</dd><dt>\(dq\)</dt><dd>carga que cruza la sección en el tiempo \(dt\) [C]</dd><dt>\(\Delta q\)</dt><dd>carga total que pasa entre \(t_1\) y \(t_2\) [C]</dd></dl></details>
+    <p>Si la corriente es constante, \(\Delta q = I\,\Delta t\). Si te la dan como función del tiempo (como en el 4.2.3), hay que integrar. La corriente es un <b>escalar</b>: tiene sentido de circulación, pero no es un vector.</p>
+    <p><b>Sentido convencional:</b> es el sentido en que se moverían las cargas <b>positivas</b>, o sea, el mismo que el campo \(\vec E\): de mayor a menor potencial por afuera de la fuente. En un metal los que se mueven son electrones, que van al revés, pero la corriente se dibuja igual en el sentido del campo.</p>
+{{Q 04 02:07}}Veamos el sentido de circulación convencional de la corriente eléctrica. Es el sentido de las partículas positivas, o sea en el mismo sentido que el campo eléctrico. Supongamos dos materiales diferentes, uno con portadores de carga positivos y el otro con portadores negativos. En ambos casos el sentido de la corriente eléctrica convencional es en el mismo sentido del campo eléctrico.{{/Q}}
+    <p class="trap"><b>Error típico:</b> decir que la corriente "es un vector porque tiene sentido". El vector es la densidad de corriente \(\vec J\) (punto siguiente); la corriente \(i\) es su flujo a través de la sección, un escalar.</p>
+
+    <h4>2. Densidad de corriente y velocidad de deriva <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Pensá en un tramo de alambre de sección \(S\). Si los portadores avanzan con velocidad \(v_d\), en un tiempo \(dt\) cruzan la sección todos los que están en un cilindrito de largo \(v_d\,dt\). Contándolos:</p>
+    <div class="deriv"><b>Demostración · corriente en función de la velocidad de deriva</b>
+      <ol class="steps">
+        <li><b>Volumen que pasa.</b> En \(dt\) cruzan la sección los portadores contenidos en un cilindro de base \(S\) y largo \(v_d\,dt\): volumen \(S\,v_d\,dt\).</li>
+        <li><b>Cuántos portadores.</b> Con \(n\) portadores por metro cúbico, son \(n\,S\,v_d\,dt\).</li>
+        <li><b>Cuánta carga.</b> Cada uno lleva \(q\): \(dq = q\,n\,S\,v_d\,dt\).</li>
+        <li><b>Dividir por \(dt\).</b> \(I = dq/dt = n\,q\,v_d\,S\).</li>
+        <li><b>Por unidad de área.</b> \(J = I/S = n\,q\,v_d\). Como vector, \(\vec J = nq\,\vec v_d\): para electrones (\(q&lt;0\)) \(\vec J\) queda opuesto a \(\vec v_d\), o sea en el sentido del campo. <b>Control:</b> unidades \(\text{m}^{-3}\cdot\text{C}\cdot\text{m/s} = \text{A/m}^2\). ✓</li>
+      </ol>
+    </div>
+    <div class="formula">\[ I = n\,|q|\,v_d\,S \qquad J = \frac{I}{S} = n\,|q|\,v_d \quad \left[\frac{\text{A}}{\text{m}^2}\right] \qquad v_d = \frac{J}{n\,|q|} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(n\)</dt><dd>concentración de portadores: cuántos electrones libres hay por metro cúbico [1/m³]</dd><dt>\(q\)</dt><dd>carga de cada portador; para electrones \(|q| = e = 1{,}6\times10^{-19}\) C</dd><dt>\(v_d\)</dt><dd>velocidad de deriva (o de arrastre, o de desplazamiento) [m/s]</dd><dt>\(S\)</dt><dd>sección transversal del conductor [m²]</dd><dt>\(J\)</dt><dd>densidad de corriente [A/m²]</dd></dl></details>
+    <p><b>Cómo sacar \(n\)</b> (lo piden casi siempre): se supone <b>un electrón libre por átomo</b>, así que \(n\) es la cantidad de átomos por metro cúbico:</p>
+    <div class="formula">\[ n = \frac{N_A\,\delta}{M} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N_A\)</dt><dd>número de Avogadro, \(6{,}02\times10^{23}\) átomos/mol</dd><dt>\(\delta\)</dt><dd>densidad del metal [g/cm³ o kg/m³]</dd><dt>\(M\)</dt><dd>masa molar [g/mol]</dd></dl></details>
+    <p>Para el cobre da \(n \approx 8{,}5\times10^{28}\) m⁻³. Con eso, en un cable común \(v_d\) es del orden de \(10^{-4}\) m/s: <b>menos de un milímetro por segundo</b>. Parece contradictorio con que la luz se prende al instante, pero lo que viaja rápido es el campo, que pone en movimiento a todos los electrones del cable a la vez.</p>
+{{Q 04 04:17}}Ese diferencial de Q es la carga de una partícula por el número de partículas, que se obtiene de hacer n por el volumen. El volumen es la superficie transversal del conductor por el desplazamiento, que es la velocidad de deriva por el diferencial de t. Si dividimos diferencial de Q con respecto al diferencial de t obtenemos la intensidad de corriente eléctrica. Se define la densidad superficial de corriente como el cociente entre la corriente y la sección transversal del conductor.{{/Q}}
+    <p class="note">En un circuito en serie la corriente es la misma en todos lados, pero \(J\) no: donde la sección es más grande (por ejemplo, adentro de la pila), \(J\) es más chica. Eso es justo lo que pregunta el 4.2.2.</p>
+{{Q 04 05:28}}A cada átomo le vamos a considerar un electrón de conducción: si agarramos un átomo de cobre, vamos a suponer que ese átomo de cobre entrega un electrón en el proceso de conducción. El n lo vamos a obtener de tabla, en principio, si no podemos multiplicar el número de Avogadro por la densidad del material y dividirlo por la masa molar, y eso también nos da el valor de n.{{/Q}}
+
+    <h4>3. Resistividad y ley de Ohm microscópica <span class="prio must">SÍ O SÍ</span></h4>
+    <p>¿Qué tan rápido derivan los electrones con un campo dado? Depende del material. En los metales, a temperatura fija, \(J\) resulta <b>proporcional</b> a \(E\). La constante es una propiedad del material: la <b>resistividad</b>.</p>
+    <div class="formula">\[ \rho = \frac{E}{J} \quad [\Omega\cdot\text{m}] \qquad\qquad \vec J = \sigma\,\vec E \qquad \sigma = \frac{1}{\rho} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\rho\)</dt><dd>resistividad del material [Ω·m] (en tablas viejas, Ω·mm²/m)</dd><dt>\(E\)</dt><dd>campo eléctrico adentro del conductor [V/m]</dd><dt>\(J\)</dt><dd>densidad de corriente [A/m²]</dd><dt>\(\sigma\)</dt><dd>conductividad, la inversa de la resistividad [1/(Ω·m)]. Ojo: no es la densidad de carga de electrostática.</dd></dl></details>
+    <p>Esa proporcionalidad es la <b>ley de Ohm microscópica</b> (Ohm, 1826). Mirá la tabla de la filmina: los metales tienen \(\rho\) del orden de \(10^{-8}\) Ω·m (plata y cobre son los mejores), los semiconductores muchísimo más y los aislantes, entre \(10^{10}\) y \(10^{16}\). El cobre electrolítico, que es el que usan los problemas, tiene \(\rho_{20} = 1{,}72\times10^{-8}\) Ω·m.</p>
+{{Q 04 06:36}}En los conductores la densidad superficial de corriente J es proporcional al campo eléctrico y a las propiedades que tiene el material. Para ciertos metales a una determinada temperatura, el cociente entre estas magnitudes E y J es una constante, y esto se llama resistividad eléctrica del material. Esta relación constituye la ley de Ohm microscópica, descubierta por Georg Ohm alrededor de 1826.{{/Q}}
+    <p class="trap"><b>Error típico (sale en el V/F):</b> "la conductividad es \(E/J\)". No: \(E/J\) es la resistividad; la conductividad es \(J/E\). Y la resistividad <b>sí</b> es una propiedad intrínseca del material; la resistencia, en cambio, depende además de la forma del conductor.</p>
+
+    <h4>4. Variación de la resistividad con la temperatura <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Al calentar un metal, los iones de la red vibran con más amplitud y los electrones chocan más seguido: les cuesta más derivar, así que la resistividad sube. En un rango razonable de temperaturas la curva se aproxima por una recta:</p>
+    <div class="formula">\[ \rho(T) = \rho_0\,\big[1 + \alpha\,(T - T_0)\big] \qquad\qquad R(T) = R_0\,\big[1 + \alpha\,(T - T_0)\big] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\rho_0, R_0\)</dt><dd>resistividad y resistencia a la temperatura de referencia [Ω·m] y [Ω]</dd><dt>\(T_0\)</dt><dd>temperatura de referencia, casi siempre 20 °C (a veces 0 °C) [°C]</dd><dt>\(T\)</dt><dd>temperatura a la que querés calcular [°C]</dd><dt>\(\alpha\)</dt><dd>coeficiente de temperatura de la resistividad [1/°C]; cobre \(0{,}00393\)</dd></dl></details>
+    <p>La segunda fórmula sale de la primera porque \(R = \rho L/S\) (punto 5) y el largo y la sección casi no cambian con la temperatura: <b>\(R\) y \(\rho\) siguen la misma ley</b>. Gráficamente, \(\alpha\rho_0\) es la pendiente de la recta tangente a la curva real en \(T_0\).</p>
+    <p class="trap"><b>Error típico:</b> usar \(\alpha\) con una \(T_0\) que no es la suya. El \(\alpha\) de tabla viene dado para una referencia (20 °C en la filmina). Si te piden ir de 0 °C a 160 °C, se pasa por 20 °C: primero calculás \(\rho(0)\) y \(\rho(160)\) desde \(\rho_{20}\), y recién ahí comparás.</p>
+{{Q 04 08:46}}La resistividad de un metal está representada por esta ecuación lineal, donde rho sub cero es la resistividad a una temperatura de referencia, T sub cero es la temperatura de referencia, que puede ser 0 o 20 grados Celsius, T es la temperatura a la cual queremos calcular la resistividad y alfa es un coeficiente de temperatura de la resistividad en uno sobre grados Celsius. Todos tienen valor positivo salvo el no metal, que es el grafito, donde el alfa es negativo: en un grafito, si uno aumenta la temperatura, baja la resistividad.{{/Q}}
+    <p><span class="prio read">Para tener en cuenta</span> <b>Semiconductores y superconductores.</b> En un semiconductor (y en el grafito, \(\alpha &lt; 0\)) la resistividad <b>baja</b> al calentarlo. En un superconductor, por debajo de una temperatura crítica \(T_c\) la resistividad cae a cero de golpe: lo descubrió Kamerlingh Onnes en 1911 con mercurio a 4,2 K.</p>
+
+    <h4>5. Resistencia y ley de Ohm macroscópica <span class="prio must">SÍ O SÍ</span></h4>
+    <p>La resistividad es del material; lo que medís con un óhmetro es la <b>resistencia</b> de una pieza concreta. Sale de la ley de Ohm microscópica aplicada a un alambre de largo \(L\) y sección \(S\):</p>
+    <div class="deriv"><b>Demostración · de \(E = \rho J\) a \(V = RI\)</b>
+      <ol class="steps">
+        <li><b>Campo uniforme.</b> Con una diferencia de potencial \(V\) entre los extremos, el campo adentro es \(E = V/L\).</li>
+        <li><b>Densidad de corriente uniforme.</b> \(J = I/S\).</li>
+        <li><b>Ohm microscópica.</b> \(E = \rho J \Rightarrow \dfrac{V}{L} = \rho\dfrac{I}{S}\).</li>
+        <li><b>Despejar.</b> \(V = \dfrac{\rho L}{S}\,I\). Al factor \(\rho L/S\) se lo llama resistencia: \(V = RI\).</li>
+        <li><b>Control:</b> más largo, más resistencia (más camino con choques); más grueso, menos (más "carriles" en paralelo). Unidades: Ω·m · m / m² = Ω. ✓</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R = \frac{\rho\,L}{S} \quad [\Omega] \qquad\qquad V = R\,I \qquad\qquad G = \frac1R \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>resistencia [Ω, ohm = V/A]</dd><dt>\(L\)</dt><dd>largo del conductor [m]</dd><dt>\(S\)</dt><dd>sección transversal [m²]; para un alambre de diámetro \(d\), \(S = \pi d^2/4\)</dd><dt>\(V\)</dt><dd>diferencia de potencial entre los extremos [V]</dd><dt>\(I\)</dt><dd>corriente [A]</dd><dt>\(G\)</dt><dd>conductancia [S, siemens = 1/Ω]</dd></dl></details>
+    <p>Un <b>resistor óhmico</b> es el que cumple \(V = RI\) con \(R\) constante: el gráfico \(I\) en función de \(V\) es una recta que pasa por el origen con pendiente \(1/R\). Si la curva no es recta (una lamparita, un diodo), el material no es óhmico: es lo que pregunta el 4.2.11 con una tabla de datos.</p>
+{{Q 04 10:57}}Supongamos un conductor de sección transversal S y longitud L, sometido a una diferencia de potencial V entre sus extremos. Allí se establece entonces un campo eléctrico que va a ser igual a rho por J. Como el campo eléctrico es la diferencia de potencial dividida la longitud del conductor y la densidad de corriente es corriente dividido superficie, entonces la diferencia de potencial en los extremos del conductor es igual a rho por L sobre S por I. Al término rho por L sobre S se le llama resistencia eléctrica del conductor.{{/Q}}
+    <p class="key"><b>La receta del P3</b> (sale en casi todos los primeros parciales y finales): si te dan la <b>masa</b>, sacá el volumen \(\text{Vol} = m/\delta\); con la sección \(S = \pi d^2/4\), el largo es \(L = \text{Vol}/S\). Después \(R_{20} = \rho L/S\) y, para otra temperatura, \(R(T) = R_{20}[1 + \alpha(T - 20)]\). Si te dan \(R\) y piden \(L\): \(L = RS/\rho\).</p>
+    <p class="trap"><b>Error típico:</b> el diámetro. \(d = 0{,}1\) mm es \(10^{-4}\) m, el radio es la mitad, y la sección va al cuadrado: \(S = \pi(5\times10^{-5})^2 = 7{,}85\times10^{-9}\) m². Un error de un factor 10 en \(d\) es un factor 100 en \(R\).</p>
+
+    <h4>6. Resistencia con flujo radial <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Si la sección no es constante, se parte el conductor en capas por las que la corriente pasa "en serie" y se integra \(dR = \rho\,dx/S(x)\). El caso de la clase: un cilindro hueco de radios \(a\) y \(b\) y largo \(L\), con la corriente yendo del radio interior al exterior. Cada capa de radio \(r\) y espesor \(dr\) tiene sección \(2\pi rL\):</p>
+    <div class="formula">\[ dR = \frac{\rho\,dr}{2\pi r L} \quad\Rightarrow\quad R = \int_a^b \frac{\rho\,dr}{2\pi rL} = \frac{\rho}{2\pi L}\ln\frac{b}{a} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(a, b\)</dt><dd>radio interior y exterior del cilindro [m]</dd><dt>\(L\)</dt><dd>largo del cilindro [m]</dd><dt>\(r, dr\)</dt><dd>radio y espesor de una capa delgada [m]</dd></dl></details>
+    <p>Es el 4.3.3 opcional del cuadernillo (con \(\sigma = 1/\rho\)). Si la corriente va a lo largo del eje (4.3.2), no hace falta integrar: \(R = \rho L/[\pi(R_2^2 - R_1^2)]\).</p>
+
+    <h4>7. Teoría de la conducción metálica <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Es el "modelo clásico de conducción" del programa. Cada electrón se acelera con el campo, \(a = qE/m\), durante un <b>tiempo libre medio</b> \(\tau\) entre choques con los iones; en cada choque pierde lo ganado y arranca de nuevo con velocidad al azar. En promedio, la velocidad que suma en la dirección del campo es la de deriva:</p>
+    <div class="formula">\[ v_d = \frac{q\,\tau}{m}E \qquad J = nqv_d = \frac{nq^2\tau}{m}E \qquad\Rightarrow\qquad \rho = \frac{m}{n\,e^2\,\tau} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\tau\)</dt><dd>tiempo libre medio entre colisiones [s]; en el cobre a 20 °C, \(\approx 2{,}4\times10^{-14}\) s</dd><dt>\(m\)</dt><dd>masa del electrón, \(9{,}11\times10^{-31}\) kg</dd><dt>\(e\)</dt><dd>carga del electrón en módulo [C]</dd></dl></details>
+    <p>La conclusión es la que importa: si \(n\) y \(\tau\) no dependen del campo, \(\rho\) tampoco, y el material cumple la ley de Ohm. La energía que el campo les da entre choques se la pasan a la red en cada choque: por eso el conductor <b>se calienta</b> (efecto Joule, Tema 3).</p>
+{{Q 04 32:35}}El tiempo medio entre las colisiones se llama tiempo libre medio, tau. Entre colisiones los electrones ganan energía en virtud del trabajo que el campo eléctrico realiza sobre ellos y transfieren algo de esa energía a los átomos del material conductor. Esto lleva a un aumento de la energía interna y la temperatura del material: por eso los conductores que conducen corriente eléctrica se calientan.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1" target="_blank" rel="noopener">04 · 00:01 Qué es la corriente</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=127" target="_blank" rel="noopener">04 · 02:07 Sentido convencional</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=188" target="_blank" rel="noopener">04 · 03:08 Velocidad de deriva</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=396" target="_blank" rel="noopener">04 · 06:36 Resistividad</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=466" target="_blank" rel="noopener">04 · 07:46 Variación con T</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=657" target="_blank" rel="noopener">04 · 10:57 Resistencia y Ohm</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=780" target="_blank" rel="noopener">04 · 13:00 Flujo radial</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1891" target="_blank" rel="noopener">04 · 31:31 Conducción metálica</a></div>
+    <figure class="slides" data-k="corriente">
+      <figcaption><b>Filminas de la cátedra</b> · Corriente (143) · sentido y deriva (144–145) · resistividad (146–148) · resistencia (149–151) · conducción metálica (161–163).</figcaption>
+      <div class="strip">{{STRIP:143-151}}{{STRIP:161-163}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

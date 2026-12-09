@@ -1,0 +1,60 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Energía y potencia. Efecto Joule</h2><span class="tag">punto 4.3 · clase 04 (23:40–31:30) · no salió en coloquio · la potencia se usa en el P5</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box read"><b>Tema para tener en cuenta</b>, con una excepción: <b>SÍ O SÍ</b> saber \(P = VI = I^2R = V^2/R\) y que la energía es \(P\,t\), porque el P5 del final (Kirchhoff) pide la energía disipada en una resistencia. Lo demás (potencia de una fuente, kWh, máxima transferencia) es una leída: aparece en los V/F del teórico, no en el coloquio.</div>
+  <div class="sheet" id="t-potencia">
+    <h3>Energía y potencia en corriente continua. Efecto Joule <span class="src">· 4.3</span></h3>
+    <p class="lead2">Una carga que baja de potencial pierde energía potencial. ¿Adónde va? En una resistencia, a calor; en un motor, a trabajo; en una batería que se carga, a energía química. La potencia mide qué tan rápido pasa esa energía de un lado al otro.</p>
+
+    <h4>1. Potencia en un elemento y efecto Joule <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si una carga \(q\) atraviesa un elemento de \(a\) a \(b\), su energía potencial cambia en \(qV_{ab}\). Dividiendo por el tiempo, y como \(q/t = I\), la rapidez con que el elemento recibe energía es:</p>
+    <div class="formula">\[ P = V_{ab}\,I \quad [\text{W} = \text{J/s}] \qquad\text{en una resistencia:}\quad P = I^2R = \frac{V^2}{R} \qquad Q = P\,t \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P\)</dt><dd>potencia [W, watt = J/s]</dd><dt>\(V_{ab}\)</dt><dd>tensión en el elemento [V]</dd><dt>\(I\)</dt><dd>corriente que lo atraviesa [A]</dd><dt>\(R\)</dt><dd>resistencia [Ω]</dd><dt>\(Q\)</dt><dd>energía (calor) disipada en el tiempo \(t\) [J]</dd></dl></details>
+    <p>En una resistencia toda esa energía se convierte en calor: es el <b>efecto Joule</b> (los electrones se la pasan a la red en cada choque, como viste en la conducción metálica). Las tres formas son la misma con \(V = IR\): usá \(I^2R\) cuando sabés la corriente (elementos en serie) y \(V^2/R\) cuando sabés la tensión (elementos en paralelo, como todo lo que se enchufa a la red).</p>
+{{Q 04 24:58}}Si aplicamos esa potencia en un determinado tiempo tenemos el calor que entrega esa energía. Esta expresión se da debido al efecto Joule. Es importante cuando uno compra una resistencia no solo el valor de la resistencia sino el valor de la potencia máxima que es capaz de disipar; si no, vamos a producir un sobrecalentamiento o la podemos llegar a dañar.{{/Q}}
+    <p class="key">Para el P5: "energía disipada por \(R\) en 1,5 horas" es \(Q = I^2R\,t\) con \(t = 5400\) s. Los ejercicios de calentadores (4.2.8, 4.2.14 a 4.2.16) igualan esa energía al calor del agua, \(m\,c\,\Delta T\), con \(1\) cal \(= 4{,}18\) J.</p>
+    <p class="trap"><b>Error típico (V/F del teórico):</b> dos alambres iguales salvo el diámetro, en paralelo. El de diámetro doble tiene un cuarto de resistencia; con la misma tensión lleva cuatro veces la corriente y disipa cuatro veces la potencia (\(V^2/R\)). No disipan lo mismo.</p>
+
+    <h4>2. Potencia de salida y de entrada de una fuente <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Multiplicando por \(I\) las dos fórmulas del Tema 2 aparece el balance de energía de la fuente:</p>
+    <div class="formula">\[ \text{entrega:}\ \ P = V_{ab}I = \varepsilon I - I^2r \qquad\qquad \text{recibe:}\ \ P = V_{ab}I = \varepsilon I + I^2r \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon I\)</dt><dd>rapidez de conversión de energía química en eléctrica (o al revés, al cargarla) [W]</dd><dt>\(I^2r\)</dt><dd>potencia que se disipa adentro de la fuente, en su resistencia interna [W]</dd><dt>\(V_{ab}I\)</dt><dd>potencia neta que sale de (o entra a) la fuente por sus bornes [W]</dd></dl></details>
+    <p>Al descargarse, de lo que la pila genera (\(\varepsilon I\)) se pierde \(I^2r\) calentándola y el resto sale al circuito. Al cargarla, el cargador tiene que poner lo que se guarda (\(\varepsilon I\)) más lo que se pierde en calor (\(I^2r\)).</p>
+{{Q 04 26:04}}La batería provee energía al circuito externo y la rapidez con la que entrega esa energía es la potencia, que es igual a la diferencia de potencial entre los extremos a y b por la corriente. Como esa diferencia de potencial depende de la fem y de la resistencia interna, la potencia entregada es épsilon por I menos I cuadrado por r. Épsilon por I es la potencia de la fuente, o sea la rapidez de conversión de la energía química a eléctrica, e I cuadrado por r es la potencia disipada en la resistencia interna de la fuente.{{/Q}}
+
+    <h4>3. El kilowatt-hora <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Las facturas no cobran potencia sino energía, y no en joules sino en kWh: una potencia de 1 kW durante una hora.</p>
+    <div class="formula">\[ 1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3{,}6\times10^6\ \text{J} \qquad\qquad U = \int_{t_1}^{t_2} P\,dt = \int_{t_1}^{t_2} v\,i\,dt \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>kWh</dt><dd>kilowatt-hora, unidad comercial de energía</dd><dt>\(U\)</dt><dd>energía consumida entre \(t_1\) y \(t_2\) [J]</dd></dl></details>
+    <p>Lo mismo con las baterías: "12 V y 55 Ah" (4.2.19) es una carga de \(55\cdot3600\) C a 12 V, o sea \(U = qV = 2{,}38\times10^6\) J.</p>
+
+    <h4>4. Máxima transferencia de energía y rendimiento <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Con una fuente de \(\varepsilon\) y \(r\) fijos y una carga \(R\) que podés elegir, ¿qué \(R\) recibe más potencia? Si \(R = 0\), hay mucha corriente pero ninguna tensión en la carga; si \(R\to\infty\), hay tensión pero no corriente. En los dos extremos la potencia es cero, así que en el medio hay un máximo:</p>
+    <div class="deriv"><b>Demostración · máxima transferencia</b>
+      <ol class="steps">
+        <li><b>Potencia en la carga.</b> \(P = I^2R\) con \(I = \varepsilon/(R + r)\): \(P(R) = \dfrac{\varepsilon^2R}{(R + r)^2}\).</li>
+        <li><b>Derivar e igualar a cero.</b> \(\dfrac{dP}{dR} = \varepsilon^2\dfrac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = 0 \Rightarrow (R + r) - 2R = 0 \Rightarrow R = r\).</li>
+        <li><b>Potencia máxima.</b> Reemplazando: \(P_{\max} = \dfrac{\varepsilon^2r}{(2r)^2} = \dfrac{\varepsilon^2}{4r}\).</li>
+        <li><b>Control:</b> como \(P = 0\) en \(R = 0\) y en \(R\to\infty\), el único punto crítico tiene que ser un máximo, sin necesidad de la derivada segunda.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R = r \ \Rightarrow\ P_{\max} = \frac{\varepsilon^2}{4r},\quad I = \frac{\varepsilon}{2r} \qquad\qquad \eta = \frac{I^2R}{\varepsilon I} = \frac{IR}{\varepsilon} = \frac{R}{R + r} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P_{\max}\)</dt><dd>potencia máxima que la fuente puede entregar a una carga [W]</dd><dt>\(\eta\)</dt><dd>rendimiento: potencia útil sobre potencia total generada (adimensional)</dd></dl></details>
+    <p>Con máxima transferencia el rendimiento es solo <b>50 %</b>: la mitad de la energía se queda calentando la fuente. Y la corriente es la mitad de la de cortocircuito (\(\varepsilon/r\)).</p>
+{{Q 04 30:27}}Si hacemos un gráfico de potencia en función de resistencia de carga vemos que para resistencia de carga cero la potencia es cero, para una resistencia de carga muy grande, infinita, también la potencia se hace cero. Entonces, cuando la resistencia de carga toma el valor de la resistencia interna de la batería, la potencia toma el valor máximo, épsilon cuadrado sobre 4r.{{/Q}}
+    <p class="trap"><b>Ojo con el preguntero:</b> hay una V/F que dice que "la potencia de salida es <i>mínima</i> cuando la corriente es la mitad de la de cortocircuito" y otra que dice "\(P_{\max} = \varepsilon^2/2r\)". Las dos son <b>falsas</b>: es máxima, y vale \(\varepsilon^2/4r\). (El preguntero tiene mal marcada la primera.)</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1427" target="_blank" rel="noopener">04 · 23:47 Energía y potencia</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1498" target="_blank" rel="noopener">04 · 24:58 Efecto Joule</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1555" target="_blank" rel="noopener">04 · 25:55 Potencia de salida</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1636" target="_blank" rel="noopener">04 · 27:16 Potencia de entrada y kWh</a><a href="https://drive.google.com/file/d/188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ/view?t=1765" target="_blank" rel="noopener">04 · 29:25 Máxima transferencia</a></div>
+    <figure class="slides" data-k="potencia">
+      <figcaption><b>Filminas de la cátedra</b> · Energía y potencia (156) · salida (157) · entrada y kWh (158) · máxima transferencia y rendimiento (159–160).</figcaption>
+      <div class="strip">{{STRIP:156-160}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>

@@ -1,0 +1,17 @@
+{
+  "temas": {
+    "1": "Corriente, resistividad y resistencia",
+    "2": "Fem y ley de Ohm generalizada",
+    "3": "Energía, potencia y efecto Joule"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El P4 del final libre 2020, el P3 del 1er parcial 2025 y el 4.1.1 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">El 15.2 del intensivo (= 4.2.7 del cuadernillo), el 4.2.13 y el 15.1 de Rocchietti están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>",
+    "3": "<p class=\"note\">El 16.6 del intensivo (= 4.2.8 del cuadernillo) y el 4.2.20 están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>.</p>"
+  },
+  "videos": {
+    "04": "188V5OvLSz7rpLHSxf0nrBTH2HkUf7GzZ"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad IV",
+  "nav_texto": "Prácticos U-IV"
+}
