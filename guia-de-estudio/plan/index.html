@@ -164,6 +164,13 @@ details.day > summary::-webkit-details-marker { display: none; }
 .rsum { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
 .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 14px 0; }
 .empty { font-size: 14px; color: var(--muted); }
+.prio { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-right: 8px; vertical-align: 1px; white-space: nowrap; }
+.p-m { background: var(--hot); color: var(--paper); }
+.p-r { color: var(--muted); border: 1px dashed var(--line); font-weight: 400; }
+.row.must { box-shadow: inset 3px 0 0 var(--hot); }
+.blk.b-must .tm b { color: var(--hot); }
+.blk.b-read .tm b { color: var(--muted); }
+.blk.b-read .ck.item { color: var(--muted); font-size: 14px; }
 footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 </style>
 
@@ -203,14 +210,13 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 
 <section id="calendario">
   <div class="head">
-    <div><h2>Calendario hasta el jueves 17/12</h2><p class="muted">Rearmado el 5/12, con U1 y U2 terminadas. Entre semana <b>19:00 a 21:30</b>; el finde y los feriados del lunes 7 y martes 8, sesiones largas. Cada día tiene un <b>mínimo</b> (lo de la nota): si llegás a eso, el día está bien. Prioridad: lab y práctico primero, y para el coloquio los temas que más salen. Lo que tildás acá también se tilda en Programa, Práctico y Laboratorio.</p></div>
+    <div><h2>Calendario hasta el jueves 17/12</h2><p class="muted">Rearmado el 9/12, con U1 a U3 terminadas. Cada día está partido en <b style="color:var(--hot)">SÍ O SÍ</b> (lo que sale en coloquio o es un tipo de problema del práctico, más las fichas de lab) y <b>Solo leer</b> (una leída para no quedar en blanco; va al final y se salta si no hay tiempo). Si llegás al mínimo de la nota, el día está bien. En Programa podés filtrar "Solo lo SÍ O SÍ".</p></div>
     <div><div class="muted" id="countdown"></div><button type="button" class="todaybtn" id="goToday">Ir a hoy</button></div>
   </div>
   <div class="legend">
     <span style="--c:var(--accent)">Semana · 2 h 30</span>
-    <span style="--c:var(--cool)">Finde y feriado · 4 a 7 h</span>
-    <span style="--c:var(--warm)">Simulacro</span>
-    <span style="--c:var(--hot)">Previa · pedí el día si podés</span>
+    <span style="--c:var(--cool)">Finde · día completo</span>
+        <span style="--c:var(--hot)">Previa · pedí el día si podés</span>
   </div>
   <div class="days" id="days"></div>
 </section>
@@ -218,7 +224,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 <section id="programa" hidden>
   <div class="head">
     <div><h2>Programa completo</h2><p class="muted">Programa vigente (el de los modelos de coloquio 2025). La etiqueta dice cuántas veces salió el punto en 42 coloquios (salidores 2022-23).</p></div>
-    <label class="toggle"><input type="checkbox" id="onlyHot"> Solo lo que salió 3+ veces</label>
+    <label class="toggle"><input type="checkbox" id="onlyHot"> Solo lo SÍ O SÍ</label>
   </div>
   <div id="units"></div>
   <p class="note">Ojo: el programa que tenés en PDF (plan 2005) numera distinto y tiene Acústica en vez de Óptica geométrica. Al final de la lista están los puntos de Acústica por si entran. Confirmá con la cátedra qué programa rige para tu fecha.</p>
@@ -345,19 +351,25 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
   function W(teo, pra, cie) { return [["19:00–20:00", "Teoría", teo], ["20:00–21:00", "Práctico", pra], ["21:00–21:30", "Lab y cierre", cie]]; }
   function H(b1, b2, b3) { return [["15:00–17:00", "Teoría", b1], ["17:15–19:00", "Práctico", b2], ["19:00–19:30", "Lab y cierre", b3]]; }
   function F(b1, b2, b3, b4, b5) { return [["09:30–11:30", "Turno mañana", b1], ["11:45–13:00", "Turno mañana", b2], ["15:00–17:00", "Turno tarde", b3], ["17:15–19:00", "Turno tarde", b4], ["19:00–19:30", "Cierre", b5]]; }
+  // Prioridad: m = SÍ O SÍ (coloquio o práctico), r = solo leído
+  var PRIO = { "1.1":"r","1.2":"m","1.3":"m","2.1":"m","2.2":"r","2.3":"m","3.1":"r","3.2":"m","3.3":"m","3.4":"m",
+    "4.1":"m","4.2":"m","4.3":"r","5.1":"m","5.2":"m","5.3":"m","6.1":"m","6.2":"r","6.3":"m",
+    "7.1":"m","7.2":"r","7.3":"m","8.1":"m","8.2":"m","8.3":"r","8.4":"m","8.5":"r","8.6":"r",
+    "9.1":"m","9.2":"r","9.3":"r","9.4":"r","10.1":"r","10.2":"m","10.3":"m","10.4":"r",
+    "11.1":"r","11.2":"m","11.3":"m","11.4":"m","12.1":"r","12.2":"r","12.3":"r","12.4":"m","12.5":"r","12.6":"r",
+    "A.1":"r","A.2":"r","A.3":"r" };
+  function S(tm, its) { return [tm, "SÍ O SÍ", its]; }
+  function L(tm, its) { return [tm, "Solo leer", its]; }
   var DAYS = [
-    ["2026-12-05", "finde", "U3 · Conductores, dieléctricos y capacitores", H(["t:3.2", "t:3.3", "t:3.4", "x:3.1 conductores: solo lectura rápida"], ["p:P2", "x:2 o 3 ejercicios de capacitores de la guía U3"], ["l:II", "c:3.2"]), "Mínimo del día: dieléctricos (salió 9/42) y poder resolver un P2 de capacitor plano con dieléctrico. U1 y U2 ya están: tildalas en Programa."],
-    ["2026-12-06", "finde", "U4 corriente + U5 Kirchhoff", [["10:00–11:30", "Teoría", ["t:4.1", "t:4.2", "t:4.3"]], ["11:45–13:00", "Práctico", ["p:P3"]], ["15:00–16:30", "Teoría", ["t:5.1"]], ["16:45–18:15", "Práctico", ["p:P5"]], ["18:15–19:00", "Lab y cierre", ["l:III", "l:IV", "c:4.2"]]], "Mínimo del día: P3 (R de un alambre y R(T)) y un Kirchhoff de 2 mallas que te salga solo. U4 es corta, no te quedes ahí."],
-    ["2026-12-07", "feriado", "U5 instrumentos y RC + U6 campo magnético", F(["t:5.2", "t:5.3"], ["p:P4", "l:V", "l:VI", "l:VII"], ["t:6.1", "t:6.2", "t:6.3"], ["p:P6", "l:VIII"], ["c:5.2", "c:6.3"]), "Día completo. Mínimo: P4 (RC) y P6 (B de conductores paralelos) resueltos sin mirar, y las 4 fichas de lab de circuitos. Instrumentos salió 6/42 en coloquio."],
-    ["2026-12-08", "feriado", "U7 interacción magnética + U8 Faraday", F(["t:7.1", "t:7.2", "t:7.3"], ["p:P7", "p:P9", "p:P10"], ["t:8.1", "t:8.2", "t:8.3"], ["p:P8", "l:IX"], ["c:7.1", "c:8.2"]), "Día completo y el más importante: Lorentz es lo que más sale (10/42) y P7–P10 son 4 de los 11 tipos de problema. Si no llegás a 8.3, pasa al miércoles."],
-    ["2026-12-09", "sem", "U8 (2) · Autoinducción y RL", W(["t:8.4", "t:8.6", "x:8.5 energía magnética: solo la fórmula"], ["x:2 ejercicios de autoinducción o RL de la guía U8"], ["c:8.4"]), "Día corto: si quedó algo del martes, terminalo primero."],
-    ["2026-12-10", "sem", "U9 · Materiales magnéticos", W(["t:9.1", "t:9.2"], ["x:1 ejercicio de circuito magnético (Hopkinson), si te da"], ["c:9.1"]), "Mínimo: M, H, B y dia/para/ferro bien explicado (salió 7/42). 9.3 y 9.4, lectura rápida."],
-    ["2026-12-11", "sem", "U10 · Corriente alterna", W(["t:10.1", "t:10.2", "t:10.3"], ["p:P11"], ["c:10.2"]), "Mínimo: reactancias e impedancia de un RLC serie (P11). Potencia en alterna (10.4), solo la fórmula."],
-    ["2026-12-12", "finde", "U11 Maxwell + U12 óptica (lo esencial)", F(["t:11.2", "t:11.3"], ["t:11.1", "t:11.4", "l:XI"], ["t:12.4", "t:12.5", "t:12.6"], ["l:X", "x:12.1–12.3 óptica geométrica: Snell y lente delgada, lectura rápida"], ["c:11.2", "c:11.3"]), "Maxwell con corriente de desplazamiento salió 10/42: es el tema del bloque 3 a tener redondo. Óptica: priorizá interferencia (lab X). Si entra Acústica, la ves en la previa."],
-    ["2026-12-13", "sim", "Simulacro completo y decisión", [["09:30–10:30", "Lab", ["x:Escrito de lab: 3 prácticas al azar, de memoria"]], ["10:45–13:00", "Práctico", ["x:Final libre 2020 con reloj (5 problemas)"]], ["15:00–16:30", "Corrección", ["x:Corregir y anotar qué tipo de problema falló"]], ["16:45–18:30", "Coloquio", ["x:3 temas sorteados, uno por bloque, en voz alta"]], ["18:30–19:00", "Decisión", ["x:¿Aprobaría lab y 3 de 5 problemas? Si sí, vamos al 17. Si no, febrero."]]], "Punto de control honesto: si el simulacro sale muy mal, conviene ir a febrero con todo lo avanzado en vez de quemar la mesa."],
-    ["2026-12-14", "previa", "Puntos débiles · práctico", W(["x:Rehacer los tipos de problema que fallaste en el simulacro"], ["x:Un problema de cada tipo P1–P11 que todavía no tildaste"], ["x:Repasar fichas de lab I a VII"]), "Si conseguís el día libre, a la mañana el final regular 2020 con reloj."],
-    ["2026-12-15", "previa", "Puntos débiles · coloquio y lab", W(["x:Coloquio en voz alta: Gauss/dieléctricos, Lorentz, Maxwell"], ["x:Lo que falló del simulacro en teoría"], ["x:Repasar fichas de lab VIII a XI"]), "Si conseguís el día libre, a la mañana otro sorteo de 3 temas de coloquio."],
-    ["2026-12-16", "previa", "Repaso liviano y a dormir temprano", [["19:00–20:00", "Repaso", ["x:Leer el formulario de los 3 bloques"]], ["20:00–20:45", "Lab", ["x:Repasar todas las fichas de lab"]], ["20:45–21:00", "Cierre", ["x:Preparar DNI, libreta, calculadora, lápiz y regla"]]], "Nada nuevo hoy."],
+    ["2026-12-05", "finde", "U3 · Conductores, dieléctricos y capacitores", H(["t:3.2", "t:3.3", "t:3.4", "x:3.1 conductores: solo lectura rápida"], ["p:P2", "x:2 o 3 ejercicios de capacitores de la guía U3"], ["l:II", "c:3.2"]), "Hecho: U3 terminada el 9/12."],
+    ["2026-12-09", "sem", "U4 · Corriente eléctrica (arrancás hoy)", [S("20:00–21:00", ["t:4.1", "p:P3"]), S("21:00–21:45", ["t:4.2", "c:4.2", "l:III"]), L("si te sobra", ["t:4.3"])], "Mínimo: resolver un P3 solo (R de un alambre desde la masa o el largo, y R(T)) y poder dibujar el diagrama de potencial de un circuito con fem y resistencia interna. 4.3 Joule: alcanza con P = VI = I²R, la vas a usar en P5."],
+    ["2026-12-10", "sem", "U5 · Kirchhoff y circuito RC", [S("19:00–20:15", ["t:5.1", "p:P5"]), S("20:15–21:15", ["t:5.3", "p:P4"]), S("21:15–21:30", ["l:IV", "l:VII"])], "Todo es práctico: P4 y P5 son 2 de los 11 tipos de problema. Mínimo: un Kirchhoff de 2 mallas y un RC con Q(t) que te salgan sin mirar."],
+    ["2026-12-11", "sem", "U5 instrumentos + U6 Biot-Savart", [S("19:00–20:00", ["t:5.2", "c:5.2", "l:V", "l:VI"]), S("20:00–21:15", ["t:6.1"]), L("21:15–21:30", ["t:6.2"])], "Instrumentos salió 6/42 en coloquio y además son las fichas V y VI (Wheatstone y potenciómetro): se estudian juntos. Mínimo: explicar amperímetro, voltímetro y ampliación de escala con el dibujo."],
+    ["2026-12-12", "finde", "U6 Ampère + U7 completa + Faraday · EL DÍA CLAVE", [S("09:30–11:30", ["t:6.3", "p:P6", "c:6.3", "l:VIII"]), S("11:45–13:00", ["t:7.1", "p:P7", "c:7.1"]), S("15:00–16:30", ["t:7.3", "p:P10", "p:P9"]), S("16:45–18:45", ["t:8.1", "t:8.2", "p:P8", "l:IX"]), L("18:45–19:15", ["t:7.2"])], "El día más importante que queda: Lorentz es lo que más sale (10/42) y P6–P10 son 5 de los 11 tipos de problema. Mínimo: P7 y P8 resueltos sin mirar y Lorentz explicado en voz alta. Si 8.1–8.2 no entra, pasa a la mañana del domingo."],
+    ["2026-12-13", "finde", "Autoinducción + materiales magnéticos + alterna", [S("09:30–11:00", ["t:8.4", "c:8.2"]), S("11:15–13:00", ["t:9.1", "c:9.1"]), L("13:00–13:30", ["t:8.3", "t:8.5", "t:8.6", "t:9.2", "t:9.3", "t:9.4"]), S("15:00–17:30", ["t:10.2", "t:10.3", "p:P11"]), L("17:30–18:00", ["t:10.1", "t:10.4"]), S("18:00–19:00", ["x:Punto de control: ¿te sale un problema de cada tipo P1 a P11? Anotá cuáles no."])], "Mínimo: M, H y B con dia/para/ferro bien explicado (salió 7/42) y un P11 (impedancia de un RLC serie). Punto de control a la noche: si no llegaste a U10 o P7/P8 no te salen, hablemos de febrero con lo avanzado."],
+    ["2026-12-14", "previa", "U11 · Maxwell y ondas EM", [S("19:00–20:30", ["t:11.2", "c:11.2", "t:11.3"]), S("20:30–21:15", ["t:11.4", "l:XI"]), L("21:15–21:30", ["t:11.1"])], "Maxwell con corriente de desplazamiento salió 10/42: el tema del bloque 3 que tiene que estar redondo. Si conseguís el día libre: a la mañana el final libre 2020 con reloj (5 problemas) y corregís."],
+    ["2026-12-15", "previa", "U12 interferencia + mini simulacro", [S("19:00–19:45", ["t:12.4", "l:X"]), S("19:45–21:00", ["x:Mini simulacro con reloj: un P2, un P5 y un P7 en 1 hora"]), L("21:00–21:30", ["t:12.1", "t:12.2", "t:12.3", "t:12.5", "t:12.6"])], "Óptica: solo interferencia es SÍ O SÍ (y la ficha X). Lo demás, una leída. Si conseguís el día libre: a la mañana 3 temas de coloquio sorteados en voz alta."],
+    ["2026-12-16", "previa", "Repaso de lo SÍ O SÍ y a dormir temprano", [S("19:00–20:00", ["x:Fichas de lab I a XI: objetivo, materiales, gráfico y fórmula de cada una"]), S("20:00–21:00", ["c:1.3", "c:3.2", "c:7.1", "c:11.2"]), S("21:00–21:30", ["x:Leer el formulario de los 3 bloques", "x:Preparar DNI, libreta, calculadora, lápiz y regla"])], "Nada nuevo hoy. Acústica (ficha XII y A.1–A.3) solo si la cátedra confirmó que entra: una leída."],
     ["2026-12-17", "exam", "Examen: lab → práctico → coloquio", [], "¡Éxitos, Nacho!"]
   ];
 
@@ -383,7 +395,8 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
       h += '<div class="unit"><div class="unit-h"><div class="unit-n">' + un[0] + '</div><div><h3>' + esc(un[1]) + '</h3><div class="meta">Bloque ' + un[2] + g + '</div></div><div class="prog" data-uprog="' + un[0] + '"></div></div>';
       un[3].forEach(function (it) {
         var note = it[3] && it[3] !== "nuevo" ? '<small>' + esc(it[3]) + '</small>' : "";
-        h += '<div class="row" data-freq="' + it[2] + '"><div class="code">' + it[0] + '</div><div class="txt">' + esc(it[1]) + freqTag(it[2], it[3]) + note + '</div><div class="checks">' + ck("t-" + it[0], "Estudiado") + ck("c-" + it[0], "Lo explico") + '</div></div>';
+        var pr = PRIO[it[0]] === "m" ? '<span class="prio p-m">SÍ O SÍ</span>' : '<span class="prio p-r">Solo leer</span>';
+        h += '<div class="row' + (PRIO[it[0]] === "m" ? " must" : "") + '" data-prio="' + (PRIO[it[0]] || "r") + '" data-freq="' + it[2] + '"><div class="code">' + it[0] + '</div><div class="txt">' + pr + esc(it[1]) + freqTag(it[2], it[3]) + note + '</div><div class="checks">' + ck("t-" + it[0], "Estudiado") + ck("c-" + it[0], "Lo explico") + '</div></div>';
       });
       h += '</div>';
     });
@@ -413,7 +426,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
     LABS.forEach(function (l) { INFO["L" + l[0]] = l[1]; });
     function item(spec, iso, i) {
       var t = spec.slice(0, 1), v = spec.slice(2), key, tag, txt;
-      if (t === "t") { key = "t-" + v; tag = "Teoría " + v; txt = INFO[v] || v; }
+      if (t === "t") { key = "t-" + v; tag = (PRIO[v] === "r" ? "Leer " : "Teoría ") + v; txt = INFO[v] || v; }
       else if (t === "c") { key = "c-" + v; tag = "Coloquio " + v; txt = "Lo explico en voz alta: " + (INFO[v] || v); }
       else if (t === "p") { key = "p-" + v; tag = "Práctico " + v; txt = INFO[v] || v; }
       else if (t === "l") { key = "l-" + v; tag = "Lab " + v; txt = "Ficha: " + (INFO["L" + v] || v); }
@@ -430,7 +443,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
       var i = 0, body = "";
       if (d[4]) body += '<div class="dnote">' + esc(d[4]) + '</div>';
       d[3].forEach(function (b) {
-        body += '<div class="blk"><div class="tm">' + esc(b[0]) + '<b>' + esc(b[1]) + '</b></div><div class="its">' + b[2].map(function (sp) { return item(sp, d[0], i++); }).join("") + '</div></div>';
+        body += '<div class="blk' + (b[1] === "SÍ O SÍ" ? " b-must" : b[1] === "Solo leer" ? " b-read" : "") + '"><div class="tm">' + esc(b[0]) + '<b>' + esc(b[1]) + '</b></div><div class="its">' + b[2].map(function (sp) { return item(sp, d[0], i++); }).join("") + '</div></div>';
       });
       var open = isToday || (!past && n > 0 && DAYS[n - 1][0] === todayIso);
       html += '<details class="day k-' + d[1] + (isToday ? " today" : "") + (past ? " past" : "") + '" id="day-' + d[0] + '" data-day="' + d[0] + '"' + (open ? " open" : "") + '><summary><div class="d">' + DN[dt.getDay()] + '<b>' + dt.getDate() + '/' + (dt.getMonth() + 1) + '</b></div><div class="ttl"><h3>' + esc(d[2]) + '</h3><div class="kind">' + (isToday ? "Hoy · " : "") + KIND[d[1]] + '</div></div><div class="dp"></div></summary>' + (body ? '<div class="dbody">' + body + '</div>' : "") + '</details>';
@@ -448,7 +461,7 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
       inp.addEventListener("change", function () { setKey(inp.closest(".ck").dataset.key, inp.checked); });
     });
     document.getElementById("onlyHot").addEventListener("change", function (e) {
-      document.querySelectorAll("#units .row").forEach(function (r) { r.classList.toggle("dim", e.target.checked && +r.dataset.freq < 3); });
+      document.querySelectorAll("#units .row").forEach(function (r) { r.classList.toggle("dim", e.target.checked && r.dataset.prio !== "m"); });
     });
     document.querySelectorAll("nav.tabs button").forEach(function (b) {
       b.addEventListener("click", function () { showTab(b.dataset.tab); try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (e) {} });
@@ -695,3 +708,4 @@ footer { padding-block: 10px 50px; font-size: 13px; color: var(--muted); }
 })();
 </script>
 
+</body></html>
