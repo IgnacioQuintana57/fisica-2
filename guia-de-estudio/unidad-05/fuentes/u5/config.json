@@ -1,0 +1,17 @@
+{
+  "temas": {
+    "1": "Serie, paralelo y Kirchhoff",
+    "2": "Instrumentos de medición",
+    "3": "Circuito RC"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El examen 2020 (V1 P4), el P5 del 1er parcial 2025 y el 19.1 del intensivo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">Rocchietti 18.10, el 5.2.6, el 20.1 del intensivo y el 5.2.11 (potenciométrico) están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>",
+    "3": "<p class=\"note\">El P4 del 1er parcial 2025, el 21.1 del intensivo con el 5.2.9, y el 5.2.14 están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>.</p>"
+  },
+  "videos": {
+    "05": "1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad V",
+  "nav_texto": "Prácticos U-V"
+}

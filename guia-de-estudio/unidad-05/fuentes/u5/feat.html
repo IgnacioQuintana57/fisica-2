@@ -1,0 +1,182 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · circuito mixto, corriente de la fuente y energía</div>
+    <h3>Final 2020 (versión 1) · R1 en serie con R2 ∥ R3</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">examen 2020, problema V1 T2 P4</a> · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/final-2020-v1-p4.webp" target="_blank" rel="noopener"><img src="media/examenes/final-2020-v1-p4.webp" alt="Enunciado: R1 = 10 Ω, R2 = 20 Ω, R3 = 40 Ω, ΔV1 = 20 V. R2 y R3 en paralelo, en serie con R1 y la fuente. b) Capacidad equivalente, c) corriente de la fuente, d) energía en 2 horas." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mirá el dibujo: \(R_2\) y \(R_3\) tienen los dos extremos en los mismos nudos (paralelo), y ese bloque está en serie con \(R_1\). Donde dice "capacidad equivalente" es una errata: es la <b>resistencia</b> equivalente (no hay capacitores).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>b) Paralelo.</b> \(R_{23} = \dfrac{20\cdot40}{20 + 40} = 13{,}33\ \Omega\) (menor que la más chica, ✓).</li>
+        <li><b>Serie con \(R_1\).</b> \(R_{eq} = 10 + 13{,}33 = 23{,}33\ \Omega\).</li>
+        <li><b>c) Corriente de la fuente.</b> \(I = \Delta V/R_{eq} = 20/23{,}33 = 0{,}857\) A.</li>
+        <li><b>Volviendo hacia atrás (por si lo piden).</b> En \(R_1\) caen \(0{,}857\cdot10 = 8{,}57\) V y en el paralelo \(0{,}857\cdot13{,}33 = 11{,}43\) V. Por \(R_2\): \(11{,}43/20 = 0{,}571\) A; por \(R_3\): \(11{,}43/40 = 0{,}286\) A. Control: \(0{,}571 + 0{,}286 = 0{,}857\) A ✓ y \(8{,}57 + 11{,}43 = 20\) V ✓.</li>
+        <li><b>d) Energía en 2 horas.</b> \(P = \Delta V\cdot I = 20\cdot0{,}857 = 17{,}1\) W; \(t = 7200\) s; \(W = P\,t = 17{,}14\cdot7200 = 1{,}23\times10^5\) J \(\approx 0{,}034\) kWh.</li>
+      </ol>
+      <div class="answer">\(R_{eq} \approx 23{,}3\ \Omega\) · \(I \approx 0{,}857\) A · \(W \approx 123\) kJ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · el P5 del parcial: Kirchhoff con tres fuentes y energía</div>
+    <h3>1er parcial 2025 · Circuito con 50 V, 30 V y 10 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025</a>, problema 5 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/parcial-2025-p5.webp" target="_blank" rel="noopener"><img src="media/examenes/parcial-2025-p5.webp" alt="Enunciado: rama izquierda con fuente de 50 V, 10 Ω y 3 Ω; rama central con fuente de 30 V; rama derecha con 4 Ω y fuente de 10 V. a) Corriente en la de 4 Ω y dibujarla. b) Energía disipada por la de 4 Ω en 1,5 horas." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay 2 nudos (arriba y abajo en el medio) y 3 ramas. La rama del medio tiene <b>solo</b> la fuente de 30 V, ideal: fija la tensión entre los dos nudos. Con eso cada rama de los costados sale con una sola malla.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Polaridades</b> (raya larga = borne +): la de 50 V tiene el + hacia el nudo de arriba; la de 30 V y la de 10 V, el + arriba. Llamamos T al nudo de arriba y B al de abajo.</li>
+        <li><b>Corrientes</b> (sentido elegido): \(I_1\) por la rama izquierda subiendo hacia T (atraviesa la de 50 V de − a +); \(I_2\) por la de 30 V, de B a T; \(I_3\) por la rama derecha, de T por la de 4 Ω hacia la de 10 V y bajando a B.</li>
+        <li><b>Nudo T.</b> \(I_1 + I_2 = I_3\).</li>
+        <li><b>Malla izquierda</b> (sale de B, sube por la rama izquierda y baja por la de 30 V): \(+50 - 10I_1 - 3I_1 - 30 = 0 \Rightarrow I_1 = 20/13 = 1{,}54\) A.</li>
+        <li><b>Malla derecha</b> (sube por la de 30 V y baja por la rama derecha): \(+30 - 4I_3 - 10 = 0 \Rightarrow I_3 = 5\) A. <b>Esta es la respuesta a):</b> 5 A por la de 4 Ω, saliendo del nudo T hacia la derecha y bajando hacia el borne + de la de 10 V.</li>
+        <li><b>La que falta.</b> \(I_2 = I_3 - I_1 = 5 - 1{,}54 = 3{,}46\) A (positiva: el sentido elegido era el correcto).</li>
+        <li><b>b) Energía en 1,5 h.</b> \(t = 5400\) s: \(W = I_3^2R\,t = 25\cdot4\cdot5400 = 5{,}4\times10^5\) J \(= 540\) kJ \(= 0{,}15\) kWh.</li>
+        <li><b>Control (balance de potencias).</b> Entregan: 50 V → \(50\cdot1{,}54 = 76{,}9\) W; 30 V → \(30\cdot3{,}46 = 103{,}8\) W; total 180,8 W. Reciben: resistencias \(1{,}54^2\cdot13 + 5^2\cdot4 = 130{,}8\) W, y la de 10 V, que se está <b>cargando</b> (la corriente entra por su +), \(10\cdot5 = 50\) W; total 180,8 W ✓.</li>
+      </ol>
+      <p class="note">Si en el examen alguna polaridad está dibujada al revés, el método es el mismo: cambia el signo de esa fem en su malla.</p>
+      <div class="answer">a) \(I = 5\) A por la de 4 Ω · b) \(W = 540\) kJ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · sistema de Kirchhoff completo con signos</div>
+    <h3>Intensivo 19.1 · Tres fuentes de 6, 5 y 4 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/05-circuitos-cc.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a>, ejercicio 19.1 · es el 19.1 de Rocchietti · resuelto por la cátedra (con un error, ver abajo) y por Calvo</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i09.webp" target="_blank" rel="noopener"><img src="media/intensivo/i09.webp" alt="Enunciado del 19.1: encontrar la corriente en cada resistencia y la diferencia de potencial entre a y b, con ε1 = 6 V, ε2 = 5 V, ε3 = 4 V, R1 = 100 Ω y R2 = 50 Ω" loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay una malla chica que tiene solo \(\varepsilon_2\) y \(R_1\): sale directo. La malla grande tiene \(\varepsilon_1\), \(\varepsilon_2\), \(\varepsilon_3\) y \(R_2\). Fijate bien cuál es \(R_1\) (100 Ω) y cuál \(R_2\) (50 Ω).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Corrientes y nudo</b> (como la cátedra): \(I_1\) por la rama de \(\varepsilon_1\) y \(R_2\), \(I_2\) por \(\varepsilon_2\), \(I_3\) por \(R_1\). Nudo: \(I_1 + I_2 + I_3 = 0\).</li>
+        <li><b>Malla grande</b> (\(\varepsilon_1\), \(R_2\), \(\varepsilon_3\), \(\varepsilon_2\)): \(\varepsilon_1 - \varepsilon_2 - \varepsilon_3 - I_1R_2 = 0 \Rightarrow I_1 = \dfrac{6 - 5 - 4}{50} = -0{,}06\) A.</li>
+        <li><b>Malla chica</b> (\(\varepsilon_2\) y \(R_1\)): \(\varepsilon_2 + I_3R_1 = 0 \Rightarrow I_3 = -\dfrac{5}{100} = -0{,}05\) A.</li>
+        <li><b>Nudo.</b> \(I_2 = -I_1 - I_3 = 0{,}06 + 0{,}05 = 0{,}11\) A.</li>
+        <li><b>Interpretar los signos.</b> \(I_1\) e \(I_3\) dieron negativas: circulan al revés de lo dibujado. En módulo: 0,06 A por \(R_2\) y 0,05 A por \(R_1\).</li>
+        <li><b>\(V_{ab}\).</b> Entre \(a\) y \(b\) están \(\varepsilon_2\) y \(\varepsilon_3\) en serie, ideales: \(|V_{ab}| = 5 + 4 = 9\) V. Control por la otra rama: \(\varepsilon_1 - I_1R_2 = 6 + 3 = 9\) V ✓.</li>
+        <li><b>Error de la cátedra:</b> en la resolución del intensivo calcula \(I_3 = -5/50 = -0{,}1\) A, usando 50 Ω en vez de \(R_1 = 100\ \Omega\), y por eso le da \(I_2 = 0{,}16\) A. Calvo lo hace bien: 0,05 A y 0,11 A.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (intensivo) y de Calvo (ejercicio 19-1, arriba a la derecha de la foto):</p>
+      <a class="pg" href="media/intensivo/i10.webp" target="_blank" rel="noopener"><img src="media/intensivo/i10.webp" alt="Planteo de la cátedra del 19.1" loading="lazy"></a>
+      <a class="pg" href="media/intensivo/i11.webp" target="_blank" rel="noopener"><img src="media/intensivo/i11.webp" alt="Valores de la cátedra del 19.1, con el error en I3" loading="lazy"></a>
+      <a class="pg" href="media/calvo/c04.webp" target="_blank" rel="noopener"><img src="media/calvo/c04.webp" alt="Resolución manuscrita de Calvo del 19-1" loading="lazy"></a>
+      <div class="answer">\(|I_{R_2}| = 0{,}06\) A · \(|I_{R_1}| = 0{,}05\) A · \(I_{\varepsilon_2} = 0{,}11\) A · \(|V_{ab}| = 9\) V</div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 4 · amperímetro: shunt</div>
+    <h3>Rocchietti 18.10 · Medidor de 100 Ω y 25 µA para medir 1 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, ejercicio 18.10 (página 27) · Calvo no lo resuelve: la resolución es nuestra</p>
+    <p>Un medidor móvil tiene una resistencia interna de 100 Ω y da una deflexión a escala completa cuando lleva una corriente de 25 µA. a) ¿Qué resistencia conectaría en paralelo con el medidor para construir un amperímetro con deflexión a escala completa para 1 A? b) ¿Cuál es la resistencia equivalente del amperímetro?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Por el galvanómetro solo pueden pasar 25 µA; el resto (casi 1 A) va por el shunt. Misma tensión en los dos.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Tensión a escala completa.</b> \(V = I_{fs}R_c = 25\times10^{-6}\cdot100 = 2{,}5\times10^{-3}\) V.</li>
+        <li><b>a) Shunt.</b> \(R_{sh} = \dfrac{I_{fs}R_c}{I_a - I_{fs}} = \dfrac{2{,}5\times10^{-3}}{1 - 0{,}000025} = 2{,}5\times10^{-3}\ \Omega\).</li>
+        <li><b>b) Equivalente.</b> \(R_A = \dfrac{100\cdot0{,}0025}{100{,}0025} \approx 0{,}0025\ \Omega\): prácticamente el shunt.</li>
+        <li><b>Control.</b> El amperímetro tiene una resistencia muchísimo menor que cualquier circuito común: al ponerlo en serie casi no cambia la corriente. Potencia del shunt: \(V^2/R_{sh} = 2{,}5\) mW.</li>
+      </ol>
+      <div class="answer">a) \(R_{sh} \approx 2{,}5\) mΩ en paralelo · b) \(R_A \approx 2{,}5\) mΩ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 4 · voltímetro: resistencia en serie</div>
+    <h3>Cuadernillo 5.2.6 · Galvanómetro de 60 Ω y 0,5 mA para medir 1 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 5.2.6 · es el 18.8 de Rocchietti · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Un galvanómetro tiene una resistencia interna de 60 Ω y una corriente máxima de escala completa de 0,5 mA. Determinar el valor de la resistencia que debe conectarse en serie con el galvanómetro para que pueda medir una diferencia de potencial de 1 V cuando el instrumento esté a su máxima lectura.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">A escala completa pasan 0,5 mA por el galvanómetro y por la resistencia en serie. La resistencia total tiene que ser \(1\ \text{V}/0{,}5\ \text{mA}\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Tensión que soporta el galvanómetro solo.</b> \(V_v = I_{fs}R_c = 0{,}5\times10^{-3}\cdot60 = 0{,}03\) V.</li>
+        <li><b>Resistencia total necesaria.</b> \(R_V = V_{ab}/I_{fs} = 1/0{,}5\times10^{-3} = 2000\ \Omega\).</li>
+        <li><b>Resistencia en serie.</b> \(R_s = 2000 - 60 = 1940\ \Omega\). Igual: \(R_s = (V_{ab} - V_v)/I_{fs} = 0{,}97/0{,}0005 = 1940\ \Omega\).</li>
+        <li><b>Potencia.</b> \(P = I_{fs}^2R_s = (0{,}5\times10^{-3})^2\cdot1940 = 0{,}49\) mW: alcanza con una resistencia común.</li>
+      </ol>
+      <div class="answer">\(R_s = 1940\ \Omega\) en serie · voltímetro de 2000 Ω</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 4 · puente de Wheatstone</div>
+    <h3>Intensivo 20.1 · Resistencia de un alambre con R1 = 2,5 R2</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/05-circuitos-cc.pdf" target="_blank" rel="noopener">práctico intensivo</a>, ejercicio 20.1 · es el 20.1 de Rocchietti · resuelto por la cátedra y por Calvo</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i12.webp" target="_blank" rel="noopener"><img src="media/intensivo/i12.webp" alt="Enunciado del 20.1: puente de Wheatstone para medir la resistencia de un alambre conductor; R3 = 1 kΩ; se balancea con R1 = 2,5 R2" loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">En equilibrio, los productos en cruz son iguales. Ubicá en el dibujo qué resistencia queda enfrentada a \(R_x\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Equilibrio.</b> En el dibujo, \(R_1\) queda enfrentada a \(R_x\) y \(R_2\) a \(R_3\): \(R_1R_x = R_2R_3\).</li>
+        <li><b>Despejar.</b> \(R_x = \dfrac{R_2R_3}{R_1} = \dfrac{R_2\cdot1000}{2{,}5\,R_2} = 400\ \Omega\). \(R_2\) se simplifica: solo importa el cociente \(R_1/R_2\).</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (intensivo):</p>
+      <a class="pg" href="media/intensivo/i13.webp" target="_blank" rel="noopener"><img src="media/intensivo/i13.webp" alt="Resolución de la cátedra del 20.1" loading="lazy"></a>
+      <div class="answer">\(R_x = 400\ \Omega\)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 4 de 4 · circuito potenciométrico</div>
+    <h3>Cuadernillo 5.2.11 · Pila patrón de 1,0183 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 5.2.11 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Circuito potenciométrico con \(E = 3\) V (resistencia interna desconocida) y pila patrón \(E_p = 1{,}0183\) V. Con el interruptor en 2 (pila patrón) el galvanómetro marca cero cuando la derivación \(b\) está a 0,36 de la distancia entre \(a\) y \(c\). a) ¿Cuál es la ddp entre los extremos del resistor \(ac\)? b) Con el interruptor en 1 (pila \(E_x\)) se lee cero con \(b\) a 0,47 de la distancia. ¿Cuál es \(E_x\)? c) Demostrar que \(E_x = E_p\,L_1/L_2\).</p>
+    <a class="pg" href="media/cuadernillo/p38.webp" target="_blank" rel="noopener"><img src="media/cuadernillo/p38.webp" alt="Página del cuadernillo con el final del 5.2.11 y su figura" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Con el galvanómetro en cero, la pila conectada no lleva corriente y su fem es igual a la caída en el tramo \(ab\) del hilo, por el que pasa siempre la misma corriente.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Hilo uniforme.</b> La tensión en un tramo es proporcional a su largo: \(V_{ab} = V_{ac}\cdot(L_{ab}/L_{ac})\).</li>
+        <li><b>a) Con la patrón en equilibrio.</b> \(E_p = 0{,}36\,V_{ac} \Rightarrow V_{ac} = 1{,}0183/0{,}36 = 2{,}83\) V. (Es menos que los 3 V de \(E\): la diferencia cae en su resistencia interna y en lo que haya en serie.)</li>
+        <li><b>b) Con la incógnita.</b> La corriente por el hilo es la misma (la rama del galvanómetro no lleva corriente en ninguno de los dos equilibrios): \(E_x = 0{,}47\,V_{ac} = 0{,}47\cdot2{,}83 = 1{,}33\) V.</li>
+        <li><b>c) Demostración.</b> \(E_x = I\,\rho L_1/S\) y \(E_p = I\,\rho L_2/S\) con la misma \(I\), \(\rho\) y \(S\). Dividiendo: \(E_x/E_p = L_1/L_2\). Con los números: \(1{,}0183\cdot0{,}47/0{,}36 = 1{,}33\) V ✓. No depende de \(E\) ni de su resistencia interna.</li>
+      </ol>
+      <div class="answer">a) \(V_{ac} \approx 2{,}83\) V · b) \(E_x \approx 1{,}33\) V</div>
+    </div></details>
+  </div>
+<!--FEAT3-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · el P4 del parcial: carga con una llave, descarga con otra</div>
+    <h3>1er parcial 2025 · RC con dos interruptores</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025</a>, problema 4 · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/parcial-2025-p4.webp" target="_blank" rel="noopener"><img src="media/examenes/parcial-2025-p4.webp" alt="Enunciado: fuente de 24 V, R1 = 2 kΩ, R2 = 3 kΩ, C = 50 mF, interruptores L1 y L2. Se cierra L1 hasta régimen: a) carga Q. Luego se abre L1 y se cierra L2: b) carga después de 60 s." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">"Hasta régimen" quiere decir carga completa. Para b), fijate qué malla queda armada al abrir L1 y cerrar L2: el capacitor se descarga por <b>las dos</b> resistencias.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Carga.</b> Con L1 cerrada, la malla es fuente – \(R_1\) – \(C\). En régimen no circula corriente y toda la tensión queda en el capacitor: \(Q = C\,\Delta V = 50\times10^{-3}\cdot24 = 1{,}2\) C. \(R_1\) solo fija cuánto tarda: \(\tau = R_1C = 100\) s (en unos 500 s está cargado).</li>
+        <li><b>Signos.</b> La placa que está del lado del borne + de la fuente (a través de \(R_1\)) queda \(+1{,}2\) C; la otra, \(-1{,}2\) C.</li>
+        <li><b>La malla de descarga.</b> Con L1 abierta y L2 cerrada, el capacitor queda en serie con \(R_1\) y \(R_2\): \(\tau' = (R_1 + R_2)\,C = 5000\cdot0{,}05 = 250\) s.</li>
+        <li><b>b) Carga a los 60 s.</b> \(q = Q\,e^{-t/\tau'} = 1{,}2\,e^{-60/250} = 1{,}2\,e^{-0{,}24} = 1{,}2\cdot0{,}787 = 0{,}944\) C.</li>
+        <li><b>Control.</b> 60 s es menos de un \(\tau'\), así que tiene que quedar más del 37 %: quedó el 79 % ✓. La corriente inicial de descarga es \(24/5000 = 4{,}8\) mA, en sentido contrario a la de carga.</li>
+      </ol>
+      <div class="answer">a) \(Q = 1{,}2\) C · b) \(q(60\ \text{s}) \approx 0{,}94\) C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · cuántas constantes de tiempo</div>
+    <h3>Intensivo 21.1 y cuadernillo 5.2.9 · 90 %, 99 % y τ desde un dato</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/05-circuitos-cc.pdf" target="_blank" rel="noopener">intensivo</a> 21.1 (= cuadernillo 5.2.8, resuelto por la cátedra) y cuadernillo 5.2.9 (= Rocchietti 21.7, resuelto por Calvo)</p>
+    <p>a) ¿Cuántas veces transcurre la constante de tiempo antes de que un capacitor en un circuito RC se cargue hasta el 90 % de su carga de equilibrio? ¿Y hasta el 99 %? b) Un capacitor de un circuito RC serie se carga hasta el 60 % de su máximo valor en 0,9 s. ¿Cuál es la constante de tiempo?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">De \(q/Q_f = 1 - e^{-t/\tau}\) despejá \(t\): \(t = -\tau\ln(1 - q/Q_f)\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) 90 %.</b> \(0{,}9 = 1 - e^{-t/\tau} \Rightarrow e^{-t/\tau} = 0{,}1 \Rightarrow t = \tau\ln10 = 2{,}3\,\tau\).</li>
+        <li><b>99 %.</b> \(e^{-t/\tau} = 0{,}01 \Rightarrow t = \tau\ln100 = 4{,}6\,\tau\). Pasar del 90 al 99 % lleva lo mismo que llegar al 90 %.</li>
+        <li><b>b) 60 % en 0,9 s.</b> \(e^{-0{,}9/\tau} = 0{,}4 \Rightarrow \tau = \dfrac{0{,}9}{-\ln0{,}4} = \dfrac{0{,}9}{0{,}916} = 0{,}98\) s.</li>
+        <li><b>Control.</b> 60 % es un poco menos que el 63 % de un \(\tau\): \(\tau\) tiene que ser algo más que 0,9 s ✓.</li>
+      </ol>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (21.1) y de Calvo (21-7, abajo a la derecha):</p>
+      <a class="pg" href="media/intensivo/i14.webp" target="_blank" rel="noopener"><img src="media/intensivo/i14.webp" alt="Resolución de la cátedra del 21.1" loading="lazy"></a>
+      <a class="pg" href="media/calvo/c08.webp" target="_blank" rel="noopener"><img src="media/calvo/c08.webp" alt="Resoluciones manuscritas de Calvo de 21-3 a 21-7" loading="lazy"></a>
+      <div class="answer">a) \(2{,}3\,\tau\) y \(4{,}6\,\tau\) · b) \(\tau \approx 0{,}98\) s</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · gráficos de i, vR y vC</div>
+    <h3>Cuadernillo 5.2.14 · 90 V, 1 µF y 500 Ω</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 5.2.14 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>A través de un interruptor, se conecta a una batería de 90 V un capacitor de 1 µF en serie con una resistencia de 500 Ω. a) Dibujar las gráficas de \(i\), \(V_R\) y \(V_C\) en función del tiempo a partir del cierre del interruptor. b) ¿Cómo quedarían afectadas estas curvas si se duplicara el valor de \(R\)? ¿Y si se redujera a la mitad?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Para un gráfico alcanza con tres puntos: el valor en \(t = 0\), el valor en \(t = \tau\) y la asíntota. Calculá \(\tau\), \(I_0\) y \(Q_f\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Constantes.</b> \(\tau = RC = 500\cdot10^{-6} = 0{,}5\) ms; \(I_0 = 90/500 = 0{,}18\) A; \(Q_f = 90\ \mu\)C.</li>
+        <li><b>\(i(t)\):</b> arranca en 0,18 A, en \(t = \tau\) vale \(0{,}18\cdot0{,}368 = 66\) mA, y tiende a 0.</li>
+        <li><b>\(V_R(t) = iR\):</b> misma forma que \(i\): 90 V → 33 V en \(\tau\) → 0.</li>
+        <li><b>\(V_C(t)\):</b> arranca en 0, en \(\tau\) vale \(90\cdot0{,}632 = 57\) V, y tiende a 90 V. En todo momento \(V_R + V_C = 90\) V (las dos curvas se cruzan en 45 V, en \(t = \tau\ln2 = 0{,}35\) ms).</li>
+        <li><b>b) \(R\) doble.</b> \(\tau = 1\) ms (todo más lento) e \(I_0 = 0{,}09\) A; \(V_C\) final y \(Q_f\) no cambian. <b>\(R\) a la mitad:</b> \(\tau = 0{,}25\) ms (más rápido), \(I_0 = 0{,}36\) A. \(V_R\) siempre arranca en 90 V.</li>
+      </ol>
+      <div class="answer">\(\tau = 0{,}5\) ms · \(I_0 = 0{,}18\) A · \(V_C \to 90\) V · con \(2R\): \(\tau = 1\) ms, \(I_0 = 0{,}09\) A</div>
+    </div></details>
+  </div>

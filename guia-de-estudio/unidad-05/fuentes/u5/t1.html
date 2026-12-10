@@ -1,0 +1,97 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Serie, paralelo y reglas de Kirchhoff</h2><span class="tag">punto 5.1 · clase 05 (00:00–11:50) · es el P5 del práctico · Lab 4</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Todo este tema es SÍ O SÍ.</b> En el coloquio casi no sale (1/42), pero es la herramienta del <b>P5 del final</b> (Kirchhoff con 2 o 3 fuentes y la energía en una resistencia), del P4 (RC) y de los labs 3 y 4. Hay que saber: resistencia equivalente serie y paralelo, reducir un circuito mixto, y plantear y resolver Kirchhoff con la convención de signos.</div>
+  <div class="sheet" id="t-kirchhoff">
+    <h3>Conexión de resistores. Reglas de Kirchhoff. Redes <span class="src">· 5.1</span></h3>
+    <p class="lead2">En la Unidad IV había una sola malla: una fuente y una resistencia. Los circuitos de verdad tienen varias resistencias y a veces varias fuentes en distintas ramas. Para resolverlos hay dos caminos: si el circuito se puede ir reduciendo (serie y paralelo), se reduce; si no, se plantean las reglas de Kirchhoff y se resuelve un sistema de ecuaciones.</p>
+
+    <h4>1. Resistores en serie <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Están en serie cuando van uno detrás del otro, <b>sin ninguna derivación entre ellos</b>: la misma corriente pasa por todos. La tensión total es la suma de las caídas:</p>
+    <div class="deriv"><b>Demostración · resistencia equivalente en serie</b>
+      <ol class="steps">
+        <li><b>Misma corriente.</b> Por \(R_1\), \(R_2\) y \(R_3\) pasa la misma \(I\) (no hay por dónde irse).</li>
+        <li><b>Las caídas se suman.</b> \(V_{ab} = V_{ax} + V_{xy} + V_{yb} = IR_1 + IR_2 + IR_3\).</li>
+        <li><b>Factor común.</b> \(V_{ab} = I(R_1 + R_2 + R_3)\), así que \(V_{ab}/I = R_1 + R_2 + R_3 = R_{eq}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R_{eq} = R_1 + R_2 + R_3 + \cdots \qquad\qquad V_i = I\,R_i \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R_{eq}\)</dt><dd>resistencia equivalente: una sola resistencia que, con la misma tensión, toma la misma corriente [Ω]</dd><dt>\(V_i\)</dt><dd>caída de tensión en la resistencia \(i\) [V]</dd><dt>\(I\)</dt><dd>corriente común a todas [A]</dd></dl></details>
+    <p><b>La equivalente en serie es siempre mayor que la más grande.</b> Y la tensión se reparte en proporción a cada resistencia: la más grande se lleva la mayor caída (divisor de tensión).</p>
+
+    <h4>2. Resistores en paralelo <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Están en paralelo cuando sus dos extremos están conectados a los <b>mismos dos nudos</b>: todos tienen la misma tensión. La corriente se reparte:</p>
+    <div class="deriv"><b>Demostración · resistencia equivalente en paralelo</b>
+      <ol class="steps">
+        <li><b>Misma tensión.</b> Las tres resistencias están entre los puntos \(a\) y \(b\): todas tienen \(V_{ab}\).</li>
+        <li><b>Las corrientes se suman.</b> En el nudo \(a\) la corriente se divide: \(I = I_1 + I_2 + I_3 = \dfrac{V_{ab}}{R_1} + \dfrac{V_{ab}}{R_2} + \dfrac{V_{ab}}{R_3}\).</li>
+        <li><b>Dividir por \(V_{ab}\).</b> \(\dfrac{I}{V_{ab}} = \dfrac1{R_1} + \dfrac1{R_2} + \dfrac1{R_3} = \dfrac1{R_{eq}}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \frac1{R_{eq}} = \frac1{R_1} + \frac1{R_2} + \frac1{R_3} + \cdots \qquad \text{dos resistencias: } R_{eq} = \frac{R_1R_2}{R_1 + R_2} \qquad I_1 = I\,\frac{R_2}{R_1 + R_2} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R_{eq}\)</dt><dd>resistencia equivalente del paralelo [Ω]</dd><dt>\(I\)</dt><dd>corriente total que entra al paralelo [A]</dd><dt>\(I_1\)</dt><dd>corriente por \(R_1\) cuando son dos en paralelo (divisor de corriente): va más corriente por la <b>menor</b> resistencia [A]</dd></dl></details>
+    <p><b>La equivalente en paralelo es siempre menor que la más chica.</b> Con \(n\) resistencias iguales \(R\): \(R_{eq} = R/n\) (no \(nR\): es una V/F del preguntero).</p>
+{{Q 05 01:08}}En una conexión en paralelo también necesitamos reemplazar estos tres resistores en paralelo por uno solo equivalente. Aplicamos la misma diferencia de potencial al circuito, aparece la misma corriente y podemos ver que el cociente entre la corriente y la diferencia de potencial es 1 sobre R equivalente. Siempre la resistencia equivalente es menor que cualquier resistencia individual que forma el paralelo.{{/Q}}
+    <p class="trap"><b>Error típico:</b> ver "en serie" dos resistencias que están una al lado de la otra en el dibujo. Lo que importa es la conexión: si entre las dos sale un cable a otro lado (un nudo), <b>ya no están en serie</b>. Y dos puntos unidos por un cable sin resistencia son el mismo punto eléctrico (la "ayuda" del 18.5).</p>
+
+    <h4>3. Circuitos mixtos: reducir paso a paso <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Se resuelve de adentro hacia afuera: se busca un grupo que esté claramente en serie o en paralelo, se lo reemplaza por su equivalente, se redibuja, y se repite hasta llegar a una sola resistencia. Después se <b>vuelve hacia atrás</b> para sacar la corriente y la tensión de cada una.</p>
+    <p class="ex"><b>Ejemplo de la clase (filmina 168):</b> fem de 18 V ideal, 4 Ω en serie con un paralelo de 6 Ω y 3 Ω. Paralelo: \(6\cdot3/(6 + 3) = 2\ \Omega\); total \(4 + 2 = 6\ \Omega\); \(I = 18/6 = 3\) A. Volviendo: en la de 4 Ω caen 12 V y en el paralelo 6 V; por la de 6 Ω pasan \(6/6 = 1\) A y por la de 3 Ω, \(6/3 = 2\) A. Control: \(1 + 2 = 3\) A. ✓</p>
+{{Q 05 02:12}}En la práctica se utiliza la conexión mixta. Aquí tenemos un ejemplo numérico donde tenemos una fuerza electromotriz de 18 volt y resistencia interna 0 ohm, una resistencia de 4 ohm y dos resistencias de 6 y 3 ohm en paralelo. Solucionamos primero el paralelo entre 6 y 3 ohm, eso nos da una resistencia de 2 ohm, que queda en serie con la de 4 ohm. Estas dos tienen un equivalente que es 6 ohm. La fuerza electromotriz y la resistencia equivalente permiten deducir el valor de la corriente de 3 A.{{/Q}}
+
+    <h4>4. Nudos, ramas y mallas <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Cuando hay fuentes en distintas ramas, en general el circuito <b>no se puede reducir</b> con serie y paralelo. Ahí entran las reglas de Kirchhoff. Primero, el vocabulario:</p>
+    <ul>
+      <li><b>Nudo:</b> punto donde se juntan <b>tres o más</b> conductores.</li>
+      <li><b>Rama:</b> camino entre dos nudos. Por cada rama pasa <b>una sola corriente</b> (todo lo que hay en una rama está en serie).</li>
+      <li><b>Malla:</b> camino cerrado que sale de un elemento, recorre el circuito y vuelve a él.</li>
+    </ul>
+    <p>Las incógnitas son las corrientes de las ramas, una por rama, con un <b>sentido elegido al azar</b>. Hacen falta tantas ecuaciones independientes como ramas.</p>
+{{Q 05 04:18}}El nudo eléctrico es el punto del circuito donde convergen tres o más conductores. La rama eléctrica es el camino eléctrico que une dos nudos y la malla eléctrica es el camino eléctrico cerrado que permite partir de un elemento cualquiera del circuito, recorrerlo y volver hacia ese elemento. Por cada rama que tenga el circuito vamos a dibujar una única corriente y ese sentido de circulación de las corrientes es elegido en forma arbitraria.{{/Q}}
+
+    <h4>5. Las dos reglas de Kirchhoff <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>1ª regla, de los nudos:</b> la suma algebraica de las corrientes en un nudo es cero (lo que entra es igual a lo que sale). Viene de la <b>conservación de la carga</b>: en un nudo no se acumula carga.</p>
+    <p><b>2ª regla, de las mallas:</b> la suma algebraica de las diferencias de potencial alrededor de una malla, fem y caídas \(IR\), es cero. Viene de que el campo electrostático es <b>conservativo</b> (conservación de la energía): al volver al mismo punto, el potencial es el mismo. Es el diagrama de potencial de la Unidad IV, generalizado.</p>
+    <div class="formula">\[ \text{nudos: } \sum I = 0 \qquad\qquad \text{mallas: } \sum \varepsilon - \sum I R = 0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\sum I\)</dt><dd>corrientes que llegan a un nudo con un signo y las que salen con el otro</dd><dt>\(\sum\varepsilon\)</dt><dd>fem de la malla, cada una con su signo según el sentido de recorrido</dd><dt>\(\sum IR\)</dt><dd>caídas en las resistencias de la malla (incluidas las internas), con su signo</dd></dl></details>
+    <p><b>Cuántas ecuaciones de cada una:</b> con \(N\) nudos se escriben <b>\(N - 1\)</b> ecuaciones de nudo (la última sale de las otras). Las que faltan hasta completar una por rama se sacan de las mallas (cada malla nueva tiene que incluir al menos una rama que no se usó).</p>
+{{Q 05 06:24}}La suma algebraica de las corrientes en cualquier nudo es igual a cero, esto es debido al principio de conservación de la carga eléctrica. La segunda ley de Kirchhoff se trata de la regla de las mallas, que dice que la suma algebraica de las diferencias de potencial en cualquier malla, incluidas las fuerzas electromotrices y las caídas de potencial en los resistores, es igual a cero. Esto es así porque el campo eléctrico es conservativo.{{/Q}}
+
+    <h4>6. Convención de signos y el método completo <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Se elige un sentido para recorrer cada malla (por ejemplo, antihorario) y se va sumando lo que se encuentra:</p>
+    <ul>
+      <li><b>Fem:</b> si el recorrido la atraviesa de − a +, va <b>\(+\varepsilon\)</b>; si la atraviesa de + a −, <b>\(-\varepsilon\)</b>. No importa el sentido de la corriente.</li>
+      <li><b>Resistencia:</b> si el recorrido va <b>a favor</b> de la corriente elegida, va <b>\(-IR\)</b> (baja el potencial); si va en contra, <b>\(+IR\)</b>.</li>
+    </ul>
+    <ol class="steps">
+      <li>Dibujar una corriente por rama con sentido arbitrario y ponerle nombre.</li>
+      <li>Contar nudos \(N\) y escribir \(N - 1\) ecuaciones de nudo.</li>
+      <li>Elegir mallas y sentido de recorrido; escribir las ecuaciones que faltan.</li>
+      <li>Resolver el sistema (sustitución, o en forma matricial como en el Lab 4).</li>
+      <li>Si una corriente da <b>negativa</b>, el sentido real es el opuesto al dibujado; el valor está bien.</li>
+      <li><b>Controlar:</b> reemplazar en una malla que no se usó; tiene que dar cero.</li>
+    </ol>
+{{Q 05 07:30}}Si recorro la malla en el mismo sentido de la fem, la fem va con signo positivo; si el recorrido es en contra, la fem lleva signo negativo. Lo mismo aplica a las caídas de potencial I por R en cada uno de los resistores. En las resistencias es importante ver cómo uno definió la circulación de la corriente. En la fem no interesa el sentido de circulación de la corriente porque siempre el terminal mayor es el positivo.{{/Q}}
+    <p class="key"><b>Atajo que sirve mucho en el P5:</b> si en una rama hay <b>solo una fuente ideal</b> (sin resistencia), esa fuente fija la diferencia de potencial entre sus dos nudos. Cada una de las otras ramas queda "colgada" de esa tensión y se resuelve sola con una malla. Es lo que pasa en el 1er parcial 2025.</p>
+    <p class="trap"><b>Error típico:</b> cambiar el signo de una fem según hacia dónde va la corriente. El signo de la fem depende solo del <b>sentido de recorrido</b>; el de \(IR\) depende de recorrido y corriente. Otro: usar las \(N\) ecuaciones de nudo; la última es combinación de las otras y el sistema queda sin solución única.</p>
+{{Q 05 10:47}}Entonces ahora ya tenemos nuestro sistema de ecuaciones de Kirchhoff de tres ecuaciones con tres incógnitas. Este sistema se resuelve y si alguna corriente diera negativa es porque la hemos elegido arbitrariamente mal, hay que corregir ese sentido y ya está solucionado el problema. Existen simuladores que permiten dibujar estos circuitos y obtener rápidamente los valores de corriente y de caída de potencial, para verificar si nuestras cuentas están bien realizadas.{{/Q}}
+
+    <h4>7. Potencia y energía en cada elemento <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Lo que pide el P5 en el punto b): con la corriente de una resistencia, la energía en un tiempo \(t\) es \(W = I^2Rt\). En las fuentes, si la corriente <b>sale por el +</b> la fuente entrega \(\varepsilon I\); si <b>entra por el +</b>, la está recibiendo (se carga). El balance cierra: lo que entregan las fuentes es igual a lo que disipan las resistencias más lo que reciben las otras fuentes.</p>
+    <div class="formula">\[ W_R = I^2R\,t \qquad\qquad P_{\text{fuente}} = \pm\,\varepsilon\,I \qquad\qquad 1\ \text{kWh} = 3{,}6\times10^6\ \text{J} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_R\)</dt><dd>energía disipada en la resistencia \(R\) en el tiempo \(t\) [J]; \(t\) en segundos (1,5 h = 5400 s)</dd><dt>\(P_{\text{fuente}}\)</dt><dd>potencia de la fuente: + si entrega, − si recibe [W]</dd></dl></details>
+    <div class="watch"><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1" target="_blank" rel="noopener">05 · 00:01 Serie</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=68" target="_blank" rel="noopener">05 · 01:08 Paralelo</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=132" target="_blank" rel="noopener">05 · 02:12 Mixto</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=258" target="_blank" rel="noopener">05 · 04:18 Nudos, ramas, mallas</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=384" target="_blank" rel="noopener">05 · 06:24 Las dos reglas</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=450" target="_blank" rel="noopener">05 · 07:30 Signos</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=518" target="_blank" rel="noopener">05 · 08:38 Ejemplo completo</a></div>
+    <figure class="slides" data-k="kirchhoff">
+      <figcaption><b>Filminas de la cátedra</b> · Serie (166) · paralelo (167) · mixto (168) · Kirchhoff: definiciones (169), reglas y signos (170), ejemplo resuelto (171–173).</figcaption>
+      <div class="strip">{{STRIP:166-173}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

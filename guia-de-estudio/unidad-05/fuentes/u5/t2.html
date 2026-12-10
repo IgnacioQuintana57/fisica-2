@@ -1,0 +1,107 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Instrumentos de medición</h2><span class="tag">punto 5.2 · clase 05 (11:50–25:50) · salió 6/42 en coloquio · labs 3, 5 y 6</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Es el punto de la unidad que más sale en el coloquio (6/42)</b> y además son tres labs. <b>SÍ O SÍ:</b> galvanómetro de d'Arsonval, amperímetro con shunt y voltímetro con resistencia en serie (ampliación de escala, con la fórmula deducida), puente de Wheatstone y circuito potenciométrico. <b>Para tener en cuenta:</b> medición de R con voltímetro y amperímetro, óhmetro y puente de hilo.</div>
+  <div class="sheet" id="t-instrumentos">
+    <h3>Galvanómetro, amperímetro, voltímetro, óhmetro, potenciómetro y puente de Wheatstone <span class="src">· 5.2</span></h3>
+    <p class="lead2">Para verificar todo lo anterior hay que medir corrientes, tensiones, resistencias y fem. Casi todos los instrumentos analógicos salen de una misma pieza, el galvanómetro, al que se le agregan resistencias. Y para medir con precisión hay dos trucos que no necesitan un instrumento calibrado, solo detectar el cero: el puente de Wheatstone y el potenciómetro.</p>
+
+    <h4>1. Galvanómetro de d'Arsonval (de bobina móvil) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Es una <b>bobina</b> que puede girar entre los polos de un <b>imán permanente</b>, con un <b>resorte</b> espiral que la frena y una <b>aguja</b> pegada a la bobina sobre una escala. Sin corriente, la aguja está en cero. Cuando pasa corriente, el campo del imán ejerce sobre la bobina un <b>par proporcional a la corriente</b> (lo vas a ver en la Unidad VII); el resorte hace un par proporcional al ángulo girado. La aguja se queda donde se equilibran: <b>el ángulo es proporcional a la corriente</b>, y la escala se puede graduar en amperes.</p>
+    <ul>
+      <li><b>Corriente de escala completa \(I_{fs}\):</b> la que lleva la aguja al final de la escala (desviación máxima). Es chica: microamperes o miliamperes.</li>
+      <li><b>Resistencia de la bobina \(R_c\):</b> el instrumento tiene una resistencia propia. Por eso su tensión de escala completa es \(V_v = I_{fs}R_c\).</li>
+    </ul>
+    <p>Solo no sirve para medir corrientes o tensiones grandes: se quema. La solución es agregarle resistencias.</p>
+{{Q 05 12:54}}Los elementos que lo forman son una bobina móvil que produce un campo magnético cuando pasa corriente a través de ella, un imán permanente que genera un campo magnético fijo, un resorte cuya función es equilibrar la rotación de la bobina móvil, una aguja indicadora sujeta a la bobina móvil y una escala graduada. Cuando circula la corriente, el campo magnético ejerce un par de torsión sobre la bobina que es proporcional a dicha intensidad de corriente eléctrica. La desviación máxima se denomina desviación de escala completa. A su vez el instrumento tiene una resistencia eléctrica propia.{{/Q}}
+
+    <h4>2. Amperímetro: shunt en paralelo <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El amperímetro se conecta <b>en serie</b>: toda la corriente a medir pasa por él. Para medir una corriente \(I_a\) mayor que \(I_{fs}\), se pone una <b>resistencia de derivación (shunt) en paralelo</b> con el galvanómetro: por el galvanómetro pasa solo \(I_{fs}\) y el resto se desvía por el shunt.</p>
+    <div class="deriv"><b>Demostración · resistencia shunt</b>
+      <ol class="steps">
+        <li><b>Misma tensión.</b> Galvanómetro y shunt están en paralelo: \(V_{ab} = I_{fs}R_c = I_{sh}R_{sh}\).</li>
+        <li><b>Nudo.</b> La corriente que se desvía es \(I_{sh} = I_a - I_{fs}\).</li>
+        <li><b>Despejar.</b> \(I_{fs}R_c = (I_a - I_{fs})R_{sh} \Rightarrow R_{sh} = \dfrac{I_{fs}R_c}{I_a - I_{fs}}\).</li>
+        <li><b>Control:</b> si \(I_a \gg I_{fs}\), \(R_{sh}\) es muchísimo menor que \(R_c\): el amperímetro completo tiene resistencia casi nula, que es lo que se quiere para no cambiar el circuito al meterlo en serie.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R_{sh} = \frac{I_{fs}\,R_c}{I_a - I_{fs}} \qquad\qquad P_{sh} = \frac{V_{ab}^2}{R_{sh}} \qquad\qquad R_A = \frac{R_cR_{sh}}{R_c + R_{sh}} \approx R_{sh} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(I_{fs}\)</dt><dd>corriente de escala completa del galvanómetro [A]</dd><dt>\(R_c\)</dt><dd>resistencia de la bobina [Ω]</dd><dt>\(I_a\)</dt><dd>corriente máxima que se quiere medir (nueva escala) [A]</dd><dt>\(R_{sh}\)</dt><dd>resistencia de derivación (shunt), en paralelo [Ω]</dd><dt>\(P_{sh}\)</dt><dd>potencia que tiene que soportar el shunt [W]; \(V_{ab} = I_{fs}R_c\)</dd><dt>\(R_A\)</dt><dd>resistencia del amperímetro completo [Ω]</dd></dl></details>
+{{Q 05 14:30}}Queremos medir una corriente mucho mayor que la corriente a escala completa. Entonces para evitar quemarlo vamos a poner en paralelo con el instrumento una resistencia de derivación. La corriente que queríamos medir ahora parte va al instrumento y parte va a la resistencia de derivación. Recordemos que siempre el amperímetro se conecta en serie. Algo importante es que necesitamos calcular qué potencia necesita esa resistencia: con la diferencia de potencial al cuadrado dividido por R de derivación ya tenemos ese dato.{{/Q}}
+
+    <h4>3. Voltímetro: resistencia en serie <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El voltímetro se conecta <b>en paralelo</b> con el elemento. Para medir una tensión \(V_{ab}\) mayor que \(V_v = I_{fs}R_c\), se pone una <b>resistencia en serie</b> \(R_s\) con el galvanómetro: parte de la tensión cae en \(R_s\) y en la bobina cae solo lo que soporta.</p>
+    <div class="deriv"><b>Demostración · resistencia serie del voltímetro</b>
+      <ol class="steps">
+        <li><b>A escala completa</b> pasa \(I_{fs}\) por la bobina y por \(R_s\), que están en serie.</li>
+        <li><b>Malla.</b> \(V_{ab} = I_{fs}(R_c + R_s) = V_v + I_{fs}R_s\).</li>
+        <li><b>Despejar.</b> \(R_s = \dfrac{V_{ab}}{I_{fs}} - R_c = \dfrac{V_{ab} - V_v}{I_{fs}}\).</li>
+        <li><b>Control:</b> la resistencia total del voltímetro, \(V_{ab}/I_{fs}\), es muy grande: casi no toma corriente del circuito, que es lo que se quiere al conectarlo en paralelo.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R_s = \frac{V_{ab}}{I_{fs}} - R_c = \frac{V_{ab} - V_v}{I_{fs}} \qquad\qquad P_{R_s} = I_{fs}^2\,R_s \qquad\qquad R_V = R_c + R_s = \frac{V_{ab}}{I_{fs}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_{ab}\)</dt><dd>tensión máxima que se quiere medir (nueva escala) [V]</dd><dt>\(V_v\)</dt><dd>tensión de escala completa del galvanómetro solo, \(I_{fs}R_c\) [V]</dd><dt>\(R_s\)</dt><dd>resistencia en serie (multiplicadora) [Ω]</dd><dt>\(R_V\)</dt><dd>resistencia total del voltímetro [Ω]</dd></dl></details>
+    <p class="key"><b>Para no confundirlos nunca:</b> <b>A</b>mperímetro: en <b>serie</b> con el circuito, shunt en <b>paralelo</b>, resistencia total <b>casi cero</b>. <b>V</b>oltímetro: en <b>paralelo</b> con el elemento, resistencia en <b>serie</b>, resistencia total <b>muy grande</b>. Un amperímetro ideal tiene \(R = 0\); un voltímetro ideal, \(R \to \infty\).</p>
+    <p class="trap"><b>Ojo con el preguntero:</b> la potencia en \(R_s\) es \(I_{fs}^2R_s\), no \(I_{fs}^2/R_s\). Y a \(V_{ab}/I_{fs}\) se le <b>resta</b> \(R_c\) (la bobina ya pone su parte), no se le suma.</p>
+{{Q 05 16:04}}El voltímetro se conecta en paralelo en el circuito y en este caso queremos medir una diferencia de potencial sobre un elemento de circuito que supera la tensión de escala completa. El instrumento siempre tiene una resistencia propia. Con la tensión de escala completa y la resistencia del instrumento podemos encontrar la corriente máxima que soporta ese instrumento por la ley de Ohm. Para poder ampliar su escala le conectamos una resistencia en serie al instrumento, de manera que la tensión que queremos medir parte caiga en la resistencia serie y parte en el instrumento.{{/Q}}
+
+    <h4>4. Medir R con voltímetro y amperímetro <span class="prio read">Para tener en cuenta</span></h4>
+    <p>\(R = V/I\), pero los instrumentos reales meten error, y depende de cómo se conecten:</p>
+    <ul>
+      <li><b>Voltímetro abarcando resistor y amperímetro</b> (conexión larga): el amperímetro mide bien la corriente del resistor, pero el voltímetro mide también la caída en el amperímetro: \(V = I(R + R_A)\). Sirve cuando \(R \gg R_A\).</li>
+      <li><b>Voltímetro solo sobre el resistor</b> (conexión corta): el voltímetro mide bien, pero el amperímetro suma la corriente que toma el voltímetro: \(I = I_R + V/R_V\). Sirve cuando \(R \ll R_V\).</li>
+    </ul>
+    <p>Es lo que se hace en el Lab 3. Con instrumentos ideales las dos dan lo mismo.</p>
+
+    <h4>5. Óhmetro <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Galvanómetro en serie con una pila y una resistencia variable \(R_s\). Primero se unen las puntas (resistencia cero) y se ajusta \(R_s\) hasta que la aguja vaya a escala completa, que en la escala del óhmetro es "0 Ω". Después se conecta entre las puntas la resistencia a medir: cuanto mayor es, menos corriente y menos se desvía la aguja. La escala va al revés y no es lineal.</p>
+{{Q 05 18:11}}Una forma de medir resistencia con un óhmetro d'Arsonval es aprovechar la resistencia Rs variable que tienen estos instrumentos. Primero se conectan los terminales en forma directa y se ajusta el Rs hasta que la lectura del instrumento sea cero. Después se conecta entre estos terminales la resistencia a medir y se lee directamente en escala el valor de resistencia.{{/Q}}
+
+    <h4>6. Circuito potenciométrico <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Sirve para medir una <b>fem</b> con precisión. Un voltímetro conectado a una pila marca \(\varepsilon - Ir\), no la fem, porque toma corriente. La idea del potenciómetro es medir con <b>corriente cero</b> por la pila incógnita.</p>
+    <p><b>Cómo funciona:</b> una pila de trabajo \(\varepsilon_1\) (no importa su valor) hace circular una corriente constante \(I\) por un resistor largo \(ab\) con un cursor \(c\). Una rama con un galvanómetro y una llave conecta, entre \(c\) y \(b\), una de dos pilas en oposición: la <b>patrón</b> \(\varepsilon_p\) (fem conocida y muy estable, por ejemplo la pila de Weston, 1,0183 V) o la <b>incógnita</b> \(\varepsilon_x\).</p>
+    <ol class="steps">
+      <li>Con la patrón conectada, se mueve el cursor hasta que el galvanómetro marca <b>cero</b>. Sin corriente por la patrón, no cae nada en su resistencia interna: \(\varepsilon_p = I\,R_{cb}\).</li>
+      <li>Se pasa la llave a la incógnita y se vuelve a buscar el cero: \(\varepsilon_x = I\,R'_{cb}\). La corriente \(I\) no cambió, porque por la rama del galvanómetro no pasa nada.</li>
+      <li>Dividiendo: \(\varepsilon_x = \varepsilon_p\,R'_{cb}/R_{cb}\). Si el resistor es un hilo uniforme, el cociente de resistencias es el de largos.</li>
+    </ol>
+    <div class="formula">\[ \varepsilon_p = I\,R_{cb} \qquad \varepsilon_x = I\,R'_{cb} \qquad\Rightarrow\qquad \varepsilon_x = \varepsilon_p\,\frac{R'_{cb}}{R_{cb}} = \varepsilon_p\,\frac{L_x}{L_p} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon_p\)</dt><dd>fem patrón, conocida [V]</dd><dt>\(\varepsilon_x\)</dt><dd>fem incógnita [V]</dd><dt>\(R_{cb}, R'_{cb}\)</dt><dd>resistencia entre el cursor y el extremo \(b\) en el equilibrio con la patrón y con la incógnita [Ω]</dd><dt>\(L_p, L_x\)</dt><dd>largos de hilo correspondientes, si el resistor es un hilo uniforme [m]</dd><dt>\(I\)</dt><dd>corriente de la pila de trabajo por el hilo; no cambia [A]</dd></dl></details>
+    <p>Por eso se llama también <b>circuito de corriente constante</b>; "potenciómetro" es el nombre del resistor variable. Es el Lab 6.</p>
+{{Q 05 20:20}}Lo que se hace es mover el cursor C hasta que la corriente por el instrumento sea cero. En este caso se dice que el circuito potenciométrico está en equilibrio. Luego cambiamos la llave: desconectamos la pila patrón y conectamos la fuerza electromotriz incógnita. El circuito se desequilibra, se desplaza el cursor C hasta lograr que la corriente por el instrumento sea cero. Al no haber corriente por la fem incógnita no se produce caída de potencial en su resistencia interna, entonces estamos midiendo con bastante exactitud el valor de la fuerza electromotriz.{{/Q}}
+
+    <h4>7. Puente de Wheatstone <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Sirve para medir una <b>resistencia</b> desconocida con precisión. Son cuatro resistencias en rombo; una fuente entre dos vértices opuestos y un galvanómetro entre los otros dos. Una de las conocidas es variable y se ajusta hasta que el galvanómetro marca <b>cero</b>: el puente está <b>equilibrado</b>.</p>
+    <div class="deriv"><b>Demostración · condición de equilibrio</b> (nombres de la filmina 180: \(R_1\) y \(R_2\) salen del vértice \(a\), \(R_3\) y \(R_4\) llegan al \(b\); \(G\) entre \(c\) y \(d\); \(R_4\) es la desconocida)
+      <ol class="steps">
+        <li><b>Sin corriente por \(G\).</b> Por la rama izquierda del rombo (\(R_1\) y \(R_3\)) pasa la misma \(I_1\); por la derecha (\(R_2\) y \(R_4\)), la misma \(I_2\).</li>
+        <li><b>Los dos extremos de \(G\) (\(c\) y \(d\)) al mismo potencial.</b> Entonces \(V_{ac} = V_{ad}\) y \(V_{cb} = V_{db}\): \(I_1R_1 = I_2R_2\) y \(I_1R_3 = I_2R_4\).</li>
+        <li><b>Dividir miembro a miembro.</b> \(\dfrac{R_1}{R_3} = \dfrac{R_2}{R_4} \Rightarrow R_4 = \dfrac{R_2R_3}{R_1}\). Regla fácil: en equilibrio, <b>los productos de las resistencias opuestas (en cruz) son iguales</b>: \(R_1R_4 = R_2R_3\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ I_G = 0 \ \Leftrightarrow\ R_1R_4 = R_2R_3 \qquad\Rightarrow\qquad R_x = R_4 = \frac{R_2\,R_3}{R_1} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(I_G\)</dt><dd>corriente por el galvanómetro [A]</dd><dt>\(R_1, R_2, R_3\)</dt><dd>resistencias conocidas (una de ellas variable) [Ω]</dd><dt>\(R_4 = R_x\)</dt><dd>resistencia desconocida [Ω]</dd></dl></details>
+    <p><b>Ventajas:</b> no depende de la fem ni de la calibración del galvanómetro (solo hace falta ver el cero), así que es más preciso que medir \(V\) e \(I\). Si se intercambian la fuente y el galvanómetro, la condición es la misma.</p>
+    <p class="trap"><b>Ojo con el preguntero:</b> con el galvanómetro en cero <b>sí</b> circula corriente por la batería (por las dos ramas del rombo); lo que es cero es la corriente por \(G\). Y el puente mide resistencias, no fem (para fem es el potenciómetro). Los nombres de las resistencias cambian en cada libro: memorizá la regla "en cruz", no los subíndices.</p>
+{{Q 05 22:30}}Hay que ir modificando R3 hasta que la corriente por el instrumento sea cero. En ese momento el potencial entre A y C es el mismo que entre A y D, lo mismo la diferencia de potencial entre C y B es la misma que entre D y B. Entonces I1 por R1 es igual a I2 por R2 y lo mismo I1 por R3 igual a I2 por R4. Si hacemos una división miembro a miembro de estas igualdades vemos que R4, que es la resistencia incógnita, es igual al producto de R2 con R3 dividido por R1. Si modificamos las conexiones de la fem y del galvanómetro los resultados son los mismos.{{/Q}}
+
+    <h4>8. Puente de hilo <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Variante de laboratorio: dos de las resistencias del puente son los dos tramos de un <b>hilo uniforme</b> de largo \(L\) (en general 1 m, con una regla), separados por un cursor. Se mueve el cursor hasta el cero. Como \(R = \rho\ell/S\) y el hilo es el mismo, \(\rho\) y \(S\) se simplifican y solo importan los largos:</p>
+    <div class="formula">\[ R_x = R_0\,\frac{x}{L - x} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R_0\)</dt><dd>resistencia conocida [Ω]</dd><dt>\(x,\ L - x\)</dt><dd>largos de los dos tramos del hilo en el equilibrio [m]</dd></dl></details>
+    <p>Es el 20.4 de Rocchietti (0,5 m y 0,2 m: \(R = 2{,}5\cdot8 = 20\ \Omega\)).</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=713" target="_blank" rel="noopener">05 · 11:53 Galvanómetro d'Arsonval</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=839" target="_blank" rel="noopener">05 · 13:59 Amperímetro</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=964" target="_blank" rel="noopener">05 · 16:04 Voltímetro</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1025" target="_blank" rel="noopener">05 · 17:05 R con V y A</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1091" target="_blank" rel="noopener">05 · 18:11 Óhmetro</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1158" target="_blank" rel="noopener">05 · 19:18 Potenciométrico</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1286" target="_blank" rel="noopener">05 · 21:26 Wheatstone</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1416" target="_blank" rel="noopener">05 · 23:36 Puente de hilo</a></div>
+    <figure class="slides" data-k="instrumentos">
+      <figcaption><b>Filminas de la cátedra</b> · Galvanómetro (174) · amperímetro (175) · voltímetro (176) · R con V y A (177) · óhmetro (178) · potenciométrico (179) · Wheatstone (180) · puente de hilo (181).</figcaption>
+      <div class="strip">{{STRIP:174-181}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· cuatro ejercicios resueltos, uno por instrumento · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

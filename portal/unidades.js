@@ -50,6 +50,7 @@ window.UNIDADES = [
   {
     n: "5", titulo: "Circuitos eléctricos", bloque: 2, romano: ["V"],
     puntos: ["5.1 Kirchhoff", "5.2 Instrumentos (6/42)", "5.3 Circuito RC"],
+    guia: "guia-de-estudio/unidad-05/index.html",
     clases: ["07-clases-grabadas/transcripciones/05_CircuitosCC.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/05-circuitos-cc.pdf"],
     resueltos: ["02-solucionarios/resoluciones-calvo-2022/guias-17-21-circuitos-kirchhoff-wheatstone-rc.pdf"],

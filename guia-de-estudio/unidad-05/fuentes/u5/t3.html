@@ -1,0 +1,68 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Circuito RC: carga y descarga</h2><span class="tag">punto 5.3 · clase 05 (25:50–36:09) · no salió en coloquio · es el P4 del práctico · Lab 7</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ:</b> las ecuaciones de carga y descarga (\(q\), \(i\), \(v_C\), \(v_R\)), sus gráficos, la constante de tiempo \(\tau = RC\) y qué pasa en \(t = \tau\) y en \(5\tau\). Es el <b>P4 del final</b> (carga con una llave, descarga con otra) y el Lab 7. La deducción con la ecuación diferencial conviene saberla para el coloquio. <b>Para tener en cuenta:</b> el balance de energía (mitad al capacitor, mitad al resistor).</div>
+  <div class="sheet" id="t-rc">
+    <h3>Circuito RC serie. Proceso de carga y descarga. Constante de tiempo <span class="src">· 5.3</span></h3>
+    <p class="lead2">Hasta acá todo era régimen permanente: corrientes constantes. Con un capacitor en el circuito aparece el tiempo. Al cerrar la llave el capacitor no se carga de golpe: la corriente arranca grande y va bajando mientras la carga sube, con una exponencial. La constante de tiempo dice qué tan rápido.</p>
+
+    <h4>1. Proceso de carga: la ecuación diferencial <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Fuente \(\varepsilon\) ideal, resistencia \(R\) y capacitor \(C\) en serie, con el capacitor descargado. En \(t = 0\) se cierra la llave. En un instante cualquiera hay una corriente \(i\) y el capacitor tiene carga \(q\).</p>
+    <div class="deriv"><b>Demostración · carga del capacitor</b>
+      <ol class="steps">
+        <li><b>Malla (Kirchhoff).</b> \(\varepsilon - v_R - v_C = 0 \Rightarrow \varepsilon - iR - \dfrac{q}{C} = 0\).</li>
+        <li><b>La corriente es lo que llega al capacitor.</b> \(i = dq/dt\): \(\varepsilon - R\dfrac{dq}{dt} - \dfrac{q}{C} = 0\). Ecuación diferencial de primer orden en \(q\).</li>
+        <li><b>Despejar y separar variables.</b> \(\dfrac{dq}{dt} = -\dfrac{1}{RC}(q - C\varepsilon) \Rightarrow \dfrac{dq}{q - C\varepsilon} = -\dfrac{dt}{RC}\).</li>
+        <li><b>Integrar</b> de \(q = 0\) en \(t = 0\) a \(q\) en \(t\): \(\ln\dfrac{q - C\varepsilon}{-C\varepsilon} = -\dfrac{t}{RC}\).</li>
+        <li><b>Exponencial a los dos lados y despejar.</b> \(q = C\varepsilon\left(1 - e^{-t/RC}\right)\).</li>
+        <li><b>Derivar para la corriente.</b> \(i = \dfrac{dq}{dt} = \dfrac{\varepsilon}{R}\,e^{-t/RC}\).</li>
+        <li><b>Control:</b> en \(t = 0\), \(q = 0\) e \(i = \varepsilon/R\) (el capacitor descargado se comporta como un cable). En \(t\to\infty\), \(q = C\varepsilon\) e \(i = 0\) (el capacitor cargado se comporta como un circuito abierto).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ q(t) = Q_f\left(1 - e^{-t/RC}\right) \qquad i(t) = I_0\,e^{-t/RC} \qquad Q_f = C\varepsilon \qquad I_0 = \frac{\varepsilon}{R} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(q(t)\)</dt><dd>carga del capacitor en el instante \(t\) [C]</dd><dt>\(Q_f\)</dt><dd>carga final (máxima) del capacitor [C]</dd><dt>\(i(t)\)</dt><dd>corriente del circuito [A]</dd><dt>\(I_0\)</dt><dd>corriente inicial, en \(t = 0\) [A]</dd><dt>\(R, C\)</dt><dd>resistencia [Ω] y capacidad [F]</dd><dt>\(e\)</dt><dd>número de Euler, 2,718…</dd></dl></details>
+    <p>Dividiendo por \(C\) y multiplicando por \(R\) salen las tensiones, con la misma forma: \(v_C = \varepsilon(1 - e^{-t/RC})\) sube como \(q\), y \(v_R = iR = \varepsilon\,e^{-t/RC}\) baja como \(i\). En todo momento \(v_C + v_R = \varepsilon\).</p>
+{{Q 05 26:55}}Establecemos la segunda ley de Kirchhoff: la fuerza electromotriz menos la caída en el resistor, menos la caída en el capacitor, igual a cero. Reemplazamos por I por R y Q sobre C. La corriente es la derivada de la carga en el tiempo, entonces obtenemos una ecuación diferencial de primer orden en Q. Dividimos miembro a miembro por R y despejamos la derivada de Q con respecto a t. Hacemos variables separables: en un miembro dejamos todo lo que depende de Q y en el otro menos el diferencial de t sobre RC.{{/Q}}
+{{Q 05 28:01}}El producto de C por épsilon se llama carga final, es la máxima carga que adquiere el capacitor, y la carga sigue una ley exponencial. En la práctica no hay que esperar a este infinito: se espera de 3 a 5 veces el valor de RC para considerar que el capacitor está cargado. La corriente parte de un valor máximo, porque al no haber carga en el capacitor el máximo valor de corriente está limitado por la resistencia, épsilon sobre R, y luego decrece.{{/Q}}
+
+    <h4>2. Constante de tiempo <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \tau = RC \quad [\Omega\cdot\text{F} = \text{s}] \qquad q(\tau) = Q_f(1 - e^{-1}) = 0{,}632\,Q_f \qquad i(\tau) = I_0\,e^{-1} = 0{,}368\,I_0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\tau\)</dt><dd>constante de tiempo [s]</dd><dt>\(0{,}632\)</dt><dd>\(1 - 1/e\): en un \(\tau\) la carga llega al 63 % de la final</dd><dt>\(0{,}368\)</dt><dd>\(1/e\): en un \(\tau\) la corriente bajó al 37 % de la inicial</dd></dl></details>
+    <ul>
+      <li>Más \(R\) o más \(C\): más lento. Con \(R\) doble, \(\tau\) doble y la corriente inicial a la mitad; la carga final no cambia (es \(C\varepsilon\)).</li>
+      <li><b>Cuántas \(\tau\) para un porcentaje:</b> de \(p = 1 - e^{-t/\tau}\) sale \(t = -\tau\ln(1 - p)\). 90 % en \(2{,}3\tau\); 99 % en \(4{,}6\tau\). En \(5\tau\) ya está al 99,3 %: se toma como cargado.</li>
+      <li><b>Medirla (Lab 7):</b> en el gráfico de \(v_C(t)\), el tiempo en que llega al 63 % de \(\varepsilon\). O la tangente a la curva en el origen: corta a la asíntota \(\varepsilon\) justo en \(t = \tau\).</li>
+    </ul>
+{{Q 05 30:04}}Se define la constante de tiempo en este circuito RC al producto de R por C, se lo llama tau, se mide en segundos cuando R está en ohm y C en farad. Cuando el tiempo es tau la carga alcanza el 63 % de la carga final y la corriente alcanza el 37 % del máximo. Una forma experimental de determinar tau es medir en laboratorio la diferencia de potencial con un cronómetro y un voltímetro. Hacemos una gráfica, trazamos una tangente a la gráfica en el origen, y esa tangente corta al máximo en un punto que, cuando volvemos hacia el eje de los tiempos, nos da tau.{{/Q}}
+    <p class="trap"><b>Error típico (preguntero):</b> "\(\tau\) es el tiempo en que el capacitor está completamente cargado" es <b>falso</b>: en \(\tau\) está al 63 %. Y "en \(t = \tau\), \(q = 0{,}37\,C\varepsilon\)" también: el 37 % es para la corriente en la carga, o para la carga en la <b>descarga</b>.</p>
+
+    <h4>3. Proceso de descarga <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Capacitor cargado con \(Q_0\), sin fuente, y en \(t = 0\) se cierra la llave sobre una resistencia \(R\). La malla queda \(-iR - q/C = 0\) con \(i = dq/dt\): \(\dfrac{dq}{dt} = -\dfrac{q}{RC}\). Separando e integrando desde \(Q_0\):</p>
+    <div class="formula">\[ q(t) = Q_0\,e^{-t/RC} \qquad i(t) = \frac{dq}{dt} = -\frac{Q_0}{RC}\,e^{-t/RC} = -I_0\,e^{-t/RC} \qquad I_0 = \frac{Q_0}{RC} = \frac{V_0}{R} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(Q_0, V_0\)</dt><dd>carga y tensión del capacitor al empezar la descarga [C], [V]</dd><dt>\(I_0\)</dt><dd>corriente inicial de descarga, en módulo [A]</dd><dt>signo −</dt><dd>la corriente de descarga va en sentido <b>contrario</b> a la de carga</dd></dl></details>
+    <p>Ahora la carga, \(v_C\), la corriente y \(v_R\) <b>bajan todas</b> exponencialmente a cero. En \(t = \tau\) quedan al 37 %. El \(\tau\) es el de la malla de descarga: si se descarga por otra resistencia que la de carga (como en el P4, por \(R_1 + R_2\)), \(\tau\) cambia.</p>
+{{Q 05 31:07}}Vamos a arrancar con el interruptor abierto pero el capacitor cargado. Cuando cerramos el interruptor el capacitor va a comenzar a descargarse paulatinamente. Por la ley de Kirchhoff, menos la caída I por R menos Q sobre C es igual a cero, entonces la corriente es igual a la derivada de Q respecto de t igual a menos Q sobre RC. Este signo menos es porque en realidad la corriente va en el sentido contrario al que está indicado en la figura.{{/Q}}
+    <p class="key"><b>Receta del P4</b> (llave L1 carga, llave L2 descarga por otra resistencia): 1) en la carga "hasta régimen", \(Q = C\,\Delta V\) (no importa \(R_1\)); 2) en la descarga, \(\tau' = (R_1 + R_2)\,C\), la de la malla que queda armada; 3) \(q(t) = Q\,e^{-t/\tau'}\). Los signos de las placas: la placa unida (a través de \(R_1\)) al borne + de la fuente queda \(+Q\).</p>
+    <p class="note"><b>Regla para cualquier RC con más resistencias</b> (5.2.16): en \(t = 0\) el capacitor descargado es un cable; en régimen (\(t\to\infty\)) es un circuito abierto. \(\tau\) es \(C\) por la resistencia equivalente que "ve" el capacitor, con la fuente reemplazada por un cable.</p>
+
+    <h4>4. Energía en la carga <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Multiplicando la ecuación de la malla por \(i\): \(\varepsilon i = i^2R + i\,q/C\). Potencia de la batería = potencia disipada en \(R\) + potencia que se almacena en \(C\). Integrando de 0 a \(\infty\):</p>
+    <div class="formula">\[ W_{\text{bat}} = \int_0^\infty \varepsilon\,i\,dt = C\varepsilon^2 = \varepsilon Q_f \qquad W_R = \int_0^\infty i^2R\,dt = \tfrac12C\varepsilon^2 \qquad U_C = \frac{Q_f^2}{2C} = \tfrac12C\varepsilon^2 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(W_{\text{bat}}\)</dt><dd>energía total que entrega la batería [J]</dd><dt>\(W_R\)</dt><dd>energía disipada en la resistencia (calor) [J]</dd><dt>\(U_C\)</dt><dd>energía almacenada en el capacitor al final [J]</dd></dl></details>
+    <p><b>La mitad de la energía de la batería queda en el capacitor y la otra mitad se pierde en la resistencia</b>, sea cual sea el valor de \(R\) (Rocchietti 21.9 pide demostrarlo). Con \(R\) chica la carga es más rápida, pero se pierde lo mismo.</p>
+{{Q 05 35:27}}La energía total almacenada en el capacitor: el capacitor tiene una carga final que es C por épsilon. Entonces Q cuadrado sobre 2C es la energía almacenada, que resulta ser la mitad de épsilon por Qf. Entonces algo interesante: la mitad de la energía suministrada por la batería es almacenada por el capacitor y la otra mitad es disipada en la resistencia eléctrica.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1553" target="_blank" rel="noopener">05 · 25:53 Carga: planteo</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1615" target="_blank" rel="noopener">05 · 26:55 Ecuación diferencial</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1681" target="_blank" rel="noopener">05 · 28:01 q(t) e i(t)</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1804" target="_blank" rel="noopener">05 · 30:04 Constante de tiempo</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1867" target="_blank" rel="noopener">05 · 31:07 Descarga</a><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=1999" target="_blank" rel="noopener">05 · 33:19 Energía</a></div>
+    <figure class="slides" data-k="rc">
+      <figcaption><b>Filminas de la cátedra</b> · Carga (182–186) · constante de tiempo (187) · descarga (188–191) · energía (192–195).</figcaption>
+      <div class="strip">{{STRIP:182-195}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>
