@@ -1,0 +1,104 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Biot-Savart: conductor recto, espira y bobina</h2><span class="tag">punto 6.1 · clase 06 (00:00–19:40) · es el P6 del práctico · Lab 9</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Casi todo este tema es SÍ O SÍ.</b> Es el punto de la unidad que más se toma: 3/42 en coloquio y otras 3 veces salen sus aplicaciones. Además es el <b>P6 del final</b> (dos conductores paralelos: campo en un punto y dónde se anula) y la base del Lab 9 (galvanómetro de tangentes). Hay que saber: la ley de Biot-Savart, el conductor recto (finito e infinito) con la regla de la mano derecha, la superposición de varios conductores, y la espira y la bobina sobre su eje. Solo la historia y los imanes son para leer.</div>
+  <div class="sheet" id="t-biot">
+    <h3>Campo de una carga en movimiento. Ley de Biot-Savart. Conductor recto, espira, bobina <span class="src">· 6.1</span></h3>
+    <p class="lead2">Hasta acá todo era electrostática: cargas quietas que generan campo eléctrico. Ahora las cargas se mueven, y aparece algo nuevo: un <b>campo magnético</b> \(\vec B\). En esta unidad solo se calcula el campo que producen las corrientes (las <i>fuentes</i>). Qué le hace ese campo a otra carga o a otro cable (la fuerza de Lorentz, la fuerza entre conductores) es la Unidad VII.</p>
+
+    <h4>1. Fuentes del campo magnético e imanes <span class="prio read">Para tener en cuenta</span></h4>
+    <p>El magnetismo se conoce desde la antigüedad (la magnetita de Magnesia atrae al hierro). En 1820 Oersted vio que una corriente desvía una brújula: ahí se unen electricidad y magnetismo, y Maxwell después los junta en una sola teoría. Las <b>fuentes</b> de campo magnético son cuatro: el imán permanente, la carga en movimiento, la corriente eléctrica y el campo eléctrico variable en el tiempo (este último es de la Unidad VIII).</p>
+    <ul>
+      <li><b>Polos.</b> Polos iguales se repelen y opuestos se atraen. Si rompés un imán aparecen otra vez un norte y un sur: <b>no hay polos sueltos</b> (no existe la "carga magnética").</li>
+      <li><b>Líneas de campo.</b> Son <b>cerradas</b>: salen del norte, entran por el sur y siguen por adentro del imán. En cada punto \(\vec B\) es tangente a la línea, y donde están más juntas el campo es más intenso. Apuntan hacia donde apuntaría una brújula. Se ven con limaduras de hierro.</li>
+      <li><b>Unidad.</b> El tesla (T). Para tener una idea: el campo de la Tierra es de unos \(5\times10^{-5}\) T.</li>
+    </ul>
+{{Q 06 02:08}}Las líneas de campo magnético, podemos decir que son líneas cerradas que salen del polo norte y vuelven hacia el polo sur. Cuanto más saturadas estén esas líneas más intenso va a ser el campo magnético y en cada punto las líneas de campo magnético apuntan en la dirección en el que lo haría una brújula.{{/Q}}
+
+    <h4>2. Campo de una carga en movimiento <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una carga \(q\) que se mueve con velocidad \(\vec v\) produce en un punto \(P\), a una distancia \(r\), un campo magnético. Es un resultado experimental:</p>
+    <div class="formula">\[ \vec B = \frac{\mu_0}{4\pi}\,\frac{q\,\vec v\times\hat r}{r^2} \qquad\qquad B = \frac{\mu_0}{4\pi}\,\frac{|q|\,v\,\operatorname{sen}\phi}{r^2} \qquad\qquad \mu_0 = 4\pi\times10^{-7}\ \frac{\text{T·m}}{\text{A}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec B\)</dt><dd>campo magnético en el punto \(P\) [T]</dd><dt>\(\mu_0\)</dt><dd>permeabilidad del vacío; \(\mu_0/4\pi = 10^{-7}\) T·m/A (es el número que más vas a usar)</dd><dt>\(q\), \(\vec v\)</dt><dd>carga [C] y velocidad [m/s] de la partícula</dd><dt>\(\hat r\)</dt><dd>versor que va <b>de la carga al punto</b> \(P\)</dd><dt>\(r\)</dt><dd>distancia de la carga al punto [m]</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec v\) y \(\hat r\)</dd></dl></details>
+    <p>Tres cosas que salen de la fórmula y que se preguntan: \(\vec B\) es <b>perpendicular</b> a \(\vec v\) y a \(\hat r\) (por el producto vectorial); es <b>cero sobre la línea de movimiento</b> (\(\phi = 0\) o 180°) y máximo a 90°; y cae como \(1/r^2\), igual que el campo eléctrico. Las líneas son circunferencias alrededor de la trayectoria. Convención de dibujo: <b>⊗ entra a la hoja, ⊙ sale</b>.</p>
+    <p class="ex"><b>Ejemplo (Rocchietti 23.2):</b> en el átomo de Bohr el electrón gira a \(r = 53\) pm con \(v = 2{,}2\times10^6\) m/s. En el protón: \(B = 10^{-7}\cdot\dfrac{1{,}6\times10^{-19}\cdot2{,}2\times10^6}{(53\times10^{-12})^2} \approx 12{,}5\) T. Muchísimo: es un campo enorme concentrado en un punto muy chico.</p>
+
+    <h4>3. Ley de Biot-Savart <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un cable con corriente es un montón de cargas moviéndose. Se toma un pedacito \(d\vec l\) del cable, en el sentido de la corriente: el <b>elemento de corriente</b> \(I\,d\vec l\). La cuenta de la clase muestra que reemplaza exactamente a \(q\vec v\):</p>
+    <div class="deriv"><b>Demostración · de la carga en movimiento al elemento de corriente</b>
+      <ol class="steps">
+        <li><b>Carga en el pedacito.</b> Con \(n\) portadores por unidad de volumen, cada uno con carga \(q\), en un tramo de sección \(A\) y largo \(dl\): \(dQ = n\,q\,A\,dl\).</li>
+        <li><b>Campo de esa carga.</b> Todas se mueven con la velocidad de arrastre \(v_d\): \(dB = \dfrac{\mu_0}{4\pi}\dfrac{|dQ|\,v_d\operatorname{sen}\phi}{r^2} = \dfrac{\mu_0}{4\pi}\dfrac{n|q|v_dA\,dl\operatorname{sen}\phi}{r^2}\).</li>
+        <li><b>Reconocer la corriente.</b> \(n|q|v_dA = I\) (Unidad IV). Queda \(dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,dl\operatorname{sen}\phi}{r^2}\), que en forma vectorial es la ley diferencial.</li>
+        <li><b>Sumar todo el cable.</b> El campo total es la suma vectorial (integral) de los aportes de todos los elementos.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ d\vec B = \frac{\mu_0}{4\pi}\,\frac{I\,d\vec l\times\hat r}{r^2} \qquad\qquad \vec B = \frac{\mu_0}{4\pi}\int\frac{I\,d\vec l\times\hat r}{r^2} \quad\text{(Biot y Savart, 1819)} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(d\vec B\)</dt><dd>campo que produce el pedacito de cable en \(P\) [T]</dd><dt>\(I\,d\vec l\)</dt><dd>elemento de corriente: corriente [A] por un vector de largo \(dl\) [m] en el sentido de la corriente</dd><dt>\(\hat r\)</dt><dd>versor del pedacito hacia el punto \(P\)</dd><dt>\(r\)</dt><dd>distancia del pedacito al punto [m]</dd></dl></details>
+{{Q 06 08:36}}En forma vectorial la ley de Biot y Savart diferencial establece que el diferencial de campo generado por un elemento de corriente I por diferencial de L a una distancia r de un punto P va a depender del producto vectorial de los vectores I por diferencial de L y versor r e inversamente proporcional al módulo del vector al cuadrado. Si después uno integra a lo largo de todo el conductor obtiene la ley de Biot y Savart, que data del año 1819.{{/Q}}
+    <p class="trap"><b>Para el coloquio:</b> Biot-Savart es al magnetismo lo que la ley de Coulomb es a la electrostática: sirve <b>siempre</b>, pero hay que integrar. La ley de Ampère (Tema 3) es la "Gauss" del magnetismo: rápida, pero solo con mucha simetría.</p>
+
+    <h4>4. Conductor rectilíneo (finito e infinito) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un tramo recto de largo \(2a\) sobre el eje \(y\), con corriente \(I\) hacia arriba, y el punto \(P\) a una distancia \(x\), enfrente del medio del tramo:</p>
+    <div class="deriv"><b>Demostración · campo de un conductor recto</b>
+      <ol class="steps">
+        <li><b>Elemento.</b> \(dl = dy\), a una altura \(y\). Distancia al punto: \(r = \sqrt{x^2 + y^2}\).</li>
+        <li><b>Ángulo.</b> \(\operatorname{sen}\phi = \operatorname{sen}(\pi - \phi) = x/r\). Todos los \(d\vec B\) apuntan para el mismo lado (entran a la hoja si \(P\) está a la derecha), así que se suman los módulos.</li>
+        <li><b>Integral.</b> \(B = \dfrac{\mu_0I}{4\pi}\displaystyle\int_{-a}^{a}\frac{x\,dy}{(x^2 + y^2)^{3/2}} = \dfrac{\mu_0I}{4\pi}\,\dfrac{2a}{x\sqrt{x^2 + a^2}}\) (integral de tabla).</li>
+        <li><b>Cable infinito.</b> Si \(a \to \infty\), \(\sqrt{x^2 + a^2} \to a\) y se simplifica: \(B = \dfrac{\mu_0I}{2\pi x}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B_{\text{tramo}} = \frac{\mu_0I}{4\pi}\,\frac{2a}{x\sqrt{x^2 + a^2}} \qquad\qquad B_{\infty} = \frac{\mu_0I}{2\pi x} = 2\times10^{-7}\,\frac{I}{x} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(2a\)</dt><dd>largo del tramo de conductor; el punto está enfrente de su mitad [m]</dd><dt>\(x\)</dt><dd>distancia <b>perpendicular</b> del conductor al punto [m]</dd><dt>\(B_\infty\)</dt><dd>campo de un conductor muy largo; con \(I\) en A y \(x\) en m da teslas</dd></dl></details>
+    <p><b>Dirección: regla de la mano derecha.</b> El pulgar en el sentido de la corriente; los dedos, al cerrarse, dan el sentido de las líneas, que son <b>circunferencias</b> alrededor del cable. \(\vec B\) en un punto es tangente a esa circunferencia. Si el cable está en el plano de la hoja, de un lado el campo sale (⊙) y del otro entra (⊗).</p>
+{{Q 06 13:01}}La dirección y el sentido la vamos a obtener con la regla de la mano derecha: el pulgar indica el sentido de circulación de la corriente y los otros dedos indican el sentido y la dirección del campo magnético. Si viéramos esto en un plano, el conductor parte el plano en 2: la parte superior del plano tiene líneas de campo saliente del plano y la parte inferior tiene líneas de campo entrante.{{/Q}}
+    <p><b>Versión con ángulos (la usa el cuadernillo 6.1.1).</b> Para un tramo cualquiera, no necesariamente centrado: \(B = \dfrac{\mu_0I}{4\pi d}(\cos\alpha - \cos\beta)\), con \(d\) la distancia perpendicular y \(\alpha\), \(\beta\) los ángulos entre el cable y las rectas que van a sus dos extremos. Con ella sale enseguida la <b>espira cuadrada</b> de lado \(l\): cada lado está a \(d = l/2\) del centro con \(\alpha = 45°\) y \(\beta = 135°\), aporta \(\dfrac{\mu_0I}{4\pi(l/2)}\sqrt2\) y los cuatro suman en el mismo sentido:</p>
+    <div class="formula">\[ B_{\text{tramo}} = \frac{\mu_0I}{4\pi d}\,(\cos\alpha - \cos\beta) \qquad\qquad B_{\text{centro del cuadrado}} = 4\cdot\frac{\mu_0I\sqrt2}{2\pi l} = \frac{2\sqrt2\,\mu_0I}{\pi l} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(d\)</dt><dd>distancia perpendicular del punto a la recta del cable [m]</dd><dt>\(\alpha\), \(\beta\)</dt><dd>ángulos que forma el cable (en el sentido de la corriente) con las rectas que van del punto a cada extremo. Cable infinito: \(\alpha = 0\), \(\beta = 180°\) y vuelve \(\mu_0I/2\pi d\)</dd><dt>\(l\)</dt><dd>lado del cuadrado [m]</dd></dl></details>
+
+    <h4>5. Varios conductores: superposición (el P6) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El campo total es la <b>suma vectorial</b> de los campos de cada conductor. Con conductores paralelos y el punto en el mismo plano, todos los campos quedan sobre la misma recta (perpendicular al plano o perpendicular a la línea que une los cables) y la suma se reduce a sumar y restar módulos con su signo. El método, que es el P6 del final:</p>
+    <ol class="steps">
+      <li><b>Dibujar</b> los cables (⊗ o ⊙) y el punto. Medir la distancia perpendicular de cada cable al punto.</li>
+      <li><b>Módulo</b> de cada uno: \(B_i = 2\times10^{-7}I_i/r_i\).</li>
+      <li><b>Sentido</b> de cada uno con la mano derecha, en el punto. Ponerle versor (\(\pm\hat\imath\), \(\pm\hat\jmath\)).</li>
+      <li><b>Sumar</b> con signo. Para "dónde se anula": igualar los módulos de los dos que apuntan en sentidos opuestos, \(I_1/r_1 = I_2/r_2\), y despejar.</li>
+    </ol>
+    <p><b>Dónde puede anularse.</b> Corrientes en el <b>mismo sentido</b>: entre los dos cables, más cerca del de menor corriente. Corrientes <b>opuestas</b>: afuera, del lado del de menor corriente (entre ellos los campos se suman y nunca dan cero).</p>
+    <p class="trap"><b>Error típico:</b> usar la distancia entre los cables en vez de la distancia de <b>cada cable al punto</b>, o sumar módulos sin mirar los sentidos. Hacé siempre el dibujo con los vectores, como en la resolución de la cátedra.</p>
+
+    <h4>6. Espira circular: campo sobre el eje <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una espira de radio \(a\) con corriente \(I\); el punto \(P\) está sobre su eje, a una distancia \(x\) del centro.</p>
+    <div class="deriv"><b>Demostración · espira circular sobre su eje</b>
+      <ol class="steps">
+        <li><b>Ángulo de 90°.</b> Para cualquier \(d\vec l\) de la espira, \(d\vec l \perp \hat r\): \(dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,dl}{x^2 + a^2}\) (la distancia al punto es \(\sqrt{x^2 + a^2}\) para todos).</li>
+        <li><b>Componentes.</b> \(d\vec B\) es perpendicular a \(\vec r\): tiene una componente a lo largo del eje, \(dB_x = dB\cos\theta\) con \(\cos\theta = a/\sqrt{x^2 + a^2}\), y una transversal \(dB_y\).</li>
+        <li><b>Simetría.</b> El elemento diametralmente opuesto da una \(dB_y\) igual y opuesta: <b>las transversales se cancelan</b> y solo queda \(B_x\).</li>
+        <li><b>Integral.</b> Todo es constante salvo \(dl\): \(B_x = \dfrac{\mu_0Ia}{4\pi(x^2 + a^2)^{3/2}}\displaystyle\oint dl = \dfrac{\mu_0Ia}{4\pi(x^2 + a^2)^{3/2}}\,2\pi a\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B_x = \frac{\mu_0\,I\,a^2}{2\,(x^2 + a^2)^{3/2}} \qquad\qquad \text{centro } (x = 0)\!:\ B = \frac{\mu_0I}{2a} \qquad\qquad \text{lejos } (x \gg a)\!:\ B \approx \frac{\mu_0Ia^2}{2x^3} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(B_x\)</dt><dd>campo sobre el eje de la espira, en la dirección del eje [T]</dd><dt>\(a\)</dt><dd>radio de la espira [m]</dd><dt>\(x\)</dt><dd>distancia del centro de la espira al punto, medida sobre el eje [m]</dd></dl></details>
+    <p><b>Sentido:</b> otra vez la mano derecha, pero al revés que en el cable: los <b>dedos siguen la corriente</b> de la espira y el <b>pulgar da \(\vec B\)</b> sobre el eje. Corriente antihoraria vista desde arriba: el campo sale hacia arriba (hacia el que mira). <b>Media espira</b> (Rocchietti 23.3): cada \(dl\) aporta lo mismo en el centro, así que da la mitad, \(\mu_0I/4a\); los tramos rectos que apuntan al centro no aportan (\(d\vec l \parallel \hat r\)).</p>
+{{Q 06 17:34}}Vemos que ese campo es directamente proporcional a la corriente, al radio al cuadrado, a la constante mu sub 0 e inversamente proporcional al 2 y a x cuadrado más a cuadrado a la tres medios. Para ver cuál es el sentido y la dirección también aplicamos la regla de la mano derecha: con los dedos vamos a indicar el sentido de circulación de la corriente y el pulgar nos indica hacia dónde va el campo magnético.{{/Q}}
+
+    <h4>7. Bobina circular plana <span class="prio must">SÍ O SÍ</span></h4>
+    <p>\(N\) espiras iguales, muy juntas (el ancho de la bobina es despreciable frente al radio): cada una aporta lo mismo, así que el campo es el de una espira multiplicado por \(N\). El máximo está en el centro y el campo baja a los costados (a \(x = a\) ya vale el 35 % del máximo).</p>
+    <div class="formula">\[ B_x = \frac{\mu_0\,N\,I\,a^2}{2\,(x^2 + a^2)^{3/2}} \qquad\qquad B_{\text{centro}} = \frac{\mu_0\,N\,I}{2a} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\)</dt><dd>número de espiras (vueltas) de la bobina</dd><dt>\(NI\)</dt><dd>"amper-vueltas": la clase lo llama fuerza magnetomotriz</dd><dt>\(a\)</dt><dd>radio de la bobina [m]</dd></dl></details>
+    <p class="trap"><b>V/F del preguntero:</b> "el campo de la espira es máximo sobre el eje a \(x = a/2\)" aparece marcada como verdadera, pero es <b>falsa</b>: el máximo está en el centro (\(x = 0\)), como muestra el gráfico de la filmina 216. En \(x = a/2\) está el punto de inflexión de la curva, donde el campo cambia más rápido.</p>
+    <p class="ex"><b>Aplicación: el Lab 9.</b> El galvanómetro de tangentes es una bobina plana con una brújula en el centro: la brújula se orienta según la suma de \(\vec B\) de la bobina y la componente horizontal del campo terrestre, y de \(\tan\theta\) se mide uno de los dos (ver la ficha abajo).</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1" target="_blank" rel="noopener">06 · 00:01 Historia</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=62" target="_blank" rel="noopener">06 · 01:02 Fuentes e imanes</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=194" target="_blank" rel="noopener">06 · 03:14 Carga en movimiento</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=321" target="_blank" rel="noopener">06 · 05:21 Elemento de corriente</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=450" target="_blank" rel="noopener">06 · 07:30 Biot-Savart</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=581" target="_blank" rel="noopener">06 · 09:41 Conductor recto</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=781" target="_blank" rel="noopener">06 · 13:01 Mano derecha</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=852" target="_blank" rel="noopener">06 · 14:12 Espira</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1114" target="_blank" rel="noopener">06 · 18:34 Bobina plana</a></div>
+    <figure class="slides" data-k="biot">
+      <figcaption><b>Filminas de la cátedra</b> · Historia, fuentes e imanes (198–203) · carga en movimiento (204–205) · elemento de corriente y Biot-Savart (206–208) · conductor recto (209–211) · espira (212–215) · bobina plana (216).</figcaption>
+      <div class="strip">{{STRIP:198-216}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

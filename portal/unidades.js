@@ -60,6 +60,7 @@ window.UNIDADES = [
   {
     n: "6", titulo: "Campo magnético", bloque: 2, romano: ["VI"],
     puntos: ["6.1 Biot-Savart", "6.2 Solenoide", "6.3 Ampère"],
+    guia: "guia-de-estudio/unidad-06/index.html",
     clases: ["07-clases-grabadas/transcripciones/06_CampoMagnetico.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/06-campo-magnetico.pdf"],
     resueltos: [],

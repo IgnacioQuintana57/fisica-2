@@ -1,0 +1,17 @@
+{
+  "temas": {
+    "1": "Biot-Savart: recto, espira y bobina",
+    "2": "Solenoide por Biot-Savart",
+    "3": "Ley de Ampère"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El P6 del 2º parcial 2025 (problema 1), el problema 4 del mismo parcial y la espira cuadrada del 2º parcial 2026 están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">Rocchietti 23.9 (solenoide ni largo ni corto), 23.7 (solenoide largo) y el 6.2.7 del cuadernillo (bobina plana a lo largo del eje) están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>",
+    "3": "<p class=\"note\">El toroide del 2º parcial 2026, el 24.2 del intensivo (con el error de la cátedra) y la barra de cobre del 6.3.2 están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>.</p>"
+  },
+  "videos": {
+    "06": "1hejntUIdJGB9a49cPodSLe1KDvFp72j9"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad VI",
+  "nav_texto": "Prácticos U-VI"
+}

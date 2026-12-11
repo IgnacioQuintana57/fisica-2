@@ -1,0 +1,98 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Ley de Ampère: conductor, solenoide largo y toroide</h2><span class="tag">punto 6.3 · clase 06 (31:30–43:16) · salió en los dos 2º parciales</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Todo este tema es SÍ O SÍ.</b> En coloquio salió 3/42 y en el práctico apareció en los dos 2º parciales (el toroide del 2026 y el de reactor de fusión del intensivo). Además es corto: es la misma cuenta cuatro veces. Hay que saber el enunciado con la corriente neta encerrada y su signo, y aplicarlo al conductor (afuera y adentro, con el gráfico \(B(r)\)), al solenoide largo y al toroide (con los tres caminos).</div>
+  <div class="sheet" id="t-ampere">
+    <h3>Ley de Ampère. Interior de un conductor, solenoide largo, toroide <span class="src">· 6.3</span></h3>
+    <p class="lead2">Biot-Savart siempre funciona, pero obliga a integrar. Cuando la distribución de corriente tiene mucha simetría (un cable recto, un solenoide largo, un toroide) hay un atajo: la ley de Ampère. Es al magnetismo lo que la ley de Gauss es a la electrostática.</p>
+
+    <h4>1. Enunciado y corriente neta encerrada <span class="prio must">SÍ O SÍ</span></h4>
+    <p>La <b>circulación</b> de \(\vec B\) a lo largo de <b>cualquier camino cerrado</b> es \(\mu_0\) por la corriente neta que atraviesa la superficie que encierra ese camino:</p>
+    <div class="formula">\[ \oint_C \vec B\cdot d\vec l = \mu_0\,I_{\text{enc}} \qquad\qquad I_{\text{enc}} = \sum(\pm I_k) \quad\text{(Ampère, 1826)} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\oint_C \vec B\cdot d\vec l\)</dt><dd>circulación: se recorre el camino cerrado \(C\) sumando la componente de \(\vec B\) a lo largo de cada \(d\vec l\) [T·m]</dd><dt>\(d\vec l\)</dt><dd>pedacito del camino, en el sentido en que se lo recorre (no es un cable)</dd><dt>\(I_{\text{enc}}\)</dt><dd>corriente neta que atraviesa el camino [A]. <b>Signo:</b> doblá los dedos de la mano derecha en el sentido del recorrido; las corrientes que van hacia donde apunta el pulgar son +, las otras −</dd></dl></details>
+    <ul>
+      <li><b>El camino lo elegís vos</b> ("trayectoria amperiana"). No tiene por qué haber nada físico ahí.</li>
+      <li><b>Solo cuenta la corriente de adentro.</b> Las corrientes de afuera producen campo en el camino, pero su circulación neta es cero.</li>
+      <li><b>Que la circulación dé cero no quiere decir que \(B = 0\)</b> en cada punto: solo que los aportes se compensan. Para despejar \(B\) hace falta simetría: que en todo el camino (o en un tramo) \(B\) sea constante y paralelo a \(d\vec l\), o perpendicular, o cero.</li>
+    </ul>
+    <p class="ex"><b>Ejemplo de la filmina 227:</b> tres cables, \(I_1\) e \(I_3\) salen de la hoja y \(I_2\) entra. Recorriendo el camino en sentido antihorario: \(I_{\text{enc}} = I_1 - I_2 + I_3\).</p>
+{{Q 06 31:34}}La ley de Ampère es al magnetismo como la ley de Gauss es a la electrostática. La ley de Ampère escrita en forma integral establece que la circulación de B a lo largo de un camino cerrado es igual a la permeabilidad del vacío por la corriente neta encerrada por ese camino.{{/Q}}
+    <p><b>Gauss y Ampère, lado a lado</b> (comparación típica del coloquio):</p>
+    <ul>
+      <li><b>Qué se integra.</b> Gauss: el flujo de \(\vec E\) por una <b>superficie</b> cerrada. Ampère: la circulación de \(\vec B\) por una <b>curva</b> cerrada.</li>
+      <li><b>Fuente.</b> Gauss: la carga encerrada, \(q_{\text{enc}}/\varepsilon_0\). Ampère: la corriente encerrada, \(\mu_0I_{\text{enc}}\).</li>
+      <li><b>Cuándo sirve para despejar.</b> Gauss: simetría esférica, cilíndrica o plana. Ampère: simetría cilíndrica, de solenoide largo o de toroide.</li>
+    </ul>
+    <p class="trap"><b>V/F del preguntero:</b> "la ley de Ampère establece que el flujo magnético por una superficie cerrada es nulo" es <b>falsa</b> (eso es la ley de Gauss del magnetismo, que dice que no hay polos sueltos). Tampoco es "igual a la carga encerrada": es la <b>corriente</b>. Y "permite determinar el campo en el interior de un toroide" es <b>verdadera</b>.</p>
+
+    <h4>2. Conductor rectilíneo: campo afuera <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · conductor recto largo con Ampère</b>
+      <ol class="steps">
+        <li><b>Simetría.</b> Las líneas son circunferencias centradas en el cable; a una distancia \(r\), \(B\) tiene el mismo módulo en todos lados y es tangente.</li>
+        <li><b>Camino.</b> Una circunferencia de radio \(r\) recorrida en el sentido de las líneas: \(\vec B \parallel d\vec l\), \(\cos0 = 1\), y \(B\) sale de la integral: \(\oint B\,dl = B\,2\pi r\).</li>
+        <li><b>Corriente encerrada.</b> Toda la del cable: \(I\).</li>
+        <li><b>Despejar.</b> \(B\,2\pi r = \mu_0I\), así que \(B = \mu_0I/2\pi r\): lo mismo que con Biot-Savart, en tres renglones.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B(r) = \frac{\mu_0\,I}{2\pi r} \qquad (r \ge R) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(r\)</dt><dd>distancia al eje del conductor [m]</dd><dt>\(R\)</dt><dd>radio del conductor [m]</dd></dl></details>
+    <p>Si se recorre el camino al revés, \(\vec B\) y \(d\vec l\) quedan a 180° y la circulación da \(-\mu_0I\): coherente, porque con ese recorrido la corriente cuenta negativa (filmina 229). Un camino que <b>no rodea</b> al cable da circulación cero (filmina 230): en los arcos los aportes se compensan y en los tramos radiales \(\vec B \perp d\vec l\).</p>
+{{Q 06 34:52}}El campo es uniforme a una distancia r, entonces podemos sacar de la integral ese módulo, porque los vectores son paralelos: coseno de cero es 1. Hacemos la integral a lo largo de la circunferencia y eso da 2π por r. Por la ley de Ampère esa circulación es mu sub 0 por la corriente encerrada; despejamos B y obtenemos el campo que genera un conductor a una distancia r del mismo.{{/Q}}
+
+    <h4>3. Interior del conductor y gráfico \(B(r)\) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un conductor macizo de radio \(R\) con la corriente repartida uniformemente en la sección: densidad \(J = I/\pi R^2\). Para un camino de radio \(r < R\) solo queda encerrada la parte de la corriente que pasa por adentro del círculo de radio \(r\):</p>
+    <div class="deriv"><b>Demostración · campo adentro del conductor</b>
+      <ol class="steps">
+        <li><b>Corriente encerrada.</b> \(I_{\text{enc}} = J\,\pi r^2 = I\,\dfrac{r^2}{R^2}\).</li>
+        <li><b>Circulación.</b> Igual que antes, \(B\,2\pi r\).</li>
+        <li><b>Despejar.</b> \(B\,2\pi r = \mu_0I\dfrac{r^2}{R^2}\), así que \(B = \dfrac{\mu_0I}{2\pi R^2}\,r\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B(r) = \frac{\mu_0\,I}{2\pi R^2}\,r \quad (r \le R) \qquad\qquad B_{\max} = \frac{\mu_0I}{2\pi R} \ \text{ en la superficie} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(J = I/\pi R^2\)</dt><dd>densidad de corriente, uniforme [A/m²]</dd><dt>\(r\)</dt><dd>distancia al eje, menor que \(R\) [m]</dd></dl></details>
+    <p><b>El gráfico (filmina 232), que se pide en el coloquio:</b> \(B\) es cero en el eje, crece <b>linealmente</b> hasta el máximo en la superficie y afuera baja como \(1/r\) (hipérbola). Las dos expresiones coinciden en \(r = R\): la curva es continua. A \(r = R/2\) y a \(r = 2R\) vale lo mismo, la mitad del máximo.</p>
+{{Q 06 38:12}}El campo es cero sobre el eje del conductor y a una distancia infinita podríamos decir, y a una distancia r igual al radio obtenemos el máximo valor del campo magnético. A medida que nos alejamos del conductor el campo decrece según 1 sobre r y dentro del conductor el campo magnético crece según una línea recta.{{/Q}}
+    <p class="ex"><b>Ejemplo (cuadernillo 6.3.2):</b> barra de cobre de 2 cm de diámetro con 5 kA. Adentro: \(B = \dfrac{2\times10^{-7}\cdot5000}{(0{,}01)^2}\,r = 10\,r\) T (0,1 T en la superficie). Afuera: \(B = 2\times10^{-7}\cdot5000/r = 10^{-3}/r\) T.</p>
+
+    <h4>4. Solenoide largo por Ampère <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · solenoide largo con Ampère</b>
+      <ol class="steps">
+        <li><b>Suposiciones.</b> Adentro, lejos de las puntas, \(\vec B\) es uniforme y paralelo al eje; afuera es despreciable (las líneas se abren muchísimo).</li>
+        <li><b>Camino.</b> Un rectángulo \(abcd\): el lado \(ab\), de largo \(L\), adentro y paralelo al eje; \(cd\) afuera; \(bc\) y \(da\) perpendiculares al eje.</li>
+        <li><b>Circulación.</b> En \(ab\): \(BL\). En \(cd\): cero (\(B = 0\) afuera). En \(bc\) y \(da\): cero (adentro \(\vec B \perp d\vec l\), afuera \(B = 0\)). Total: \(BL\).</li>
+        <li><b>Corriente encerrada.</b> El rectángulo corta \(nL\) espiras, cada una con \(I\): \(I_{\text{enc}} = nLI\).</li>
+        <li><b>Despejar.</b> \(BL = \mu_0nLI\), así que \(B = \mu_0nI\). No depende de dónde esté \(ab\) adentro: el campo es <b>uniforme</b>.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B = \mu_0\,n\,I = \mu_0\,\frac{N}{L}\,I \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(n\)</dt><dd>espiras por unidad de longitud [1/m]</dd><dt>\(L\)</dt><dd>en el paso 2 es el largo del lado del rectángulo; en la fórmula final, \(N/L\) es el total de espiras sobre el largo del solenoide (es lo mismo)</dd></dl></details>
+    <p>Coincide con lo que dio Biot-Savart (Tema 2) para el centro de un solenoide largo, y en los extremos el gráfico de la filmina 235 vuelve a mostrar la mitad.</p>
+{{Q 06 39:13}}Vamos a hacer un corte de ese solenoide, vamos a considerar una trayectoria cerrada tal como la abcd y vamos a suponer que el campo fuera del solenoide es 0. Entonces cuando integramos en esta trayectoria cerrada solamente sobrevive la zona ab, y la corriente encerrada depende del número de espiras por unidad de longitud multiplicado por la longitud de esa trayectoria.{{/Q}}
+
+    <h4>5. Solenoide toroidal <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un toroide es un solenoide doblado hasta cerrarse en forma de anillo (una "dona"), con \(N\) espiras repartidas uniformemente. Por simetría, las líneas son circunferencias concéntricas con el anillo. Se toman tres caminos circulares (filmina 236):</p>
+    <ol class="steps">
+      <li><b>Camino 1, en el agujero (\(r < a\)).</b> No encierra ninguna corriente: \(B\,2\pi r = 0\), así que <b>\(B = 0\)</b>.</li>
+      <li><b>Camino 2, adentro del bobinado (\(a < r < b\)).</b> Lo atraviesan las \(N\) espiras una vez cada una, todas en el mismo sentido: \(I_{\text{enc}} = NI\) y \(B\,2\pi r = \mu_0NI\).</li>
+      <li><b>Camino 3, afuera (\(r > b\)).</b> Cada espira lo atraviesa dos veces, una entrando y otra saliendo: \(I_{\text{enc}} = NI - NI = 0\), así que <b>\(B = 0\)</b>.</li>
+    </ol>
+    <div class="formula">\[ B(r) = \frac{\mu_0\,N\,I}{2\pi r} \quad (a < r < b) \qquad\qquad B = 0 \ \text{ en el agujero y afuera} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\)</dt><dd>número total de espiras del toroide</dd><dt>\(r\)</dt><dd>distancia al centro del toroide [m]; si piden "el radio medio", \(r = (a + b)/2\)</dd><dt>\(a\), \(b\)</dt><dd>radios interior y exterior del núcleo [m]</dd></dl></details>
+    <p>El campo queda <b>confinado</b> adentro del bobinado. No es uniforme: es mayor del lado de adentro (\(r\) chico) que del de afuera. Si el núcleo es fino (\(b - a \ll r\)), \(2\pi r\) es el largo del toroide y vuelve a ser \(\mu_0nI\): un toroide es un solenoide largo sin puntas.</p>
+{{Q 06 41:26}}Para la trayectoria que está acá interna la corriente encerrada es 0, entonces la integral de B por diferencial de L es 0, lo que indica que el campo magnético en este interior es 0. Lo mismo hacemos con la trayectoria 3: abarca la misma cantidad de conductores entrantes que salientes, entonces fuera de un toroide la integral es 0 y la única forma es que el campo en el exterior sea 0.{{/Q}}
+    <p class="trap"><b>Error típico (está en la resolución del intensivo 24.2):</b> decir que "en el radio externo" el campo es cero. Es cero <b>afuera</b> del toroide (\(r > b\)); justo adentro del radio externo vale \(\mu_0NI/2\pi b\), que no es cero. Lo mismo del lado de adentro: \(B = 0\) solo en el agujero, \(r < a\).</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1894" target="_blank" rel="noopener">06 · 31:34 Ley de Ampère</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1959" target="_blank" rel="noopener">06 · 32:39 Corriente neta</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2092" target="_blank" rel="noopener">06 · 34:52 Conductor</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2159" target="_blank" rel="noopener">06 · 35:59 Camino de afuera</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2227" target="_blank" rel="noopener">06 · 37:07 Interior</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2292" target="_blank" rel="noopener">06 · 38:12 Gráfico B(r)</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2353" target="_blank" rel="noopener">06 · 39:13 Solenoide</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=2423" target="_blank" rel="noopener">06 · 40:23 Toroide</a></div>
+    <figure class="slides" data-k="ampere">
+      <figcaption><b>Filminas de la cátedra</b> · Ley de Ampère (227) · conductor: afuera, recorrido opuesto, camino que no lo rodea (228–230) · interior y gráfico (231–232) · solenoide (233–235) · toroide (236).</figcaption>
+      <div class="strip">{{STRIP:227-236}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>

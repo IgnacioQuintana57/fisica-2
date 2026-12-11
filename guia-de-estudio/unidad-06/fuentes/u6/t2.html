@@ -1,0 +1,62 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Solenoide por Biot-Savart: largo y corto</h2><span class="tag">punto 6.2 · clase 06 (19:40–31:30)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box read"><b>Tema mixto.</b> <b>SÍ O SÍ:</b> las fórmulas del campo en el centro y en los extremos, y el solenoide largo \(B = \mu_0NI/L\) (con el extremo a la mitad). Se usan en los ejercicios y vuelven en la Unidad VIII (inductancia). <b>Para tener en cuenta:</b> la deducción completa con los ángulos \(\varphi_1\) y \(\varphi_2\) y el solenoide corto. En coloquio salió 3/42: si te toca, alcanza con el planteo, la idea de la doble integral y los resultados (está el guion abajo, en "Coloquio").</div>
+  <div class="sheet" id="t-solenoide">
+    <h3>Campo de un solenoide por la ley elemental. Solenoide corto <span class="src">· 6.2</span></h3>
+    <p class="lead2">Un solenoide es un cable enrollado en hélice: \(N\) espiras iguales, de radio \(R\), repartidas a lo largo de un largo \(L\). Adentro cada espira suma su campo al de las vecinas y el resultado es un campo intenso y bastante uniforme: es la forma práctica de "fabricar" un campo magnético. Según la relación entre \(L\) y \(R\) se habla de solenoide largo o corto.</p>
+
+    <h4>1. Qué es un solenoide y cómo son sus líneas <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Las líneas son cerradas: adentro van casi paralelas al eje (campo casi uniforme), salen por un extremo y vuelven por afuera, donde se abren mucho (el campo exterior es débil). Por eso un solenoide se comporta como un imán de barra: el extremo por donde salen las líneas es el norte. <b>Sentido:</b> los dedos de la mano derecha siguen la corriente de las espiras y el pulgar da el campo de adentro.</p>
+{{Q 06 20:42}}La corriente la vamos a envolver con los dedos de la mano y el pulgar nos va a decir el sentido del campo magnético. El campo magnético son líneas siempre cerradas, salen del polo norte y van hacia el polo sur. De acuerdo a las dimensiones entre el largo L y el radio R se define solenoide largo o solenoide corto.{{/Q}}
+
+    <h4>2. Deducción por Biot-Savart <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Se pone el origen en el extremo izquierdo; el punto \(P\) está sobre el eje, en \(x_P\). Se toma una rodaja de solenoide de ancho \(dx\), en la posición \(x\): adentro hay \(\dfrac{N}{L}dx\) espiras.</p>
+    <div class="deriv"><b>Deducción · campo sobre el eje del solenoide</b>
+      <ol class="steps">
+        <li><b>Un elemento de una espira.</b> Biot-Savart con \(\theta = 90°\) entre \(dc\) (el pedacito de alambre) y \(\vec r\): \(dB = \dfrac{\mu_0}{4\pi}\dfrac{i\,dc}{r^2}\). Su componente sobre el eje es \(dB\operatorname{sen}\varphi\) (las transversales se cancelan, como en la espira).</li>
+        <li><b>Todas las espiras de la rodaja.</b> Se multiplica por \(\dfrac{N}{L}dx\): queda un diferencial de segundo orden, \(d^2B = \dfrac{\mu_0}{4\pi}\dfrac{i\,dc}{r^2}\operatorname{sen}\varphi\,\dfrac{N\,dx}{L}\).</li>
+        <li><b>Dos integrales.</b> Una sobre la circunferencia de cada espira (\(\oint dc = 2\pi R\)) y otra a lo largo del solenoide (de 0 a \(L\)): \(B = \mu_0\,\dfrac12\,R\,\dfrac{Ni}{L}\displaystyle\int_0^L\frac{\operatorname{sen}\varphi}{r^2}\,dx\).</li>
+        <li><b>Cambio de variable a \(\varphi\).</b> \(\operatorname{sen}\varphi = R/r\), o sea \(r^2 = R^2/\operatorname{sen}^2\varphi\); y \(x_P - x = R\cot\varphi\), así que, como en la filmina 220, \(dx = -R\,d\varphi/\operatorname{sen}^2\varphi\) (el signo depende de cómo se mide el ángulo; al final solo decide el orden de los límites). Los límites pasan a ser \(\varphi_1\) y \(\varphi_2\), los ángulos con que se ven los extremos desde \(P\).</li>
+        <li><b>Integrar.</b> Se simplifica todo y queda \(\displaystyle\int\operatorname{sen}\varphi\,d\varphi\): \(B = \dfrac{\mu_0}{2}\dfrac{Ni}{L}(\cos\varphi_2 - \cos\varphi_1)\).</li>
+        <li><b>Volver a distancias.</b> \(\cos\varphi_1 = -x_P/\sqrt{R^2 + x_P^2}\) y \(\cos\varphi_2 = (L - x_P)/\sqrt{R^2 + (L - x_P)^2}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ B(x_P) = \frac{\mu_0}{2}\,\frac{N\,i}{L}\left[\frac{L - x_P}{\sqrt{R^2 + (L - x_P)^2}} + \frac{x_P}{\sqrt{R^2 + x_P^2}}\right] \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\), \(L\), \(R\)</dt><dd>número de espiras, largo [m] y radio [m] del solenoide</dd><dt>\(i\)</dt><dd>corriente [A]</dd><dt>\(x_P\)</dt><dd>posición del punto sobre el eje, medida desde un extremo (0 y \(L\) son los extremos) [m]</dd><dt>\(\varphi_1\), \(\varphi_2\)</dt><dd>ángulos entre el eje y las rectas que van de \(P\) a cada extremo</dd></dl></details>
+    <p>La bibliografía de la cátedra para esto es el apunte "Solenoide v 03.02.021" (está en el aula virtual).</p>
+{{Q 06 25:00}}La suma de los campos diferenciales que produce cada espira dentro del diferencial de x es un diferencial de segundo orden en el campo magnético. Para resolverlo tenemos que tomar dos integrales: una integral que va desde 0 hasta L para tener en cuenta todas las espiras que influyen en el campo magnético del punto P y la integral sobre una circunferencia que constituye cada una de las espiras.{{/Q}}
+
+    <h4>3. Campo en el centro y en los extremos <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Reemplazando \(x_P = L/2\) (centro) y \(x_P = 0\) o \(L\) (extremos) en la fórmula general:</p>
+    <div class="formula">\[ B_{\text{centro}} = \mu_0\,\frac{Ni}{L}\,\frac{1}{\sqrt{4\dfrac{R^2}{L^2} + 1}} = \frac{\mu_0\,N\,i}{\sqrt{L^2 + 4R^2}} \qquad\qquad B_{\text{extremo}} = \frac{\mu_0}{2}\,\frac{Ni}{L}\,\frac{1}{\sqrt{\dfrac{R^2}{L^2} + 1}} = \frac{\mu_0\,N\,i}{2\sqrt{L^2 + R^2}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(B_{\text{centro}}\)</dt><dd>el máximo del campo sobre el eje [T]; sirve para cualquier solenoide, largo o corto</dd><dt>\(B_{\text{extremo}}\)</dt><dd>campo en el centro de una de las caras [T]</dd></dl></details>
+    <p>El campo es máximo en el centro y baja hacia los extremos; afuera sigue bajando (filmina 223). <b>Truco para recordar:</b> en el centro "ves" todo el solenoide en los dos sentidos; en el extremo, solo hacia un lado. Por eso, si el solenoide es largo, el extremo da <b>la mitad</b> exacta del centro.</p>
+{{Q 06 29:14}}Esta expresión es el máximo valor que un solenoide produce en su interior, en el centro. Si nos vamos a los extremos con xp igual a 0 y xp igual a L vemos que el valor que obtenemos del campo magnético es la mitad del anterior.{{/Q}}
+
+    <h4>4. Solenoide largo (\(L \gg R\)) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si \(R\) es despreciable frente a \(L\), las raíces valen 1 y quedan las dos fórmulas más usadas de la unidad. \(n = N/L\) es el número de espiras por unidad de largo:</p>
+    <div class="formula">\[ B_{\text{centro}} \approx \mu_0\,\frac{N\,i}{L} = \mu_0\,n\,i \qquad\qquad B_{\text{extremo}} \approx \frac12\,\mu_0\,\frac{N\,i}{L} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(n = N/L\)</dt><dd>espiras por metro [1/m]</dd><dt>\(B\)</dt><dd>no depende del radio ni del punto exacto: adentro de un solenoide largo, lejos de las puntas, el campo es <b>uniforme</b></dd></dl></details>
+    <p class="ex"><b>Ejemplo (Rocchietti 23.7):</b> 30 cm de largo, 0,8 cm de diámetro, 2000 vueltas, 600 mA. Es largo (\(L/R = 75\)): \(B = 4\pi\times10^{-7}\cdot2000\cdot0{,}6/0{,}3 = 5{,}03\) mT en el centro y 2,51 mT en las puntas.</p>
+
+    <h4>5. Solenoide corto (\(L \ll R\)) <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Ahora lo despreciable es \(L\) frente a \(R\): las raíces quedan \(\approx R\) y en el centro \(B = \mu_0\dfrac12\dfrac{Ni}{L}\cdot\dfrac{L}{R}\). El \(L\) se cancela:</p>
+    <div class="formula">\[ B_{\text{centro}} \approx \mu_0\,\frac{N\,i}{2R} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio del solenoide [m]</dd><dt>\(Ni\)</dt><dd>fuerza magnetomotriz (amper-vueltas)</dd></dl></details>
+    <p>Es exactamente la <b>bobina plana</b> del Tema 1: un solenoide muy corto es una bobina plana. Si el solenoide no es ni largo ni corto (como el 23.9 de Rocchietti, con \(L = 2R\)), no hay aproximación que valga: se usa la fórmula general del centro, \(\mu_0Ni/\sqrt{L^2 + 4R^2}\).</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1178" target="_blank" rel="noopener">06 · 19:38 Solenoide</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1309" target="_blank" rel="noopener">06 · 21:49 Planteo</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1434" target="_blank" rel="noopener">06 · 23:54 Biot-Savart</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1562" target="_blank" rel="noopener">06 · 26:02 Integrales</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1686" target="_blank" rel="noopener">06 · 28:06 Centro y extremos</a><a href="https://drive.google.com/file/d/1hejntUIdJGB9a49cPodSLe1KDvFp72j9/view?t=1817" target="_blank" rel="noopener">06 · 30:17 Largo y corto</a></div>
+    <figure class="slides" data-k="solenoide">
+      <figcaption><b>Filminas de la cátedra</b> · Solenoide (217) · deducción (218–221) · centro y extremos (222) · B a lo largo del eje (223) · líneas (224) · solenoide largo (225) · solenoide corto (226).</figcaption>
+      <div class="strip">{{STRIP:217-226}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>
