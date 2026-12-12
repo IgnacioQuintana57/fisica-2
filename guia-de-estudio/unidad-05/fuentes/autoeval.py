@@ -41,6 +41,10 @@ TARJETAS = [
          a=r"\(\tau = RC\) [s]. En la carga, \(q\) llega al 63 % y la corriente baja al 37 %. En \(5\tau\) se considera completo."),
     dict(id="c-energia", t=3, q="Balance de energía en la carga de un capacitor",
          a=r"La batería entrega \(C\varepsilon^2\): la mitad (\(\tfrac12C\varepsilon^2\)) queda en el capacitor y la otra mitad se disipa en \(R\), sea cual sea \(R\)."),
+    dict(id="c-energia-ded", t=3, q="¿Cómo se deduce el balance de energía en la carga RC?",
+         a=r"Malla × \(i\): \(\varepsilon i = i^2R + iq/C\). Se integra de 0 a ∞ con \(i = \frac{\varepsilon}{R}e^{-t/RC}\): batería \(C\varepsilon^2\); resistor \(\frac{\varepsilon^2}{R}\int e^{-2t/RC}dt = \frac12C\varepsilon^2\); capacitor \(Q_f^2/2C = \frac12C\varepsilon^2\)."),
+    dict(id="c-energia-desc", t=3, q="Energía en la descarga de un capacitor por una resistencia",
+         a=r"Toda la energía inicial \(Q_0^2/2C\) se disipa en la resistencia: \(\int_0^\infty i^2R\,dt = Q_0^2/2C\)."),
 ]
 
 VF = [
@@ -103,6 +107,10 @@ VF = [
          e="Es \\(0{,}37\\,\\varepsilon/R\\): la corriente baja."),
     dict(id="p-energia", t=3, v=False, q="Si se carga un capacitor a través de una resistencia muy chica, casi no se pierde energía en la resistencia.",
          e="Siempre se pierde la mitad, sea cual sea \\(R\\); con \\(R\\) chica solo es más rápido."),
+    dict(id="p-energia-bat", t=3, v=False, q="En la carga de un capacitor C con una batería ε a través de R, la batería entrega en total ½Cε².",
+         e="Entrega \\(C\\varepsilon^2 = \\varepsilon Q_f\\): la mitad queda en el capacitor (\\(\\frac12C\\varepsilon^2\\)) y la otra mitad se disipa en R."),
+    dict(id="p-energia-tau", t=3, v=True, q="En t = τ el capacitor tiene el 63 % de su carga final pero solo alrededor del 40 % de su energía final.",
+         e="\\(U \\propto q^2\\): \\(0{,}632^2 \\approx 0{,}40\\)."),
 ]
 
 MO = [
@@ -128,6 +136,8 @@ MO = [
          ops=["1", "2,3", "4,6", "100"], ok=2, e="\\(t = \\tau\\ln100 = 4{,}6\\,\\tau\\)."),
     dict(id="m-I0", t=3, q="En un RC de 12 V y 4 kΩ, la corriente justo al cerrar la llave (capacitor descargado) es:",
          ops=["0", "3 mA", "48 mA", "Depende de C"], ok=1, e="El capacitor descargado es un cable: \\(I_0 = 12/4000 = 3\\) mA."),
+    dict(id="m-energia-rc", t=3, q="R = 1 MΩ, C = 5 µF y ε = 30 V (Rocchietti 21.3). ¿Cuánta energía se disipa en R durante toda la carga?",
+         ops=["4,5 mJ", "2,25 mJ", "1,125 mJ", "Depende de cuánto tarde"], ok=1, e="\\(\\frac12C\\varepsilon^2 = \\frac12\\cdot5\\times10^{-6}\\cdot900 = 2{,}25\\) mJ, igual a lo que queda en el capacitor. La batería entrega 4,5 mJ."),
 ]
 
 COMPLETAR = [

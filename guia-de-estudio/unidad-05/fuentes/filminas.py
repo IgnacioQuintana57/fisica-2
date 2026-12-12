@@ -22,5 +22,5 @@ FILMINAS = [
     ("fil5-carga", "h4:1. Proceso de carga", [182, 183, 184, 185], "Del interruptor abierto a la solución: Kirchhoff, la ecuación diferencial, la separación de variables y \\(q(t)\\), \\(i(t)\\)."),
     ("fil5-tau", "h4:2. Constante de tiempo", [186, 187], "Gráficos de \\(q(t)\\) e \\(i(t)\\), el 63 % y el 37 %, y la determinación experimental de \\(\\tau\\) con la tangente en el origen."),
     ("fil5-desc", "h4:3. Proceso de descarga", [188, 189, 190, 191], "Descarga: planteo, integración, corriente en sentido contrario y gráficos."),
-    ("fil5-energia", "h4:4. Energía en la carga", [192, 193, 194, 195], "Balance de potencias y las tres integrales: \\(C\\varepsilon^2\\) de la batería, la mitad al resistor y la mitad al capacitor."),
+    ("fil5-energia", "h4:4. Energía en el proceso de carga", [192, 193, 194, 195], "Balance de potencias y las tres integrales: \\(C\\varepsilon^2\\) de la batería, la mitad al resistor y la mitad al capacitor."),
 ]

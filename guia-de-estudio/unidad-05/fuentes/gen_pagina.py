@@ -69,7 +69,7 @@ mapa = '''<section class="block" id="mapa">
       <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
       <tr><td><b>5.1</b> Serie, paralelo, Kirchhoff</td><td>Todo: equivalentes serie y paralelo, reducir un mixto, nudos y mallas, convención de signos, energía en una resistencia · <b>P5 del práctico</b> · Lab 4</td><td>—</td></tr>
       <tr><td><b>5.2</b> Instrumentos</td><td>Galvanómetro de d'Arsonval · amperímetro con shunt · voltímetro con R en serie (con la deducción) · Wheatstone · potenciométrico · <b>6/42 en coloquio</b> · labs 5 y 6</td><td>Medir R con V y A · óhmetro · puente de hilo</td></tr>
-      <tr><td><b>5.3</b> Circuito RC</td><td>Carga y descarga (\\(q\\), \\(i\\), \\(v_C\\), \\(v_R\\)), gráficos, \\(\\tau = RC\\), 63 % y 37 % · <b>P4 del práctico</b> · Lab 7</td><td>Balance de energía: mitad al capacitor, mitad al resistor</td></tr>
+      <tr><td><b>5.3</b> Circuito RC</td><td>Carga y descarga (\\(q\\), \\(i\\), \\(v_C\\), \\(v_R\\)), gráficos, \\(\\tau = RC\\), 63 % y 37 % · Balance de energía en la carga (mitad al capacitor, mitad al resistor) · <b>P4 del práctico</b> · Lab 7</td><td>—</td></tr>
     </table>
   </div>
   <div class="overview">
@@ -265,7 +265,7 @@ coloquio = '''<section class="block" id="coloquio">
       <li>Planteo con Kirchhoff, ecuación diferencial, separación de variables y \\(q(t)\\), \\(i(t)\\) en la carga.</li>
       <li>Gráficos y constante de tiempo (63 % y 37 %); determinación experimental.</li>
       <li>Descarga: ecuaciones y gráficos.</li>
-      <li>Balance de energía: la mitad se almacena y la mitad se disipa.</li>
+      <li>Balance de energía: multiplicar la malla por \\(i\\), las tres integrales (batería \\(C\\varepsilon^2\\), resistencia y capacitor \\(\\frac12C\\varepsilon^2\\)), por qué no depende de \\(R\\) y la descarga.</li>
     </ol>
     <p class="src">Teoría: <a href="#t-rc">Tema 3</a>. Clase 05 desde 25:50.</p>
   </div>
