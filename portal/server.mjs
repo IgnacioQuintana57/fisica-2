@@ -65,7 +65,7 @@ async function walk(dir, out = []) {
 // (y el progreso/<ns>.json de base) quedándose con lo último que se tocó de cada ítem. Así la compu y la
 // tablet nunca editan el mismo archivo y sincronizar con git no da conflictos.
 const NS_RE = /^[a-z0-9][a-z0-9-]{0,60}$/;
-const ID_RE = /^[A-Za-z0-9_\-.~:@+]{1,200}$/;
+const ID_RE = /^[A-Za-z0-9_\-.~:@+|]{1,200}$/;
 function deviceName() {
   if (process.env.F2_DEVICE) return process.env.F2_DEVICE;
   try { const d = fs.readFileSync(path.join(ROOT, ".device"), "utf8").trim(); if (d) return d; } catch {}
