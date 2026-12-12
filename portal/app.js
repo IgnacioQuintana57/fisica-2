@@ -509,6 +509,177 @@
     return out.join("/");
   }
 
+  // ---------- índice de la guía abierta (barra lateral) ----------
+  // Se arma leyendo la estructura de la guía, así sirve para todas las unidades, las de ahora y las que vengan.
+  // Cada punto tiene dos tildes: 👁 "lo vi" y ✍ "lo practiqué". Se guardan en el ns "indice", colección = guía.
+  var GI = null, giSeq = 0;
+  var GI_NAV_ONLY = { mapa: 1, programa: 1, tabla: 1, clases: 1, "mas-practica": 1, repaso: 1 };
+  var GI_SEL = 'h4, .feat > h3, .part.todos > .part-h, [data-part="lab"] > .sheet > h3, .sheet > h3';
+  var TEX = { "\\mu": "μ", "\\varphi": "φ", "\\phi": "φ", "\\theta": "θ", "\\alpha": "α", "\\beta": "β", "\\varepsilon": "ε", "\\epsilon": "ε",
+    "\\rho": "ρ", "\\sigma": "σ", "\\lambda": "λ", "\\omega": "ω", "\\Omega": "Ω", "\\pi": "π", "\\Delta": "Δ", "\\tau": "τ", "\\gg": "≫", "\\ll": "≪",
+    "\\cdot": "·", "\\times": "×", "\\infty": "∞", "\\to": "→", "\\approx": "≈", "\\le": "≤", "\\ge": "≥" };
+  function tex2txt(s) {
+    return s.replace(/\\[()[\]]/g, "").replace(/\\[a-zA-Z]+/g, function (c) { return TEX[c] || ""; })
+      .replace(/[{}$]/g, "").replace(/_(\w)/g, "$1").replace(/\s+/g, " ").trim();
+  }
+  function giSlug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48); }
+  function giClean(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll(".prio, .chip, .src, label, input, button, span.tag, .part-h span, .seen").forEach(function (x) { x.remove(); });
+    return tex2txt(c.textContent || "");
+  }
+  // qué elementos de una sección van al índice (se usa igual sobre el HTML crudo y sobre la guía viva)
+  function giPick(sec) {
+    if (sec.id === "vf") return [];
+    return Array.prototype.filter.call(sec.querySelectorAll(GI_SEL), function (el) {
+      if (el.tagName === "H4") return /^\s*\d+\./.test(el.textContent) && !el.closest(".part.todos");
+      if (el.matches(".sheet > h3") && !el.matches(".feat > h3, [data-part=\"lab\"] > .sheet > h3")) return sec.id === "coloquio";
+      return true;
+    });
+  }
+  function giParse(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html"), groups = [];
+    doc.querySelectorAll("section.block[id]").forEach(function (sec) {
+      var h2 = sec.querySelector(".sec-head h2") || sec.querySelector("h2");
+      if (!h2) return;
+      var seen = {}, items = giPick(sec).map(function (el, i) {
+        var label = giClean(el), pre = el.matches(".feat > h3") ? "Ejercicio · " : el.matches(".part-h") ? "Prácticos · " : "";
+        var k = sec.id + "|" + (giSlug(label) || i); while (seen[k]) k += "+"; seen[k] = 1;
+        return { key: k, label: pre + label, must: !!el.querySelector(".prio.must"), idx: i };
+      });
+      var nav = !!GI_NAV_ONLY[sec.id];
+      if (items.length === 1) items = [];
+      groups.push({ id: sec.id, title: giClean(h2) || sec.id, key: sec.id + "|", items: nav ? [] : items, check: !nav && !items.length, nav: nav });
+    });
+    return groups;
+  }
+  function giEntries() {
+    var out = [];
+    GI.groups.forEach(function (g) { if (g.check) out.push(g); g.items.forEach(function (it) { out.push(it); }); });
+    return out;
+  }
+  function giToggles(key) {
+    var d = GI.data[key] || {};
+    return '<button type="button" class="tg' + (d.v ? " on" : "") + '" data-tg="v" data-k="' + esc(key) + '" title="Lo vi" aria-label="Lo vi" aria-pressed="' + !!d.v + '">👁</button>' +
+      '<button type="button" class="tg p' + (d.p ? " on" : "") + '" data-tg="p" data-k="' + esc(key) + '" title="Lo practiqué" aria-label="Lo practiqué" aria-pressed="' + !!d.p + '">✍</button>';
+  }
+  function giRender() {
+    var box = $("#guideIndex");
+    if (!GI || !GI.groups) { box.hidden = true; box.innerHTML = ""; return; }
+    var all = giEntries(), nv = 0, np = 0;
+    all.forEach(function (e) { var d = GI.data[e.key] || {}; if (d.v) nv++; if (d.p) np++; });
+    var pc = function (n) { return all.length ? Math.round(100 * n / all.length) : 0; };
+    var hide = ls("f2-gidx-hide"), open = GI.open;
+    var h = '<button type="button" class="gidx-t" data-gi="hide"><span>Índice · ' + esc(nice(GI.ns)) + '</span><i>' + (hide ? "▸" : "▾") + '</i></button>';
+    if (!hide) {
+      h += '<div class="gidx-prog"><div><span>👁 Visto</span><b>' + nv + "/" + all.length + '</b></div><i><s style="width:' + pc(nv) + '%"></s></i>' +
+        '<div><span>✍ Practicado</span><b>' + np + "/" + all.length + '</b></div><i class="p"><s style="width:' + pc(np) + '%"></s></i></div>';
+      GI.groups.forEach(function (g) {
+        var gv = 0, gp = 0, n = g.items.length;
+        g.items.forEach(function (it) { var d = GI.data[it.key] || {}; if (d.v) gv++; if (d.p) gp++; });
+        var isOpen = !!open[g.id], cur = GI.cur && GI.cur.g === g.id;
+        h += '<div class="gidx-g' + (isOpen ? " open" : "") + (cur ? " cur" : "") + (g.nav ? " nav" : "") + '">';
+        h += '<div class="gidx-gh">' + (n ? '<button type="button" class="gx" data-gx="' + esc(g.id) + '" aria-label="Abrir o cerrar">' + (isOpen ? "▾" : "▸") + '</button>' : '<span class="gx"></span>') +
+          '<a href="#" data-go="' + esc(g.key) + '">' + esc(g.title) + '</a>' +
+          (n ? '<span class="cnt' + (gv === n ? " full" : "") + '">' + gv + "/" + n + (gp ? " ✍" + gp : "") + '</span>' : g.check ? giToggles(g.key) : "") + '</div>';
+        if (n && isOpen) {
+          h += '<div class="gidx-items">' + g.items.map(function (it) {
+            var d = GI.data[it.key] || {};
+            return '<div class="gidx-it' + (d.v ? " v" : "") + (d.p ? " p" : "") + (GI.cur && GI.cur.k === it.key ? " cur" : "") + '"><a href="#" data-go="' + esc(it.key) + '">' +
+              (it.must ? '<em title="SÍ O SÍ">!</em>' : "") + esc(it.label) + '</a>' + giToggles(it.key) + '</div>';
+          }).join("") + '</div>';
+        }
+        h += '</div>';
+      });
+      h += '<p class="gidx-ley"><em>!</em> SÍ O SÍ · tocá un título para ir a esa parte</p>';
+    }
+    box.innerHTML = h; box.hidden = false;
+    var c = box.querySelector(".gidx-it.cur, .gidx-g.cur .gidx-gh");
+    if (c && GI.follow) { GI.follow = false; c.scrollIntoView({ block: "nearest" }); }
+  }
+  function giFind(key) {
+    if (!GI || !GI.win) return null;
+    var doc = GI.win.document;
+    for (var i = 0; i < GI.groups.length; i++) {
+      var g = GI.groups[i], sec = doc.getElementById(g.id);
+      if (!sec) continue;
+      if (g.key === key) return sec;
+      for (var j = 0; j < g.items.length; j++) if (g.items[j].key === key) return giPick(sec)[g.items[j].idx] || sec;
+    }
+    return null;
+  }
+  function giGo(key) {
+    var el = giFind(key);
+    if (!el) return;
+    for (var d = el.parentElement; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.matchMedia("(max-width: 860px)").matches) toggleMenu(false);
+  }
+  function giSpy() {
+    if (!GI || !GI.win) return;
+    var doc = GI.win.document, top = Math.max(GI.margin + 8, GI.win.innerHeight * 0.3), cur = null;
+    GI.groups.forEach(function (g) {
+      var sec = doc.getElementById(g.id);
+      if (!sec || sec.getBoundingClientRect().top > top) return;
+      cur = { g: g.id, k: null };
+      var els = giPick(sec);
+      g.items.forEach(function (it) { var el = els[it.idx]; if (el && el.getBoundingClientRect().top <= top) cur.k = it.key; });
+    });
+    var key = cur ? cur.g + "#" + cur.k : "", was = GI.cur ? GI.cur.g + "#" + GI.cur.k : "";
+    if (key === was) return;
+    if (cur && !(GI.cur && GI.cur.g === cur.g)) { GI.open[cur.g] = true; }
+    GI.cur = cur; GI.follow = true; giRender();
+  }
+  function giAttach(iframe) {
+    var my = GI;
+    iframe.addEventListener("load", function () {
+      if (GI !== my) return;
+      try {
+        var w = iframe.contentWindow, doc = w.document, tabs = doc.querySelector("nav.tabs");
+        GI.win = w; GI.margin = (tabs ? tabs.offsetHeight : 0) + 10;
+        var st = doc.createElement("style");
+        st.textContent = "h3, h4, .part-h, section.block { scroll-margin-top: " + GI.margin + "px; }";
+        doc.head.appendChild(st);
+        var t = 0;
+        w.addEventListener("scroll", function () { if (!t) t = setTimeout(function () { t = 0; giSpy(); }, 150); }, { passive: true });
+        giSpy();
+      } catch (e) { /* guía de otro origen: el índice navega igual por ancla de sección */ }
+    });
+  }
+  function giLoadData() {
+    if (!GI) return;
+    var ns = GI.ns;
+    F2Store.read("indice").then(function (d) { if (GI && GI.ns === ns) { GI.data = (d && d[ns]) || {}; giRender(); } }).catch(function () {});
+  }
+  function giSetup(ns, src) {
+    var my = GI = { ns: ns, groups: null, data: {}, open: ls("f2-gidx-open-" + ns) || {}, cur: null, win: null, margin: 60, seq: ++giSeq };
+    var iframe = view.querySelector(".viewer iframe");
+    if (iframe) giAttach(iframe);
+    fetch(src, { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
+      if (GI !== my) return;
+      GI.groups = giParse(html);
+      if (!Object.keys(GI.open).length && GI.groups.length) GI.groups.forEach(function (g) { if (/^tema-1$|^lab-1$/.test(g.id)) GI.open[g.id] = true; });
+      giRender(); giLoadData(); giSpy();
+    }).catch(function () {});
+  }
+  function giClear() { GI = null; giRender(); }
+  F2Store.subscribe(function (ns) { if (GI && (ns === "indice" || ns === "*")) giLoadData(); });
+  $("#guideIndex").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tg],[data-gx],[data-go],[data-gi]");
+    if (!b || !GI) return;
+    e.preventDefault();
+    if (b.dataset.gi === "hide") { ls("f2-gidx-hide", !ls("f2-gidx-hide")); giRender(); return; }
+    if (b.dataset.gx) { GI.open[b.dataset.gx] = !GI.open[b.dataset.gx]; ls("f2-gidx-open-" + GI.ns, GI.open); giRender(); return; }
+    if (b.dataset.go) { giGo(b.dataset.go); return; }
+    var key = b.dataset.k, f = b.dataset.tg, d = Object.assign({}, GI.data[key] || {});
+    d[f] = !d[f]; if (!d[f]) delete d[f];
+    var empty = !d.v && !d.p;
+    if (empty) delete GI.data[key]; else GI.data[key] = { v: !!d.v, p: !!d.p };
+    giRender();
+    F2Store.write("indice", empty ? "delete" : "set", GI.ns, key, empty ? undefined : { v: !!d.v, p: !!d.p, at: new Date().toISOString() })
+      .catch(function () { toast("No se pudo guardar el tilde.", true); });
+  });
+
   // ---------- menú ----------
   function renderNavUnits() {
     $("#navUnits").innerHTML = UNIDADES.map(function (u) { return '<a href="#/unidad/' + u.n + '" data-r="unidad/' + u.n + '" class="' + (u.guia ? "has" : "") + '" title="' + esc(u.titulo) + '">' + u.n + '</a>'; }).join("");
@@ -526,12 +697,19 @@
     var h = location.hash.replace(/^#\/?/, "") || "hoy";
     var qi = h.indexOf("?"), path = qi >= 0 ? h.slice(0, qi) : h, qs = new URLSearchParams(qi >= 0 ? h.slice(qi + 1) : "");
     baract.innerHTML = ""; markNav(path); closePdf();
+    if (path.indexOf("guia/") !== 0) giClear();
     toggleMenu(false);
     if (path !== "hoy") dayOffset = 0;
     if (path === "hoy") vHoy();
     else if (path === "plan") frame("guia-de-estudio/plan/index.html", "Plan", [["Plan y avance"]]);
     else if (path === "guias") vGuias();
-    else if (path.indexOf("guia/") === 0) { var ns = path.slice(5); frame("guia-de-estudio/" + ns + "/index.html", ns, [["Guías", "#/guias"], [nice(ns)]], true); }
+    else if (path.indexOf("guia/") === 0) {
+      var ns = path.slice(5), gsrc = "guia-de-estudio/" + ns + "/index.html";
+      frame(gsrc, ns, [["Guías", "#/guias"], [nice(ns)]], true);
+      if (ns !== "plan") giSetup(ns, gsrc); else giClear();
+      if (window.matchMedia("(max-width: 860px)").matches) baract.insertAdjacentHTML("afterbegin", '<button class="btn" type="button" id="giOpen" title="Índice de la guía">☰ Índice</button>');
+      var gob = $("#giOpen"); if (gob) gob.onclick = function () { ls("f2-gidx-hide", false); toggleMenu(true); giRender(); var gi = $("#guideIndex"); if (gi) gi.scrollIntoView({ block: "start" }); };
+    }
     else if (path.indexOf("unidad/") === 0) vUnidad(path.slice(7));
     else if (path === "clases") vClases();
     else if (path === "audios") vAudios();
