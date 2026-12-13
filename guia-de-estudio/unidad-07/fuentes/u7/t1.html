@@ -14,19 +14,72 @@
     <h3>Fuerza de Lorentz. Flujo magnético. Partículas en E y B: selector de velocidad, Thomson, espectrómetro, efecto Hall <span class="src">· 7.1</span></h3>
     <p class="lead2">En la Unidad VI se calculó el campo que <b>producen</b> las corrientes. Ahora el otro lado: qué le hace un campo magnético a una carga que se mueve, o a un cable con corriente. Con eso se explican el tubo de rayos catódicos, el espectrómetro de masas, el efecto Hall y, en los Temas 2 y 3, la fuerza entre cables y el motor.</p>
 
-    <h4>1. Fuerza magnética sobre una carga en movimiento <span class="prio must">SÍ O SÍ</span></h4>
-    <p>Una carga \(q\) que se mueve con velocidad \(\vec v\) dentro de un campo magnético \(\vec B\) siente una fuerza:</p>
-    <div class="formula">\[ \vec F = q\,\vec v\times\vec B \qquad\qquad F = |q|\,v\,B\,\operatorname{sen}\phi \]</div>
-    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F\)</dt><dd>fuerza magnética [N]</dd><dt>\(q\)</dt><dd>carga <b>con su signo</b> [C]</dd><dt>\(\vec v\)</dt><dd>velocidad de la carga [m/s]</dd><dt>\(\vec B\)</dt><dd>campo magnético externo [T]. Unidades: 1 T = 1 N/(A·m); también se usa el gauss, 1 G = \(10^{-4}\) T</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec v\) y \(\vec B\)</dd></dl></details>
+    <h4>1. Fuerza magnética sobre una carga en movimiento y fuerza de Lorentz <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Es el punto de partida de toda la unidad. Todo lo que sigue (radio de la órbita, selector, Thomson, espectrómetro, Hall, fuerza sobre un cable, par sobre una espira) es esta misma fórmula aplicada a un caso distinto. Por eso conviene dominarla bien: la ecuación, el sentido con la mano derecha y la cuenta con versores.</p>
+
+    <p><b>a) La fuerza magnética.</b> Una carga \(q\) que se mueve con velocidad \(\vec v\) dentro de un campo magnético \(\vec B\) siente una fuerza:</p>
+    <div class="formula">\[ \vec F_B = q\,\vec v\times\vec B \qquad\qquad F_B = |q|\,v\,B\,\operatorname{sen}\phi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F_B\)</dt><dd>fuerza magnética [N]</dd><dt>\(q\)</dt><dd>carga <b>con su signo</b> [C]: protón \(+1{,}6\times10^{-19}\), electrón \(-1{,}6\times10^{-19}\)</dd><dt>\(\vec v\)</dt><dd>velocidad de la carga [m/s]</dd><dt>\(\vec B\)</dt><dd>campo magnético <b>externo</b> (no el que produce la propia carga) [T]</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec v\) y \(\vec B\)</dd></dl></details>
     <ul>
-      <li><b>Dirección:</b> perpendicular al plano que forman \(\vec v\) y \(\vec B\).</li>
-      <li><b>Sentido:</b> regla de la mano derecha. Los dedos van de \(\vec v\) hacia \(\vec B\) por el ángulo menor y el pulgar da \(\vec F\) para una carga <b>positiva</b>. Para una carga negativa (un electrón), la fuerza es la <b>opuesta</b>.</li>
-      <li><b>Módulo:</b> cero si la carga se mueve paralela o antiparalela al campo (\(\phi = 0\) o 180°); máximo, \(|q|vB\), si se mueve perpendicular.</li>
-      <li><b>No hace trabajo:</b> como \(\vec F\perp\vec v\), la fuerza magnética cambia la <b>dirección</b> de la velocidad pero no su <b>módulo</b>. La energía cinética no cambia.</li>
+      <li><b>Dirección:</b> perpendicular al plano que forman \(\vec v\) y \(\vec B\). O sea, perpendicular a los dos a la vez.</li>
+      <li><b>Sentido:</b> regla de la mano derecha (filmina 240):
+        <ol style="margin:4px 0 0">
+          <li>Poné \(\vec v\) y \(\vec B\) con la cola en el mismo punto.</li>
+          <li>Girá \(\vec v\) hacia \(\vec B\) por el ángulo menor, con los dedos de la mano derecha.</li>
+          <li>El pulgar da \(\vec F\) para una carga <b>positiva</b>. Para una negativa, la fuerza es la <b>opuesta</b> (filmina 242).</li>
+        </ol></li>
+      <li><b>Módulo:</b>
+        <ul style="margin:4px 0 0">
+          <li>cero si \(\vec v\parallel\vec B\) (\(\phi = 0°\) o \(180°\)): una carga que se mueve a lo largo de las líneas de campo no siente nada;</li>
+          <li>máximo, \(|q|vB\), si \(\vec v\perp\vec B\);</li>
+          <li>cero si la carga está quieta: el campo magnético no hace nada sobre cargas en reposo.</li>
+        </ul></li>
+      <li><b>Solo cuenta la componente perpendicular.</b> \(v\operatorname{sen}\phi = v_\perp\) es la parte de la velocidad perpendicular a \(\vec B\). La componente paralela no aporta fuerza.</li>
     </ul>
 {{Q 07 01:02}}La fuerza es un vector que es perpendicular al plano que contiene a los vectores velocidad y campo magnético. Y el sentido de esa fuerza está dado por la regla de la mano derecha. Vamos a unir con los dedos desde la velocidad hacia el campo magnético y el pulgar nos indica entonces el sentido de esa fuerza.{{/Q}}
-    <p><b>Fuerza de Lorentz</b> (la general, con los dos campos): \(\vec F = q\vec E + q\,\vec v\times\vec B\). Es la que se usa en el selector de velocidades.</p>
-    <p class="trap"><b>Error típico:</b> olvidarse del signo del electrón. La forma segura es hacer el producto vectorial con versores (como en la resolución de la cátedra) y multiplicar por \(q = -1{,}6\times10^{-19}\) C. Ejemplo (Rocchietti 25.2): un electrón disparado hacia arriba con \(10^6\) m/s en Córdoba, donde la componente horizontal del campo terrestre es 0,157 G y apunta al norte. \(F = evB = 1{,}6\times10^{-19}\cdot10^6\cdot1{,}57\times10^{-5} = 2{,}5\times10^{-18}\) N; para una carga positiva sería hacia el oeste, así que para el electrón es hacia el <b>este</b>. La aceleración es \(F/m = 2{,}8\times10^{12}\) m/s².</p>
+{{Q 07 02:03}}Una carga que se mueva paralela o antiparalela al campo magnético exterior no experimenta una fuerza sobre ella. Si la partícula se mueve a 90 grados con respecto a un campo externo, la fuerza que aparece sobre ella es máxima y si la partícula se mueve con un ángulo phi con respecto a ese campo externo, la fuerza va a depender del seno de ese ángulo.{{/Q}}
+
+    <p><b>b) De dónde sale el tesla.</b> Despejando de \(F = qvB\): \(B = \dfrac{F}{qv}\). Entonces 1 T = 1 N/(C·m/s), y como 1 C/s = 1 A, queda <b>1 T = 1 N/(A·m)</b>. Es un campo enorme: el de la Tierra es de unos \(5\times10^{-5}\) T. Por eso también se usa el gauss: 1 G = \(10^{-4}\) T (por ejemplo, 0,157 G = \(1{,}57\times10^{-5}\) T en Rocchietti 25.2).</p>
+
+    <p><b>c) Cómo hacer la cuenta con versores</b> (así lo resuelve la cátedra en los parciales). Los productos de los versores siguen el orden circular \(\hat\imath\to\hat\jmath\to\hat k\to\hat\imath\):</p>
+    <div class="formula">\[ \hat\imath\times\hat\jmath = \hat k \quad \hat\jmath\times\hat k = \hat\imath \quad \hat k\times\hat\imath = \hat\jmath \qquad\qquad \hat\jmath\times\hat\imath = -\hat k \quad \hat k\times\hat\jmath = -\hat\imath \quad \hat\imath\times\hat k = -\hat\jmath \qquad\qquad \hat\imath\times\hat\imath = 0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\hat\imath\), \(\hat\jmath\), \(\hat k\)</dt><dd>versores de los ejes \(x\), \(y\), \(z\). En un dibujo plano, \(\hat k\) sale de la hoja (⊙) y \(-\hat k\) entra (⊗)</dd><dt>en el orden</dt><dd>da positivo; al revés, negativo; un versor por sí mismo, cero</dd></dl></details>
+    <p>Con vectores generales se usa el determinante: \(\vec v\times\vec B = (v_yB_z - v_zB_y)\,\hat\imath + (v_zB_x - v_xB_z)\,\hat\jmath + (v_xB_y - v_yB_x)\,\hat k\). Receta para no equivocarse:</p>
+    <ol class="steps">
+      <li>Escribí \(\vec v\) y \(\vec B\) con versores (por ejemplo, "campo entrante" = \(-B\,\hat k\)).</li>
+      <li>Hacé el producto de los versores con la tabla.</li>
+      <li>Recién al final multiplicá por \(q\) <b>con su signo</b>.</li>
+      <li>Verificá con la mano derecha que el resultado tenga sentido.</li>
+    </ol>
+    <p class="ex"><b>Ejemplo con componentes (final de septiembre 2020, problema 1 b):</b> una carga \(+e\) se mueve saliendo de la hoja, \(\vec v = 1{,}5\times10^6\,\hat k\) m/s, en un punto donde \(\vec B = (-2{,}5\,\hat\imath + 7{,}5\,\hat\jmath)\times10^{-5}\) T.<br>
+    · \(\hat k\times\hat\imath = \hat\jmath\) y \(\hat k\times\hat\jmath = -\hat\imath\), así que \(\vec v\times\vec B = (-112{,}5\,\hat\imath - 37{,}5\,\hat\jmath)\) T·m/s.<br>
+    · Por \(e = 1{,}6\times10^{-19}\) C: \(\vec F = (-1{,}8\,\hat\imath - 0{,}6\,\hat\jmath)\times10^{-17}\) N, \(|F| = 1{,}9\times10^{-17}\) N.<br>
+    · Control: \(\vec F\) es perpendicular a \(\vec v\) (no tiene componente \(z\)) y a \(\vec B\): \((-1{,}8)(-2{,}5) + (-0{,}6)(7{,}5) = 0\) ✓. El problema completo está en el ejercicio 1 del Tema 2.</p>
+    <p class="trap"><b>Error típico: olvidarse del signo del electrón.</b> Ejemplo (Rocchietti 25.2): un electrón disparado hacia arriba con \(10^6\) m/s en Córdoba, donde la componente horizontal del campo terrestre es 0,157 G y apunta al norte.<br>
+    · Con este = \(\hat\imath\), norte = \(\hat\jmath\), arriba = \(\hat k\): \(\vec v\times\vec B = vB\,(\hat k\times\hat\jmath) = -vB\,\hat\imath\) (oeste).<br>
+    · Por \(q = -e\): \(\vec F = +evB\,\hat\imath\), hacia el <b>este</b>, de módulo \(1{,}6\times10^{-19}\cdot10^6\cdot1{,}57\times10^{-5} = 2{,}5\times10^{-18}\) N.<br>
+    · La aceleración es \(F/m = 2{,}8\times10^{12}\) m/s²: enorme, porque la masa del electrón es diminuta.</p>
+
+    <p><b>d) La fuerza de Lorentz.</b> Si en la misma región hay un campo eléctrico y uno magnético, la fuerza total sobre la carga es la suma de las dos:</p>
+    <div class="formula">\[ \vec F = q\,\vec E + q\,\vec v\times\vec B = q\,(\vec E + \vec v\times\vec B) \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(q\vec E\)</dt><dd>fuerza eléctrica (Unidad I) [N]</dd><dt>\(q\vec v\times\vec B\)</dt><dd>fuerza magnética [N]</dd><dt>\(\vec E\)</dt><dd>campo eléctrico [N/C = V/m]</dd></dl></details>
+    <p>Las dos fuerzas se comportan muy distinto:</p>
+    <ul>
+      <li><b>Si la carga está quieta:</b> la eléctrica actúa igual; la magnética es cero.</li>
+      <li><b>Dirección:</b> la eléctrica va a lo largo de \(\vec E\) (o al revés si \(q &lt; 0\)); la magnética va perpendicular a \(\vec B\) y a \(\vec v\).</li>
+      <li><b>Dependencia con la velocidad:</b> la eléctrica no depende de \(v\); la magnética es proporcional a \(v\). Por eso el selector distingue velocidades.</li>
+      <li><b>Trabajo:</b> la eléctrica puede hacerlo (\(W = q\,\Delta V\)) y cambia la rapidez. La magnética <b>nunca</b>: solo cambia la dirección de la velocidad.</li>
+    </ul>
+    <p><b>Por qué la magnética no hace trabajo:</b> la potencia de una fuerza es \(P = \vec F\cdot\vec v\), y \((q\vec v\times\vec B)\cdot\vec v = 0\) porque \(\vec v\times\vec B\) es perpendicular a \(\vec v\). Entonces, en presencia de los dos campos, la energía cinética solo la cambia el eléctrico: \(\Delta K = q\,(V_i - V_f)\). Una carga positiva gana energía yendo hacia menor potencial; un electrón, yendo hacia mayor potencial (por eso en el P7 el electrón va de la placa negativa a la positiva). Esto se usa en todos los P7: primero la carga se acelera con un \(\Delta V\) (solo eléctrico) y después entra al campo magnético, donde conserva la rapidez.</p>
+
+    <p><b>e) Qué movimiento hace la partícula</b> según qué campos haya:</p>
+    <ul>
+      <li><b>Solo \(\vec E\) uniforme:</b> aceleración constante \(q\vec E/m\). Si entra perpendicular al campo, hace una <b>parábola</b>, como un tiro horizontal (cuadernillo 7.2.6, Rocchietti 25.1: el tubo de rayos catódicos).</li>
+      <li><b>Solo \(\vec B\) uniforme, \(\vec v\perp\vec B\):</b> <b>circunferencia</b> con rapidez constante (punto 3).</li>
+      <li><b>Solo \(\vec B\) uniforme, \(\vec v\) oblicua:</b> <b>hélice</b> (punto 4).</li>
+      <li><b>\(\vec E\perp\vec B\), ambos perpendiculares a \(\vec v\), con \(v = E/B\):</b> la fuerza de Lorentz es cero y sigue en <b>línea recta</b>. Es el selector de velocidades (punto 5), la base de Thomson y del espectrómetro.</li>
+    </ul>
+    <p class="key"><b>Para el coloquio, en este orden:</b> 1) la fórmula y el dibujo con \(\vec v\), \(\vec B\) y \(\vec F\) perpendiculares; 2) mano derecha y el caso de la carga negativa; 3) cuándo es cero y cuándo es máxima; 4) que no hace trabajo y por qué; 5) la fuerza de Lorentz con los dos campos; 6) unidad tesla. Con eso, el resto del 7.1 son aplicaciones.</p>
 
     <h4>2. Flujo magnético y ley de Gauss para B <span class="prio must">SÍ O SÍ</span></h4>
     <p>El flujo magnético mide cuántas líneas de campo atraviesan una superficie. Es la base de toda la Unidad VIII (Faraday).</p>
