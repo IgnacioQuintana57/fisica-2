@@ -1,0 +1,17 @@
+{
+  "temas": {
+    "1": "Lorentz y partículas en E y B",
+    "2": "Fuerza sobre conductores",
+    "3": "Par sobre una espira"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El P7 del 2º parcial 2025, el selector del final de septiembre 2020 y el espectrómetro del cuadernillo (7.2.8) están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">El problema 1 del final de septiembre 2020, el 27.7 del intensivo y el conductor curvo de Rocchietti 27.4 están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>. El P9 del 2º parcial 2025 está en la teoría (punto 3).</p>",
+    "3": "<p class=\"note\">El P10 del 2º parcial 2025, las dos bobinas de los finales 2020 y la espira inclinada del 2º parcial 2026 están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>.</p>"
+  },
+  "videos": {
+    "07": "1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad VII",
+  "nav_texto": "Prácticos U-VII"
+}

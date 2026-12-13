@@ -1,0 +1,120 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Fuerza de Lorentz y partículas en campos E y B</h2><span class="tag">punto 7.1 · clase 07 (00:00–22:20) · es el P7 del práctico · el punto que más sale en coloquio</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Es el punto más tomado de toda la materia: 10/42 en coloquio.</b> También es el <b>P7 del final</b>: una partícula acelerada por una diferencia de potencial que entra a un selector de velocidades o a un campo B. Casi todo es SÍ O SÍ:
+  <ul style="margin:6px 0 0">
+    <li>\(\vec F = q\vec v\times\vec B\) con la regla de la mano derecha y el signo de la carga.</li>
+    <li>El flujo magnético y la ley de Gauss para B.</li>
+    <li>El movimiento circular (radio, \(\omega\) y frecuencia).</li>
+    <li>El selector de velocidades, Thomson, el espectrómetro y el efecto Hall.</li>
+  </ul>
+  Solo para leer: la hélice, la botella magnética, los cinturones de Van Allen y el ciclotrón.</div>
+  <div class="sheet" id="t-lorentz">
+    <h3>Fuerza de Lorentz. Flujo magnético. Partículas en E y B: selector de velocidad, Thomson, espectrómetro, efecto Hall <span class="src">· 7.1</span></h3>
+    <p class="lead2">En la Unidad VI se calculó el campo que <b>producen</b> las corrientes. Ahora el otro lado: qué le hace un campo magnético a una carga que se mueve, o a un cable con corriente. Con eso se explican el tubo de rayos catódicos, el espectrómetro de masas, el efecto Hall y, en los Temas 2 y 3, la fuerza entre cables y el motor.</p>
+
+    <h4>1. Fuerza magnética sobre una carga en movimiento <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una carga \(q\) que se mueve con velocidad \(\vec v\) dentro de un campo magnético \(\vec B\) siente una fuerza:</p>
+    <div class="formula">\[ \vec F = q\,\vec v\times\vec B \qquad\qquad F = |q|\,v\,B\,\operatorname{sen}\phi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F\)</dt><dd>fuerza magnética [N]</dd><dt>\(q\)</dt><dd>carga <b>con su signo</b> [C]</dd><dt>\(\vec v\)</dt><dd>velocidad de la carga [m/s]</dd><dt>\(\vec B\)</dt><dd>campo magnético externo [T]. Unidades: 1 T = 1 N/(A·m); también se usa el gauss, 1 G = \(10^{-4}\) T</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec v\) y \(\vec B\)</dd></dl></details>
+    <ul>
+      <li><b>Dirección:</b> perpendicular al plano que forman \(\vec v\) y \(\vec B\).</li>
+      <li><b>Sentido:</b> regla de la mano derecha. Los dedos van de \(\vec v\) hacia \(\vec B\) por el ángulo menor y el pulgar da \(\vec F\) para una carga <b>positiva</b>. Para una carga negativa (un electrón), la fuerza es la <b>opuesta</b>.</li>
+      <li><b>Módulo:</b> cero si la carga se mueve paralela o antiparalela al campo (\(\phi = 0\) o 180°); máximo, \(|q|vB\), si se mueve perpendicular.</li>
+      <li><b>No hace trabajo:</b> como \(\vec F\perp\vec v\), la fuerza magnética cambia la <b>dirección</b> de la velocidad pero no su <b>módulo</b>. La energía cinética no cambia.</li>
+    </ul>
+{{Q 07 01:02}}La fuerza es un vector que es perpendicular al plano que contiene a los vectores velocidad y campo magnético. Y el sentido de esa fuerza está dado por la regla de la mano derecha. Vamos a unir con los dedos desde la velocidad hacia el campo magnético y el pulgar nos indica entonces el sentido de esa fuerza.{{/Q}}
+    <p><b>Fuerza de Lorentz</b> (la general, con los dos campos): \(\vec F = q\vec E + q\,\vec v\times\vec B\). Es la que se usa en el selector de velocidades.</p>
+    <p class="trap"><b>Error típico:</b> olvidarse del signo del electrón. La forma segura es hacer el producto vectorial con versores (como en la resolución de la cátedra) y multiplicar por \(q = -1{,}6\times10^{-19}\) C. Ejemplo (Rocchietti 25.2): un electrón disparado hacia arriba con \(10^6\) m/s en Córdoba, donde la componente horizontal del campo terrestre es 0,157 G y apunta al norte. \(F = evB = 1{,}6\times10^{-19}\cdot10^6\cdot1{,}57\times10^{-5} = 2{,}5\times10^{-18}\) N; para una carga positiva sería hacia el oeste, así que para el electrón es hacia el <b>este</b>. La aceleración es \(F/m = 2{,}8\times10^{12}\) m/s².</p>
+
+    <h4>2. Flujo magnético y ley de Gauss para B <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El flujo magnético mide cuántas líneas de campo atraviesan una superficie. Es la base de toda la Unidad VIII (Faraday).</p>
+    <div class="formula">\[ d\Phi_B = \vec B\cdot d\vec S \qquad \Phi_B = \iint_S \vec B\cdot d\vec S \qquad \Phi_B = B\,S\cos\phi \ \ (\text{B uniforme, superficie plana}) \qquad \oint_S \vec B\cdot d\vec S = 0 \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi_B\)</dt><dd>flujo magnético [Wb]; 1 Wb = 1 T·m² = 1 N·m/A</dd><dt>\(d\vec S\)</dt><dd>vector perpendicular a la superficie, de módulo igual al área del pedacito</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec B\) y la <b>normal</b> a la superficie (no el plano)</dd><dt>\(\oint_S\)</dt><dd>integral sobre una superficie <b>cerrada</b></dd></dl></details>
+    <p><b>Ley de Gauss para el magnetismo:</b> el flujo de B por cualquier superficie cerrada es cero. Todas las líneas que entran salen, porque son cerradas. Quiere decir que <b>no existen monopolos magnéticos</b>: no hay un polo norte suelto. Comparala con la de Gauss eléctrica, donde el flujo es \(q_{\text{enc}}/\varepsilon_0\).</p>
+{{Q 07 05:14}}La ley de Gauss aplicada al campo magnético establece que el flujo de B a lo largo de una superficie cerrada es igual a cero. Esta ley integral de Gauss para el campo magnético nos dice que no existen monopolos magnéticos. Las líneas de campo magnético son cerradas.{{/Q}}
+
+    <h4>3. Movimiento circular en un campo uniforme <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si la partícula entra <b>perpendicular</b> a un \(\vec B\) uniforme, la fuerza es siempre perpendicular a la velocidad y de módulo constante: es una fuerza centrípeta, y la partícula hace un <b>movimiento circular uniforme</b>.</p>
+    <div class="deriv"><b>Demostración · radio y frecuencia</b>
+      <ol class="steps">
+        <li><b>Segunda ley de Newton</b> con la fuerza centrípeta: \(|q|vB = m\dfrac{v^2}{R}\).</li>
+        <li><b>Radio:</b> despejando, \(R = \dfrac{mv}{|q|B}\). Es la cantidad de movimiento \(p = mv\) sobre \(|q|B\).</li>
+        <li><b>Velocidad angular:</b> \(\omega = \dfrac{v}{R} = \dfrac{|q|B}{m}\). <b>No depende de \(v\) ni de \(R\)</b>: las partículas rápidas dan vueltas más grandes, pero en el mismo tiempo. Es el principio del ciclotrón.</li>
+        <li><b>Frecuencia y período:</b> \(f = \dfrac{\omega}{2\pi} = \dfrac{|q|B}{2\pi m}\), \(T = 1/f\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ R = \frac{m\,v}{|q|\,B} \qquad\qquad \omega = \frac{|q|\,B}{m} \qquad\qquad f = \frac{|q|\,B}{2\pi m} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio de la órbita [m]</dd><dt>\(m\)</dt><dd>masa [kg]: electrón \(9{,}1\times10^{-31}\), protón \(1{,}67\times10^{-27}\)</dd><dt>\(\omega\)</dt><dd>velocidad angular [rad/s] (frecuencia de ciclotrón)</dd><dt>\(f\)</dt><dd>vueltas por segundo [Hz]</dd></dl></details>
+{{Q 07 07:23}}Cuando la partícula ingresa perpendicular al campo magnético, el campo magnético modifica la dirección de la velocidad de la partícula, pero no modifica el módulo de la velocidad. Entonces produce sobre ella un movimiento circular uniforme de radio R.{{/Q}}
+    <p><b>Si te dan la energía en vez de la velocidad</b> (lo más común), usá \(K = \tfrac12mv^2\), o sea \(v = \sqrt{2K/m}\). Si la partícula fue acelerada desde el reposo por una diferencia de potencial \(\Delta V\): \(|q|\Delta V = \tfrac12mv^2\), así que \(v = \sqrt{2|q|\Delta V/m}\). Recordá que 1 eV = \(1{,}6\times10^{-19}\) J.</p>
+    <p class="ex"><b>Ejemplo (Rocchietti 25.3 / cuadernillo 7.2.2):</b> un protón de 200 keV en 500 G. \(K = 3{,}2\times10^{-14}\) J, \(v = \sqrt{2K/m} = 6{,}19\times10^6\) m/s. \(R = \dfrac{1{,}67\times10^{-27}\cdot6{,}19\times10^6}{1{,}6\times10^{-19}\cdot0{,}05} = 1{,}29\) m y \(f = \dfrac{eB}{2\pi m} = 7{,}6\times10^5\) Hz.</p>
+
+    <h4>4. Hélice, botella magnética y cinturones de Van Allen <span class="prio read">Para tener en cuenta</span></h4>
+    <p><b>Entrada oblicua.</b> Si \(\vec v\) no es perpendicular a \(\vec B\), se separa en dos componentes. La perpendicular, \(v_\perp\), da vueltas (\(R = mv_\perp/|q|B\)). La paralela, \(v_\parallel\), no siente fuerza y avanza a velocidad constante. El resultado es una <b>hélice</b>.</p>
+    <p><b>Campo no uniforme.</b> Cerca de donde las líneas se juntan (los extremos), la fuerza tiene una componente que empuja la partícula hacia el centro. Así funciona la <b>botella magnética</b>, que encierra un gas ionizado a millones de grados sin tocar paredes. La Tierra hace lo mismo con las partículas del Sol (los <b>cinturones de Van Allen</b>). Cerca de los polos esas partículas chocan con la atmósfera y producen las <b>auroras</b>.</p>
+    <p><b>Ciclotrón</b> (está en Rocchietti y en el cuadernillo, no en las filminas). Dos "des" huecas en un campo B. Una tensión alterna con la frecuencia de ciclotrón \(f = qB/2\pi m\) acelera la partícula cada vez que cruza el hueco. El radio crece, pero el tiempo por vuelta no cambia. Al salir con el radio máximo \(R\): \(v = qBR/m\) y \(K = q^2B^2R^2/2m\).</p>
+
+    <h4>5. Selector de velocidades (campos cruzados) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un \(\vec E\) y un \(\vec B\) perpendiculares entre sí y a la velocidad. Sobre una carga positiva la fuerza eléctrica \(q\vec E\) va para un lado y la magnética \(q\vec v\times\vec B\) para el otro. Pasa <b>sin desviarse</b> solo la partícula para la que la fuerza de Lorentz es cero:</p>
+    <div class="formula">\[ \vec F = q\vec E + q\,\vec v\times\vec B = 0 \quad\Rightarrow\quad qE = qvB \quad\Rightarrow\quad v = \frac{E}{B} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E\)</dt><dd>campo eléctrico entre las placas [V/m = N/C]; si te dan las placas, \(E = \Delta V/d\)</dd><dt>\(B\)</dt><dd>campo magnético [T]</dd><dt>\(v = E/B\)</dt><dd>la única velocidad que pasa derecho [m/s]. No depende ni de la carga ni de la masa</dd></dl></details>
+    <ul>
+      <li><b>Más rápidas</b> (\(v > E/B\)): gana la fuerza magnética y se desvían hacia su lado.</li>
+      <li><b>Más lentas:</b> gana la eléctrica.</li>
+      <li>Si la carga es negativa, se invierten <b>las dos</b> fuerzas, así que la condición \(v = E/B\) sigue igual.</li>
+      <li><b>Para dibujar \(\vec E\)</b> (lo piden en el P7): hallá primero hacia dónde va \(\vec F_B\) (mano derecha y signo). \(\vec F_E\) tiene que apuntar al revés. Si la carga es positiva, \(\vec E\) va como \(\vec F_E\); si es un electrón, \(\vec E\) va al revés de \(\vec F_E\).</li>
+    </ul>
+{{Q 07 11:40}}Cuando la fuerza de Lorentz es igual a cero ocurre que la velocidad de las partículas coinciden con el cociente de los módulos de los campos eléctricos y magnético. En ese momento las partículas que tienen una velocidad igual al cociente entre el módulo de campo eléctrico dividido campo magnético pasan sin ser desviadas.{{/Q}}
+
+    <h4>6. Experimento de Thomson: la relación e/m <span class="prio must">SÍ O SÍ</span></h4>
+    <p>En 1897 J. J. Thomson midió la relación carga/masa de los "rayos catódicos", que todavía no se sabía que eran electrones. En un tubo al vacío, un cátodo caliente emite partículas (emisión termoiónica). Una diferencia de potencial \(V\) las acelera hasta el ánodo, pasan por unas ranuras y entran a un selector de velocidades. Se ajustan \(E\) y \(B\) hasta que el haz llega derecho a la pantalla.</p>
+    <div class="deriv"><b>Demostración · e/m</b>
+      <ol class="steps">
+        <li><b>Entre cátodo y ánodo</b> la energía potencial se convierte en cinética: \(\tfrac12mv^2 = eV\), así que \(v = \sqrt{2eV/m}\).</li>
+        <li><b>En el selector</b> pasan derecho si \(v = E/B\).</li>
+        <li><b>Igualando</b> las dos velocidades: \(\sqrt{\dfrac{2eV}{m}} = \dfrac{E}{B}\), y elevando al cuadrado, \(\dfrac{e}{m} = \dfrac{E^2}{2VB^2}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \frac{e}{m} = \frac{E^2}{2\,V\,B^2} \approx 1{,}76\times10^{11}\ \text{C/kg} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V\)</dt><dd>tensión aceleradora entre cátodo y ánodo [V]</dd><dt>\(E\), \(B\)</dt><dd>campos del selector para los que el haz no se desvía</dd><dt>\(e/m\)</dt><dd>carga específica del electrón [C/kg]</dd></dl></details>
+    <p>Thomson solo pudo medir el cociente. Unos 15 años después, Millikan midió la carga \(e\) (con las gotas de aceite) y de ahí salió la masa del electrón.</p>
+{{Q 07 14:54}}La variación de energía cinética es igual a la variación de energía potencial. Eso permite despejar la velocidad con la que salen los electrones del cátodo, que es igual a la raíz cuadrada de dos veces la carga del electrón por la diferencia de potencial entre ánodo y cátodo sobre la masa del electrón. Si esa velocidad se iguala con la relación de los módulos de campo eléctrico y campo magnético, entonces es posible sacar la relación carga masa.{{/Q}}
+
+    <h4>7. Espectrómetro de masas <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Sirve para separar <b>isótopos</b>: átomos con el mismo número de protones pero distinta cantidad de neutrones, o sea misma carga y distinta masa.</p>
+    <ol class="steps">
+      <li>Los iones pasan primero por un selector de velocidades, y salen todos con la misma \(v = E/B\).</li>
+      <li>Después entran a una zona con otro campo \(B'\), sin campo eléctrico, donde hacen media circunferencia de radio \(R = mv/qB'\).</li>
+      <li>Como \(v\), \(q\) y \(B'\) son iguales para todos, <b>el radio es proporcional a la masa</b>. Cada isótopo pega en un lugar distinto de la placa detectora, a una distancia \(2R\) de la entrada.</li>
+    </ol>
+    <div class="formula">\[ R = \frac{m\,v}{q\,B'} = \frac{m\,E}{q\,B\,B'} \qquad\qquad \text{sin selector, acelerado por }\Delta V\!:\ R = \frac{1}{B}\sqrt{\frac{2m\,\Delta V}{q}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(B\), \(E\)</dt><dd>campos del selector</dd><dt>\(B'\)</dt><dd>campo de la cámara de desviación (puede ser igual a \(B\))</dd><dt>\(m\)</dt><dd>masa del ion; en uma, 1 u = \(1{,}66\times10^{-27}\) kg</dd></dl></details>
+    <p>Si en cambio los iones solo se aceleran con la misma \(\Delta V\) (cuadernillo 7.2.8), entonces \(R\propto\sqrt m\).</p>
+{{Q 07 17:04}}Los isótopos salen todos despedidos con una velocidad que al ingresar al selector de velocidades de campo cruzado terminan con una velocidad todos del mismo valor. Luego esas partículas ingresan a una zona de campo magnético. El campo magnético produce trayectorias circulares sobre esas partículas, donde los radios son directamente proporcionales a las masas de esos elementos.{{/Q}}
+
+    <h4>8. Efecto Hall <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Edwin Hall, 1879. Una placa conductora lleva corriente (densidad \(J_x\)) y está dentro de un campo \(B_y\) perpendicular. Los portadores que se mueven con velocidad de arrastre \(v_d\) sienten la fuerza magnética y se acumulan sobre una de las caras. Eso crea un campo eléctrico transversal \(E_z\) (el campo Hall). La acumulación sigue hasta que la fuerza eléctrica equilibra a la magnética, y entonces entre las dos caras se mide el <b>voltaje Hall</b>.</p>
+    <ul>
+      <li><b>Signo de los portadores.</b> Con la corriente en el mismo sentido, portadores positivos y negativos se acumulan <b>en la misma cara</b>, porque al invertir el signo de \(q\) también se invierte \(\vec v_d\). Lo que cambia es la polaridad del voltaje. En los metales la polaridad medida es la de portadores <b>negativos</b>: así se demostró que la corriente en los metales la llevan electrones.</li>
+      <li><b>Concentración y velocidad de arrastre.</b> En equilibrio \(qE_z + qv_dB_y = 0\), así que \(v_d = E_z/B_y\) en módulo. Con \(J_x = nqv_d\) queda \(nq = -\dfrac{J_xB_y}{E_z}\). Midiendo \(J\), \(B\) y \(E\) se obtienen \(v_d\) y \(n\).</li>
+    </ul>
+    <div class="formula">\[ q\,E_z + q\,v_d\,B_y = 0 \qquad\qquad n\,q = -\frac{J_x\,B_y}{E_z} \qquad\qquad V_H = \frac{I\,B}{n\,q\,t} = R_H\,\frac{I\,B}{t} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(J_x\)</dt><dd>densidad de corriente [A/m²]</dd><dt>\(E_z\)</dt><dd>campo eléctrico Hall entre las caras [V/m]</dd><dt>\(n\)</dt><dd>portadores por unidad de volumen [1/m³]</dd><dt>\(V_H\)</dt><dd>voltaje Hall [V]</dd><dt>\(t\)</dt><dd>espesor de la placa en la dirección de \(\vec B\) [m]</dd><dt>\(R_H = 1/nq\)</dt><dd>coeficiente Hall [m³/C]; negativo en la mayoría de los metales</dd></dl></details>
+    <p>\(V_H\) es proporcional a \(B\): por eso las <b>sondas Hall</b> se usan para medir campos magnéticos (Rocchietti 26.2). La forma \(V_H = R_HIB/t\) sale de \(V_H = E_z\,w\) y de \(J = I/(w\,t)\).</p>
+{{Q 07 20:10}}Se mide esta diferencia de potencial y se puede ver que el punto A tiene un potencial más grande que el punto B, esto es lo que se demostró en experimentos. Si hubieran sido portadores positivos de carga, la diferencia de potencial hubiera sido potencial en B más grande que el potencial en A y eso no se ha demostrado en los experimentos. Entonces se concluye que el signo de los portadores de carga en los metales es negativo.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1" target="_blank" rel="noopener">07 · 00:01 Fuerza sobre una carga</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=193" target="_blank" rel="noopener">07 · 03:13 Líneas y flujo</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=314" target="_blank" rel="noopener">07 · 05:14 Gauss para B</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=377" target="_blank" rel="noopener">07 · 06:17 Movimiento circular</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=508" target="_blank" rel="noopener">07 · 08:28 Hélice y Van Allen</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=634" target="_blank" rel="noopener">07 · 10:34 Selector</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=766" target="_blank" rel="noopener">07 · 12:46 Thomson</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=961" target="_blank" rel="noopener">07 · 16:01 Espectrómetro</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1084" target="_blank" rel="noopener">07 · 18:04 Efecto Hall</a></div>
+    <figure class="slides" data-k="lorentz">
+      <figcaption><b>Filminas de la cátedra</b> · Fuerza magnética (239–242) · líneas y flujo (243–244) · Gauss para B (245) · movimiento circular (246) · hélice, botella, Van Allen (247–248) · selector (249) · Thomson (250) · espectrómetro (251) · Hall (252–253).</figcaption>
+      <div class="strip">{{STRIP:239-253}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

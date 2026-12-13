@@ -1,0 +1,77 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Fuerza sobre conductores y entre conductores paralelos</h2><span class="tag">punto 7.2 · clase 07 (22:20–31:00) · es el P9 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>En coloquio salió poco (1/42), pero es el P9 del final:</b> la fuerza por unidad de longitud entre dos conductores paralelos. Salió en el 2º parcial 2025 y en el final de 2020.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> \(\vec F = I\vec l\times\vec B\) con su deducción y la fuerza entre conductores paralelos (atracción o repulsión). Es de las cuentas más fáciles de la materia: no la regales.</li>
+    <li><b>Para tener en cuenta:</b> el conductor curvo y las dos definiciones del ampere (la vieja se puede preguntar en un V/F).</li>
+  </ul></div>
+  <div class="sheet" id="t-conductor">
+    <h3>Fuerza sobre un conductor. Fuerza entre conductores paralelos. Definición del ampere <span class="src">· 7.2</span></h3>
+    <p class="lead2">Un cable con corriente es un montón de cargas moviéndose. Si está dentro de un campo magnético, cada una siente \(q\vec v_d\times\vec B\), y la suma de todas es una fuerza sobre el cable. Con eso se explica por qué dos cables con corriente se atraen o se repelen, que es la base del motor.</p>
+
+    <h4>1. Fuerza sobre un conductor recto <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · de la carga al cable (filmina 254)</b>
+      <ol class="steps">
+        <li><b>Una carga.</b> Cada portador se mueve con la velocidad de arrastre: \(\vec F_q = q\,\vec v_d\times\vec B\).</li>
+        <li><b>Cuántas hay.</b> En un tramo de largo \(l\) y sección \(S\) hay \(nSl\) portadores (\(n\) por unidad de volumen).</li>
+        <li><b>Sumar.</b> \(F = (nSl)(qv_dB) = (nqv_dS)(lB)\).</li>
+        <li><b>Reconocer la corriente.</b> \(nqv_dS = I\) (Unidad IV). Queda \(F = IlB\), y en forma vectorial, con \(\vec l\) en el sentido de la corriente, \(\vec F = I\,\vec l\times\vec B\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \vec F = I\,\vec l\times\vec B \qquad F = I\,l\,B\,\operatorname{sen}\phi \qquad\text{(conductor curvo o B no uniforme: } d\vec F = I\,d\vec l\times\vec B\text{)} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(I\)</dt><dd>corriente [A]</dd><dt>\(\vec l\)</dt><dd>vector del largo del tramo [m], <b>en el sentido de la corriente</b> (hace el papel de \(q\vec v\))</dd><dt>\(\phi\)</dt><dd>ángulo entre el cable y \(\vec B\)</dd></dl></details>
+    <p><b>Sentido:</b> la misma mano derecha que en el Tema 1, pero con \(\vec l\) (la corriente) en lugar de \(\vec v\). No importa el signo de los portadores: si fueran negativos, irían al revés y el producto daría lo mismo. Si el cable es paralelo a \(\vec B\), no hay fuerza.</p>
+{{Q 07 23:27}}Podemos ver que n por q por la velocidad y por la superficie constituye la corriente eléctrica. Entonces si ahora transformamos en vectores L y B obtenemos la expresión de fuerza sobre un elemento de corriente I por L por B. Esta fuerza va en Newton cuando la corriente está en amper, L se mide en metro y B en Tesla.{{/Q}}
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (cuadernillo 7.1.1):</b> un conductor de 30 cm y 20 g cuelga de un resorte (\(k = 20\) N/m) en un campo de 0,1 T, con 10 A. \(F = IlB = 10\cdot0{,}3\cdot0{,}1 = 0{,}3\) N (hacia abajo, como el peso). En la solución dice "0,03" en la cuenta, pero el resultado 0,3 N es el correcto. Estiramiento: \(x = (mg + F)/k = (0{,}196 + 0{,}3)/20 = 2{,}5\) cm.</p>
+
+    <h4>2. Conductor curvo <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Para un tramo curvo hay que sumar \(d\vec F = I\,d\vec l\times\vec B\) a lo largo del cable. El ejemplo de la clase es una semicircunferencia de radio \(R\) en un campo saliente, entre dos tramos rectos de largo \(L\):</p>
+    <div class="deriv"><b>Deducción · semicircunferencia (filminas 258–259)</b>
+      <ol class="steps">
+        <li><b>Elemento.</b> \(dl = R\,d\theta\), perpendicular a \(\vec B\): \(dF = IBR\,d\theta\), apuntando hacia afuera del centro (radial).</li>
+        <li><b>Componentes.</b> \(dF_x = IRB\cos\theta\,d\theta\), \(dF_y = IRB\operatorname{sen}\theta\,d\theta\).</li>
+        <li><b>Integrar de 0 a π.</b> \(F_x = IRB\displaystyle\int_0^\pi\cos\theta\,d\theta = 0\) (se cancela por simetría) y \(F_y = IRB\displaystyle\int_0^\pi\operatorname{sen}\theta\,d\theta = 2IRB\).</li>
+        <li><b>Total.</b> Sumando los tramos rectos (en total \(ILB\), también en \(\hat\jmath\)): \(\vec F = IB(L + 2R)\,\hat\jmath\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \vec F_{\text{semicírculo}} = 2\,I\,R\,B\,\hat\jmath \qquad\qquad \vec F_{\text{total}} = I\,B\,(L + 2R)\,\hat\jmath \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio del tramo curvo [m]</dd><dt>\(L\)</dt><dd>largo total de los tramos rectos [m]</dd><dt>\(\hat\jmath\)</dt><dd>versor perpendicular al diámetro de la semicircunferencia</dd></dl></details>
+    <p class="key"><b>Atajo que conviene saber:</b> en un campo <b>uniforme</b>, la fuerza sobre un cable de cualquier forma es la misma que sobre el cable recto que une sus dos extremos. La semicircunferencia da \(2IRB\), que es \(I\cdot(2R)\cdot B\): la del diámetro. Con eso Rocchietti 27.4 sale en un renglón.</p>
+{{Q 07 29:50}}Vamos a integrar entre 0 y pi estas variables diferencial de tita y vemos que la componente horizontal de la fuerza se hace 0, esto es por la simetría que tiene el conductor de manera de producir componentes iguales y opuestas, entonces en el eje x se cancela y solo sobrevive una componente vertical igual a dos veces el valor de la intensidad de corriente, el radio de esa circunferencia y el módulo del campo magnético.{{/Q}}
+
+    <h4>3. Fuerza entre dos conductores paralelos <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Dos cables largos y paralelos, separados una distancia \(r\), con corrientes \(I_1\) e \(I_2\). Se juntan las dos unidades: el cable 1 produce un campo (Unidad VI) y ese campo empuja al cable 2 (este tema).</p>
+    <div class="deriv"><b>Demostración · fuerza por unidad de longitud (filmina 255)</b>
+      <ol class="steps">
+        <li><b>Campo del 1 en el lugar del 2.</b> Cable infinito: \(B_{12} = \dfrac{\mu_0I_1}{2\pi r}\), perpendicular al cable 2.</li>
+        <li><b>Fuerza sobre un largo \(l\) del 2.</b> \(F_{21} = I_2\,l\,B_{12} = I_2\,l\,\dfrac{\mu_0I_1}{2\pi r}\) (el cable es perpendicular a ese campo, \(\operatorname{sen}90° = 1\)).</li>
+        <li><b>Por unidad de longitud.</b> Se divide por \(l\) (por eso se habla de "fuerza por unidad de longitud", que no depende del largo).</li>
+        <li><b>Al revés.</b> El 2 hace sobre el 1 una fuerza igual y opuesta (tercera ley de Newton): \(F_{12}/l = F_{21}/l\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \frac{F}{l} = \frac{\mu_0\,I_1\,I_2}{2\pi\,r} = 2\times10^{-7}\,\frac{I_1\,I_2}{r} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F/l\)</dt><dd>fuerza por metro de cable [N/m]</dd><dt>\(I_1\), \(I_2\)</dt><dd>corrientes [A]</dd><dt>\(r\)</dt><dd>distancia entre los cables [m]</dd></dl></details>
+    <p class="key"><b>Corrientes en el mismo sentido se atraen; en sentidos opuestos se repelen.</b> Es al revés que con las cargas eléctricas, y se pregunta seguido. Para dibujarlo: en el cable 2, \(\vec B_1\) por la mano derecha; después \(\vec F = I_2\vec l\times\vec B_1\).</p>
+{{Q 07 25:39}}Lo que podemos ver es que las fuerzas por unidad de longitud tienen el mismo módulo y son de atracción. En otras palabras, cuando los conductores son paralelos y llevan corriente en el mismo sentido, sobre ellos aparecen fuerzas de atracción y sus módulos son iguales.{{/Q}}
+    <p class="ex"><b>El P9 del 2º parcial 2025 (problema 4 b):</b> 10 A y 7 A en el mismo sentido, a 40 cm. \(F/l = 2\times10^{-7}\cdot70/0{,}4 = 3{,}5\times10^{-5}\) N/m sobre cada uno, de <b>atracción</b>. La parte a), dónde se anula el campo, está resuelta en la guía de la Unidad VI.</p>
+
+    <h4>4. Definición del ampere <span class="prio read">Para tener en cuenta</span></h4>
+    <p><b>La vieja (hasta el 19/05/2019):</b> "un ampere es la corriente constante que, si circula por dos conductores paralelos infinitos separados un metro en el vacío, hace que cada uno sienta una fuerza de \(2\times10^{-7}\) N por metro de largo". Sale de la fórmula de arriba con \(I_1 = I_2 = 1\) A y \(r = 1\) m.</p>
+    <p><b>La actual (desde el 20/05/2019):</b> el SI se definió a partir de siete constantes fijas. El ampere sale de fijar la carga elemental, \(e = 1{,}602\,176\,634\times10^{-19}\) C exactos, junto con el segundo, que se define con la frecuencia de transición del átomo de cesio 133 (\(\Delta\nu_{\text{Cs}} = 9\,192\,631\,770\) Hz). Un ampere es un coulomb por segundo: \(1/(1{,}602\ldots\times10^{-19})\) cargas elementales por segundo.</p>
+{{Q 07 26:42}}Hasta el 19 de mayo del 2019 se obtenía la definición de la unidad de Amper en base a esta experiencia y se decía que si los conductores están a una distancia de un metro se dice que por ellos va una corriente de un amper cuando la fuerza de atracción sobre ellos es de 2 por 10 a la menos 7 Newton sobre metro.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1344" target="_blank" rel="noopener">07 · 22:24 Fuerza sobre un conductor</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1407" target="_blank" rel="noopener">07 · 23:27 Conductores paralelos</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1602" target="_blank" rel="noopener">07 · 26:42 Definición del ampere</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1668" target="_blank" rel="noopener">07 · 27:48 Conductor curvo</a></div>
+    <figure class="slides" data-k="conductor">
+      <figcaption><b>Filminas de la cátedra</b> · Fuerza sobre un conductor (254) · entre conductores paralelos (255) · definición del ampere, vieja y actual (256–257) · conductor curvo (258–259).</figcaption>
+      <div class="strip">{{STRIP:254-259}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· tres ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

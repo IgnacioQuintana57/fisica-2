@@ -70,6 +70,7 @@ window.UNIDADES = [
   {
     n: "7", titulo: "Interacción magnética", bloque: 2, romano: ["VII"],
     puntos: ["7.1 Lorentz (10/42)", "7.2 Fuerza sobre conductores", "7.3 Torque y momento magnético"],
+    guia: "guia-de-estudio/unidad-07/index.html",
     clases: ["07-clases-grabadas/transcripciones/07_InteraccionMagnetica.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/07-interaccion-magnetica.pdf"],
     resueltos: ["03-parciales/practicos/lazarte-maglione-2025/resolucion-2do-parcial-practico.pdf"],

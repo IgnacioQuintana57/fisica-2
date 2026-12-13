@@ -1,0 +1,98 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Par sobre una espira, momento magnético, galvanómetro y motor</h2><span class="tag">punto 7.3 · clase 07 (31:00–37:45) · es el P10 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ casi todo.</b> En coloquio salió 3/42, y es el <b>P10 del final</b>: momento magnético y torque sobre una espira o bobina. Salió en el 2º parcial 2025, en el de 2026 y en los dos finales de 2020.
+  <ul style="margin:6px 0 0">
+    <li>Las fuerzas sobre la espira rectangular y por qué dan par y no fuerza neta.</li>
+    <li>\(\vec\mu = NI\vec S\) y \(\vec\tau = \vec\mu\times\vec B\), con su dirección.</li>
+    <li>La energía \(U = -\vec\mu\cdot\vec B\).</li>
+    <li>La idea del galvanómetro y del motor de continua.</li>
+  </ul></div>
+  <div class="sheet" id="t-torque">
+    <h3>Torque sobre una espira. Momento magnético. Galvanómetro, motor de continua <span class="src">· 7.3</span></h3>
+    <p class="lead2">Si se cierra el cable en una espira y se la pone en un campo uniforme, las fuerzas sobre los lados se cancelan (no hay fuerza neta), pero no están sobre la misma recta: forman un <b>par</b> que hace girar la espira hasta alinearla con el campo. Es lo que mueve la aguja de un galvanómetro y el rotor de un motor, y es la misma idea que una brújula: una espira con corriente se comporta como un imancito.</p>
+
+    <h4>1. Fuerzas y par sobre una espira rectangular <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una espira rectangular de lados \(a\) y \(b\), con corriente \(I\), en un campo uniforme \(\vec B\). Sea \(\phi\) el ángulo entre la <b>normal</b> a la espira y \(\vec B\).</p>
+    <div class="deriv"><b>Demostración · par sobre la espira (filminas 260–262)</b>
+      <ol class="steps">
+        <li><b>Lados \(b\) (los que se inclinan).</b> Tienen corrientes opuestas, así que sus fuerzas \(F' = IbB\cos\phi\) son iguales, opuestas y están <b>sobre la misma recta</b>: se cancelan sin hacer par.</li>
+        <li><b>Lados \(a\) (perpendiculares a \(\vec B\)).</b> Cada uno siente \(F = IaB\). También son iguales y opuestas (fuerza neta cero), pero están en <b>rectas paralelas</b> separadas.</li>
+        <li><b>Brazo.</b> La distancia entre esas dos rectas, medida perpendicular a las fuerzas, es \(b\operatorname{sen}\phi\).</li>
+        <li><b>Par.</b> \(\tau = F\,b\operatorname{sen}\phi = (IaB)(b\operatorname{sen}\phi) = IabB\operatorname{sen}\phi = ISB\operatorname{sen}\phi\), con \(S = ab\) el área.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \vec F_{\text{neta}} = 0 \qquad\qquad \tau = I\,S\,B\,\operatorname{sen}\phi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\tau\)</dt><dd>par de torsión, torque o "cupla" [N·m]</dd><dt>\(S = ab\)</dt><dd>área de la espira [m²]</dd><dt>\(\phi\)</dt><dd>ángulo entre la <b>normal</b> a la espira y \(\vec B\)</dd></dl></details>
+    <ul>
+      <li><b>Par máximo</b> con \(\phi = 90°\): el campo es <b>paralelo al plano</b> de la espira.</li>
+      <li><b>Par nulo</b> con \(\phi = 0°\): el campo es perpendicular al plano y la espira está en equilibrio <b>estable</b>.</li>
+      <li><b>Con \(\phi = 180°\)</b> el par también es nulo, pero el equilibrio es <b>inestable</b>.</li>
+    </ul>
+    <p>Esto vale para una espira plana de cualquier forma en un campo uniforme, no solo para la rectangular.</p>
+{{Q 07 32:57}}Como estas fuerzas F sobre los lados A están separadas b por el seno de phi, ellas van a producir la torca, mientras que estas otras fuerzas están colineales y tienen el mismo módulo pero el sentido contrario entonces se cancelan. Entonces las fuerzas F son las que terminan haciendo un par de torsión tau.{{/Q}}
+    <p class="trap"><b>La trampa del ángulo:</b> \(\phi\) es entre la <b>normal</b> y \(\vec B\), no entre el plano y \(\vec B\). Si el enunciado dice "el campo es paralelo al plano de la espira", entonces \(\phi = 90°\) y el par es máximo (2º parcial 2025, problema 5). Si dice "la espira forma 30° con el campo", la normal forma 60° (2º parcial 2026, problema 4). Hacé siempre el dibujo con el vector normal.</p>
+
+    <h4>2. Momento magnético: \(\vec\tau = \vec\mu\times\vec B\) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Todo lo que depende de la espira se junta en un solo vector, el <b>momento magnético</b> \(\vec\mu\). Con \(N\) vueltas (una bobina), cada vuelta suma lo mismo:</p>
+    <div class="formula">\[ \vec\mu = N\,I\,\vec S \qquad\qquad \vec\tau = \vec\mu\times\vec B \qquad\qquad \tau = \mu\,B\,\operatorname{sen}\phi \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec\mu\)</dt><dd>momento magnético [A·m²]</dd><dt>\(N\)</dt><dd>número de vueltas (1 para una espira)</dd><dt>\(\vec S\)</dt><dd>vector área: módulo el área, dirección normal a la espira y sentido por la mano derecha (dedos siguiendo la corriente, pulgar = \(\vec S\))</dd><dt>\(\vec\tau\)</dt><dd>par [N·m], perpendicular a \(\vec\mu\) y a \(\vec B\)</dd></dl></details>
+    <p><b>Cómo se resuelve un P10</b> (como lo hace la cátedra):</p>
+    <ol class="steps">
+      <li>Calculá el área (si te dan la circunferencia, \(R = \text{perímetro}/2\pi\)).</li>
+      <li>Calculá \(\mu = NIS\) y su dirección con la mano derecha. Corriente antihoraria vista desde \(+z\) da \(+\hat k\); horaria, \(-\hat k\).</li>
+      <li>Hacé \(\vec\tau = \vec\mu\times\vec B\) con versores (por ejemplo \(\hat k\times\hat\jmath = -\hat\imath\)) y dibujá los tres vectores.</li>
+    </ol>
+    <p>El par siempre trata de <b>alinear \(\vec\mu\) con \(\vec B\)</b>, como una brújula. Por eso se dice que la espira es un dipolo magnético: su campo (Unidad VI) se parece al de un imán de barra, con el norte del lado hacia donde apunta \(\vec\mu\).</p>
+{{Q 07 34:00}}Como a por b es la superficie, entonces acá definimos el vector mu que es igual al producto de la corriente por el vector superficie, se llama momento magnético, entonces vemos que tau proviene de un producto vectorial entre el momento magnético y el campo magnético. Lo que hace tau es tratar de alinear mu con B, y mu siempre es paralelo a S.{{/Q}}
+    <p class="ex"><b>El P10 del 2º parcial 2025 (problema 5 = intensivo 28.1):</b> una espira de 2 cm de <b>circunferencia</b>, 17 mA, en 0,8 T paralelo al plano. \(R = 0{,}02/2\pi = 3{,}18\times10^{-3}\) m, \(S = \pi R^2 = 3{,}18\times10^{-5}\) m². \(\mu = 5{,}41\times10^{-7}\) A·m². Como el campo está en el plano, \(\phi = 90°\) y \(\tau = \mu B = 4{,}33\times10^{-7}\) N·m. Está resuelto paso a paso abajo, en el práctico.</p>
+
+    <h4>3. Energía de una espira en un campo y trabajo para girarla <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Como hay un par, girar la espira contra el campo cuesta trabajo, y eso se guarda como energía potencial:</p>
+    <div class="formula">\[ U = -\vec\mu\cdot\vec B = -\mu\,B\cos\phi \qquad\qquad W_{\text{externo}} = U_f - U_i \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U\)</dt><dd>energía potencial de la espira en el campo [J]</dd><dt>\(\phi\)</dt><dd>ángulo entre \(\vec\mu\) y \(\vec B\)</dd><dt>\(W_{\text{externo}}\)</dt><dd>trabajo que hay que hacer para girarla de una posición a otra (sin cambiar su energía cinética) [J]</dd></dl></details>
+    <ul>
+      <li><b>Mínima</b>, \(-\mu B\), con \(\vec\mu\) paralelo a \(\vec B\): es el equilibrio estable.</li>
+      <li><b>Máxima</b>, \(+\mu B\), con \(\vec\mu\) antiparalelo.</li>
+      <li><b>Darla vuelta</b> de paralela a antiparalela cuesta \(2\mu B\) (Rocchietti 28.3).</li>
+    </ul>
+    <p>El signo menos indica que, a medida que el par actúa y \(\phi\) disminuye, la energía baja.</p>
+
+    <h4>4. Galvanómetro de bobina móvil (d'Arsonval) <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Es la aplicación directa del par. Una bobina de \(N\) vueltas puede girar entre los polos de un imán permanente, que tiene caras curvas y un núcleo de hierro en el medio. Así el campo es <b>radial</b> y siempre queda en el plano de la bobina (\(\phi = 90°\) en cualquier posición).</p>
+    <ul>
+      <li>El par magnético es \(NISB\), proporcional a \(I\).</li>
+      <li>Un resorte espiral hace un par contrario, \(k\theta\), proporcional al ángulo girado.</li>
+      <li>En equilibrio, \(NISB = k\theta\), así que \(\theta = \dfrac{NSB}{k}\,I\): <b>el ángulo de la aguja es proporcional a la corriente</b>, y la escala puede ser lineal.</li>
+    </ul>
+    <p>Cómo se lo convierte en amperímetro o voltímetro está en la <a href="../unidad-05/index.html#t-instrumentos">guía de la Unidad V</a>. Rocchietti también nombra el galvanómetro "de cuadro pivotado" (es el mismo) y el balístico, que mide carga con un pulso corto de corriente.</p>
+
+    <h4>5. Motor de corriente continua <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Transforma energía eléctrica en mecánica. Tiene dos partes:</p>
+    <ul>
+      <li>un <b>estator</b> (imán o electroimán) que crea el campo;</li>
+      <li>un <b>rotor</b> (la espira o bobina) que gira.</li>
+    </ul>
+    <p>La corriente entra al rotor por unas <b>escobillas</b> que rozan un <b>conmutador</b>: un anillo partido en dos "delgas".</p>
+    <ol class="steps">
+      <li>Con corriente, el par \(\vec\mu\times\vec B\) hace girar la espira.</li>
+      <li>Cuando la espira llega a la posición en que el par se anularía (\(\vec\mu\parallel\vec B\)), las escobillas pasan por el corte del conmutador: un instante no hay corriente y la espira sigue por <b>inercia</b>.</li>
+      <li>Al pasar, cada escobilla toca la otra delga: la corriente en la espira se <b>invierte</b> y el par vuelve a empujar en el mismo sentido de giro.</li>
+    </ol>
+    <p>Sin el conmutador, la espira oscilaría alrededor del equilibrio en vez de girar. En la Unidad VIII aparece la otra cara: al girar, la espira genera una fem inducida que se opone (la fuerza contraelectromotriz).</p>
+{{Q 07 36:04}}Cuando rota 90 grados vemos que las escobillas cortocircuitan a estas delgas partidas, entonces la corriente ahora cierra por las delgas, van a las escobillas y vuelven a la fuente y ya no hay corriente por la espira, entonces no existe ningún par de torsión sobre el rotor. La inercia hace que continúe el movimiento y de vuelta ahora aparecen fuerzas que mantienen el movimiento del rotor en forma antihoraria.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1853" target="_blank" rel="noopener">07 · 30:53 Espira en un campo</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=1916" target="_blank" rel="noopener">07 · 31:56 Momento magnético</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=2040" target="_blank" rel="noopener">07 · 34:00 τ = μ × B y energía</a><a href="https://drive.google.com/file/d/1E1aaghSDSKc6U9dKRYywNTsB5O-qKYYZ/view?t=2101" target="_blank" rel="noopener">07 · 35:01 Motor de continua</a></div>
+    <figure class="slides" data-k="torque">
+      <figcaption><b>Filminas de la cátedra</b> · Fuerza y par sobre una espira (260–262) · motor de corriente continua (263).</figcaption>
+      <div class="strip">{{STRIP:260-263}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· cuatro ejercicios resueltos para arrancar · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Los demás ejercicios de este tema están al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>
