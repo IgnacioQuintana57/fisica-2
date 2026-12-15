@@ -1,0 +1,130 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Corriente de desplazamiento y ecuaciones de Maxwell</h2><span class="tag">puntos 11.2 y 11.3 · clase 10a (03:10–24:26) y 10b (00:00–01:10) · lo que más sale en el coloquio</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ, todo.</b> Es el tema más pedido de la materia: el 11.2 salió <b>10 veces de 42</b> en coloquio y el 11.3, <b>7</b>. Tenés que poder, sin mirar: (1) explicar la corriente de desplazamiento con el capacitor que se carga; (2) escribir las cuatro ecuaciones en forma integral diciendo qué significa cada una; (3) pasar al menos una a forma diferencial con el teorema de Gauss o de Stokes (lo más pedido: Gauss → divergencia), y (4) escribir las cuatro en forma diferencial con su significado.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> puntos 1 a 5.</li>
+    <li><b>Para tener en cuenta:</b> el anexo de operadores (punto 6), que sirve para entender qué es divergencia y rotor.</li>
+  </ul></div>
+  <div class="sheet" id="t-maxwell">
+    <h3>Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral y diferencial <span class="src">· 11.2 · 11.3</span></h3>
+    <p class="lead2">Hasta acá hay cuatro leyes sueltas: Gauss para \(\vec E\) (U1), Gauss para \(\vec B\) (U6), Faraday-Lenz (U8) y Ampère (U6). Maxwell vio que Ampère estaba incompleta, la corrigió con la corriente de desplazamiento y con eso las cuatro quedaron simétricas: un \(\vec B\) que cambia crea \(\vec E\), y un \(\vec E\) que cambia crea \(\vec B\). De esa simetría salen las ondas electromagnéticas.</p>
+
+    <h4>1. Corriente de desplazamiento <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>El problema</b> (filmina 326). Un capacitor plano se está cargando con una corriente \(i_C\). Se aplica Ampère, \(\oint\vec B\cdot d\vec l = \mu_0 I_{enc}\), sobre un círculo alrededor del cable:</p>
+    <ul>
+      <li>Si la superficie apoyada en el círculo es <b>plana</b>, la atraviesa el cable: \(I_{enc} = i_C\).</li>
+      <li>Si se usa una superficie <b>abombada</b> que pasa entre las placas, con el <b>mismo</b> borde, no la atraviesa ninguna carga: \(I_{enc} = 0\).</li>
+    </ul>
+    <p>El mismo \(\oint\vec B\cdot d\vec l\) no puede valer dos cosas. Ampère, tal como estaba, solo vale para corrientes continuas que no se cortan.</p>
+    <p><b>La solución de Maxwell.</b> Entre las placas no hay carga que pase, pero el campo eléctrico <b>está cambiando</b>. Con \(q = CV\), \(C = \varepsilon_0A/d\) y \(V = Ed\):</p>
+    <div class="deriv"><b>Demostración · de la carga al flujo eléctrico (filmina 326)</b>
+      <ol class="steps">
+        <li>\(q = CV = \dfrac{\varepsilon_0A}{d}\,(Ed) = \varepsilon_0\,EA = \varepsilon_0\,\Phi_E\).</li>
+        <li>Derivando: \(i_C = \dfrac{dq}{dt} = \varepsilon_0\dfrac{d\Phi_E}{dt}\).</li>
+        <li>Maxwell define la <b>corriente de desplazamiento</b> \(i_D = \varepsilon_0\,d\Phi_E/dt\): entre las placas vale exactamente lo mismo que la corriente de conducción en el cable.</li>
+        <li>Se suma a la ley de Ampère y ahora da lo mismo con cualquier superficie: <b>Ampère-Maxwell</b>.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} i_D = \varepsilon_0\,\frac{d\Phi_E}{dt} \qquad j_D = \varepsilon_0\,\frac{\partial E}{\partial t} \\[6pt] \oint\vec B\cdot d\vec l = \mu_0\left(i_C + \varepsilon_0\frac{d\Phi_E}{dt}\right)_{enc} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(i_C\)</dt><dd>corriente de conducción: cargas que se mueven [A]</dd><dt>\(i_D\)</dt><dd>corriente de desplazamiento: no hay cargas, hay un flujo eléctrico que cambia [A]</dd><dt>\(\Phi_E\)</dt><dd>flujo eléctrico \(\iint\vec E\cdot d\vec S\) [V·m]</dd><dt>\(j_D\)</dt><dd>densidad de corriente de desplazamiento [A/m²]</dd><dt>\(\varepsilon_0\)</dt><dd>\(8{,}85\times10^{-12}\) C²/N·m²</dd></dl></details>
+{{Q 10a 05:16}}Maxwell imaginó una corriente de desplazamiento ficticia i sub D entre las placas, igual al producto de épsilon por la derivada del flujo del campo eléctrico con respecto al tiempo. Ese flujo cambiante a través de la superficie es equivalente a una corriente de conducción a través de esa superficie. Incluyó esta corriente ficticia junto a la corriente real de conducción y de esta manera generalizó la ley de Ampère, logrando que la ley se cumpla para cualquier superficie empleada.{{/Q}}
+    <p><b>Campo magnético entre las placas</b> (filmina 327). Placas circulares de radio \(R\), círculo de radio \(r &lt; R\) centrado en el eje. La corriente de desplazamiento se reparte uniforme, así que la encerrada es \(i_C\,r^2/R^2\):</p>
+    <div class="formula">\[ \begin{gathered} 2\pi r\,B = \mu_0\,\frac{r^2}{R^2}\,i_C \quad\Longrightarrow\quad B = \frac{\mu_0}{2\pi}\,\frac{r}{R^2}\,i_C \quad (r &lt; R) \\[6pt] B = \frac{\mu_0\,i_C}{2\pi r} \quad (r &gt; R) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio de las placas</dd><dt>\(r\)</dt><dd>distancia al eje donde se calcula B</dd></dl></details>
+    <ul>
+      <li>Adentro, B crece <b>lineal</b> con \(r\) desde cero en el eje (como adentro de un cable macizo, U6). Afuera, es el mismo campo que si el cable siguiera sin cortarse.</li>
+      <li>Este campo se mide: la corriente de desplazamiento <b>es fuente de campo magnético</b>, aunque no sea una corriente de cargas.</li>
+      <li>También arregla Kirchhoff: la corriente "atraviesa" el capacitor, y la regla de los nudos se sigue cumpliendo.</li>
+    </ul>
+{{Q 10a 07:32}}Este resultado predice que en la región comprendida entre las placas el campo magnético es cero en el eje y se va incrementando en forma lineal con la distancia desde el eje. La corriente de desplazamiento, que debe su existencia a la variación del campo eléctrico en el tiempo, es una fuente de campo magnético.{{/Q}}
+
+    <h4>2. Las cuatro ecuaciones de Maxwell en forma integral <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Maxwell planteó 20 ecuaciones en cuaterniones; en 1884 Heaviside y Gibbs las resumieron en estas cuatro con notación vectorial (filmina 328). Con la fuerza de Lorentz \(\vec F = q(\vec E + \vec v\times\vec B)\) se completa todo el electromagnetismo.</p>
+    <div class="formula">\[ \begin{gathered} \oint_S \vec E\cdot d\vec S = \frac{q_{enc}}{\varepsilon_0} \\[4pt] \oint_S \vec B\cdot d\vec S = 0 \\[4pt] \oint_C \vec E\cdot d\vec l = -\frac{d\Phi_B}{dt} \\[4pt] \oint_C \vec B\cdot d\vec l = \mu_0\,i_C + \mu_0\varepsilon_0\,\frac{d\Phi_E}{dt} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\oint_S\)</dt><dd>integral sobre una superficie <b>cerrada</b> (flujo saliente)</dd><dt>\(\oint_C\)</dt><dd>integral sobre una curva <b>cerrada</b> (circulación)</dd><dt>\(q_{enc}\)</dt><dd>carga neta encerrada por la superficie</dd><dt>\(\Phi_B,\ \Phi_E\)</dt><dd>flujos magnético y eléctrico a través de una superficie apoyada en la curva C</dd><dt>\(\mu_0\)</dt><dd>\(4\pi\times10^{-7}\) T·m/A</dd></dl></details>
+    <div class="tbl"><table>
+      <tr><th>Ley</th><th>Qué dice</th><th>De dónde viene</th></tr>
+      <tr><td><b>Gauss para E</b></td><td>Las cargas son fuentes (o sumideros) de \(\vec E\): el flujo saliente por una superficie cerrada es la carga de adentro sobre \(\varepsilon_0\). Las líneas de E nacen y mueren en cargas.</td><td>U1 (Coulomb)</td></tr>
+      <tr><td><b>Gauss para B</b></td><td>El flujo magnético por <b>cualquier</b> superficie cerrada es cero: <b>no hay monopolos magnéticos</b>, las líneas de B son cerradas. Lo que entra, sale.</td><td>U6</td></tr>
+      <tr><td><b>Faraday-Lenz</b></td><td>Un flujo magnético que cambia crea un campo eléctrico <b>inducido</b>, con circulación distinta de cero: no conservativo. El signo menos es Lenz.</td><td>U8</td></tr>
+      <tr><td><b>Ampère-Maxwell</b></td><td>Las corrientes de conducción <b>y</b> un flujo eléctrico que cambia crean campo magnético. El segundo término es el aporte de Maxwell.</td><td>U6 + Maxwell</td></tr>
+    </table></div>
+    <p class="trap"><b>Para el coloquio:</b> no alcanza con escribirlas. Por cada una, decí qué tipo de integral es (superficie cerrada o curva cerrada), qué hay a cada lado y qué consecuencia física tiene. Lo que siempre preguntan: <b>¿por qué el flujo de B es cero?</b> (no hay monopolos) y <b>¿qué agregó Maxwell?</b> (el término \(\mu_0\varepsilon_0\,d\Phi_E/dt\)).</p>
+{{Q 10a 08:40}}Aquí podemos ver entonces las ecuaciones de Maxwell ordenadas: primero ley de Gauss del campo eléctrico, luego ley de Gauss para el campo magnético, la ley de Faraday-Lenz y la ley de Ampère. Para efectuar las transformaciones de la forma integral a la diferencial utilizaremos el teorema de Gauss, que define el concepto de divergencia, y el teorema de Stokes, que define el concepto de rotor.{{/Q}}
+
+    <h4>3. Teoremas de Gauss y Stokes: de integral a diferencial <span class="prio must">SÍ O SÍ</span></h4>
+    <p>La forma integral habla de una superficie o una curva; la diferencial, de lo que pasa <b>en cada punto</b>. El puente son dos teoremas del análisis (filmina 329):</p>
+    <div class="formula">\[ \begin{gathered} \text{Gauss (divergencia): } \oint_S \vec F\cdot d\vec S = \iiint_V (\nabla\cdot\vec F)\,dV \\[6pt] \text{Stokes (rotor): } \oint_C \vec F\cdot d\vec l = \iint_S (\nabla\times\vec F)\cdot d\vec S \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec F\)</dt><dd>cualquier campo vectorial (acá \(\vec E\) o \(\vec B\))</dd><dt>\(\nabla\cdot\vec F\)</dt><dd>divergencia: escalar, flujo saliente por unidad de volumen</dd><dt>\(\nabla\times\vec F\)</dt><dd>rotor: vector, circulación por unidad de área (cuánto "gira" el campo)</dd><dt>\(V,\ S\)</dt><dd>el volumen que encierra la superficie cerrada; la superficie que apoya en la curva cerrada</dd></dl></details>
+    <ul>
+      <li>Las dos leyes de Gauss son flujos por superficies cerradas → se pasan con el <b>teorema de Gauss</b> → quedan <b>divergencias</b>.</li>
+      <li>Faraday y Ampère son circulaciones por curvas cerradas → se pasan con <b>Stokes</b> → quedan <b>rotores</b>.</li>
+    </ul>
+
+    <h4>4. Las demostraciones: divergencia y rotor <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · Gauss para E → \(\nabla\cdot\vec E = \rho/\varepsilon_0\) (filminas 330–333)</b>
+      <ol class="steps">
+        <li>Se toma un cubito de lados \(dx\), \(dy\), \(dz\) en un campo \(\vec E\).</li>
+        <li><b>Caras perpendiculares a x.</b> Por la cara derecha sale \(E_{x2}\,dy\,dz\); por la izquierda entra \(E_{x1}\,dy\,dz\) (flujo negativo). Neto: \((E_{x2} - E_{x1})\,dy\,dz\).</li>
+        <li>Como las caras están separadas \(dx\): \(E_{x2} - E_{x1} = \dfrac{\partial E_x}{\partial x}dx\). Entonces \(d\Phi_x = \dfrac{\partial E_x}{\partial x}\,dx\,dy\,dz = \dfrac{\partial E_x}{\partial x}dv\).</li>
+        <li>Igual con las otras caras: \(d\Phi_E = \left(\dfrac{\partial E_x}{\partial x} + \dfrac{\partial E_y}{\partial y} + \dfrac{\partial E_z}{\partial z}\right)dv\). El paréntesis es la <b>divergencia</b>: \(\nabla\cdot\vec E = d\Phi_E/dv\).</li>
+        <li><b>Gauss:</b> \(d\Phi_E = dq/\varepsilon_0\). Dividiendo por \(dv\), con \(\rho = dq/dv\): \(\nabla\cdot\vec E = \rho/\varepsilon_0\). <b>Primera ecuación diferencial.</b></li>
+        <li>Mismo camino con B, cuyo flujo cerrado es cero: \(\nabla\cdot\vec B = 0\). <b>Segunda ecuación</b> (filmina 334).</li>
+      </ol>
+    </div>
+    <p><b>Qué significa la divergencia:</b> si el flujo que sale del cubito es mayor que el que entra, \(\nabla\cdot\vec E &gt; 0\) y adentro hay carga positiva (fuente). Si es negativa, hay carga negativa (sumidero). Si es cero, no hay cargas: todo lo que entra sale.</p>
+{{Q 10a 13:52}}Entonces obtenemos la primera ecuación diferencial de Maxwell. La divergencia del campo eléctrico es igual a la densidad volumétrica de carga dividido la permitividad del vacío. La divergencia es la cantidad de flujo por unidad de volumen que surge de un volumen elemental. Cuando el flujo saliente es mayor que el entrante, dicho flujo es positivo y diverge de la superficie considerada: dentro existen cargas positivas.{{/Q}}
+{{Q 10a 14:53}}Efectuando el mismo procedimiento anterior, se obtiene la segunda ecuación diferencial de Maxwell. La divergencia del campo magnético es igual a cero. Esto implica que no existen monopolos magnéticos, o sea cargas magnéticas individuales que actúen como fuentes del campo magnético. También nos indica que las líneas de campo magnético son líneas cerradas.{{/Q}}
+    <div class="deriv"><b>Demostración · Ampère-Maxwell → rotor de B (filminas 335–342)</b>
+      <ol class="steps">
+        <li>Se toma un rectangulito de lados \(dy\), \(dz\) en el plano \(yz\) (perpendicular a x) y se calcula la circulación de \(\vec B\) recorriendo sus cuatro lados. Al moverse \(dy\), el campo vale \(B + \frac{\partial B}{\partial y}dy\); al moverse \(dz\), \(B + \frac{\partial B}{\partial z}dz\).</li>
+        <li>Sumando los cuatro lados y simplificando: \(\oint\vec B\cdot d\vec l = \left(\dfrac{\partial B_z}{\partial y} - \dfrac{\partial B_y}{\partial z}\right)dy\,dz\).</li>
+        <li><b>Lado derecho.</b> La corriente que atraviesa el rectangulito es \(J_x\,dy\,dz\), y \(\dfrac{d\Phi_E}{dt} = \dfrac{\partial E_x}{\partial t}dy\,dz\).</li>
+        <li>Igualando y dividiendo por \(dy\,dz\): \(\dfrac{\partial B_z}{\partial y} - \dfrac{\partial B_y}{\partial z} = \mu_0J_x + \mu_0\varepsilon_0\dfrac{\partial E_x}{\partial t}\).</li>
+        <li>Lo mismo con rectangulitos perpendiculares a y y a z. Las tres ecuaciones juntas son las componentes del determinante \(\nabla\times\vec B\): \(\nabla\times\vec B = \mu_0\left(\vec J + \varepsilon_0\dfrac{\partial\vec E}{\partial t}\right)\). <b>Cuarta ecuación.</b></li>
+        <li>Con Faraday se hace lo mismo y se obtiene \(\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}\). <b>Tercera ecuación</b> (filmina 344).</li>
+      </ol>
+    </div>
+{{Q 10a 20:22}}Ordenando en forma vectorial el primer miembro de la igualdad y reemplazando en el segundo miembro las componentes por los vectores resulta la cuarta ecuación diferencial de Maxwell. El rotor del campo magnético es mu sub cero que multiplica a la suma de la densidad superficial de corriente y el producto de épsilon cero por la derivada del campo eléctrico con respecto al tiempo.{{/Q}}
+    <p class="trap"><b>Atajo con los teoremas</b> (más corto, sirve si te piden "pasar de integral a diferencial"): en Gauss, \(\oint\vec E\cdot d\vec S = \iiint\nabla\cdot\vec E\,dV\) y \(q = \iiint\rho\,dV\). Como vale para <b>cualquier</b> volumen, los integrandos son iguales: \(\nabla\cdot\vec E = \rho/\varepsilon_0\). En Faraday, \(\oint\vec E\cdot d\vec l = \iint(\nabla\times\vec E)\cdot d\vec S\) y \(-\frac{d}{dt}\iint\vec B\cdot d\vec S = -\iint\frac{\partial\vec B}{\partial t}\cdot d\vec S\): vale para cualquier superficie, así que \(\nabla\times\vec E = -\partial\vec B/\partial t\).</p>
+
+    <h4>5. Las cuatro ecuaciones en forma diferencial <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0} \\[6pt] \nabla\cdot\vec B = 0 \\[6pt] \nabla\times\vec E = -\frac{\partial\vec B}{\partial t} \\[6pt] \nabla\times\vec B = \mu_0\left(\vec J + \varepsilon_0\frac{\partial\vec E}{\partial t}\right) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\rho\)</dt><dd>densidad volumétrica de carga [C/m³]</dd><dt>\(\vec J\)</dt><dd>densidad de corriente de conducción [A/m²]</dd><dt>\(\varepsilon_0\,\partial\vec E/\partial t\)</dt><dd>densidad de corriente de desplazamiento [A/m²]</dd><dt>\(\nabla\cdot,\ \nabla\times\)</dt><dd>divergencia y rotor (punto 6)</dd></dl></details>
+    <ul>
+      <li><b>Lectura en cada punto:</b> la divergencia de E en un punto es la carga que hay ahí; la de B siempre es cero; el rotor de E es la variación de B en ese punto, y el rotor de B, la corriente más la variación de E.</li>
+      <li><b>La simetría:</b> en el vacío (\(\rho = 0\), \(\vec J = 0\)) quedan \(\nabla\cdot\vec E = \nabla\cdot\vec B = 0\), \(\nabla\times\vec E = -\partial\vec B/\partial t\), \(\nabla\times\vec B = \mu_0\varepsilon_0\,\partial\vec E/\partial t\). Cada campo que cambia genera al otro: se sostienen solos y viajan. Es el Tema 3.</li>
+      <li><b>Integral o diferencial:</b> la integral sirve para calcular cuando hay simetría (Gauss, Ampère); la diferencial dice la ley en cada punto y es la que se usa para deducir la ecuación de onda.</li>
+    </ul>
+{{Q 10b 00:02}}Las cuatro ecuaciones de Maxwell escritas en forma diferencial son las leyes de Gauss para el campo eléctrico y magnético, la ley de Faraday-Lenz y la ley de Ampère-Maxwell. La ley de Gauss para el campo eléctrico nos dice que la divergencia del campo eléctrico es igual a la densidad volumétrica de carga dividido la permitividad eléctrica del vacío. La ley de Gauss para el campo magnético nos dice que la divergencia del campo magnético es igual a cero. La ley de Faraday-Lenz nos indica que el rotor del campo eléctrico es menos la derivada del campo magnético con respecto al tiempo.{{/Q}}
+
+    <h4>6. Anexo: nabla, gradiente, divergencia, rotor y laplaciano <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Lo que hay que saber de cada operador (filminas 364–373); el gradiente ya apareció en la U2 (\(\vec E = -\nabla V\)).</p>
+    <ul>
+      <li><b>Nabla</b> (operador): \(\nabla = \frac{\partial}{\partial x}\hat\imath + \frac{\partial}{\partial y}\hat\jmath + \frac{\partial}{\partial z}\hat k\).</li>
+      <li><b>Gradiente</b> \(\nabla V\) (escalar → vector): \(\frac{\partial V}{\partial x}\hat\imath + \frac{\partial V}{\partial y}\hat\jmath + \frac{\partial V}{\partial z}\hat k\). Apunta hacia donde \(V\) crece más rápido.</li>
+      <li><b>Divergencia</b> \(\nabla\cdot\vec E\) (vector → escalar): \(\frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}\). Flujo saliente por unidad de volumen: mide las fuentes.</li>
+      <li><b>Rotor</b> \(\nabla\times\vec B\) (vector → vector): el determinante con \(\hat\imath,\hat\jmath,\hat k\) / \(\partial_x,\partial_y,\partial_z\) / \(B_x,B_y,B_z\). Mide cuánto gira el campo alrededor del punto.</li>
+      <li><b>Laplaciano</b> \(\nabla^2 = \nabla\cdot\nabla\): \(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\). Ecuación de Poisson: \(\nabla^2V = -\rho/\varepsilon_0\); sin cargas, Laplace: \(\nabla^2V = 0\).</li>
+    </ul>
+    <p>Identidad que se usa en el Tema 3: \(\nabla\times(\nabla\times\vec E) = \nabla(\nabla\cdot\vec E) - \nabla^2\vec E\).</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=190" target="_blank" rel="noopener">10a · 03:10 Corriente de desplazamiento</a><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=452" target="_blank" rel="noopener">10a · 07:32 Maxwell integral</a><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=588" target="_blank" rel="noopener">10a · 09:48 Gauss → divergencia</a><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=893" target="_blank" rel="noopener">10a · 14:53 div B = 0 y rotor de B</a><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=1360" target="_blank" rel="noopener">10a · 22:40 Rotor de E</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=2" target="_blank" rel="noopener">10b · 00:02 Forma diferencial</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=1034" target="_blank" rel="noopener">10b · 17:14 Anexo nabla</a></div>
+    <figure class="slides" data-k="maxwell">
+      <figcaption><b>Filminas de la cátedra</b> · Corriente de desplazamiento (326–327) · forma integral y teoremas (328–329) · Gauss → divergencia (330–334) · Ampère-Maxwell → rotor (335–343) · Faraday → rotor (344–345) · forma diferencial (346).</figcaption>
+      <div class="strip">{{STRIP:326-346}}</div>
+    </figure>
+    <figure class="slides" data-k="anexo">
+      <figcaption><b>Filminas de la cátedra · anexo</b> · Nabla (365) · gradiente (366–367) · divergencia (368–369) · rotor (370–371) · laplaciano (372–373).</figcaption>
+      <div class="strip">{{STRIP:364-373}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

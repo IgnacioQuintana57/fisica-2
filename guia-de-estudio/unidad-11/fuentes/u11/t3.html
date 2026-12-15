@@ -1,0 +1,109 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Ondas electromagnéticas, vector de Poynting y espectro</h2><span class="tag">punto 11.4 · clase 10a (21:29–24:26) y 10b (01:10–17:14) · tema frecuente en coloquio</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ casi todo.</b> El 11.4 tiene dos temas de coloquio: "ondas EM, cálculo de la velocidad de una onda plana, índice de refracción" (3 veces) y "energía transportada, vector de Poynting" (5 veces, marcado como <b>tema frecuente</b>). Además, las cuentas del cuadernillo (B = E/c, intensidad, presión de radiación) son cortas y entran como múltiple opción en el teórico.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> ecuación de onda desde Maxwell, \(c = 1/\sqrt{\mu_0\varepsilon_0}\), \(E = cB\) en fase, índice \(n\), Poynting e intensidad.</li>
+    <li><b>Para tener en cuenta:</b> presión de radiación y espectro.</li>
+  </ul></div>
+  <div class="sheet" id="t-oem">
+    <h3>Ondas electromagnéticas. Velocidad e índice de refracción. Energía y vector de Poynting <span class="src">· 11.4</span></h3>
+    <p class="lead2">Con las cuatro ecuaciones en el vacío, un \(\vec E\) que cambia crea un \(\vec B\) que cambia, que a su vez crea un \(\vec E\)… La perturbación se sostiene sola y viaja: es una onda electromagnética. Maxwell calculó su velocidad, le dio \(3\times10^8\) m/s y concluyó que la luz es una de ellas.</p>
+
+    <h4>1. Ecuación de onda a partir de Maxwell <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · D'Alembert para E en el vacío (filminas 347–350)</b>
+      <ol class="steps">
+        <li><b>Vacío:</b> \(\rho = 0\), \(\vec J = 0\). Quedan \(\nabla\cdot\vec E = 0\), \(\nabla\cdot\vec B = 0\), \(\nabla\times\vec E = -\partial\vec B/\partial t\), \(\nabla\times\vec B = \mu_0\varepsilon_0\,\partial\vec E/\partial t\).</li>
+        <li>Se toma rotor a los dos lados de Faraday: \(\nabla\times(\nabla\times\vec E) = -\dfrac{\partial}{\partial t}(\nabla\times\vec B)\).</li>
+        <li>Se reemplaza \(\nabla\times\vec B\) por Ampère-Maxwell: \(\nabla\times(\nabla\times\vec E) = -\mu_0\varepsilon_0\dfrac{\partial^2\vec E}{\partial t^2}\).</li>
+        <li>Identidad: \(\nabla\times(\nabla\times\vec E) = \nabla(\nabla\cdot\vec E) - \nabla^2\vec E\), y como \(\nabla\cdot\vec E = 0\), queda \(-\nabla^2\vec E\).</li>
+        <li>Resultado: \(\nabla^2\vec E = \mu_0\varepsilon_0\,\dfrac{\partial^2\vec E}{\partial t^2}\). Con B, igual. Son <b>ecuaciones de onda de D'Alembert</b> (Tema 1) con \(1/v^2 = \mu_0\varepsilon_0\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \nabla^2\vec E = \mu_0\varepsilon_0\,\frac{\partial^2\vec E}{\partial t^2} \\[6pt] \nabla^2\vec B = \mu_0\varepsilon_0\,\frac{\partial^2\vec B}{\partial t^2} \\[4pt] \Longrightarrow\;  c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \approx 3\times10^8\ \text{m/s} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\nabla^2\)</dt><dd>laplaciano (derivadas segundas espaciales)</dd><dt>\(\mu_0\varepsilon_0\)</dt><dd>\(4\pi\times10^{-7}\cdot8{,}85\times10^{-12} = 1{,}11\times10^{-17}\) s²/m²</dd><dt>\(c\)</dt><dd>velocidad de la luz en el vacío: sale solo de constantes eléctricas y magnéticas</dd></dl></details>
+    <p>En componentes son seis ecuaciones escalares (filmina 350). Para una <b>onda plana</b> que viaja en \(x\), con \(\vec E = E_y\hat\jmath\) y \(\vec B = B_z\hat k\), quedan solo dos (filmina 351):</p>
+    <div class="formula">\[ \begin{gathered} \frac{\partial^2E_y}{\partial x^2} = \mu_0\varepsilon_0\frac{\partial^2E_y}{\partial t^2} \qquad \frac{\partial^2B_z}{\partial x^2} = \mu_0\varepsilon_0\frac{\partial^2B_z}{\partial t^2} \\[6pt] \frac{\partial E_y}{\partial x} = -\frac{\partial B_z}{\partial t} \quad -\frac{\partial B_z}{\partial x} = \mu_0\varepsilon_0\frac{\partial E_y}{\partial t} \end{gathered} \]</div>
+{{Q 10b 02:16}}Si se tiene en cuenta que el rotor del rotor del campo eléctrico es igual al gradiente de la divergencia del campo eléctrico menos el laplaciano del campo, y que la divergencia del campo eléctrico es cero, entonces el rotor del rotor es igual a menos el laplaciano del campo eléctrico. Por lo tanto, el laplaciano del campo eléctrico es igual a mu cero por épsilon cero por la derivada segunda del campo eléctrico con respecto al tiempo. Se obtienen así las ecuaciones diferenciales de onda de D'Alembert.{{/Q}}
+
+    <h4>2. Onda armónica: E = cB, en fase y perpendiculares <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · relación entre E y B (filminas 353–355)</b>
+      <ol class="steps">
+        <li>Se propone \(E_y = E_M\operatorname{sen}(kx - \omega t)\).</li>
+        <li>Faraday reducida: \(\dfrac{\partial B_z}{\partial t} = -\dfrac{\partial E_y}{\partial x} = -kE_M\cos(kx - \omega t)\).</li>
+        <li>Integrando en el tiempo: \(B_z = \dfrac{k}{\omega}E_M\operatorname{sen}(kx - \omega t) = \dfrac{E_M}{c}\operatorname{sen}(kx - \omega t)\), porque \(\omega/k = c\).</li>
+        <li>Reemplazando \(E_y\) en D'Alembert: \(-k^2E_y = -\mu_0\varepsilon_0\,\omega^2E_y\), o sea \(\omega^2/k^2 = c^2 = 1/\mu_0\varepsilon_0\). Es el <b>cálculo de la velocidad</b> que pide el programa.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} E_y = E_M\operatorname{sen}(kx - \omega t) \\[6pt] B_z = B_M\operatorname{sen}(kx - \omega t) \\[6pt] E_M = c\,B_M \\[6pt] c = \frac{\omega}{k} = \lambda f \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(E_M,\ B_M\)</dt><dd>amplitudes de los campos [V/m] y [T]</dd><dt>\(k,\ \omega\)</dt><dd>número de onda y frecuencia angular, los mismos para los dos campos</dd></dl></details>
+    <ul>
+      <li><b>En fase:</b> E y B tienen la misma fase \(kx - \omega t\): son máximos y ceros a la vez (filmina 354).</li>
+      <li><b>Transversal:</b> \(\vec E\perp\vec B\), y los dos son perpendiculares a la dirección de propagación, que es la de \(\vec E\times\vec B\) (\(\hat\jmath\times\hat k = \hat\imath\)).</li>
+      <li><b>Tamaños:</b> \(B = E/c\) es muy chico. Con \(E = 300\) V/m, \(B = 1\) µT.</li>
+      <li>Otra forma de verlo (Lazarte, 10a 21:29): un frente que avanza \(c\,dt\) cambia el flujo en un rectángulo; aplicando Faraday y Ampère-Maxwell sale \(E = cB\) y \(B = \mu_0\varepsilon_0 cE\), y juntando las dos, \(c^2 = 1/\mu_0\varepsilon_0\) (filminas 343 y 345).</li>
+    </ul>
+{{Q 10b 05:26}}Si procedemos a integrar vamos a observar que la componente de B en la dirección z es igual al valor máximo del campo eléctrico dividido c multiplicado por el seno de k x menos omega t. De la teoría ondulatoria surge que c es igual a omega sobre k. Se puede observar que las funciones B sub z y E sub y tienen el mismo ángulo de fase k x menos omega t, o sea que ambas ondas están siempre en fase.{{/Q}}
+
+    <h4>3. Velocidad en un medio e índice de refracción <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} v = \frac{1}{\sqrt{\mu\,\varepsilon}} = \frac{1}{\sqrt{K_m\mu_0\,K\varepsilon_0}} = \frac{c}{\sqrt{K_mK}} \\[6pt] n = \frac{c}{v} = \sqrt{K_mK} \approx \sqrt{K} \\[6pt] \lambda_{\text{medio}} = \frac{\lambda_0}{n} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\mu,\ \varepsilon\)</dt><dd>permeabilidad y permitividad absolutas del medio</dd><dt>\(K_m,\ K\)</dt><dd>permeabilidad relativa (U9) y constante dieléctrica (U3); en casi todos los materiales transparentes \(K_m\approx1\)</dd><dt>\(n\)</dt><dd>índice de refracción, sin unidades, \(n \ge 1\)</dd></dl></details>
+    <ul>
+      <li>En un medio la onda es más lenta: \(v = c/n\). La <b>frecuencia no cambia</b> (la fija la fuente); lo que se achica es \(\lambda\).</li>
+      <li>Ejemplo (cuadernillo 10.2.9): luz de 500 nm en vidrio con \(n = 1{,}5\): \(v = 2\times10^8\) m/s y \(\lambda = 333\) nm.</li>
+      <li>Este \(n\) es el de la ley de Snell de la U12.</li>
+    </ul>
+{{Q 10b 06:33}}Esta velocidad es una constante física fundamental. Para un medio que es diferente del vacío, la velocidad de propagación de la onda es menor, igual a uno sobre la raíz de mu por épsilon, donde mu y épsilon son valores absolutos de la permeabilidad y la permitividad del medio, que se caracteriza con el índice de refracción n.{{/Q}}
+
+    <h4>4. Energía y vector de Poynting <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Densidad de energía</b> (filmina 357). Hay energía eléctrica \(\frac12\varepsilon_0E^2\) (U3) y magnética \(\frac{B^2}{2\mu_0}\) (U8). Con \(B = E/c\) y \(c^2 = 1/\mu_0\varepsilon_0\):</p>
+    <div class="formula">\[ \begin{gathered} u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0c^2} = \frac12\varepsilon_0E^2 = u_E \\[4pt] \Longrightarrow\;  u = u_E + u_B = \varepsilon_0E^2 = \frac{B^2}{\mu_0} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(u\)</dt><dd>densidad de energía [J/m³]</dd><dt>\(u_E = u_B\)</dt><dd>en una onda EM la energía está repartida en partes iguales entre los dos campos</dd></dl></details>
+    <p><b>Vector de Poynting</b> (Poynting, 1884; filminas 357–359). La energía que en un tiempo \(dt\) pasa por un área \(A\) está en un cilindro de largo \(c\,dt\): \(dU = u\,A\,c\,dt\). Por unidad de área y de tiempo: \(S = uc = \varepsilon_0cE^2 = EB/\mu_0\). Como vector:</p>
+    <div class="formula">\[ \begin{gathered} \vec S = \frac{1}{\mu_0}\,\vec E\times\vec B \\[6pt] S = \frac{EB}{\mu_0}\ \ [\text{W/m}^2] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec S\)</dt><dd>vector de Poynting: potencia por unidad de área que transporta la onda, en la dirección de propagación</dd><dt>\(E,\ B\)</dt><dd>valores instantáneos de los campos</dd></dl></details>
+    <ul>
+      <li>Para la onda armónica: \(\vec S = \dfrac{E_MB_M}{\mu_0}\operatorname{sen}^2(kx - \omega t)\,\hat\imath\) (filmina 359). Es una función de <b>doble periodicidad</b>, oscila entre 0 y \(E_MB_M/\mu_0\) y nunca es negativa: la energía siempre va hacia adelante.</li>
+      <li>Se calcula con el determinante \(\hat\imath,\hat\jmath,\hat k\) / \(E_x,E_y,E_z\) / \(B_x,B_y,B_z\), dividido \(\mu_0\).</li>
+    </ul>
+{{Q 10b 09:45}}Si ahora queremos calcular la energía por unidad de tiempo y por unidad de área, obtenemos el módulo de lo que se conoce como vector de Poynting, S es igual a 1 sobre mu sub cero por E y por B; su unidad es el watt sobre metro cuadrado. El producto vectorial entre los campos eléctrico y magnético dividido mu sub cero produce el vector S en la dirección de propagación de la onda electromagnética.{{/Q}}
+
+    <h4>5. Intensidad de la onda <span class="prio must">SÍ O SÍ</span></h4>
+    <p>La <b>intensidad</b> es el valor medio de \(S\) en un ciclo (filmina 360). Como el promedio de \(\operatorname{sen}^2\) es ½:</p>
+    <div class="formula">\[ \begin{gathered} I = S_{\text{med}} = \frac{E_MB_M}{2\mu_0} = \frac{E_M^2}{2\mu_0c} = \frac12\varepsilon_0cE_M^2 \\[6pt] \text{fuente isótropa: } I = \frac{P}{4\pi r^2} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(I\)</dt><dd>intensidad [W/m²]</dd><dt>\(\mu_0c\)</dt><dd>\(\approx 377\) Ω (impedancia del vacío): \(I = E_M^2/754\)</dd><dt>\(P\)</dt><dd>potencia de una fuente que emite igual en todas direcciones [W]</dd><dt>\(r\)</dt><dd>distancia a la fuente: la potencia se reparte en una esfera de área \(4\pi r^2\)</dd></dl></details>
+    <ul>
+      <li>Luz del sol arriba de la atmósfera: \(I\approx1{,}4\) kW/m². De ahí \(E_M = \sqrt{2\mu_0cI} \approx 1{,}03\) kV/m y \(B_M = E_M/c \approx 3{,}4\) µT (cuadernillo 10.2.6).</li>
+      <li>La receta de casi todos los ejercicios: dato \(E_M\) → \(B_M = E_M/c\) → \(I = E_M^2/2\mu_0c\) → \(P = I\cdot\text{área}\).</li>
+    </ul>
+{{Q 10b 11:55}}El valor medio del vector de Poynting en un ciclo completo resulta la intensidad de la radiación de la onda electromagnética. Para la luz solar directa, antes de atravesar la atmósfera terrestre, el valor de intensidad es aproximadamente 1,4 kilowatt sobre metro cuadrado.{{/Q}}
+
+    <h4>6. Presión de radiación <span class="prio read">Para tener en cuenta</span></h4>
+    <p>La onda también transporta cantidad de movimiento: \(dp/dt\) por unidad de área es \(S/c\). Si choca con una superficie, le hace fuerza (filmina 361):</p>
+    <div class="formula">\[ \begin{gathered} p_{\text{rad}} = \frac{I}{c}\ \ \text{(absorbe todo)} \\[6pt] p_{\text{rad}} = \frac{2I}{c}\ \ \text{(refleja todo)} \\[6pt] F = p_{\text{rad}}\,A \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(p_{\text{rad}}\)</dt><dd>presión de radiación [Pa]</dd><dt>\(2I/c\)</dt><dd>al reflejarse, la cantidad de movimiento se invierte: el cambio es el doble</dd></dl></details>
+    <p>Con la luz del sol: 4,7 µPa si absorbe y 9,4 µPa si refleja. Es muy chica, pero se mide (y es la idea de las velas solares del 10.2.11).</p>
+{{Q 10b 12:58}}La fuerza media por unidad de área es la presión de radiación, igual a I sobre c. Si la onda se refleja por completo, el cambio en la cantidad de movimiento es dos veces más grande y la presión de radiación es 2 por I sobre c. Para la luz solar resulta para una superficie absorbente 4,7 micropascal y para una superficie totalmente reflejante 9,4 micropascal.{{/Q}}
+
+    <h4>7. Espectro electromagnético <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Todas las ondas EM son lo mismo y viajan a \(c\) en el vacío; solo cambia la frecuencia (\(c = \lambda f\)). De menor a mayor frecuencia (filminas 362–363):</p>
+    <ul>
+      <li><b>Radio y TV</b> (AM 0,54–1,6 MHz; FM 88–108 MHz) → <b>microondas</b> (celulares, wifi, radar: GHz) → <b>infrarrojo</b> (calor, controles remotos) → <b>visible</b> (400 a 700 nm, de 750 a 430 THz: violeta a rojo) → <b>ultravioleta</b> → <b>rayos X</b> → <b>rayos gamma</b>.</li>
+      <li>Más frecuencia, más energía: del ultravioleta para arriba la radiación es <b>ionizante</b>.</li>
+      <li>La luz blanca tiene todas las longitudes de onda visibles; un láser es casi monocromático.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=1289" target="_blank" rel="noopener">10a · 21:29 E = cB con el frente que avanza</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=70" target="_blank" rel="noopener">10b · 01:10 Ondas en el vacío</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=265" target="_blank" rel="noopener">10b · 04:25 Onda armónica</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=393" target="_blank" rel="noopener">10b · 06:33 Velocidad e índice</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=454" target="_blank" rel="noopener">10b · 07:34 Poynting</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=715" target="_blank" rel="noopener">10b · 11:55 Presión de radiación</a><a href="https://drive.google.com/file/d/1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj/view?t=893" target="_blank" rel="noopener">10b · 14:53 Espectro</a></div>
+    <figure class="slides" data-k="oem">
+      <figcaption><b>Filminas de la cátedra</b> · Ecuación de onda desde Maxwell (347–352) · onda armónica, c y n (353–356) · Poynting e intensidad (357–360) · presión de radiación (361) · espectro (362–363).</figcaption>
+      <div class="strip">{{STRIP:347-363}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>

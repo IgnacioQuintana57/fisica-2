@@ -107,6 +107,7 @@ window.UNIDADES = [
   {
     n: "11", titulo: "Ondas, ecuaciones de Maxwell y ondas EM", bloque: 3, romano: ["X"],
     puntos: ["11.1 Ecuación de onda", "11.2 Maxwell integral (10/42)", "11.3 Maxwell diferencial (7/42)", "11.4 Poynting (5/42)"],
+    guia: "guia-de-estudio/unidad-11/index.html",
     clases: ["07-clases-grabadas/transcripciones/10a_TeoriaOndulatoria_1.md", "07-clases-grabadas/transcripciones/10b_TeoriaOndulatoria_2.md"],
     practico: [], resueltos: [],
     lab: [["XI", "Ondas"]],

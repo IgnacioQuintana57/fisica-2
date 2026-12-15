@@ -1,0 +1,75 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Movimiento ondulatorio y ecuación de onda</h2><span class="tag">punto 11.1 · clase 10a (00:00–03:10) y Sears cap. 15 · base para las ondas EM y la óptica</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Lo justo para no perderse.</b> En coloquio el 11.1 salió 4 veces de 42. Lazarte casi no lo da (solo frentes de onda y la función de onda EM, filminas 323–325): lo demás está en el Sears, capítulo 15. Te alcanza con saber escribir una onda armónica, leer de ella \(A\), \(\lambda\), \(f\) y \(v\), y saber qué es la ecuación de D'Alembert, porque en el Tema 3 la vas a obtener de Maxwell.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> onda armónica y doble periodicidad, \(v = \lambda f = \omega/k\), ecuación de D'Alembert.</li>
+    <li><b>Para tener en cuenta:</b> frentes de onda y rayos, velocidad en una cuerda, ondas estacionarias, interferencia y resonancia.</li>
+  </ul></div>
+  <div class="sheet" id="t-ondas">
+    <h3>Movimiento ondulatorio. Ondas periódicas y armónicas. Ecuación de onda <span class="src">· 11.1</span></h3>
+    <p class="lead2">Una onda es una <b>perturbación que se propaga</b>: viaja la forma (y la energía), no la materia. En una cuerda, cada punto sube y baja en su lugar mientras el pulso avanza. En la U11 la "perturbación" va a ser el campo eléctrico y el magnético, que no necesitan ningún medio.</p>
+
+    <h4>1. Ondas, frentes de onda y rayos <span class="prio read">Para tener en cuenta</span></h4>
+    <ul>
+      <li><b>Onda mecánica:</b> necesita un medio (cuerda, aire, agua). <b>Onda electromagnética:</b> se propaga también en el vacío.</li>
+      <li><b>Transversal:</b> la perturbación es perpendicular a la dirección de propagación (cuerda, ondas EM). <b>Longitudinal:</b> paralela (sonido).</li>
+      <li><b>Onda periódica:</b> la fuente repite su movimiento; si lo hace con un MAS, la onda es <b>armónica</b> (senoidal).</li>
+      <li><b>Frente de onda</b> (filmina 323–324): lugar geométrico de los puntos que vibran <b>en la misma fase</b>. Una fuente puntual da frentes esféricos; lejos de ella se ven planos (onda plana).</li>
+      <li><b>Rayo:</b> línea en la dirección de propagación; en un medio homogéneo e isótropo es recta y perpendicular a los frentes. Dos frentes consecutivos de igual fase están separados una longitud de onda.</li>
+    </ul>
+{{Q 10a 00:02}}Se llama frente de onda al lugar geométrico de todos los puntos adyacentes, en los cuales la fase de vibración de una cantidad física asociada con la onda es la misma. Normalmente se utiliza el concepto de frente de onda para describir la propagación de las ondas.{{/Q}}
+
+    <h4>2. Onda armónica: doble periodicidad <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una onda armónica que viaja hacia \(+x\) con velocidad \(v\):</p>
+    <div class="formula">\[ \begin{gathered} y(x,t) = A\,\operatorname{sen}(kx - \omega t) \\[6pt] k = \frac{2\pi}{\lambda} \\[6pt] \omega = 2\pi f = \frac{2\pi}{T} \\[6pt] v = \lambda f = \frac{\omega}{k} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(A\)</dt><dd>amplitud: el apartamiento máximo</dd><dt>\(\lambda\)</dt><dd>longitud de onda [m]: distancia entre dos puntos en igual fase</dd><dt>\(k\)</dt><dd>número de onda [rad/m]</dd><dt>\(T,\ f\)</dt><dd>período [s] y frecuencia [Hz]</dd><dt>\(\omega\)</dt><dd>frecuencia angular [rad/s]</dd><dt>\(v\)</dt><dd>velocidad de propagación [m/s]</dd></dl></details>
+    <ul>
+      <li><b>Doble periodicidad:</b> \(y\) es periódica en el <b>espacio</b> (si se mira una foto en un instante, se repite cada \(\lambda\)) y en el <b>tiempo</b> (si se mira un punto fijo, se repite cada \(T\)). La fase \(kx - \omega t\) junta las dos.</li>
+      <li><b>Sentido:</b> \(kx - \omega t\) viaja hacia \(+x\); \(kx + \omega t\), hacia \(-x\). Para que la fase sea constante, \(x\) tiene que crecer con \(t\) a razón \(dx/dt = \omega/k = v\).</li>
+      <li>En un período la onda avanza una longitud de onda: \(v = \lambda/T = \lambda f\).</li>
+      <li>Muchas veces se escribe \(y = A\operatorname{sen}2\pi\left(\dfrac{x}{\lambda} - \dfrac{t}{T}\right)\) (así está el 10.2.2 del cuadernillo).</li>
+    </ul>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (cuadernillo 10.1.1):</b> una radio de FM emite a 89,1 MHz. En el vacío \(v = c\): \(\lambda = c/f = 3\times10^8/89{,}1\times10^6 = 3{,}37\) m.</p>
+    <p><b>Onda EM armónica</b> (filmina 325): una onda plana que viaja hacia \(+x\) con \(\vec E\) en \(y\) y \(\vec B\) en \(z\): \(E_y = E_{\max}\cos(kx - \omega t)\), \(B_z = B_{\max}\cos(kx - \omega t)\). Es la misma forma, con dos campos en lugar de una cuerda.</p>
+{{Q 10a 02:04}}Supongamos una onda electromagnética plana linealmente polarizada donde los campos eléctrico y magnético son funciones de la posición x y del tiempo t. Las componentes E sub y y B sub z son, en este caso, cosenoidales. Las amplitudes de estos campos son E máximo y B máximo. La dirección de propagación de la onda electromagnética plana es más x.{{/Q}}
+
+    <h4>3. Velocidad de una onda transversal en una cuerda <span class="prio read">Para tener en cuenta</span></h4>
+    <p>El programa pide "cálculo de la velocidad de propagación en ondas transversales". Es el caso de la cuerda tensa (Sears 15.4): se toma un pulso, se aplica la segunda ley de Newton a un tramo y se obtiene</p>
+    <div class="formula">\[ v = \sqrt{\frac{F}{\mu}} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(F\)</dt><dd>tensión de la cuerda [N]</dd><dt>\(\mu\)</dt><dd>masa por unidad de longitud [kg/m]</dd></dl></details>
+    <ul>
+      <li>La idea de la deducción: el impulso transversal \(F\,(v_y/v)\,t\) que hace la tensión es igual a la cantidad de movimiento que gana la cuerda, \(\mu\,vt\,v_y\). Despejando, \(v^2 = F/\mu\).</li>
+      <li>Patrón general: \(v = \sqrt{\text{fuerza restauradora}/\text{inercia}}\). Para la onda EM, lo mismo va a dar \(c = 1/\sqrt{\mu_0\varepsilon_0}\).</li>
+    </ul>
+
+    <h4>4. Ecuación diferencial de onda (D'Alembert) <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Derivando dos veces \(y = A\operatorname{sen}(kx - \omega t)\): \(\partial^2y/\partial x^2 = -k^2y\) y \(\partial^2y/\partial t^2 = -\omega^2y\). Dividiendo, aparece \(k^2/\omega^2 = 1/v^2\):</p>
+    <div class="formula">\[ \begin{gathered} \frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\,\frac{\partial^2 y}{\partial t^2} \\[6pt] \text{en 3D: } \nabla^2\psi = \frac{1}{v^2}\,\frac{\partial^2\psi}{\partial t^2} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(y\) o \(\psi\)</dt><dd>la magnitud que oscila (desplazamiento de la cuerda, presión, componente de un campo)</dd><dt>\(\nabla^2\)</dt><dd>laplaciano: \(\partial^2/\partial x^2 + \partial^2/\partial y^2 + \partial^2/\partial z^2\) (filminas 372–373)</dd><dt>\(1/v^2\)</dt><dd>el coeficiente que acompaña a la derivada temporal: de ahí se lee la velocidad</dd></dl></details>
+    <ul>
+      <li>Toda función de la forma \(f(x - vt)\) o \(f(x + vt)\) la cumple: cualquier forma que viaja sin deformarse.</li>
+      <li><b>Por qué importa:</b> en el Tema 3, Maxwell en el vacío da \(\nabla^2\vec E = \mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2\). Comparando con D'Alembert, \(1/v^2 = \mu_0\varepsilon_0\): la velocidad es \(c\). Así Maxwell predijo que la luz es una onda electromagnética.</li>
+    </ul>
+
+    <h4>5. Ondas estacionarias, interferencia y resonancia <span class="prio read">Para tener en cuenta</span></h4>
+    <ul>
+      <li><b>Superposición:</b> como la ecuación de onda es lineal, dos ondas en el mismo lugar se suman. Eso es la <b>interferencia</b>: constructiva si llegan en fase, destructiva si llegan en contrafase (se ve completa en la U12).</li>
+      <li><b>Onda estacionaria:</b> la suma de dos ondas iguales que viajan en sentidos opuestos (por ejemplo, la incidente y la reflejada en una cuerda fija): \(y_1 + y_2 = 2A\operatorname{sen}(kx)\cos(\omega t)\). No viaja: cada punto oscila con amplitud \(2A\operatorname{sen}kx\). Hay <b>nodos</b> (amplitud cero) cada \(\lambda/2\) y vientres en el medio.</li>
+      <li><b>Resonancia:</b> una cuerda de largo \(L\) fija en los dos extremos solo admite estacionarias con nodos en las puntas: \(L = n\lambda/2\), es decir \(f_n = n\,v/2L\) (armónicos). Si se la excita justo a una de esas frecuencias, la amplitud crece mucho.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=2" target="_blank" rel="noopener">10a · 00:02 Frentes de onda</a><a href="https://drive.google.com/file/d/1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn/view?t=124" target="_blank" rel="noopener">10a · 02:04 Función de onda EM</a><a href="https://drive.google.com/file/d/1SAdbvVgPoz9F9WoqidulizwpiFzDroOs/view" target="_blank" rel="noopener">Rocchietti X · ondas</a></div>
+    <figure class="slides" data-k="ondas">
+      <figcaption><b>Filminas de la cátedra</b> · Frentes de onda y rayos (323–324) · funciones de onda EM (325).</figcaption>
+      <div class="strip">{{STRIP:323-325}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

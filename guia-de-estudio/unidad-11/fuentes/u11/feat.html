@@ -1,0 +1,142 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 2 · leer una onda armónica</div>
+    <h3>Cuadernillo 10.2.2 · ζ = 10 sen[2π(2x − 100t)]</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.2 · con respuestas de la cátedra</p>
+    <p>La ecuación de cierta onda es \(\zeta = 10\operatorname{sen}[2\pi(2x - 100t)]\), con \(x\) en metros y \(t\) en segundos. Hallar: a) la amplitud; b) la longitud de onda; c) la frecuencia; d) la velocidad de propagación; e) dibujar la onda.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Compará con \(A\operatorname{sen}2\pi\left(\dfrac{x}{\lambda} - \dfrac{t}{T}\right)\): el número que multiplica a \(x\) es \(1/\lambda\) y el que multiplica a \(t\) es \(1/T = f\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a) Amplitud:</b> el número de adelante, \(A = 10\) (en las unidades de \(\zeta\)).</li>
+        <li><b>b)</b> \(1/\lambda = 2\) m⁻¹: \(\lambda = 0{,}5\) m. (O con \(k = 4\pi\) rad/m: \(\lambda = 2\pi/k\).)</li>
+        <li><b>c)</b> \(f = 100\) Hz (\(\omega = 200\pi\) rad/s, \(T = 0{,}01\) s).</li>
+        <li><b>d)</b> \(v = \lambda f = 0{,}5\cdot100 = 50\) m/s, hacia \(+x\) porque la fase es \(x - t\).</li>
+        <li><b>e)</b> Una senoide de altura 10 que se repite cada 0,5 m; un instante después está corrida hacia la derecha.</li>
+      </ol>
+      <div class="answer">A = 10 · λ = 0,5 m · f = 100 Hz · v = 50 m/s hacia +x (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 2 · onda estacionaria como suma de dos viajeras</div>
+    <h3>Cuadernillo 10.2.10 · estacionaria de 5 cm, 10 Hz, nodos cada 50 cm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.10 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Se forman ondas estacionarias de amplitud 5 cm y frecuencia 10 Hz, con nodos separados 50 cm. Dar las ecuaciones de las dos ondas senoidales que las producen.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(A\operatorname{sen}(kx - \omega t) + A\operatorname{sen}(kx + \omega t) = 2A\operatorname{sen}kx\cos\omega t\). Los nodos están cada \(\lambda/2\), y la amplitud máxima de la estacionaria es \(2A\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>λ:</b> nodos cada \(\lambda/2 = 0{,}5\) m, así que \(\lambda = 1\) m y \(k = 2\pi\) rad/m.</li>
+        <li><b>ω:</b> \(\omega = 2\pi f = 20\pi\) rad/s.</li>
+        <li><b>Amplitud de cada viajera:</b> la estacionaria llega a \(2A = 5\) cm, así que \(A = 2{,}5\) cm. (Si se interpreta que 5 cm es la amplitud de cada una, la estacionaria tendría 10 cm.)</li>
+        <li><b>Las dos ondas:</b> \(y_1 = 0{,}025\operatorname{sen}(2\pi x - 20\pi t)\) y \(y_2 = 0{,}025\operatorname{sen}(2\pi x + 20\pi t)\), en metros. Viajan en sentidos opuestos a \(v = \lambda f = 10\) m/s.</li>
+      </ol>
+      <div class="answer">\(y_{1,2} = 0{,}025\operatorname{sen}(2\pi x \mp 20\pi t)\) m</div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · corriente de desplazamiento en un capacitor (la teoría hecha números)</div>
+    <h3>Cuadernillo 10.2.1 · 0,2 A cargando placas circulares de 10 cm separadas 4 mm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.1 · con respuestas de la cátedra</p>
+    <p>Una corriente de 0,2 A está cargando un capacitor con placas circulares de 10 cm de radio, separadas 4 mm. a) ¿Cuál es la rapidez de incremento del campo eléctrico entre las placas, \(dE/dt\)? b) ¿Cuál es el campo magnético entre las placas a 5 cm del centro?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Entre las placas, \(i_D = \varepsilon_0A\,dE/dt\) es igual a la corriente del cable. Para b), la fórmula de la teoría: \(B = \dfrac{\mu_0}{2\pi}\dfrac{r}{R^2}i_C\). La separación de 4 mm no hace falta.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Área:</b> \(A = \pi(0{,}1)^2 = 3{,}14\times10^{-2}\) m².</li>
+        <li><b>a)</b> \(i_C = i_D = \varepsilon_0A\dfrac{dE}{dt}\) → \(\dfrac{dE}{dt} = \dfrac{0{,}2}{8{,}85\times10^{-12}\cdot3{,}14\times10^{-2}} = 7{,}2\times10^{11}\) V/m·s.</li>
+        <li><b>b)</b> Círculo de \(r = 0{,}05\) m: encierra \((r/R)^2 = 1/4\) de la corriente de desplazamiento. \(2\pi rB = \mu_0\cdot0{,}05\) A → \(B = \dfrac{4\pi\times10^{-7}\cdot0{,}05}{2\pi\cdot0{,}05} = 2\times10^{-7}\) T.</li>
+        <li><b>Dato que sobra:</b> la separación (4 mm) no interviene: \(dE/dt\) depende de la carga por unidad de área, no de \(d\).</li>
+      </ol>
+      <div class="answer">\(dE/dt = 7{,}18\times10^{11}\) V/m·s · \(B = 2\times10^{-7}\) T (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · densidad de corriente de desplazamiento en una onda</div>
+    <h3>Cuadernillo 10.2.13 · onda de 1 V/m y 3 cm: máxima densidad de corriente de desplazamiento</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.13 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Una onda electromagnética senoidal plana polarizada, de amplitud \(E_m = 1\) V/m, tiene una longitud de onda de 3 cm. Calcular la máxima densidad de corriente de desplazamiento.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(j_D = \varepsilon_0\,\partial E/\partial t\). Si \(E = E_m\operatorname{sen}(kx - \omega t)\), la derivada temporal tiene amplitud \(\omega E_m\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Frecuencia:</b> \(f = c/\lambda = 3\times10^8/0{,}03 = 10^{10}\) Hz; \(\omega = 2\pi f = 6{,}28\times10^{10}\) rad/s.</li>
+        <li><b>Derivada:</b> \(\partial E/\partial t = -\omega E_m\cos(kx - \omega t)\), máximo \(\omega E_m\).</li>
+        <li>\(j_{D,\max} = \varepsilon_0\omega E_m = 8{,}85\times10^{-12}\cdot6{,}28\times10^{10}\cdot1 = 0{,}556\) A/m².</li>
+      </ol>
+      <div class="answer">\(j_{D,\max} \approx 0{,}56\) A/m²</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · la pregunta de coloquio, como ejercicio</div>
+    <h3>Cuadernillo 10.3.2 · Escribir las ecuaciones de Maxwell en forma integral y diferencial explicando su significado</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio opcional 10.3.2 · la cátedra dejó "lorem ipsum" como respuesta: la de abajo es nuestra</p>
+    <p>Escriba las ecuaciones de Maxwell en forma integral y diferencial, explicando el significado físico de cada una de ellas.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hacelo en una hoja, sin mirar, en el orden Gauss E, Gauss B, Faraday, Ampère-Maxwell. Para cada una: la integral, la diferencial, una frase de significado y el teorema que las une.</div></details>
+    <details><summary>Respuesta modelo</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Gauss E:</b> \(\oint\vec E\cdot d\vec S = q/\varepsilon_0\) ↔ \(\nabla\cdot\vec E = \rho/\varepsilon_0\). Las cargas son las fuentes de E; las líneas nacen en + y mueren en −. (Teorema de Gauss.)</li>
+        <li><b>Gauss B:</b> \(\oint\vec B\cdot d\vec S = 0\) ↔ \(\nabla\cdot\vec B = 0\). No hay monopolos magnéticos; las líneas de B son cerradas.</li>
+        <li><b>Faraday-Lenz:</b> \(\oint\vec E\cdot d\vec l = -d\Phi_B/dt\) ↔ \(\nabla\times\vec E = -\partial\vec B/\partial t\). Un B que varía crea un E inducido no conservativo; el signo es Lenz. (Teorema de Stokes.)</li>
+        <li><b>Ampère-Maxwell:</b> \(\oint\vec B\cdot d\vec l = \mu_0(i_C + \varepsilon_0\,d\Phi_E/dt)\) ↔ \(\nabla\times\vec B = \mu_0(\vec J + \varepsilon_0\,\partial\vec E/\partial t)\). Corrientes y un E que varía crean B; el segundo término es la corriente de desplazamiento.</li>
+        <li><b>Cierre:</b> en el vacío, las dos últimas acoplan E y B y dan la ecuación de onda con \(c = 1/\sqrt{\mu_0\varepsilon_0}\).</li>
+      </ol>
+    </div></details>
+  </div>
+<!--FEAT3-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 4 · la onda completa: λ, polarización, B e intensidad</div>
+    <h3>Cuadernillo 10.2.5 · E<sub>y</sub> = 0,5 cos 2π·10⁸(t − x/c)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.5 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>El campo de una onda electromagnética plana en el vacío es \(E_x = 0\), \(E_y = 0{,}5\cos\left[2\pi\cdot10^8\left(t - \dfrac{x}{c}\right)\right]\), \(E_z = 0\) (en V/m). a) Determinar la longitud de onda, el estado de polarización y la dirección de propagación. b) Calcular el campo magnético. c) Calcular la intensidad media.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega = 2\pi\cdot10^8\), así que \(f = 10^8\) Hz. \(t - x/c\) avanza hacia \(+x\). \(\vec B\) es perpendicular a \(\vec E\) y a la propagación, con \(\vec E\times\vec B\) hacia \(+x\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(f = 10^8\) Hz → \(\lambda = c/f = 3\) m. E siempre en \(\hat\jmath\): <b>polarización lineal</b> según y. La fase \(t - x/c\) es constante si \(x\) crece: viaja hacia <b>+x</b>.</li>
+        <li><b>b)</b> \(B_M = E_M/c = 0{,}5/3\times10^8 = 1{,}67\times10^{-9}\) T. Dirección: \(\hat\jmath\times\hat k = \hat\imath\), así que \(\vec B\) va según \(+z\) cuando \(\vec E\) va según \(+y\): \(B_z = 1{,}67\times10^{-9}\cos\left[2\pi\cdot10^8(t - x/c)\right]\) T, en fase con E.</li>
+        <li><b>c)</b> \(I = \dfrac{E_M^2}{2\mu_0c} = \dfrac{0{,}25}{2\cdot377} = 3{,}3\times10^{-4}\) W/m².</li>
+      </ol>
+      <div class="answer">λ = 3 m, lineal en y, hacia +x · \(B_z = 1{,}67\) nT en fase · \(I = 3{,}3\times10^{-4}\) W/m²</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 4 · de la intensidad a los campos</div>
+    <h3>Cuadernillo 10.2.6 · luz solar de 1,4 kW/m²: amplitudes de E y B</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.6 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>La radiación electromagnética del sol cae sobre la Tierra a razón de \(1{,}4\times10^3\) W/m². Suponiendo que es una onda plana, estimar: a) la amplitud del campo eléctrico; b) la del campo magnético.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Despejá \(E_M\) de \(I = E_M^2/2\mu_0c\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(E_M = \sqrt{2\mu_0cI} = \sqrt{2\cdot377\cdot1400} = \sqrt{1{,}06\times10^6} = 1{,}03\times10^3\) V/m.</li>
+        <li><b>b)</b> \(B_M = E_M/c = 1027/3\times10^8 = 3{,}4\times10^{-6}\) T.</li>
+        <li><b>Extra (teoría):</b> presión sobre una superficie que absorbe: \(I/c = 4{,}7\) µPa.</li>
+      </ol>
+      <div class="answer">\(E_M \approx 1{,}03\) kV/m · \(B_M \approx 3{,}4\) µT</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 4 · fuente isótropa: la potencia se reparte en una esfera</div>
+    <h3>Cuadernillo 10.2.4 · fuente de 100 W: ¿a qué distancia E<sub>máx</sub> = 15 V/m?</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.4 · con respuesta de la cátedra</p>
+    <p>¿A qué distancia de una fuente de ondas electromagnéticas isótropa de 100 W se tendrá un campo eléctrico máximo de 15 V/m?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Igualá las dos expresiones de la intensidad: \(\dfrac{P}{4\pi r^2} = \dfrac{E_M^2}{2\mu_0c}\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Intensidad necesaria:</b> \(I = \dfrac{15^2}{2\cdot377} = 0{,}298\) W/m².</li>
+        <li><b>Distancia:</b> \(4\pi r^2 = P/I = 100/0{,}298 = 335\) m² → \(r = \sqrt{335/4\pi} = 5{,}16\) m.</li>
+      </ol>
+      <div class="answer">\(r = 5{,}16\) m (coincide con la respuesta de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 4 de 4 · presión de radiación</div>
+    <h3>Cuadernillo 10.2.12 · lámpara de 500 W a 50 cm sobre una superficie reflectante</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 10.2.12 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Calcular la presión que ejerce la luz de una lámpara de 500 W a 50 cm sobre una superficie reflectante perpendicular a los rayos, suponiendo que irradia uniformemente en todas direcciones.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(I = P/4\pi r^2\) y, por reflejar, \(p = 2I/c\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(I = \dfrac{500}{4\pi(0{,}5)^2} = 159\) W/m².</li>
+        <li>\(p = \dfrac{2I}{c} = \dfrac{2\cdot159}{3\times10^8} = 1{,}06\times10^{-6}\) Pa.</li>
+        <li>Supone que los 500 W salen todos como luz: en una lámpara real, la mayor parte es calor.</li>
+      </ol>
+      <div class="answer">\(p \approx 1{,}1\) µPa</div>
+    </div></details>
+  </div>

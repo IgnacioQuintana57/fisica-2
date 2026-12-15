@@ -7,6 +7,7 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 - Unidad III: en el portal (`unidad-03/index.html`). Se arma entera con `python3 guia-de-estudio/unidad-03/fuentes/gen_pagina.py`.
 - **Laboratorio**: fichas de las 11 prácticas de la guía oficial 2025, en el portal (`laboratorio/index.html`). Se arma con `python3 guia-de-estudio/laboratorio/fuentes/gen_pagina.py`; las fichas están en `laboratorio/fuentes/fichas.html` y las figuras recortadas de la guía en `laboratorio/media/`.
 - Unidad VIII (exprés): en el portal (`unidad-08/index.html`). Se arma con `python3 guia-de-estudio/unidad-08/fuentes/gen_pagina.py`.
+- Unidad XI (exprés): en el portal (`unidad-11/index.html`). Se arma con `python3 guia-de-estudio/unidad-11/fuentes/gen_pagina.py`.
 - Unidad VII: en el portal (`unidad-07/index.html`). Se arma con `python3 guia-de-estudio/unidad-07/fuentes/gen_pagina.py`.
 - Unidad VI: en el portal (`unidad-06/index.html`). Se arma con `python3 guia-de-estudio/unidad-06/fuentes/gen_pagina.py`; la ficha del Lab 9 toma las figuras de `laboratorio/media/`.
 - Unidad V: en el portal (`unidad-05/index.html`). Se arma con `python3 guia-de-estudio/unidad-05/fuentes/gen_pagina.py`; reusa el CSS de prioridades de la Unidad IV.

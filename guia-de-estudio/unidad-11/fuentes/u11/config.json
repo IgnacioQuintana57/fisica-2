@@ -1,0 +1,18 @@
+{
+  "temas": {
+    "1": "Ondas",
+    "2": "Maxwell",
+    "3": "Ondas EM y Poynting"
+  },
+  "extra": {
+    "1": "<p class=\"note\">Los ejercicios 10.2.2 y 10.2.10 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">Los ejercicios 10.2.1, 10.2.13 y 10.3.2 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>",
+    "3": "<p class=\"note\">Los ejercicios 10.2.5, 10.2.6, 10.2.4 y 10.2.12 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-3\">práctico del Tema 3</a>.</p>"
+  },
+  "videos": {
+    "10a": "1uLc5SqZnJxo6WxM9eV1x4oB2zjBNAYtn",
+    "10b": "1R_efpKWtqaivSG_loKS28Ds_vFnZ0bNj"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad XI",
+  "nav_texto": "Prácticos U-XI"
+}
