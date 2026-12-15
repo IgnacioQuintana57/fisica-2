@@ -1,0 +1,85 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Interferencia: Young, películas delgadas, Newton y Michelson</h2><span class="tag">punto 12.4 · clase 12a (00:00–39:36) · es el Lab 11</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ Young.</b> El 12.4 salió 3 veces en coloquio y es la mitad del <b>Lab 11</b> (calcular λ de un láser con las franjas). Tenés que poder explicar coherencia, deducir \(d\operatorname{sen}\theta = m\lambda\) y la intensidad \(I_0\cos^2(\phi/2)\).
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> superposición y coherencia, Young (máximos, mínimos, posiciones en la pantalla), intensidad, películas delgadas con el cambio de fase.</li>
+    <li><b>Para tener en cuenta:</b> recubrimientos antirreflejo, anillos de Newton, Michelson.</li>
+  </ul></div>
+  <div class="sheet" id="t-interferencia">
+    <h3>Interferencia. Experiencia de Young. Películas delgadas. Anillos de Newton. Michelson <span class="src">· 12.4</span></h3>
+    <p class="lead2">Interferencia es lo que pasa cuando dos ondas se superponen en el mismo lugar: se suman (principio de superposición). Si llegan en fase se refuerzan; si llegan en contrafase se anulan. Con luz, eso da franjas claras y oscuras, la prueba de que la luz es una onda.</p>
+
+    <h4>1. Superposición y fuentes coherentes <span class="prio must">SÍ O SÍ</span></h4>
+    <ul>
+      <li><b>Principio de superposición</b> (filmina 421): el desplazamiento resultante es la suma de los de cada onda.</li>
+      <li><b>Fuentes coherentes</b> (filminas 422–423): misma frecuencia y una diferencia de fase <b>constante</b>. Un láser es coherente; dos lamparitas no (emiten en ráfagas con fases al azar y el patrón cambia demasiado rápido para verse).</li>
+      <li>Con dos fuentes en fase, lo que importa es la <b>diferencia de caminos</b> \(r_2 - r_1\) (filminas 424–426):</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} \text{constructiva: } r_2 - r_1 = m\lambda \\[6pt] \text{destructiva: } r_2 - r_1 = \left(m + \tfrac12\right)\lambda \\[6pt] m = 0, \pm1, \pm2, \dots \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(r_1,\ r_2\)</dt><dd>distancias de cada fuente al punto</dd><dt>\(m\)</dt><dd>orden de la franja</dd></dl></details>
+    <p>Los puntos de interferencia constructiva forman curvas <b>antinodales</b> (hipérbolas); los de destructiva, curvas <b>nodales</b>. Lo mismo vale para ondas en el agua y sonido (filmina 427).</p>
+{{Q 12a 04:11}}Fuentes con una diferencia de fase constante son coherentes, entonces se llaman ondas coherentes, y en el caso de las ondas luminosas luz coherente, para indicar a las ondas emitidas por dos fuentes de este tipo. Si las ondas coherentes son transversales, como las ondas electromagnéticas, vamos a suponer que tienen la misma polarización, o sea, la dirección de sus campos eléctricos es la misma.{{/Q}}
+
+    <h4>2. Experiencia de Young <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Young (1800, filminas 428–431): luz monocromática pasa por una ranura \(S_0\) y después por dos ranuras \(S_1\), \(S_2\) separadas \(d\), que actúan como fuentes coherentes en fase. Si la pantalla está lejos (\(R \gg d\)), los rayos son casi paralelos y la diferencia de caminos es \(d\operatorname{sen}\theta\):</p>
+    <div class="formula">\[ \begin{gathered} \text{brillantes: } d\operatorname{sen}\theta = m\lambda \\[6pt] \text{oscuras: } d\operatorname{sen}\theta = \left(m + \tfrac12\right)\lambda \\[6pt] y_m \approx R\,\frac{m\lambda}{d} \\[6pt] \Delta y = \frac{\lambda R}{d} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(d\)</dt><dd>separación entre las ranuras</dd><dt>\(\theta\)</dt><dd>ángulo desde el centro de las ranuras al punto de la pantalla</dd><dt>\(R\)</dt><dd>distancia de las ranuras a la pantalla</dd><dt>\(y_m\)</dt><dd>posición de la franja brillante m (ángulos chicos: \(\operatorname{tg}\theta\approx\operatorname{sen}\theta\))</dd><dt>\(\Delta y\)</dt><dd>separación entre franjas vecinas</dd></dl></details>
+    <ul>
+      <li>Midiendo \(R\), \(d\) e \(y_m\) se obtiene \(\lambda\): fue la <b>primera medición directa de la longitud de onda de la luz</b>. Es lo que se hace en el Lab 11.</li>
+      <li>Franjas más separadas con mayor \(\lambda\) (rojo), mayor \(R\) o ranuras más juntas.</li>
+    </ul>
+{{Q 12a 11:36}}Como las distancias y sub m son mucho menores que la distancia R entre las ranuras y la pantalla, theta m es muy pequeño, por lo que la tangente de theta m es casi igual al seno de theta m; entonces se deduce que y sub m es igual a R por m por lambda sobre d. En el experimento es posible medir R y d, así como las posiciones de las franjas brillantes, por lo que este experimento permite una medición directa de la longitud de onda.{{/Q}}
+
+    <h4>3. Intensidad en el patrón de dos fuentes <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · con fasores (filminas 432–437)</b>
+      <ol class="steps">
+        <li>Los campos de cada fuente en P tienen igual amplitud \(E\) y una diferencia de fase \(\phi\): \(E_1 = E\cos(\omega t + \phi)\), \(E_2 = E\cos\omega t\).</li>
+        <li>Sumando fasores (ley del coseno): \(E_P^2 = 2E^2(1 + \cos\phi) = 4E^2\cos^2(\phi/2)\), o sea \(E_P = 2E\,|\cos(\phi/2)|\).</li>
+        <li>La intensidad va con el cuadrado del campo (\(I = \frac12\varepsilon_0cE^2\), U11): \(I = I_0\cos^2(\phi/2)\), con \(I_0 = 4\) veces la de una sola fuente.</li>
+        <li>La fase sale de la diferencia de caminos: \(\dfrac{\phi}{2\pi} = \dfrac{r_2 - r_1}{\lambda}\), es decir \(\phi = k(r_2 - r_1) = \dfrac{2\pi d}{\lambda}\operatorname{sen}\theta\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} I = I_0\cos^2\frac{\phi}{2} = I_0\cos^2\left(\frac{\pi d}{\lambda}\operatorname{sen}\theta\right) \\[6pt] \phi = \frac{2\pi}{\lambda}(r_2 - r_1) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(I_0\)</dt><dd>intensidad máxima, 4 veces la de cada fuente (la energía no se crea: se redistribuye, lo que falta en las oscuras está en las claras)</dd><dt>\(\phi\)</dt><dd>diferencia de fase entre las dos ondas en P</dd></dl></details>
+    <p>En la práctica los máximos no son todos iguales: están <b>modulados por la difracción</b> de cada ranura (Tema 3).</p>
+{{Q 12a 18:02}}Entonces la intensidad en el punto P es igual a I sub cero por el coseno cuadrado de phi sobre 2. La fase phi es proporcional a la diferencia de la longitud de la trayectoria desde las dos fuentes al punto P. Cuando la diferencia de trayectoria es de una longitud de onda, la diferencia de fase es de un ciclo y phi es igual a 2 pi radianes, o sea 360 grados.{{/Q}}
+
+    <h4>4. Películas delgadas y cuña de aire <span class="prio must">SÍ O SÍ</span></h4>
+    <p>La luz se refleja en la cara de arriba y en la de abajo de una película delgada (pompa de jabón, mancha de aceite); las dos ondas reflejadas interfieren (filminas 438–443). Hay que tener en cuenta dos cosas:</p>
+    <ul>
+      <li><b>Diferencia de camino:</b> con incidencia normal, la que va a la cara de abajo recorre \(2t\) de más, adentro de la película, donde la longitud de onda es \(\lambda/n\).</li>
+      <li><b>Cambio de fase por reflexión:</b> al reflejarse en un medio de <b>mayor</b> índice (\(n_a &lt; n_b\)) la onda se invierte, medio ciclo (180°). En uno de menor índice, no. Es como una cuerda con el extremo fijo o libre.</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} \text{sin desfase relativo: } 2t = m\,\frac{\lambda}{n} \ \text{(constructiva)} \\[6pt] 2t = \left(m + \tfrac12\right)\frac{\lambda}{n} \ \text{(destructiva)} \\[6pt] \text{con medio ciclo de desfase: al revés} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(t\)</dt><dd>espesor de la película</dd><dt>\(n\)</dt><dd>índice de la película (\(\lambda/n\) es la longitud de onda adentro)</dd><dt>desfase relativo</dt><dd>hay medio ciclo si se invierte una sola de las dos reflexiones</dd></dl></details>
+    <ul>
+      <li><b>Película en aire</b> (jabón): se invierte solo la reflexión de arriba → constructiva con \(2nt = (m + \frac12)\lambda\).</li>
+      <li><b>Cuña de aire entre dos vidrios:</b> se invierte solo la de abajo; donde se tocan (\(t = 0\)) hay una franja <b>oscura</b>.</li>
+      <li><b>Película gruesa:</b> no se ve interferencia, porque las ráfagas de luz ya no se superponen (dejan de ser coherentes).</li>
+      <li><b>Recubrimiento antirreflejo</b> (filmina 444): una capa de \(\lambda/4n\) con índice intermedio entre aire y vidrio hace destructiva la reflexión en 550 nm (verde-amarillo); los lentes quedan con reflejo violáceo. También en celdas solares.</li>
+    </ul>
+{{Q 12a 31:00}}Suponiendo incidencia normal, la diferencia total de las trayectorias es de media longitud de onda; entonces la luz reflejada en la primera superficie está medio ciclo desplazada en fase con respecto a la luz reflejada en la segunda y por lo tanto se produce interferencia destructiva. Este espesor del recubrimiento se realiza con una longitud de onda de 550 nanómetros, que es la parte central amarillo verdosa del espectro, donde el ojo tiene mayor sensibilidad.{{/Q}}
+
+    <h4>5. Anillos de Newton e interferómetro de Michelson <span class="prio read">Para tener en cuenta</span></h4>
+    <ul>
+      <li><b>Anillos de Newton</b> (filminas 445–446): lente convexa apoyada sobre un vidrio plano. La capa de aire entre los dos es una cuña circular: se ven anillos claros y oscuros con centro oscuro. Sirve para controlar la forma de lentes (si la superficie tiene defectos, los anillos se deforman).</li>
+      <li><b>Michelson</b> (filminas 447–448): un divisor de haz separa la luz en dos brazos con espejos \(M_1\) (fijo) y \(M_2\) (móvil); al volver se recombinan e interfieren. Si \(M_2\) se mueve \(\lambda/2\), el camino cambia en \(\lambda\) y pasa <b>una franja</b>:
+        \[ \Delta L = m\,\frac{\lambda}{2} \]
+        Con eso se miden distancias con precisión de fracciones de λ. Michelson y Morley lo usaron para buscar el "éter" y no lo encontraron, una de las bases de la relatividad.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=3" target="_blank" rel="noopener">12a · 00:03 Superposición</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=187" target="_blank" rel="noopener">12a · 03:07 Coherencia</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=569" target="_blank" rel="noopener">12a · 09:29 Young</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=828" target="_blank" rel="noopener">12a · 13:48 Intensidad</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=1280" target="_blank" rel="noopener">12a · 21:20 Películas delgadas</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=1994" target="_blank" rel="noopener">12a · 33:14 Newton</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=2115" target="_blank" rel="noopener">12a · 35:15 Michelson</a></div>
+    <figure class="slides" data-k="interferencia">
+      <figcaption><b>Filminas de la cátedra</b> · Superposición y coherencia (420–427) · Young (428–431) · intensidad (432–437) · películas delgadas y cuña (438–444) · Newton (445–446) · Michelson (447–448).</figcaption>
+      <div class="strip">{{STRIP:420-448}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

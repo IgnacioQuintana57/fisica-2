@@ -1,0 +1,80 @@
+<section class="block tema" id="tema-3">
+  <div class="sec-head"><h2>Tema 3 · Difracción, red de difracción y polarización</h2><span class="tag">puntos 12.5 y 12.6 · clase 12a (39:36 al final) · es el Lab 11</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ una ranura, la red y Malus.</b> El 12.5 y el 12.6 salieron una vez cada uno en coloquio, pero la difracción es la otra mitad del <b>Lab 11</b>: al achicar la ranura el patrón se <b>ensancha</b>, y la red separa los colores.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> mínimos de una ranura \(a\operatorname{sen}\theta = m\lambda\), red \(d\operatorname{sen}\theta = m\lambda\), ley de Malus, Brewster.</li>
+    <li><b>Para tener en cuenta:</b> intensidad de una ranura, ranuras múltiples, poder de resolución, polarización circular y fotoelasticidad.</li>
+  </ul></div>
+  <div class="sheet" id="t-difraccion">
+    <h3>Difracción. Una ranura y ranuras múltiples. Red de difracción. Polarización <span class="src">· 12.5 · 12.6</span></h3>
+    <p class="lead2">Si la luz viajara solo en línea recta, una ranura daría una sombra nítida. Pero cuando la abertura es comparable a \(\lambda\), la luz se abre y aparecen franjas: es la difracción. No es otra cosa que interferencia entre las infinitas fuentes (de Huygens) que hay a lo ancho de la abertura.</p>
+
+    <h4>1. Difracción de una sola ranura <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Fresnel</b> (campo cercano) y <b>Fraunhofer</b> (campo lejano, rayos paralelos; filminas 449–454). Para los mínimos se divide la ranura de ancho \(a\) en dos mitades: cada tira de arriba se cancela con su pareja de abajo si la diferencia de camino es \(\lambda/2\), o sea \(\frac a2\operatorname{sen}\theta = \frac\lambda2\):</p>
+    <div class="formula">\[ \begin{gathered} \text{oscuras: } a\operatorname{sen}\theta = m\lambda \quad (m = \pm1, \pm2, \dots) \\[6pt] y_m \approx x\,\frac{m\lambda}{a} \\[6pt] \text{ancho del máximo central: } 2\lambda x/a \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(a\)</dt><dd>ancho de la ranura</dd><dt>\(m\)</dt><dd>orden del mínimo (\(m = 0\) <b>no</b>: ahí está el máximo central)</dd><dt>\(x\)</dt><dd>distancia de la ranura a la pantalla</dd></dl></details>
+    <ul>
+      <li><b>Al revés de la intuición:</b> cuanto más angosta la ranura, más ancho el patrón (\(\propto\lambda/a\)). Es lo que se ve en el Lab 11.</li>
+      <li>El máximo central es el doble de ancho que los laterales, y los laterales son mucho más débiles (4,7 %, 1,6 %... del central).</li>
+      <li><b>Abertura circular:</b> el primer mínimo está en \(a\operatorname{sen}\theta = 1{,}22\lambda\) (disco de Airy, cuadernillo 12.1.2). Limita la resolución de telescopios y del ojo.</li>
+    </ul>
+{{Q 12a 43:50}}Si la diferencia de trayectoria es igual a lambda sobre 2, entonces la luz que llega a P se cancela. También la luz que proviene de las dos tiras inmediatamente debajo se cancela. El resultado es una cancelación total en P de la luz combinada que llega de toda la ranura, y se forma una franja oscura. Existe una franja oscura cada vez que a por el seno de theta sobre 2 es igual a más menos lambda sobre 2, o sea seno de theta igual a más menos lambda sobre a.{{/Q}}
+
+    <h4>2. Intensidad en el patrón de una ranura <span class="prio read">Para tener en cuenta</span></h4>
+    <div class="formula">\[ \begin{gathered} I = I_0\left[\frac{\operatorname{sen}(\beta/2)}{\beta/2}\right]^2 \\[6pt] \beta = \frac{2\pi}{\lambda}\,a\operatorname{sen}\theta \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\beta\)</dt><dd>diferencia de fase entre los bordes de la ranura</dd><dt>\(I_0\)</dt><dd>intensidad en el centro</dd></dl></details>
+    <p>Sale de dividir la ranura en muchas tiras y sumar sus fasores, que forman un arco de circunferencia; la resultante es la cuerda, \(2E_0\operatorname{sen}(\beta/2)/\beta\) (filminas 455–458). Es cero cuando \(\beta/2 = m\pi\), que es la condición de mínimo de arriba.</p>
+
+    <h4>3. Ranuras múltiples y red de difracción <span class="prio must">SÍ O SÍ</span></h4>
+    <ul>
+      <li><b>Dos ranuras de ancho finito</b> (filmina 459): el patrón de Young (\(\cos^2\)) multiplicado por la envolvente de una ranura. Por eso las franjas de Young no son todas iguales, y algunas desaparecen donde cae un mínimo de difracción.</li>
+      <li><b>N ranuras</b> (filminas 460–461): los máximos principales siguen en \(d\operatorname{sen}\theta = m\lambda\), pero son <b>más angostos e intensos</b> (\(N^2\) veces una ranura) y entre dos de ellos hay \(N - 1\) mínimos.</li>
+      <li><b>Red de difracción</b> (miles de ranuras; filminas 462–464):</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} d\operatorname{sen}\theta = m\lambda \\[6pt] d = \frac{1}{\text{líneas por metro}} \\[6pt] R = \frac{\lambda}{\Delta\lambda} = Nm \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(d\)</dt><dd>separación entre ranuras vecinas</dd><dt>\(m\)</dt><dd>orden (±1 primer orden, ±2 segundo...)</dd><dt>\(R\)</dt><dd>poder de resolución cromático: cuánto se pueden separar dos λ cercanas</dd><dt>\(N\)</dt><dd>número de ranuras iluminadas</dd></dl></details>
+    <ul>
+      <li>Con luz blanca, cada orden es un espectro: el <b>rojo se desvía más</b> que el violeta (al revés que en un prisma).</li>
+      <li>Aplicaciones: espectrógrafos (espectro del sol, composición de estrellas), los colores de un CD (red de reflexión), las alas de algunas mariposas.</li>
+    </ul>
+{{Q 12a 55:37}}D por el seno de theta es igual a m veces lambda. Las líneas m igual a más menos 1 se llaman líneas de primer orden, las líneas m igual a más menos 2 líneas de segundo orden, y así sucesivamente. Si se ilumina la rejilla con luz blanca, cada valor de m corresponde a un espectro continuo en el patrón. Para un valor dado de m, las longitudes de onda largas, que corresponden al extremo rojo del espectro, se encuentran a ángulos más grandes.{{/Q}}
+
+    <h4>4. Polarización y filtros polarizadores: ley de Malus <span class="prio must">SÍ O SÍ</span></h4>
+    <ul>
+      <li><b>Solo las ondas transversales se polarizan</b> (filmina 465). Una onda EM está <b>linealmente polarizada</b> si \(\vec E\) oscila siempre en la misma dirección. La luz de una lamparita o del sol es <b>no polarizada</b>: \(\vec E\) cambia de dirección al azar.</li>
+      <li><b>Polarizador</b> (Land, polaroid; filminas 466–468): deja pasar solo la componente de \(\vec E\) paralela a su eje. Con luz no polarizada sale la <b>mitad</b> de la intensidad, cualquiera sea la orientación.</li>
+      <li><b>Analizador:</b> un segundo polarizador. Si la luz ya está polarizada y forma un ángulo \(\phi\) con su eje, pasa \(E\cos\phi\) y la intensidad va con el cuadrado:</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} I = I_{\max}\cos^2\phi \ \ (\text{Malus}) \\[6pt] \text{no polarizada: } I = \tfrac12 I_0 \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\phi\)</dt><dd>ángulo entre la dirección de polarización de la luz que llega y el eje del analizador</dd><dt>\(I_{\max}\)</dt><dd>la intensidad que llega al analizador (ya polarizada)</dd></dl></details>
+    <p>Polarizadores cruzados (\(\phi = 90°\)): no pasa nada. Si entre dos cruzados se pone un tercero a 45°, vuelve a pasar luz: \(\frac12I_0\cdot\frac12\cdot\frac12 = I_0/8\).</p>
+
+    <h4>5. Polarización por reflexión: Brewster <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \operatorname{tg}\theta_p = \frac{n_b}{n_a} \\[6pt] \theta_p + \theta_b = 90° \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\theta_p\)</dt><dd>ángulo de polarización o de Brewster (1812)</dd><dt>\(\theta_b\)</dt><dd>ángulo del refractado: en Brewster, reflejado y refractado son perpendiculares</dd></dl></details>
+    <ul>
+      <li>A ese ángulo, la luz reflejada sale <b>totalmente polarizada</b>, perpendicular al plano de incidencia (filminas 469–470). Por eso los anteojos polarizados (con eje vertical) cortan el reflejo del agua o del asfalto.</li>
+      <li>Relación con el ángulo crítico, para un medio en aire (cuadernillo 12.2.19): \(\operatorname{sen}\theta_c = 1/n\) y \(\operatorname{tg}\theta_p = n\), así que \(\operatorname{sen}\theta_c = 1/\operatorname{tg}\theta_p\).</li>
+    </ul>
+
+    <h4>6. Polarización circular y elíptica. Fotoelasticidad <span class="prio read">Para tener en cuenta</span></h4>
+    <ul>
+      <li>Dos ondas de igual amplitud polarizadas en \(y\) y en \(z\), con un cuarto de ciclo de desfase: el vector \(\vec E\) gira y su punta describe un círculo (polarización <b>circular</b>); con amplitudes distintas, una elipse (filmina 471). Se logra con materiales <b>birrefringentes</b> (calcita), con un índice distinto para cada dirección.</li>
+      <li><b>Fotoelasticidad</b> (filmina 472): algunos plásticos se vuelven birrefringentes al cargarlos. Entre polarizadores cruzados se ven franjas de colores que muestran cómo se distribuyen los esfuerzos (modelos de catedrales, engranajes, chapas).</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=2376" target="_blank" rel="noopener">12a · 39:36 Difracción</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=2505" target="_blank" rel="noopener">12a · 41:45 Una ranura</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=2761" target="_blank" rel="noopener">12a · 46:01 Intensidad</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=3084" target="_blank" rel="noopener">12a · 51:24 Ranuras múltiples</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=3276" target="_blank" rel="noopener">12a · 54:36 Red</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=3720" target="_blank" rel="noopener">12a · 1:02:00 Polarización</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=4103" target="_blank" rel="noopener">12a · 1:08:23 Brewster</a><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view?t=4166" target="_blank" rel="noopener">12a · 1:09:26 Circular</a></div>
+    <figure class="slides" data-k="difraccion">
+      <figcaption><b>Filminas de la cátedra</b> · Difracción y una ranura (449–458) · ranuras múltiples y red (459–464) · polarización, Malus, Brewster, circular y fotoelasticidad (465–472).</figcaption>
+      <div class="strip">{{STRIP:449-472}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:3}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t3">Todos los prácticos · Tema 3</a>.</p>
+  </div>
+{{LAB:3}}
+</section>

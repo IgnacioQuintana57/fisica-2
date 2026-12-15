@@ -1,0 +1,61 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Óptica geométrica: reflexión, refracción, espejos y lentes</h2><span class="tag">puntos 12.1, 12.2 y 12.3 · no hay clase de Lazarte · Sears caps. 33 y 34 · es el Lab 10</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>Lo justo, salvo Snell.</b> Los puntos 12.1 a 12.3 son <b>nuevos en el programa</b>: no salieron nunca en coloquio y Lazarte no tiene filminas ni clase. Pero el <b>Lab 10</b> (reflexión y refracción) es justamente esto: índice de refracción con Snell, ángulo crítico y foco de una lente. Para el escrito de laboratorio, Snell y reflexión total son SÍ O SÍ.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> ley de reflexión, Snell, índice de refracción, reflexión total y ángulo crítico (Lab 10), ecuación de la lente delgada.</li>
+    <li><b>Para tener en cuenta:</b> dispersión, espejos esféricos, fabricante de lentes, trazado de rayos.</li>
+  </ul></div>
+  <div class="sheet" id="t-geometrica">
+    <h3>Naturaleza de la luz. Reflexión y refracción. Espejos. Lentes delgadas <span class="src">· 12.1 · 12.2 · 12.3</span></h3>
+    <p class="lead2">La luz es una onda electromagnética (U11), pero cuando los objetos son mucho más grandes que \(\lambda\) alcanza con seguir los <b>rayos</b>, líneas perpendiculares a los frentes de onda: es la óptica geométrica. Cuando las aberturas son del orden de \(\lambda\) hace falta la óptica física de los Temas 2 y 3.</p>
+
+    <h4>1. Reflexión, refracción y ley de Snell <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un rayo que llega a la superficie entre dos medios se divide en uno reflejado y uno refractado (transmitido). Los ángulos se miden <b>desde la normal</b>:</p>
+    <div class="formula">\[ \begin{gathered} \theta_r = \theta_a \ \ (\text{reflexión}) \\[6pt] n_a\operatorname{sen}\theta_a = n_b\operatorname{sen}\theta_b \ \ (\text{Snell}) \\[6pt] n = \frac cv \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\theta_a,\ \theta_r,\ \theta_b\)</dt><dd>ángulos de incidencia, reflexión y refracción, medidos desde la normal</dd><dt>\(n\)</dt><dd>índice de refracción (aire ≈ 1; agua 1,33; vidrio ≈ 1,5; acrílico ≈ 1,49)</dd><dt>\(v\)</dt><dd>velocidad de la luz en el medio</dd></dl></details>
+    <ul>
+      <li>Al pasar a un medio de <b>mayor</b> \(n\), el rayo se acerca a la normal; a uno de menor \(n\), se aleja.</li>
+      <li>La frecuencia no cambia; la longitud de onda sí: \(\lambda = \lambda_0/n\) (U11).</li>
+      <li><b>Dispersión:</b> \(n\) depende de \(\lambda\) (mayor para el violeta). Por eso un prisma separa la luz blanca en colores (arco iris).</li>
+    </ul>
+
+    <h4>2. Reflexión interna total <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \operatorname{sen}\theta_c = \frac{n_b}{n_a} \\[6pt] (n_a &gt; n_b) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\theta_c\)</dt><dd>ángulo crítico: el de incidencia para el cual el refractado sale rasante (a 90°)</dd><dt>\(n_a\)</dt><dd>el medio de donde viene la luz, que tiene que ser el de <b>mayor</b> índice</dd></dl></details>
+    <ul>
+      <li>Si \(\theta_a &gt; \theta_c\) no hay refractado: toda la luz se refleja. Solo pasa yendo del medio <b>más denso al menos denso</b> (vidrio → aire).</li>
+      <li>Acrílico–aire: \(\theta_c = \arcsen(1/1{,}49) \approx 42°\) (Lab 10). Aplicaciones: fibra óptica, prismas de binoculares, brillo de los diamantes.</li>
+    </ul>
+
+    <h4>3. Espejos planos y esféricos <span class="prio read">Para tener en cuenta</span></h4>
+    <div class="formula">\[ \begin{gathered} \frac1s + \frac1{s'} = \frac1f \\[6pt] f = \frac R2 \\[6pt] m = \frac{y'}{y} = -\frac{s'}{s} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(s,\ s'\)</dt><dd>distancias del objeto y de la imagen al vértice; \(s'\) positiva = imagen real (del lado de la luz que sale)</dd><dt>\(f,\ R\)</dt><dd>distancia focal y radio de curvatura: positivos en el cóncavo, negativos en el convexo</dd><dt>\(m\)</dt><dd>aumento lateral: negativo = invertida</dd></dl></details>
+    <ul>
+      <li><b>Espejo plano:</b> imagen virtual, derecha, del mismo tamaño, tan atrás como el objeto está adelante.</li>
+      <li><b>Cóncavo:</b> con el objeto más allá de f, imagen real e invertida; dentro de f, virtual, derecha y mayor (espejo de maquillaje).</li>
+      <li><b>Convexo:</b> siempre virtual, derecha y menor (retrovisor: "los objetos están más cerca de lo que parecen", cuadernillo 12.1.1).</li>
+      <li>Refracción en una superficie esférica: \(\dfrac{n_a}{s} + \dfrac{n_b}{s'} = \dfrac{n_b - n_a}{R}\) (de ahí sale el pez de la pecera, 12.2.10).</li>
+    </ul>
+
+    <h4>4. Lentes delgadas <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \frac1s + \frac1{s'} = \frac1f \\[6pt] m = -\frac{s'}{s} \\[6pt] P = \frac1f\ [\text{dioptrías}] \\[6pt] \frac1f = (n - 1)\left(\frac1{R_1} - \frac1{R_2}\right) \ \ (\text{fabricante de lentes}) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(f\)</dt><dd>distancia focal: positiva en la <b>convergente</b> (más gruesa en el centro), negativa en la divergente</dd><dt>\(s'\)</dt><dd>positiva = imagen real, del otro lado de la lente</dd><dt>\(R_1,\ R_2\)</dt><dd>radios de las dos caras (positivos si el centro está del lado de salida de la luz); una cara plana tiene \(R = \infty\)</dd><dt>\(P\)</dt><dd>potencia [D = 1/m]</dd></dl></details>
+    <ul>
+      <li><b>Convergente</b> con el objeto: más allá de \(2f\), imagen real, invertida y menor; entre \(f\) y \(2f\), real, invertida y <b>mayor</b> (proyector); dentro de \(f\), virtual, derecha y mayor (<b>lupa</b>).</li>
+      <li><b>Divergente:</b> siempre virtual, derecha y menor.</li>
+      <li><b>Métodos gráficos (tres rayos principales):</b> el que llega paralelo al eje sale por el foco; el que pasa por el centro no se desvía; el que pasa por el primer foco sale paralelo. La imagen está donde se cruzan.</li>
+      <li><b>Lab 10:</b> con la lupa se mide \(s\) y \(s'\) de la imagen nítida y se calcula \(f\) y \(P\).</li>
+    </ul>
+    <p class="trap"><b>Ojo con la guía del Lab 10:</b> dice que con el objeto más allá del foco la imagen es "mayor, invertida y real". Real e invertida sí, pero <b>mayor solo entre f y 2f</b>; más allá de 2f es menor.</p>
+    <div class="watch"><a href="https://drive.google.com/file/d/1N4BXiP4DaVBNsdZ2zOSs4be80E55gK9T/view" target="_blank" rel="noopener">Lazarte XII-1 (empieza por óptica física)</a><a href="../laboratorio/index.html#lab-10">Ficha del Lab 10</a></div>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

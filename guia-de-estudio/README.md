@@ -10,6 +10,7 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 - Unidad IX (exprés): en el portal (`unidad-09/index.html`). Se arma con `python3 guia-de-estudio/unidad-09/fuentes/gen_pagina.py`.
 - Unidad X (exprés): en el portal (`unidad-10/index.html`). Se arma con `python3 guia-de-estudio/unidad-10/fuentes/gen_pagina.py`.
 - Unidad XI (exprés): en el portal (`unidad-11/index.html`). Se arma con `python3 guia-de-estudio/unidad-11/fuentes/gen_pagina.py`.
+- Unidad XII (exprés): en el portal (`unidad-12/index.html`). Se arma con `python3 guia-de-estudio/unidad-12/fuentes/gen_pagina.py`.
 - Unidad VII: en el portal (`unidad-07/index.html`). Se arma con `python3 guia-de-estudio/unidad-07/fuentes/gen_pagina.py`.
 - Unidad VI: en el portal (`unidad-06/index.html`). Se arma con `python3 guia-de-estudio/unidad-06/fuentes/gen_pagina.py`; la ficha del Lab 9 toma las figuras de `laboratorio/media/`.
 - Unidad V: en el portal (`unidad-05/index.html`). Se arma con `python3 guia-de-estudio/unidad-05/fuentes/gen_pagina.py`; reusa el CSS de prioridades de la Unidad IV.

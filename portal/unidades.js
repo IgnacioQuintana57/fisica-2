@@ -119,6 +119,7 @@ window.UNIDADES = [
   {
     n: "12", titulo: "Óptica", bloque: 3, romano: ["XII"],
     puntos: ["12.1–12.3 Óptica geométrica (nuevo)", "12.4 Interferencia", "12.5 Difracción", "12.6 Polarización"],
+    guia: "guia-de-estudio/unidad-12/index.html",
     clases: ["07-clases-grabadas/transcripciones/12a_FisicaOndulatoria_1.md", "07-clases-grabadas/transcripciones/12b_FisicaOndulatoria_2.md"],
     practico: [], resueltos: [],
     lab: [["X", "Interferencia y difracción"]]
