@@ -1,0 +1,101 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · el P8 del final: bobina en un B(t), fem, corriente y sentido</div>
+    <h3>2º parcial 2025 · Problema 3 · 100 espiras de 20 cm, B = (4t² + 5t + 7) T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte y Maglione)</a>, problema 3 · con <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/resolucion-2do-parcial-practico.pdf" target="_blank" rel="noopener">resolución de la cátedra</a></p>
+    <figure class="enun"><a class="pg" href="media/examenes/parcial2-2025-p3.webp" target="_blank" rel="noopener"><img src="media/examenes/parcial2-2025-p3.webp" alt="Enunciado: bobinado plano de 100 espiras circulares de 20 cm de radio y resistencia 5 Ω en el plano yz. Campo B paralelo al eje x con sentido negativo, de módulo 4t² + 5t + 7 T. a) fem inducida en t = 10 s. b) Corriente inducida y sentido de circulación." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">El área no cambia y el campo es perpendicular a la bobina: \(\varepsilon = NS\,dB/dt\). Derivá el polinomio y evaluá en 10 s. Para el sentido: el flujo apunta en \(-x\) y aumenta, ¿hacia dónde tiene que apuntar el campo inducido?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Área.</b> \(S = \pi(0{,}2)^2 = 0{,}1257\) m². La bobina está en el plano \(yz\) y \(\vec B\) es paralelo a \(x\): \(\phi = 0\), así que \(\Phi = BS\).</li>
+        <li><b>Derivada.</b> \(\dfrac{dB}{dt} = 8t + 5\). En \(t = 10\) s: 85 T/s.</li>
+        <li><b>a) fem.</b> \(|\varepsilon| = NS\dfrac{dB}{dt} = 100\cdot0{,}1257\cdot85 = 1068\) V \(= 1{,}068\times10^3\) V.</li>
+        <li><b>b) Corriente.</b> \(I = \varepsilon/R = 1068/5 = 213{,}6\) A.</li>
+        <li><b>Sentido (Lenz).</b> El campo apunta a \(-x\) y su módulo crece: el flujo hacia \(-x\) aumenta. La corriente inducida crea un campo hacia \(+x\) dentro de la bobina. Pulgar en \(+x\): la corriente circula en sentido <b>antihorario visto desde \(+x\)</b> (mirando la bobina desde el lado positivo del eje \(x\)).</li>
+      </ol>
+      <div class="answer">\(\varepsilon = 1{,}07\times10^3\) V · \(I = 213{,}6\) A, antihoraria vista desde +x (su campo apunta a +x, contra el aumento)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (páginas 3 y 4):</p>
+      <div class="pages"><a class="pg" href="media/examenes/res2025-3.webp" target="_blank" rel="noopener"><img src="media/examenes/res2025-3.webp" alt="Resolución de la cátedra del problema 3, planteo" loading="lazy"></a><a class="pg" href="media/examenes/res2025-4.webp" target="_blank" rel="noopener"><img src="media/examenes/res2025-4.webp" alt="Resolución de la cátedra del problema 3, fem y corriente" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · las cinco formas de cambiar el flujo</div>
+    <h3>Cuadernillo 8.2.12 · bobina de 200 vueltas y 0,1 m de radio en 0,2 T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.12 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Una bobina de 200 vueltas y 0,1 m de radio está perpendicular a un campo uniforme de 0,2 T. Encontrar la fem media inducida si, en 0,1 s: a) se duplica el campo; b) se reduce a cero; c) se invierte su sentido; d) se rota la bobina 90°; e) se rota 180°.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Fem media: \(|\varepsilon| = N\,|\Delta\Phi|/\Delta t\). Calculá el flujo inicial y el final en cada caso. Al girar 90°, el flujo pasa a cero; al girar 180°, cambia de signo.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Flujo inicial.</b> \(\Phi_0 = BS = 0{,}2\cdot\pi(0{,}1)^2 = 6{,}28\times10^{-3}\) Wb. Factor común: \(N/\Delta t = 200/0{,}1 = 2000\).</li>
+        <li><b>a) Se duplica:</b> \(\Delta\Phi = +\Phi_0\), así que \(|\varepsilon| = 2000\cdot6{,}28\times10^{-3} = 12{,}6\) V.</li>
+        <li><b>b) Se anula:</b> \(\Delta\Phi = -\Phi_0\): 12,6 V, con el sentido opuesto al de a).</li>
+        <li><b>c) Se invierte:</b> de \(+\Phi_0\) a \(-\Phi_0\), \(|\Delta\Phi| = 2\Phi_0\): <b>25,1 V</b>.</li>
+        <li><b>d) Rota 90°:</b> la bobina queda paralela al campo y el flujo pasa a 0: 12,6 V.</li>
+        <li><b>e) Rota 180°:</b> el flujo cambia de signo: 25,1 V.</li>
+        <li><b>Sentidos (Lenz).</b> En a) la corriente crea un campo opuesto a B; en b), d) y en c) y e) al principio, un campo en el mismo sentido que el original, tratando de mantener el flujo.</li>
+      </ol>
+      <div class="answer">12,6 V · 12,6 V · 25,1 V · 12,6 V · 25,1 V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · flujo dado como función del tiempo</div>
+    <h3>Intensivo 30.5 · Φ = (6t² + 7t + 1) mWb entrante</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 8.2.5 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i09.webp" target="_blank" rel="noopener"><img src="media/intensivo/i09.webp" alt="Enunciado del 30.5: el flujo entrante por la espira varía como 6t² + 7t + 1 mWb. a) fem en t = 2 s. b) Sentido de la corriente por R." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Derivá el flujo. El flujo entrante aumenta: el campo inducido tiene que salir de la hoja dentro de la espira.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(|\varepsilon| = \dfrac{d\Phi}{dt} = 12t + 7\). En \(t = 2\) s: 31 mV.</li>
+        <li><b>b)</b> El flujo entrante aumenta, así que el campo inducido sale de la hoja. Pulgar saliendo: la corriente en la espira es <b>antihoraria</b>.</li>
+      </ol>
+      <div class="answer">\(\varepsilon = 31\) mV · corriente antihoraria</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i10.webp" target="_blank" rel="noopener"><img src="media/intensivo/i10.webp" alt="Resolución de la cátedra del 30.5" loading="lazy"></a></div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · inductancia mutua con flujos dados</div>
+    <h3>Cuadernillo 8.2.15 · bobinas de 200 y 800 vueltas</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.15 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Las bobinas A y B tienen 200 y 800 vueltas. Una corriente de 2 A en A produce un flujo de \(1{,}8\times10^{-4}\) Wb en cada vuelta de B. Calcular: a) la inductancia mutua; b) el flujo a través de A cuando hay 4 A en B.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Definición: \(M = N_B\Phi_B/I_A\). Y como \(M\) es el mismo en los dos sentidos, \(N_A\Phi_A = M\,I_B\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(M = \dfrac{N_B\Phi_B}{I_A} = \dfrac{800\cdot1{,}8\times10^{-4}}{2} = 0{,}072\) H \(= 72\) mH.</li>
+        <li><b>b)</b> \(\Phi_A = \dfrac{M\,I_B}{N_A} = \dfrac{0{,}072\cdot4}{200} = 1{,}44\times10^{-3}\) Wb por vuelta de A.</li>
+        <li><b>Extra:</b> si \(I_A\) cambia a razón de 0,5 A/s, en B se induce \(\varepsilon_B = M\,dI_A/dt = 36\) mV.</li>
+      </ol>
+      <div class="answer">\(M = 72\) mH · \(\Phi_A = 1{,}44\times10^{-3}\) Wb</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · inductancia mutua solenoide–espira (con trampa del área)</div>
+    <h3>Cuadernillo 8.2.8 · solenoide de 50 vueltas/cm y espira de 1,2 cm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.8 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Un solenoide largo de 50 vueltas por centímetro y 1 cm de diámetro lleva 2 A. Una espira de 1,2 cm de diámetro lo abraza por el centro, perpendicular al eje. ¿Cuál es la inductancia mutua?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El campo del solenoide largo solo existe <b>adentro</b> del solenoide. ¿Qué área usás para el flujo por la espira: la de la espira o la del solenoide?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Campo adentro.</b> \(n = 5000\) vueltas/m: \(B = \mu_0nI\).</li>
+        <li><b>Flujo por la espira.</b> Afuera del solenoide B ≈ 0, así que solo cuenta la sección del solenoide: \(S = \pi(0{,}005)^2 = 7{,}85\times10^{-5}\) m², \(\Phi = \mu_0nIS\).</li>
+        <li><b>M.</b> \(M = \dfrac{1\cdot\Phi}{I} = \mu_0nS = 4\pi\times10^{-7}\cdot5000\cdot7{,}85\times10^{-5} = 4{,}9\times10^{-7}\) H. No depende de la corriente (los 2 A sobran) ni del tamaño de la espira.</li>
+      </ol>
+      <div class="answer">\(M \approx 0{,}49\) µH</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · densidad de energía eléctrica y magnética (puente a la U11)</div>
+    <h3>Cuadernillo 8.2.10 · E = 6,8×10⁵ V/m: ¿qué B guarda la misma energía?</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.10 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Un campo eléctrico uniforme de \(6{,}8\times10^5\) V/m en un volumen cilíndrico guarda 3,4 µJ. ¿Qué campo magnético almacenará la misma energía en la misma región?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismo volumen y misma energía: misma densidad. Igualá \(\frac12\varepsilon_0E^2 = B^2/2\mu_0\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Igualar densidades.</b> \(\tfrac12\varepsilon_0E^2 = \dfrac{B^2}{2\mu_0}\), así que \(B = E\sqrt{\varepsilon_0\mu_0}\).</li>
+        <li><b>Constante.</b> \(\sqrt{\varepsilon_0\mu_0} = 1/c\), con \(c = 3\times10^8\) m/s (la velocidad de la luz: lo vas a ver en la U11).</li>
+        <li><b>Resultado.</b> \(B = E/c = 6{,}8\times10^5/3\times10^8 = 2{,}27\times10^{-3}\) T. La energía (3,4 µJ) no hace falta.</li>
+      </ol>
+      <div class="answer">\(B = E/c \approx 2{,}3\) mT</div>
+    </div></details>
+  </div>

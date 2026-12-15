@@ -1,0 +1,1682 @@
+<title>Física II · Unidad VIII</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cuaderno cuadriculado de la facu — una columna de lectura, barra de secciones fija, cajas de "pizarrón" para videos y problemas */
+:root {
+  --bg: #f6f8fb;
+  --grid: #e3e9f2;
+  --paper: #ffffff;
+  --ink: #17233a;
+  --muted: #5a6780;
+  --line: #d4dcea;
+  --accent: #1f5fd6;      /* campo E */
+  --accent-soft: #e4ecfc;
+  --pos: #c8372d;          /* carga + */
+  --neg: #1f5fd6;          /* carga − */
+  --ok: #1d7a46;
+  --ok-soft: #e3f4ea;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --hot: #b45309;
+  --hot-soft: #fdf0dd;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+    --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+    --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+  --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+  --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 36px 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 8px 0 12px; text-wrap: balance; }
+h1 .q { color: var(--accent); }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 26px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 62ch; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs a { flex: none; font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+nav.tabs a:hover { border-color: var(--accent); color: var(--accent); }
+
+section.block { padding-block: 34px 8px; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head .tag { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+.sheet > h3:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12.5px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); }
+.chip b { color: var(--accent); }
+.chip.hot { background: var(--hot-soft); }
+.chip.hot b { color: var(--hot); }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.overview .sheet { margin: 0; }
+.overview h3 { margin: 0 0 8px; font-size: 16px; }
+.overview ul { margin: 0; padding-left: 18px; font-size: 15px; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+
+.formula { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; overflow-x: auto; }
+.formula mjx-container { margin: 4px 0 !important; }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 10px 0; }
+.key { border-left: 3px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+
+.watch { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 13px; margin: 8px 0 12px; }
+.watch a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent); }
+.watch a::before { content: "▶"; font-size: 10px; }
+.watch a:hover { background: var(--accent-soft); }
+
+figure.clip { margin: 14px 0 16px; background: var(--ink); border-radius: 10px; overflow: hidden; }
+figure.clip video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16/9; background: #000; }
+figure.clip figcaption { font-family: var(--f-mono); font-size: 12.5px; color: var(--bg); padding: 8px 12px; }
+
+.tbl { overflow-x: auto; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+
+svg.plot text { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+svg.plot .ax { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg.plot .c1 { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+svg.plot .c2 { stroke: var(--pos); stroke-width: 2.5; fill: none; }
+svg.plot .dash { stroke: var(--line); stroke-dasharray: 4 4; fill: none; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+
+.problem img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); margin: 6px 0 12px; }
+.src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--paper); }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--f-mono); color: var(--accent); width: 14px; }
+details[open] > summary::before { content: "−"; }
+details .inner { padding: 0 14px 12px; overflow-x: auto; }
+details.hint > summary { color: var(--hot); }
+details.hint > summary::before { color: var(--hot); }
+.answer { font-family: var(--f-mono); font-size: 14px; background: var(--ok-soft); border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+
+ol.steps { padding-left: 20px; margin: 6px 0; }
+ol.steps li { margin-bottom: 6px; }
+
+.quiz-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.quiz-item:last-child { border-bottom: 0; }
+.quiz-item .btns { display: flex; gap: 6px; }
+.quiz-item button { font-family: var(--f-mono); font-weight: 600; font-size: 14px; width: 42px; height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.quiz-item button:hover { border-color: var(--accent); }
+.quiz-item button.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.quiz-item button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.quiz-item .fb { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+.quiz-item .fb b.r { color: var(--ok); }
+.quiz-item .fb b.w { color: var(--bad); }
+.score { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+
+.outline { counter-reset: o; list-style: none; padding: 0; margin: 8px 0; }
+.outline li { counter-increment: o; position: relative; padding-left: 34px; margin-bottom: 8px; }
+.outline li::before { content: counter(o); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--f-mono); font-size: 12px; display: grid; place-items: center; font-weight: 600; }
+
+.lab-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 16px; font-size: 15.5px; }
+.lab-grid dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
+.lab-grid dd { margin: 0; }
+@media (max-width: 560px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid dd { margin-bottom: 8px; } }
+
+.prog { padding: 6px 0; }
+.pitem { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.pitem:last-child { border-bottom: 0; }
+.pitem:hover { background: var(--accent-soft); }
+.pitem .pc { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.pitem .pt { font-size: 15.5px; }
+.pitem .pf { font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); white-space: nowrap; }
+.pitem .pf.hot { background: var(--hot-soft); color: var(--hot); }
+.pitem .pf.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 560px) { .pitem { grid-template-columns: 38px minmax(0, 1fr); } .pitem .pf { grid-column: 2; justify-self: start; } }
+.deriv { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.deriv > b:first-child { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); display: block; margin-bottom: 6px; }
+[id^="t-"] { scroll-margin-top: 64px; }
+
+footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+.vlist { list-style: none; padding: 0; margin: 0; }
+.vlist li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vlist li:first-child { border-top: 0; }
+.vlist li > a { font-weight: 600; }
+.vlist .seen { margin-left: auto; }
+.vlist .moms { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 12px; }
+.vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.vlist .moms a:hover { border-color: var(--accent); }
+.vlist .moms a.tr { border-style: dashed; }
+.slides { margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.slides figcaption { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.slides .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.slides .sl { flex: none; width: 200px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; position: relative; scroll-snap-align: start; overflow: hidden; }
+.slides .sl:hover, .slides .sl:focus-visible { border-color: var(--accent); }
+.slides .sl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.slides .sl span { position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.slides .seen-row { margin-top: 8px; }
+#lb { position: fixed; inset: 0; background: rgba(10,12,20,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+#lb.open { display: flex; }
+#lb img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
+#lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
+#lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+#lb .x { position: absolute; top: 12px; right: 12px; }
+.tema > .sec-head h2 { font-size: 1.6em; }
+.part { margin: 18px 0 30px; }
+.part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
+.part-h span { font-weight: 400; color: var(--muted); }
+.part > .sheet + .sheet { margin-top: 18px; }
+.symbols { margin: -4px 0 14px; font-size: 14px; }
+.symbols summary { cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; display: inline-block; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+.symbols summary::-webkit-details-marker { display: none; }
+.symbols[open] summary { color: var(--accent); border-color: var(--accent); }
+.symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.symbols dt { font-weight: 600; text-align: right; }
+.symbols dd { margin: 0; color: var(--ink); }
+.problem .enun { margin: 10px 0; }
+.problem a.pg { display: block; margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.problem a.pg img { display: block; width: 100%; height: auto; }
+summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.subpart { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 26px 0 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.problem.mini { padding-top: 14px; padding-bottom: 12px; }
+.problem.mini h3 { font-size: 16px; margin-bottom: 6px; }
+.problem .res-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.problem .pages { display: grid; gap: 10px; }
+@media (min-width: 900px) { .problem .pages { grid-template-columns: 1fr 1fr; } }
+.podcast { margin: 0 0 18px; padding: 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--paper); }
+.podcast figcaption { font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
+.podcast .pd { color: var(--muted); font-size: 13.5px; }
+.podcast audio { width: 100%; }
+.podcast .dl { display: inline-block; margin-top: 8px; font-family: var(--f-mono); font-size: 12.5px; }
+.podcast .seen-row { margin-top: 8px; }
+/* checks de avance */
+.seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
+.seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
+.seen input:checked { background: var(--ok); border-color: var(--ok); }
+.seen input:checked::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.seen:has(input:checked) { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.seen:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seen-row { margin: 10px 0 0; }
+.done-mark { color: var(--ok); font-weight: 700; margin-left: 4px; }
+#avance { flex: none; margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 6px 4px 6px 10px; white-space: nowrap; }
+#avance b { color: var(--ok); }
+#avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+#avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
+#avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }
+
+/* Filminas en grande dentro de la teoría (esqueleto/add_filminas.py) */
+.fil { margin: 14px 0 16px; }
+.fil-g { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.fil-g.multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.fil .sl { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; position: relative; }
+.fil .sl:hover, .fil .sl:focus-visible { border-color: var(--accent); }
+.fil .sl img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+.fil .sl span { position: absolute; left: 6px; bottom: 6px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.fil figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fil figcaption b { color: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+@media print { .fil { break-inside: avoid; } .fil-g.multi { grid-template-columns: 1fr 1fr; } .fil .sl img { max-height: 70mm; } .fil .sl span { display: none; } }
+
+/* Prioridades SÍ O SÍ / Para tener en cuenta (U4 en adelante) */
+.prio { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.prio.must { background: var(--hot); color: #fff; }
+.prio.read { color: var(--muted); border: 1px dashed var(--line); font-weight: 400; margin-left: 0; margin-right: 6px; }
+h4 .prio.read { margin-left: 6px; margin-right: 0; }
+.prio-box { border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
+.prio-box.must { background: var(--hot-soft); border-left: 4px solid var(--hot); }
+.prio-box.read { background: var(--accent-soft); border-left: 4px dashed var(--muted); }
+.prio-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prio-tab td, .prio-tab th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.prio-tab th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) {
+  .prio-tab, .prio-tab tbody, .prio-tab tr, .prio-tab td { display: block; width: auto; }
+  .prio-tab tr:first-child { display: none; }
+  .prio-tab tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .prio-tab td { border: 0; padding: 3px 0; }
+  .prio-tab td:nth-child(2)::before { content: "SÍ O SÍ · "; color: var(--hot); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+  .prio-tab td:nth-child(3)::before { content: "Para tener en cuenta · "; color: var(--muted); font-family: var(--f-mono); font-size: 12px; }
+}
+@media print { .prio.must { color: #000; border: 1.5px solid #000; background: none; } .prio-box { border: 1px solid #999; } }
+
+.lab-fig { margin: 10px 0 12px; }
+.lab-fig img { display: block; max-width: 100%; height: auto; max-height: 280px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; margin: 0 auto; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Física II · Libre · Unidad VIII · versión exprés</div>
+    <h1>Unidad VIII: <span class="q">inducción electromagnética</span></h1>
+    <p class="lead">Un campo magnético que cambia produce una fem. Es el <b>P8</b> del práctico (bobina en un B(t)), es una de las cuatro ecuaciones de Maxwell de la Unidad XI y es el <b>Lab 8</b>. Versión exprés: todos los conceptos con su marca <span class="prio must" style="margin-left:0">SÍ O SÍ</span> o <span class="prio read">Para tener en cuenta</span>, ejercicios de examen resueltos y los resueltos por la cátedra.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#mapa">Qué se toma</a>
+    <a href="#programa">Programa</a>
+    <a href="#tema-1">1 · Faraday-Lenz</a>
+    <a href="#tema-2">2 · Inductancia y RL</a>
+    <a href="#repaso">Repaso</a>
+    <a href="#vf">Autoevaluación</a>
+    <a href="#clases">Clases grabadas</a>
+    <a href="#todos-practicos">Prácticos U-VIII</a>
+    <span id="avance" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="mapa">
+  <div class="sec-head"><h2>Qué se toma de esta unidad</h2><span class="tag">empezá por acá</span></div>
+  <div class="prio-box must"><b>Si tenés hora y media:</b> Tema 1 puntos 1, 2, 3 y 5 (Faraday-Lenz con el sentido, alternador, barra corrediza y campo inducido) con el ejercicio 1, que es el P8. Tema 2 puntos 2, 4 y 5 (autoinducción, energía y RL). La ficha del Lab 8.</div>
+  <div class="sheet">
+    <table class="prio-tab">
+      <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
+      <tr><td><b>8.1</b> Faraday-Lenz</td><td>\(\varepsilon = -N\,d\Phi/dt\), sentido por Lenz, espira rotante (alternador) · <b>P8 del práctico</b> · Lab 8</td><td>Generador de continua y fcem</td></tr>
+      <tr><td><b>8.2</b> fem de movimiento</td><td>Barra corrediza con potencias · disco de Faraday</td><td>—</td></tr>
+      <tr><td><b>8.3</b> Campo inducido</td><td>\(\oint\vec E\cdot d\vec l = -d\Phi/dt\), no conservativo (va a Maxwell)</td><td>Corrientes de Foucault</td></tr>
+      <tr><td><b>8.4</b> Inductancia</td><td>M y L (definición, \(\varepsilon = -L\,di/dt\)), L del solenoide y del toroide</td><td>—</td></tr>
+      <tr><td><b>8.5</b> Energía</td><td>\(\frac12LI^2\) y \(B^2/2\mu_0\)</td><td>—</td></tr>
+      <tr><td><b>8.6</b> Circuito RL</td><td>Cierre y apertura, \(\tau = L/R\)</td><td>—</td></tr>
+    </table>
+  </div>
+  <div class="overview">
+    <div class="sheet">
+      <h3>🎓 Coloquio</h3>
+      <div class="chips" style="margin-bottom:8px">
+        <span class="chip"><b>8.1</b> · 2/42</span><span class="chip"><b>8.2</b> · 3/42</span><span class="chip"><b>8.3</b> · 2/42</span>
+        <span class="chip"><b>8.4</b> · 3/42</span><span class="chip"><b>8.5</b> · 1/42</span><span class="chip"><b>8.6</b> · 1/42</span>
+      </div>
+      <p class="src">Repartido entre todos los puntos. Faraday y el campo inducido vuelven a aparecer en la U11 dentro de Maxwell, que es lo que más sale.</p>
+    </div>
+    <div class="sheet">
+      <h3>📐 Práctico</h3>
+      <ul><li><b>P8:</b> bobina en un B(t): fem, corriente y sentido por Lenz (2º parcial 2025).</li></ul>
+    </div>
+    <div class="sheet">
+      <h3>🔬 Laboratorio</h3>
+      <ul><li><b>Lab 8</b> Ley de Faraday-Lenz (y RL virtual): resumen en el Tema 1 y <a href="../laboratorio/index.html#lab-8">ficha completa</a>.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="programa">
+  <div class="sec-head"><h2>Programa de esta unidad</h2><span class="tag">texto oficial · tocá un punto para ir a su teoría</span></div>
+  <div class="sheet prog">
+    <a class="pitem" href="#t-faraday"><span class="pc">8.1</span><span class="pt">Ley de Faraday-Lenz. fem inducida en espira fija y rotante. <span class="prio must">SÍ O SÍ</span></span><span class="pf">2/42</span></a>
+    <a class="pitem" href="#t-faraday"><span class="pc">8.2</span><span class="pt">fem por movimiento: conductor en traslación y rotación, disco de Faraday. <span class="prio must">SÍ O SÍ</span></span><span class="pf">3/42</span></a>
+    <a class="pitem" href="#t-faraday"><span class="pc">8.3</span><span class="pt">Campos eléctricos inducidos (no electrostáticos). Corrientes de Foucault. <span class="prio must">SÍ O SÍ</span></span><span class="pf">2/42</span></a>
+    <a class="pitem" href="#t-inductancia"><span class="pc">8.4</span><span class="pt">Inducción mutua y autoinducción. Solenoide, toroide. <span class="prio must">SÍ O SÍ</span></span><span class="pf">3/42</span></a>
+    <a class="pitem" href="#t-inductancia"><span class="pc">8.5</span><span class="pt">Energía y densidad de energía del campo magnético. <span class="prio must">SÍ O SÍ</span></span><span class="pf">1/42</span></a>
+    <a class="pitem" href="#t-inductancia"><span class="pc">8.6</span><span class="pt">Circuito RL: cierre, apertura, constante de tiempo. <span class="prio must">SÍ O SÍ</span></span><span class="pf">1/42</span></a>
+  </div>
+  <p class="note">Texto del programa vigente (el de los modelos de coloquio 2025).</p>
+</section>
+
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Ley de Faraday-Lenz, fem de movimiento y campo eléctrico inducido</h2><span class="tag">puntos 8.1, 8.2 y 8.3 · clase 08 (00:00–28:40) · es el P8 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ casi todo.</b> Faraday-Lenz es la base de la Unidad XI: una de las cuatro ecuaciones de Maxwell <b>es</b> esta ley. También es el <b>P8 del final</b> (bobina en un B(t): fem, corriente y sentido). En coloquio salieron 2 o 3 veces cada punto.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> la ley con el signo de Lenz, la espira rotante (alternador), la barra corrediza con el balance de potencias, el disco de Faraday y el campo eléctrico inducido.</li>
+    <li><b>Para tener en cuenta:</b> el generador de continua y las corrientes de Foucault.</li>
+  </ul></div>
+  <div class="sheet" id="t-faraday">
+    <h3>Ley de Faraday-Lenz. fem por movimiento. Campos eléctricos inducidos. Corrientes de Foucault <span class="src">· 8.1 · 8.2 · 8.3</span></h3>
+    <p class="lead2">Hasta ahora: las cargas producen \(\vec E\) (U1), las corrientes producen \(\vec B\) (U6) y \(\vec B\) empuja corrientes (U7). Ahora, lo que descubrieron Faraday y Henry hacia 1830: un campo magnético que <b>cambia</b> produce una fem. No importa qué cambie (el campo, el área o el ángulo): si cambia el flujo, aparece una corriente inducida.</p>
+
+    <h4>1. Experimentos y ley de Faraday-Lenz <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Lo que se observa</b> (filminas 266–268), con una bobina conectada a un amperímetro:</p>
+    <ul>
+      <li>Imán quieto frente a la bobina: no hay corriente.</li>
+      <li>Imán moviéndose, acercándose o alejándose: hay corriente, y cambia de sentido entre acercar y alejar.</li>
+      <li>Lo mismo con otra bobina con corriente en lugar del imán, o al cerrar y abrir su interruptor.</li>
+      <li>Deformar la espira, girarla o sacarla del campo: también hay corriente.</li>
+      <li>Cuanto más <b>rápido</b> es el cambio, mayor es la corriente.</li>
+    </ul>
+    <p>Lo común a todos los casos es que cambia el <b>flujo magnético</b> \(\Phi_B = \iint\vec B\cdot d\vec S\) (U7), que con B uniforme vale \(BS\cos\phi\). El flujo cambia si cambia \(B\), si cambia el área \(S\) o si cambia el ángulo \(\phi\).</p>
+    <div class="formula">\[ \varepsilon = -\frac{d\Phi_B}{dt} \qquad\qquad \text{con } N \text{ espiras: } \varepsilon = -N\,\frac{d\Phi_B}{dt} \qquad\qquad I = \frac{\varepsilon}{R} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon\)</dt><dd>fem inducida en la espira [V]</dd><dt>\(\Phi_B\)</dt><dd>flujo magnético a través de la espira [Wb = T·m²]</dd><dt>\(N\)</dt><dd>número de vueltas: cada una suma la misma fem</dd><dt>\(R\)</dt><dd>resistencia del circuito; si está cerrado, circula \(I = \varepsilon/R\)</dd></dl></details>
+    <figure class="fil" data-k="fil8-exp"><div class="fil-g multi"><button type="button" class="sl" data-n="266" aria-label="Filmina 266, ampliar"><img src="media/filminas/f266.webp" alt="Filmina 266 de Pérez Lucero y Lazarte" loading="lazy"><span>266</span></button><button type="button" class="sl" data-n="269" aria-label="Filmina 269, ampliar"><img src="media/filminas/f269.webp" alt="Filmina 269 de Pérez Lucero y Lazarte" loading="lazy"><span>269</span></button><button type="button" class="sl" data-n="270" aria-label="Filmina 270, ampliar"><img src="media/filminas/f270.webp" alt="Filmina 270 de Pérez Lucero y Lazarte" loading="lazy"><span>270</span></button></div><figcaption><b>Filminas 266, 269, 270</b> · Experimentos de Faraday y Henry; la ley \(\varepsilon = -d\Phi_B/dt\) y cómo se decide el sentido de la corriente con el signo.</figcaption></figure>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“La ley de Faraday Lenz establece que si existe una variación del flujo magnético en el tiempo aparece una fuerza electromotriz inducida tal que esa fem épsilon en la espira cerrada es igual a menos la derivada del flujo con respecto al tiempo. Cuando el flujo está en weber y el tiempo en segundos la fuerza electromotriz se mide en volt.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=265" target="_blank" rel="noopener">▶ 08 · 04:25</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p><b>Ley de Lenz: el signo menos.</b> La corriente inducida circula en el sentido que produce un campo que <b>se opone al cambio de flujo</b> que la origina. No se opone al flujo, se opone a que <b>cambie</b>:</p>
+    <ul>
+      <li>Si el flujo <b>aumenta</b>, la corriente inducida crea un campo <b>opuesto</b> al externo.</li>
+      <li>Si el flujo <b>disminuye</b>, crea un campo en el <b>mismo sentido</b> que el externo, para "sostenerlo".</li>
+    </ul>
+    <p><b>Receta para el sentido</b> (como en el P8):</p>
+    <ol class="steps">
+      <li>¿Hacia dónde apunta \(\vec B\) dentro de la espira, y el flujo aumenta o disminuye?</li>
+      <li>Decidí hacia dónde tiene que apuntar el campo inducido \(\vec B_{\text{ind}}\) (opuesto si aumenta, igual si disminuye).</li>
+      <li>Con la mano derecha, pulgar en \(\vec B_{\text{ind}}\): los dedos dan el sentido de la corriente.</li>
+    </ol>
+    <p>Lenz es la <b>conservación de la energía</b>. Si la corriente inducida ayudara al cambio, el cambio se aceleraría solo y se sacaría energía de la nada. Por eso, al acercar un imán, la bobina lo repele, y hay que hacer trabajo para moverlo.</p>
+    <p class="trap"><b>Forma de la cátedra (filmina 270):</b> se elige el vector \(\vec S\); el pulgar en \(\vec S\) da el sentido "positivo" de la corriente. Si \(d\Phi/dt &gt; 0\), \(\varepsilon\) e \(I\) son negativas: la corriente va al revés de los dedos. Da lo mismo que la receta; usá la que te resulte más segura.</p>
+
+    <h4>2. Espira rotante: generador de alterna y de continua <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una espira (o bobina de \(N\) vueltas) de área \(S\) gira con velocidad angular constante \(\omega\) en un campo uniforme \(\vec B\). El ángulo entre \(\vec S\) y \(\vec B\) es \(\phi = \omega t\):</p>
+    <div class="deriv"><b>Demostración · alternador (filmina 271)</b>
+      <ol class="steps">
+        <li><b>Flujo:</b> \(\Phi_B = BS\cos(\omega t)\). Va y viene entre \(+BS\) y \(-BS\).</li>
+        <li><b>fem:</b> \(\varepsilon = -N\dfrac{d\Phi_B}{dt} = NBS\omega\operatorname{sen}(\omega t)\).</li>
+        <li><b>Valor máximo:</b> \(\varepsilon_{\max} = NBS\omega\). Crece con más vueltas, más campo, más área o más velocidad.</li>
+        <li><b>Desfase:</b> la fem es máxima cuando el flujo es <b>cero</b> (la espira paralela a B) y cero cuando el flujo es máximo, porque ahí el flujo cambia más rápido o más lento.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \varepsilon(t) = N\,B\,S\,\omega\,\operatorname{sen}(\omega t) \qquad\qquad \varepsilon_{\max} = N\,B\,S\,\omega \qquad\qquad \text{continua (media): } \varepsilon_{\text{med}} = \frac{2\,N\,B\,S\,\omega}{\pi} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\omega\)</dt><dd>velocidad angular [rad/s]; \(\omega = 2\pi f\)</dd><dt>\(S\)</dt><dd>área de la espira [m²]</dd><dt>\(\varepsilon_{\text{med}}\)</dt><dd>valor medio de \(|\varepsilon|\) en el generador de continua</dd></dl></details>
+    <figure class="fil" data-k="fil8-alt"><div class="fil-g multi"><button type="button" class="sl" data-n="271" aria-label="Filmina 271, ampliar"><img src="media/filminas/f271.webp" alt="Filmina 271 de Pérez Lucero y Lazarte" loading="lazy"><span>271</span></button><button type="button" class="sl" data-n="272" aria-label="Filmina 272, ampliar"><img src="media/filminas/f272.webp" alt="Filmina 272 de Pérez Lucero y Lazarte" loading="lazy"><span>272</span></button></div><figcaption><b>Filminas 271, 272</b> · Alternador: \(\varepsilon = NBS\omega\operatorname{sen}\omega t\). Generador de continua con conmutador y fuerza contraelectromotriz en un motor.</figcaption></figure>
+    <ul>
+      <li><b>Alternador:</b> los extremos de la espira van a dos <b>anillos colectores</b> con escobillas. La fem sale senoidal: es la corriente alterna de la Unidad X.</li>
+      <li><b>Generador de continua</b> (<i>para tener en cuenta</i>): con un <b>conmutador de anillo partido</b>, como el del motor de la U7, que invierte la conexión cada media vuelta. Sale \(|\operatorname{sen}\omega t|\): siempre del mismo signo, "pulsante", con valor medio \(2NBS\omega/\pi\).</li>
+      <li><b>Fuerza contraelectromotriz:</b> un motor de continua que gira también es un generador. Su fem inducida se opone a la de la fuente: es la fcem (filmina 272).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Como la fuerza electromotriz es menos la derivada del flujo con respecto al tiempo, frente al flujo cosenoidal la fuerza electromotriz inducida es una función senoidal en omega t, donde el valor máximo de fuerza electromotriz es igual al producto del campo magnético por la superficie por la velocidad angular.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=665" target="_blank" rel="noopener">▶ 08 · 11:05</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. fem de movimiento: barra corrediza <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una barra de largo \(l\) se desliza con velocidad \(v\) sobre un riel en forma de U, dentro de un campo \(B\) perpendicular. Ahora lo que cambia es el <b>área</b>.</p>
+    <div class="deriv"><b>Demostración · fem y balance de potencias (filminas 273–275)</b>
+      <ol class="steps">
+        <li><b>Área.</b> En un \(dt\) la barra avanza \(v\,dt\) y el área crece \(dS = l\,v\,dt\).</li>
+        <li><b>fem.</b> \(|\varepsilon| = \dfrac{d\Phi}{dt} = B\dfrac{dS}{dt} = Blv\).</li>
+        <li><b>Corriente.</b> Con el circuito cerrado: \(I = Blv/R\).</li>
+        <li><b>Fuerza de frenado.</b> Ahora la barra es un cable con corriente en un campo (U7): \(F = IlB = \dfrac{B^2l^2v}{R}\). Apunta <b>contra</b> el movimiento: es Lenz.</li>
+        <li><b>Potencias.</b> Para mantener \(v\) constante hay que empujar con esa fuerza: \(P_{\text{mec}} = Fv = \dfrac{B^2l^2v^2}{R}\). En la resistencia se disipa \(P = I^2R = \dfrac{B^2l^2v^2}{R}\). Son iguales: <b>toda la potencia mecánica se convierte en calor</b>.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \varepsilon = B\,l\,v \qquad\qquad F = \frac{B^2\,l^2\,v}{R} \qquad\qquad P = \frac{B^2\,l^2\,v^2}{R} \qquad\qquad \text{en general: } \varepsilon = \oint(\vec v\times\vec B)\cdot d\vec l \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(l\)</dt><dd>largo de la barra (la parte entre los rieles) [m]</dd><dt>\(v\)</dt><dd>velocidad de la barra, perpendicular a ella y a B [m/s]</dd><dt>\(F\)</dt><dd>fuerza magnética sobre la barra, opuesta a \(v\) [N]</dd></dl></details>
+    <figure class="fil" data-k="fil8-barra"><div class="fil-g multi"><button type="button" class="sl" data-n="273" aria-label="Filmina 273, ampliar"><img src="media/filminas/f273.webp" alt="Filmina 273 de Pérez Lucero y Lazarte" loading="lazy"><span>273</span></button><button type="button" class="sl" data-n="274" aria-label="Filmina 274, ampliar"><img src="media/filminas/f274.webp" alt="Filmina 274 de Pérez Lucero y Lazarte" loading="lazy"><span>274</span></button><button type="button" class="sl" data-n="275" aria-label="Filmina 275, ampliar"><img src="media/filminas/f275.webp" alt="Filmina 275 de Pérez Lucero y Lazarte" loading="lazy"><span>275</span></button></div><figcaption><b>Filminas 273, 274, 275</b> · Barra corrediza: \(\varepsilon = Blv\), fuerza de frenado \(B^2l^2v/R\) y potencia mecánica = potencia disipada.</figcaption></figure>
+    <p><b>Por qué aparece la fem, sin flujo</b> (filmina 275): las cargas de la barra se mueven con \(\vec v\) en \(\vec B\) y sienten \(q\vec v\times\vec B\) (U7). Las positivas se van a un extremo y las negativas al otro. Se acumulan hasta que el campo eléctrico que forman equilibra la fuerza magnética, \(qE = qvB\), y la diferencia de potencial entre los extremos es \(El = vBl\). Es la misma idea que el efecto Hall.</p>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 29.1):</b> \(R = 0{,}5\) Ω, \(v = 0{,}8\) m/s, \(B = 0{,}4\) T, \(l = 10\) cm. \(\varepsilon = 0{,}4\cdot0{,}1\cdot0{,}8 = 0{,}032\) V, \(I = 0{,}064\) A, \(F = IlB = 2{,}56\times10^{-3}\) N. \(P_{\text{mec}} = Fv = 2{,}05\) mW, que es igual a \(I^2R = 2{,}05\) mW.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Veamos cuánto vale la potencia mecánica que uno aplica a la varilla. Esa potencia es la fuerza por la velocidad y podemos ver que los valores coinciden con los de potencia disipada. Entonces en otras palabras la potencia mecánica aplicada se transforma en potencia disipada en el conductor.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=980" target="_blank" rel="noopener">▶ 08 · 16:20</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Disco de Faraday <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un disco conductor de radio \(R\) gira con \(\omega\) en un campo \(B\) paralelo a su eje. Un contacto toca el eje y otro el borde. Cada radio del disco es una "barra" que gira: un pedacito \(dr\) a distancia \(r\) del centro se mueve con \(v = \omega r\).</p>
+    <div class="formula">\[ d\varepsilon = v\,B\,dr = \omega\,r\,B\,dr \qquad\Rightarrow\qquad \varepsilon = \int_0^R \omega B\,r\,dr = \frac{\omega\,B\,R^2}{2} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio del disco [m]</dd><dt>\(\omega\)</dt><dd>velocidad angular [rad/s]</dd><dt>\(\varepsilon\)</dt><dd>fem entre el eje y el borde [V]: es <b>continua</b>, no alterna</dd></dl></details>
+    <figure class="fil" data-k="fil8-disco"><div class="fil-g"><button type="button" class="sl" data-n="276" aria-label="Filmina 276, ampliar"><img src="media/filminas/f276.webp" alt="Filmina 276 de Pérez Lucero y Lazarte" loading="lazy"><span>276</span></button></div><figcaption><b>Filmina 276</b> · Disco de Faraday: \(d\varepsilon = \omega rB\,dr\), integrado da \(\omega BR^2/2\).</figcaption></figure>
+    <p>Las cargas positivas se van hacia el borde y las negativas hacia el centro. Es la misma cuenta que la de una barra que gira alrededor de un extremo (intensivo 29.3: \(\varepsilon = \omega BL^2/2\); con \(L = 0{,}2\) m, \(\omega = 60\) rad/s y \(B = 1{,}2\) T da 1,44 V).</p>
+
+    <h4>5. Campo eléctrico inducido <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si la espira está <b>quieta</b> y lo que cambia es \(B\), no hay \(\vec v\times\vec B\) que empuje las cargas. ¿Qué las mueve? Un <b>campo eléctrico inducido</b>: un \(\vec B\) que varía en el tiempo crea un \(\vec E\), haya o no haya espira. La espira solo sirve para detectarlo.</p>
+    <div class="formula">\[ \oint\vec E\cdot d\vec l = -\frac{d\Phi_B}{dt} \qquad\qquad \text{simetría circular: } E\,2\pi r = \Big|\frac{d\Phi_B}{dt}\Big| \ \Rightarrow\ E = \frac{1}{2\pi r}\Big|\frac{d\Phi_B}{dt}\Big| \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico inducido [N/C = V/m]</dd><dt>\(\oint\)</dt><dd>circulación a lo largo de una curva cerrada (la espira, o cualquier curva)</dd><dt>\(r\)</dt><dd>radio del camino circular [m]</dd></dl></details>
+    <figure class="fil" data-k="fil8-campo"><div class="fil-g multi"><button type="button" class="sl" data-n="277" aria-label="Filmina 277, ampliar"><img src="media/filminas/f277.webp" alt="Filmina 277 de Pérez Lucero y Lazarte" loading="lazy"><span>277</span></button><button type="button" class="sl" data-n="278" aria-label="Filmina 278, ampliar"><img src="media/filminas/f278.webp" alt="Filmina 278 de Pérez Lucero y Lazarte" loading="lazy"><span>278</span></button></div><figcaption><b>Filminas 277, 278</b> · Solenoide con corriente variable y espira: \(\oint\vec E\cdot d\vec l = -d\Phi_B/dt\), campo no conservativo.</figcaption></figure>
+    <p>Es la <b>ley de Faraday en forma integral</b>, una de las cuatro ecuaciones de Maxwell (U11). Este campo es distinto del de la U1:</p>
+    <ul>
+      <li>El electrostático lo producen <b>cargas</b>; el inducido, un <b>B variable</b>.</li>
+      <li>El electrostático es <b>conservativo</b> (\(\oint\vec E\cdot d\vec l = 0\), se puede definir un potencial); el inducido <b>no</b> lo es (su circulación es la fem): no tiene potencial.</li>
+      <li>Las líneas del electrostático empiezan y terminan en cargas; las del inducido son <b>cerradas</b>, como las de B.</li>
+    </ul>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 31.1):</b> \(B = (0{,}03t^2 + 1{,}4)\) T entrante, en un círculo de 2,5 cm de radio. En \(r = 2\) cm y \(t = 3\) s: \(E\,2\pi r = \pi r^2\,\dfrac{dB}{dt}\), así que \(E = \dfrac r2\dfrac{dB}{dt} = 0{,}01\cdot0{,}06\cdot3 = 1{,}8\times10^{-3}\) V/m. Como B entrante aumenta, por Lenz el campo inducido circula en sentido <b>antihorario</b>.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cada vez que el campo magnético cambie en el tiempo va a aparecer un campo eléctrico inducido. Ese campo eléctrico genera la fuerza electromotriz. Este campo eléctrico inducido es un campo no conservativo, es no electrostático, así que la integral a lo largo de la curva cerrada nos da el valor de la fuerza electromotriz inducida.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1494" target="_blank" rel="noopener">▶ 08 · 24:54</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>6. Corrientes de Foucault (parásitas) <span class="prio read">Para tener en cuenta</span></h4>
+    <p>En un bloque de metal (no un cable) que se mueve en un campo, o que está en un campo variable, el campo inducido hace circular corrientes en remolinos dentro del metal: las <b>corrientes de Foucault</b> (o parásitas, o de "eddy"). Por Lenz se oponen al cambio, así que <b>frenan</b> el movimiento y disipan energía como calor.</p>
+    <figure class="fil" data-k="fil8-foucault"><div class="fil-g multi"><button type="button" class="sl" data-n="279" aria-label="Filmina 279, ampliar"><img src="media/filminas/f279.webp" alt="Filmina 279 de Pérez Lucero y Lazarte" loading="lazy"><span>279</span></button><button type="button" class="sl" data-n="280" aria-label="Filmina 280, ampliar"><img src="media/filminas/f280.webp" alt="Filmina 280 de Pérez Lucero y Lazarte" loading="lazy"><span>280</span></button></div><figcaption><b>Filminas 279, 280</b> · Corrientes de Foucault en un disco que gira, núcleos laminados y detector de metales.</figcaption></figure>
+    <ul>
+      <li><b>Problema:</b> en los núcleos de hierro de los transformadores son pérdidas de energía. Se reducen haciendo el núcleo <b>laminado</b> (chapas finas aisladas), que corta los caminos de las corrientes.</li>
+      <li><b>Aplicaciones:</b> frenos magnéticos (trenes), amortiguación de la aguja de los galvanómetros (U7), detectores de metales y hornos de inducción.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1" target="_blank" rel="noopener">08 · 00:01 Experimentos</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=194" target="_blank" rel="noopener">08 · 03:14 Faraday-Lenz</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=327" target="_blank" rel="noopener">08 · 05:27 El signo de Lenz</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=595" target="_blank" rel="noopener">08 · 09:55 Alternador</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=726" target="_blank" rel="noopener">08 · 12:06 Barra corrediza</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1179" target="_blank" rel="noopener">08 · 19:39 Disco de Faraday</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1300" target="_blank" rel="noopener">08 · 21:40 Campo inducido</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1555" target="_blank" rel="noopener">08 · 25:55 Foucault</a></div>
+    <figure class="slides" data-k="faraday">
+      <figcaption><b>Filminas de la cátedra</b> · Experimentos (266–268) · Faraday-Lenz y sentido de la corriente (269–270) · alternador y generador de continua (271–272) · barra corrediza (273–275) · disco de Faraday (276) · campo inducido (277–278) · Foucault (279–280).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="266" aria-label="Filmina 266"><img src="media/filminas/f266.webp" alt="Filmina 266 de Pérez Lucero y Lazarte" loading="lazy"><span>266</span></button><button type="button" class="sl" data-n="267" aria-label="Filmina 267"><img src="media/filminas/f267.webp" alt="Filmina 267 de Pérez Lucero y Lazarte" loading="lazy"><span>267</span></button><button type="button" class="sl" data-n="268" aria-label="Filmina 268"><img src="media/filminas/f268.webp" alt="Filmina 268 de Pérez Lucero y Lazarte" loading="lazy"><span>268</span></button><button type="button" class="sl" data-n="269" aria-label="Filmina 269"><img src="media/filminas/f269.webp" alt="Filmina 269 de Pérez Lucero y Lazarte" loading="lazy"><span>269</span></button><button type="button" class="sl" data-n="270" aria-label="Filmina 270"><img src="media/filminas/f270.webp" alt="Filmina 270 de Pérez Lucero y Lazarte" loading="lazy"><span>270</span></button><button type="button" class="sl" data-n="271" aria-label="Filmina 271"><img src="media/filminas/f271.webp" alt="Filmina 271 de Pérez Lucero y Lazarte" loading="lazy"><span>271</span></button><button type="button" class="sl" data-n="272" aria-label="Filmina 272"><img src="media/filminas/f272.webp" alt="Filmina 272 de Pérez Lucero y Lazarte" loading="lazy"><span>272</span></button><button type="button" class="sl" data-n="273" aria-label="Filmina 273"><img src="media/filminas/f273.webp" alt="Filmina 273 de Pérez Lucero y Lazarte" loading="lazy"><span>273</span></button><button type="button" class="sl" data-n="274" aria-label="Filmina 274"><img src="media/filminas/f274.webp" alt="Filmina 274 de Pérez Lucero y Lazarte" loading="lazy"><span>274</span></button><button type="button" class="sl" data-n="275" aria-label="Filmina 275"><img src="media/filminas/f275.webp" alt="Filmina 275 de Pérez Lucero y Lazarte" loading="lazy"><span>275</span></button><button type="button" class="sl" data-n="276" aria-label="Filmina 276"><img src="media/filminas/f276.webp" alt="Filmina 276 de Pérez Lucero y Lazarte" loading="lazy"><span>276</span></button><button type="button" class="sl" data-n="277" aria-label="Filmina 277"><img src="media/filminas/f277.webp" alt="Filmina 277 de Pérez Lucero y Lazarte" loading="lazy"><span>277</span></button><button type="button" class="sl" data-n="278" aria-label="Filmina 278"><img src="media/filminas/f278.webp" alt="Filmina 278 de Pérez Lucero y Lazarte" loading="lazy"><span>278</span></button><button type="button" class="sl" data-n="279" aria-label="Filmina 279"><img src="media/filminas/f279.webp" alt="Filmina 279 de Pérez Lucero y Lazarte" loading="lazy"><span>279</span></button><button type="button" class="sl" data-n="280" aria-label="Filmina 280"><img src="media/filminas/f280.webp" alt="Filmina 280 de Pérez Lucero y Lazarte" loading="lazy"><span>280</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · el P8 del final: bobina en un B(t), fem, corriente y sentido</div>
+    <h3>2º parcial 2025 · Problema 3 · 100 espiras de 20 cm, B = (4t² + 5t + 7) T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte y Maglione)</a>, problema 3 · con <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/resolucion-2do-parcial-practico.pdf" target="_blank" rel="noopener">resolución de la cátedra</a></p>
+    <figure class="enun"><a class="pg" href="media/examenes/parcial2-2025-p3.webp" target="_blank" rel="noopener"><img src="media/examenes/parcial2-2025-p3.webp" alt="Enunciado: bobinado plano de 100 espiras circulares de 20 cm de radio y resistencia 5 Ω en el plano yz. Campo B paralelo al eje x con sentido negativo, de módulo 4t² + 5t + 7 T. a) fem inducida en t = 10 s. b) Corriente inducida y sentido de circulación." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">El área no cambia y el campo es perpendicular a la bobina: \(\varepsilon = NS\,dB/dt\). Derivá el polinomio y evaluá en 10 s. Para el sentido: el flujo apunta en \(-x\) y aumenta, ¿hacia dónde tiene que apuntar el campo inducido?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Área.</b> \(S = \pi(0{,}2)^2 = 0{,}1257\) m². La bobina está en el plano \(yz\) y \(\vec B\) es paralelo a \(x\): \(\phi = 0\), así que \(\Phi = BS\).</li>
+        <li><b>Derivada.</b> \(\dfrac{dB}{dt} = 8t + 5\). En \(t = 10\) s: 85 T/s.</li>
+        <li><b>a) fem.</b> \(|\varepsilon| = NS\dfrac{dB}{dt} = 100\cdot0{,}1257\cdot85 = 1068\) V \(= 1{,}068\times10^3\) V.</li>
+        <li><b>b) Corriente.</b> \(I = \varepsilon/R = 1068/5 = 213{,}6\) A.</li>
+        <li><b>Sentido (Lenz).</b> El campo apunta a \(-x\) y su módulo crece: el flujo hacia \(-x\) aumenta. La corriente inducida crea un campo hacia \(+x\) dentro de la bobina. Pulgar en \(+x\): la corriente circula en sentido <b>antihorario visto desde \(+x\)</b> (mirando la bobina desde el lado positivo del eje \(x\)).</li>
+      </ol>
+      <div class="answer">\(\varepsilon = 1{,}07\times10^3\) V · \(I = 213{,}6\) A, antihoraria vista desde +x (su campo apunta a +x, contra el aumento)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra (páginas 3 y 4):</p>
+      <div class="pages"><a class="pg" href="media/examenes/res2025-3.webp" target="_blank" rel="noopener"><img src="media/examenes/res2025-3.webp" alt="Resolución de la cátedra del problema 3, planteo" loading="lazy"></a><a class="pg" href="media/examenes/res2025-4.webp" target="_blank" rel="noopener"><img src="media/examenes/res2025-4.webp" alt="Resolución de la cátedra del problema 3, fem y corriente" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · las cinco formas de cambiar el flujo</div>
+    <h3>Cuadernillo 8.2.12 · bobina de 200 vueltas y 0,1 m de radio en 0,2 T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.12 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Una bobina de 200 vueltas y 0,1 m de radio está perpendicular a un campo uniforme de 0,2 T. Encontrar la fem media inducida si, en 0,1 s: a) se duplica el campo; b) se reduce a cero; c) se invierte su sentido; d) se rota la bobina 90°; e) se rota 180°.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Fem media: \(|\varepsilon| = N\,|\Delta\Phi|/\Delta t\). Calculá el flujo inicial y el final en cada caso. Al girar 90°, el flujo pasa a cero; al girar 180°, cambia de signo.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Flujo inicial.</b> \(\Phi_0 = BS = 0{,}2\cdot\pi(0{,}1)^2 = 6{,}28\times10^{-3}\) Wb. Factor común: \(N/\Delta t = 200/0{,}1 = 2000\).</li>
+        <li><b>a) Se duplica:</b> \(\Delta\Phi = +\Phi_0\), así que \(|\varepsilon| = 2000\cdot6{,}28\times10^{-3} = 12{,}6\) V.</li>
+        <li><b>b) Se anula:</b> \(\Delta\Phi = -\Phi_0\): 12,6 V, con el sentido opuesto al de a).</li>
+        <li><b>c) Se invierte:</b> de \(+\Phi_0\) a \(-\Phi_0\), \(|\Delta\Phi| = 2\Phi_0\): <b>25,1 V</b>.</li>
+        <li><b>d) Rota 90°:</b> la bobina queda paralela al campo y el flujo pasa a 0: 12,6 V.</li>
+        <li><b>e) Rota 180°:</b> el flujo cambia de signo: 25,1 V.</li>
+        <li><b>Sentidos (Lenz).</b> En a) la corriente crea un campo opuesto a B; en b), d) y en c) y e) al principio, un campo en el mismo sentido que el original, tratando de mantener el flujo.</li>
+      </ol>
+      <div class="answer">12,6 V · 12,6 V · 25,1 V · 12,6 V · 25,1 V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · flujo dado como función del tiempo</div>
+    <h3>Intensivo 30.5 · Φ = (6t² + 7t + 1) mWb entrante</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 8.2.5 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i09.webp" target="_blank" rel="noopener"><img src="media/intensivo/i09.webp" alt="Enunciado del 30.5: el flujo entrante por la espira varía como 6t² + 7t + 1 mWb. a) fem en t = 2 s. b) Sentido de la corriente por R." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Derivá el flujo. El flujo entrante aumenta: el campo inducido tiene que salir de la hoja dentro de la espira.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(|\varepsilon| = \dfrac{d\Phi}{dt} = 12t + 7\). En \(t = 2\) s: 31 mV.</li>
+        <li><b>b)</b> El flujo entrante aumenta, así que el campo inducido sale de la hoja. Pulgar saliendo: la corriente en la espira es <b>antihoraria</b>.</li>
+      </ol>
+      <div class="answer">\(\varepsilon = 31\) mV · corriente antihoraria</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i10.webp" target="_blank" rel="noopener"><img src="media/intensivo/i10.webp" alt="Resolución de la cátedra del 30.5" loading="lazy"></a></div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <div class="sheet">
+    <h3>Lab 8 · Ley de Faraday-Lenz (y circuito RL virtual) <span class="prio must">SÍ O SÍ</span></h3>
+    <p class="note" style="margin-top:0">En la <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/06-laboratorio/guia-laboratorios-2025-catedra.pdf" target="_blank" rel="noopener">guía de laboratorios 2025</a> es el <b>Laboratorio N° 8</b>. Ficha completa en las <a href="../laboratorio/index.html#lab-8">fichas de laboratorio</a>.</p>
+    <ul>
+      <li><b>Objetivo.</b> Verificar que un flujo variable induce una fem (Faraday) y que el sentido de la corriente se opone al cambio (Lenz).</li>
+      <li><b>Materiales.</b> Una bobina y un galvanómetro (sin fuente) y un imán. Con SparkVue se grafica la fem en el tiempo.</li>
+      <li><b>Qué se observa.</b> Imán quieto, aunque esté adentro: nada. Al meterlo, la aguja va para un lado; al sacarlo, para el otro. Con el otro polo, al revés. Más rápido, o con más espiras, o con un imán más fuerte: más fem.</li>
+      <li><b>Virtual (PhET «Ley de Faraday»).</b> Bobina, electroimán, transformador y generador. En el transformador, con continua no se induce nada salvo al conectar o desconectar; con alterna, sí. El simulador mide en gauss (1 G = 10⁻⁴ T).</li>
+      <li><b>RL virtual.</b> \(E = 10\) V, \(L = 100\) H, \(R = 10\) Ω: \(\tau = L/R = 10\) s. La tensión en el inductor arranca en E y cae como \(Ee^{-t/\tau}\); la corriente sube como \(\frac ER(1 - e^{-t/\tau})\).</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Inductancia mutua, autoinducción, energía magnética y circuito RL</h2><span class="tag">puntos 8.4, 8.5 y 8.6 · clase 08 (28:40–46:08)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ:</b> la definición de M y de L (flujo concatenado sobre corriente), \(\varepsilon = -L\,di/dt\), L del solenoide y del toroide, la energía \(\frac12LI^2\) y su densidad \(B^2/2\mu_0\), y el RL con \(\tau = L/R\). En coloquio: 8.4 salió 3/42, 8.5 y 8.6 una vez cada uno.<br>El RL es <b>igual al RC de la U5</b> cambiando \(\tau = RC\) por \(\tau = L/R\): si te acordás del RC, esto sale rápido.</div>
+  <div class="sheet" id="t-inductancia">
+    <h3>Inducción mutua y autoinducción. Energía y densidad de energía magnética. Circuito RL <span class="src">· 8.4 · 8.5 · 8.6</span></h3>
+    <p class="lead2">Si la corriente de una bobina cambia, cambia su campo y el flujo que atraviesa a otra bobina (inducción mutua) o a ella misma (autoinducción). Así aparece un elemento nuevo de circuito, el <b>inductor</b> (o bobina), que es al campo magnético lo que el capacitor es al eléctrico: guarda energía.</p>
+
+    <h4>1. Inductancia mutua <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Dos bobinas cercanas. Por la 1 pasa una corriente \(i_1\) variable. Parte de su campo atraviesa las \(N_2\) espiras de la 2, con un flujo \(\Phi_2\) por espira. Se define:</p>
+    <div class="formula">\[ M = \frac{N_2\,\Phi_2}{i_1} = \frac{N_1\,\Phi_1}{i_2} \qquad\qquad \varepsilon_2 = -M\,\frac{di_1}{dt} \qquad\qquad \varepsilon_1 = -M\,\frac{di_2}{dt} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(M\)</dt><dd>coeficiente de inducción mutua [H, henry = Wb/A]. Es el mismo en los dos sentidos: \(M_{21} = M_{12}\)</dd><dt>\(N_2\Phi_2\)</dt><dd>flujo concatenado: flujo por espira por el número de espiras</dd><dt>\(\varepsilon_2\)</dt><dd>fem inducida en la bobina 2 cuando cambia la corriente de la 1 [V]</dd></dl></details>
+    <figure class="fil" data-k="fil8-mutua"><div class="fil-g multi"><button type="button" class="sl" data-n="281" aria-label="Filmina 281, ampliar"><img src="media/filminas/f281.webp" alt="Filmina 281 de Pérez Lucero y Lazarte" loading="lazy"><span>281</span></button><button type="button" class="sl" data-n="282" aria-label="Filmina 282, ampliar"><img src="media/filminas/f282.webp" alt="Filmina 282 de Pérez Lucero y Lazarte" loading="lazy"><span>282</span></button></div><figcaption><b>Filminas 281, 282</b> · Inductancia mutua \(M = N_2\Phi_2/i_1\), \(\varepsilon_2 = -M\,di_1/dt\); dos solenoides concéntricos.</figcaption></figure>
+    <p><b>Ejemplo de la filmina 282 · dos solenoides concéntricos.</b> La bobina 1 (larga, \(N_1\) vueltas en un largo \(l\)) produce \(B_1 = \mu_0N_1i_1/l\). La bobina 2 está arrollada encima, con la misma sección \(S\): \(\Phi_2 = B_1S\). Entonces \(M = \dfrac{N_2B_1S}{i_1} = \dfrac{\mu_0N_1N_2S}{l}\).</p>
+    <p class="key">M <b>no depende de la corriente</b> ni del flujo: solo de la geometría (vueltas, área, largo, distancia entre bobinas) y del material del núcleo. Es el principio del <b>transformador</b>.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Vemos que el coeficiente de mutua inducción solamente depende de la geometría de las bobinas y no depende ni de la corriente ni del campo magnético o del flujo magnético, directamente depende de cómo es la geometría entre las bobinas.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1944" target="_blank" rel="noopener">▶ 08 · 32:24</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. Autoinducción <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una sola bobina: su propio campo atraviesa sus propias espiras. Si su corriente cambia, cambia su propio flujo y aparece una fem en ella misma que, por Lenz, <b>se opone al cambio de corriente</b>: un inductor es "perezoso", no deja que la corriente cambie de golpe.</p>
+    <div class="formula">\[ L = \frac{N\,\Phi_B}{i} \qquad\qquad \varepsilon = -L\,\frac{di}{dt} \qquad\qquad V_{ab} = L\,\frac{di}{dt} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(L\)</dt><dd>coeficiente de autoinducción o inductancia [H]</dd><dt>\(\varepsilon\)</dt><dd>fem autoinducida [V]</dd><dt>\(V_{ab}\)</dt><dd>diferencia de potencial entre los bornes del inductor, en el sentido de la corriente</dd></dl></details>
+    <figure class="fil" data-k="fil8-auto"><div class="fil-g multi"><button type="button" class="sl" data-n="283" aria-label="Filmina 283, ampliar"><img src="media/filminas/f283.webp" alt="Filmina 283 de Pérez Lucero y Lazarte" loading="lazy"><span>283</span></button><button type="button" class="sl" data-n="284" aria-label="Filmina 284, ampliar"><img src="media/filminas/f284.webp" alt="Filmina 284 de Pérez Lucero y Lazarte" loading="lazy"><span>284</span></button><button type="button" class="sl" data-n="285" aria-label="Filmina 285, ampliar"><img src="media/filminas/f285.webp" alt="Filmina 285 de Pérez Lucero y Lazarte" loading="lazy"><span>285</span></button></div><figcaption><b>Filminas 283, 284, 285</b> · Autoinducción \(L = N\Phi/i\), \(\varepsilon = -L\,di/dt\) y el signo de \(V_{ab}\) según la corriente crezca o baje.</figcaption></figure>
+    <ul>
+      <li><b>Corriente constante:</b> \(di/dt = 0\), no hay fem y el inductor (ideal) es un cable: \(V_{ab} = 0\).</li>
+      <li><b>Corriente que crece:</b> \(V_{ab} &gt; 0\); el inductor frena el aumento.</li>
+      <li><b>Corriente que baja:</b> \(V_{ab} &lt; 0\); el inductor trata de mantenerla. Por eso al abrir un interruptor con una bobina saltan chispas (intensivo 32.1: 2 H, 0,5 A que se cortan en 10 ms dan \(\varepsilon = L\Delta I/\Delta t = 100\) V).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Si tomamos derivadas con respecto al tiempo deducimos que la fuerza electromotriz inducida es, por Faraday Lenz, menos n por la derivada de flujo con respecto al tiempo igual a menos L por la derivada de la corriente con respecto al tiempo. Siempre la fuerza electromotriz se va a oponer a los cambios de la corriente eléctrica.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2010" target="_blank" rel="noopener">▶ 08 · 33:30</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Inductancia del solenoide y del toroide <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Siempre la misma receta: <b>1)</b> B con Ampère (U6); <b>2)</b> flujo \(\Phi = BS\); <b>3)</b> \(L = N\Phi/i\). La corriente se cancela.</p>
+    <div class="formula">\[ \text{Solenoide largo: } B = \frac{\mu_0Ni}{l} \Rightarrow L = \frac{\mu_0N^2S}{l} \qquad\qquad \text{Toroide: } B = \frac{\mu_0Ni}{2\pi r} \Rightarrow L = \frac{\mu_0N^2S}{2\pi r} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\)</dt><dd>vueltas</dd><dt>\(S\)</dt><dd>sección transversal [m²]</dd><dt>\(l\)</dt><dd>largo del solenoide [m]</dd><dt>\(r\)</dt><dd>radio medio del toroide [m]; \(2\pi r\) hace el papel de \(l\)</dd><dt>\(\mu_0\)</dt><dd>núcleo de aire o vacío; con un material magnético se usa \(\mu = \mu_0\mu_r\) (U9) y L se multiplica por \(\mu_r\)</dd></dl></details>
+    <figure class="fil" data-k="fil8-toro"><div class="fil-g"><button type="button" class="sl" data-n="286" aria-label="Filmina 286, ampliar"><img src="media/filminas/f286.webp" alt="Filmina 286 de Pérez Lucero y Lazarte" loading="lazy"><span>286</span></button></div><figcaption><b>Filmina 286</b> · Inductancia del toroide: \(L = \mu_0N^2S/2\pi r\), solo depende de la geometría.</figcaption></figure>
+    <p>L va con \(N^2\): duplicar las vueltas cuadruplica la inductancia (una vez porque hay el doble de campo y otra porque hay el doble de espiras que lo concatenan).</p>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 33.1):</b> solenoide de aire, 68 vueltas, 8 cm de largo, 1,2 cm de diámetro. \(S = 1{,}13\times10^{-4}\) m², \(L = \dfrac{4\pi\times10^{-7}\cdot68^2\cdot1{,}13\times10^{-4}}{0{,}08} = 8{,}2\) µH. Con 0,77 A: \(U = \frac12LI^2 = 2{,}43\times10^{-6}\) J. <b>Ojo:</b> la resolución pone \(2{,}43\times10^{-8}\) J; el exponente está mal (\(0{,}5\cdot8{,}2\times10^{-6}\cdot0{,}593 = 2{,}43\times10^{-6}\)).</p>
+
+    <h4>4. Energía almacenada y densidad de energía magnética <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · energía en un inductor (filminas 287–288)</b>
+      <ol class="steps">
+        <li><b>Potencia que entra al inductor:</b> \(P = V_{ab}\,i = L\,i\,\dfrac{di}{dt}\).</li>
+        <li><b>Energía en un \(dt\):</b> \(dU = P\,dt = L\,i\,di\).</li>
+        <li><b>Integrando</b> de 0 a \(I\): \(U = L\displaystyle\int_0^I i\,di = \tfrac12LI^2\).</li>
+        <li><b>Densidad</b> (toroide): volumen \(2\pi rS\), \(L = \mu_0N^2S/2\pi r\) y \(B = \mu_0NI/2\pi r\). Dividiendo y reemplazando: \(u = \dfrac{U}{2\pi rS} = \dfrac{B^2}{2\mu_0}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ U = \tfrac12\,L\,I^2 \qquad\qquad u_B = \frac{B^2}{2\mu_0} \qquad\qquad \text{con material: } u_B = \frac{B^2}{2\mu} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U\)</dt><dd>energía guardada en el inductor [J]</dd><dt>\(u_B\)</dt><dd>densidad de energía del campo magnético [J/m³]</dd></dl></details>
+    <figure class="fil" data-k="fil8-energia"><div class="fil-g multi"><button type="button" class="sl" data-n="287" aria-label="Filmina 287, ampliar"><img src="media/filminas/f287.webp" alt="Filmina 287 de Pérez Lucero y Lazarte" loading="lazy"><span>287</span></button><button type="button" class="sl" data-n="288" aria-label="Filmina 288, ampliar"><img src="media/filminas/f288.webp" alt="Filmina 288 de Pérez Lucero y Lazarte" loading="lazy"><span>288</span></button></div><figcaption><b>Filminas 287, 288</b> · Energía \(U = \frac12LI^2\) y densidad \(u = B^2/2\mu_0\).</figcaption></figure>
+    <p class="key"><b>Comparalo con la U3:</b> capacitor \(U = \frac12CV^2\) y \(u_E = \frac12\varepsilon_0E^2\); inductor \(U = \frac12LI^2\) y \(u_B = B^2/2\mu_0\). La energía no está "en la bobina": está en el <b>campo</b>, donde haya B. Esta idea se usa en la U11 para la energía de las ondas.</p>
+
+    <h4>5. Circuito RL serie <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Cierre (t = 0):</b> fuente \(\varepsilon\), resistencia \(R\) e inductor \(L\) en serie. Kirchhoff: \(\varepsilon - iR - L\dfrac{di}{dt} = 0\). Separando variables e integrando, igual que en el RC:</p>
+    <div class="formula">\[ i(t) = \frac{\varepsilon}{R}\left(1 - e^{-t/\tau}\right) \qquad v_L(t) = \varepsilon\,e^{-t/\tau} \qquad \tau = \frac{L}{R} \qquad\qquad \text{apertura: } i(t) = I_0\,e^{-t/\tau} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\tau = L/R\)</dt><dd>constante de tiempo [s] (henry/ohm = segundo)</dd><dt>\(\varepsilon/R\)</dt><dd>corriente final: cuando ya no cambia, el inductor es un cable</dd><dt>\(v_L\)</dt><dd>tensión en el inductor: toda la fem al principio, cero al final</dd></dl></details>
+    <figure class="fil" data-k="fil8-rl"><div class="fil-g multi"><button type="button" class="sl" data-n="289" aria-label="Filmina 289, ampliar"><img src="media/filminas/f289.webp" alt="Filmina 289 de Pérez Lucero y Lazarte" loading="lazy"><span>289</span></button><button type="button" class="sl" data-n="290" aria-label="Filmina 290, ampliar"><img src="media/filminas/f290.webp" alt="Filmina 290 de Pérez Lucero y Lazarte" loading="lazy"><span>290</span></button><button type="button" class="sl" data-n="291" aria-label="Filmina 291, ampliar"><img src="media/filminas/f291.webp" alt="Filmina 291 de Pérez Lucero y Lazarte" loading="lazy"><span>291</span></button></div><figcaption><b>Filminas 289, 290, 291</b> · Circuito RL: \(i = \frac{\varepsilon}{R}(1 - e^{-t/\tau})\), \(\tau = L/R\), y la descarga \(I_0e^{-t/\tau}\).</figcaption></figure>
+    <ul>
+      <li><b>Al cerrar:</b> en \(t = 0\) la corriente es <b>cero</b>, porque el inductor no la deja saltar, y crece hasta \(\varepsilon/R\). En \(t = \tau\) llega al 63 %; en \(5\tau\), prácticamente al final.</li>
+      <li><b>Comparación con el RC:</b> en el RC lo que no puede saltar es la <b>tensión</b> del capacitor; en el RL, la <b>corriente</b> del inductor.</li>
+      <li><b>Energía:</b> mientras sube, la fuente entrega energía que en parte se disipa en R y en parte queda en L como \(\frac12LI^2\).</li>
+      <li><b>Al abrir</b> (se saca la fuente y queda R con L): la corriente sigue en el mismo sentido y decae como \(I_0e^{-t/\tau}\). Toda la energía del inductor termina como calor en R.</li>
+    </ul>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 34.1):</b> \(L = 20\) mH, \(R = 2000\) Ω, 12 V. \(\tau = L/R = 10\) µs. Para llegar al 99 %: \(e^{-t/\tau} = 0{,}01\), así que \(t = \tau\ln100 = 4{,}6\tau = 46\) µs.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Se define en el circuito RL serie la constante de tiempo como el cociente entre el coeficiente de autoinducción y la resistencia. Ese tiempo, constante de tiempo tau, se mide en segundos cuando el coeficiente de autoinducción se mide en henry y la resistencia en ohm. Cuando estamos en un tiempo t igual a tau, la corriente alcanza aproximadamente un 63% del máximo.”</p><footer><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2640" target="_blank" rel="noopener">▶ 08 · 44:00</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="watch"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1751" target="_blank" rel="noopener">08 · 29:11 Inductancia mutua</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1941" target="_blank" rel="noopener">08 · 32:21 Autoinducción</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2263" target="_blank" rel="noopener">08 · 37:43 Toroide</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2328" target="_blank" rel="noopener">08 · 38:48 Energía</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2519" target="_blank" rel="noopener">08 · 41:59 Circuito RL</a></div>
+    <figure class="slides" data-k="inductancia">
+      <figcaption><b>Filminas de la cátedra</b> · Inductancia mutua (281–282) · autoinducción (283–285) · toroide (286) · energía y densidad (287–288) · circuito RL (289–291).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="281" aria-label="Filmina 281"><img src="media/filminas/f281.webp" alt="Filmina 281 de Pérez Lucero y Lazarte" loading="lazy"><span>281</span></button><button type="button" class="sl" data-n="282" aria-label="Filmina 282"><img src="media/filminas/f282.webp" alt="Filmina 282 de Pérez Lucero y Lazarte" loading="lazy"><span>282</span></button><button type="button" class="sl" data-n="283" aria-label="Filmina 283"><img src="media/filminas/f283.webp" alt="Filmina 283 de Pérez Lucero y Lazarte" loading="lazy"><span>283</span></button><button type="button" class="sl" data-n="284" aria-label="Filmina 284"><img src="media/filminas/f284.webp" alt="Filmina 284 de Pérez Lucero y Lazarte" loading="lazy"><span>284</span></button><button type="button" class="sl" data-n="285" aria-label="Filmina 285"><img src="media/filminas/f285.webp" alt="Filmina 285 de Pérez Lucero y Lazarte" loading="lazy"><span>285</span></button><button type="button" class="sl" data-n="286" aria-label="Filmina 286"><img src="media/filminas/f286.webp" alt="Filmina 286 de Pérez Lucero y Lazarte" loading="lazy"><span>286</span></button><button type="button" class="sl" data-n="287" aria-label="Filmina 287"><img src="media/filminas/f287.webp" alt="Filmina 287 de Pérez Lucero y Lazarte" loading="lazy"><span>287</span></button><button type="button" class="sl" data-n="288" aria-label="Filmina 288"><img src="media/filminas/f288.webp" alt="Filmina 288 de Pérez Lucero y Lazarte" loading="lazy"><span>288</span></button><button type="button" class="sl" data-n="289" aria-label="Filmina 289"><img src="media/filminas/f289.webp" alt="Filmina 289 de Pérez Lucero y Lazarte" loading="lazy"><span>289</span></button><button type="button" class="sl" data-n="290" aria-label="Filmina 290"><img src="media/filminas/f290.webp" alt="Filmina 290 de Pérez Lucero y Lazarte" loading="lazy"><span>290</span></button><button type="button" class="sl" data-n="291" aria-label="Filmina 291"><img src="media/filminas/f291.webp" alt="Filmina 291 de Pérez Lucero y Lazarte" loading="lazy"><span>291</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · inductancia mutua con flujos dados</div>
+    <h3>Cuadernillo 8.2.15 · bobinas de 200 y 800 vueltas</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.15 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Las bobinas A y B tienen 200 y 800 vueltas. Una corriente de 2 A en A produce un flujo de \(1{,}8\times10^{-4}\) Wb en cada vuelta de B. Calcular: a) la inductancia mutua; b) el flujo a través de A cuando hay 4 A en B.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Definición: \(M = N_B\Phi_B/I_A\). Y como \(M\) es el mismo en los dos sentidos, \(N_A\Phi_A = M\,I_B\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(M = \dfrac{N_B\Phi_B}{I_A} = \dfrac{800\cdot1{,}8\times10^{-4}}{2} = 0{,}072\) H \(= 72\) mH.</li>
+        <li><b>b)</b> \(\Phi_A = \dfrac{M\,I_B}{N_A} = \dfrac{0{,}072\cdot4}{200} = 1{,}44\times10^{-3}\) Wb por vuelta de A.</li>
+        <li><b>Extra:</b> si \(I_A\) cambia a razón de 0,5 A/s, en B se induce \(\varepsilon_B = M\,dI_A/dt = 36\) mV.</li>
+      </ol>
+      <div class="answer">\(M = 72\) mH · \(\Phi_A = 1{,}44\times10^{-3}\) Wb</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · inductancia mutua solenoide–espira (con trampa del área)</div>
+    <h3>Cuadernillo 8.2.8 · solenoide de 50 vueltas/cm y espira de 1,2 cm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.8 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Un solenoide largo de 50 vueltas por centímetro y 1 cm de diámetro lleva 2 A. Una espira de 1,2 cm de diámetro lo abraza por el centro, perpendicular al eje. ¿Cuál es la inductancia mutua?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El campo del solenoide largo solo existe <b>adentro</b> del solenoide. ¿Qué área usás para el flujo por la espira: la de la espira o la del solenoide?</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Campo adentro.</b> \(n = 5000\) vueltas/m: \(B = \mu_0nI\).</li>
+        <li><b>Flujo por la espira.</b> Afuera del solenoide B ≈ 0, así que solo cuenta la sección del solenoide: \(S = \pi(0{,}005)^2 = 7{,}85\times10^{-5}\) m², \(\Phi = \mu_0nIS\).</li>
+        <li><b>M.</b> \(M = \dfrac{1\cdot\Phi}{I} = \mu_0nS = 4\pi\times10^{-7}\cdot5000\cdot7{,}85\times10^{-5} = 4{,}9\times10^{-7}\) H. No depende de la corriente (los 2 A sobran) ni del tamaño de la espira.</li>
+      </ol>
+      <div class="answer">\(M \approx 0{,}49\) µH</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · densidad de energía eléctrica y magnética (puente a la U11)</div>
+    <h3>Cuadernillo 8.2.10 · E = 6,8×10⁵ V/m: ¿qué B guarda la misma energía?</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 8.2.10 · sin resolución en el material: la de abajo es nuestra</p>
+    <p>Un campo eléctrico uniforme de \(6{,}8\times10^5\) V/m en un volumen cilíndrico guarda 3,4 µJ. ¿Qué campo magnético almacenará la misma energía en la misma región?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismo volumen y misma energía: misma densidad. Igualá \(\frac12\varepsilon_0E^2 = B^2/2\mu_0\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Igualar densidades.</b> \(\tfrac12\varepsilon_0E^2 = \dfrac{B^2}{2\mu_0}\), así que \(B = E\sqrt{\varepsilon_0\mu_0}\).</li>
+        <li><b>Constante.</b> \(\sqrt{\varepsilon_0\mu_0} = 1/c\), con \(c = 3\times10^8\) m/s (la velocidad de la luz: lo vas a ver en la U11).</li>
+        <li><b>Resultado.</b> \(B = E/c = 6{,}8\times10^5/3\times10^8 = 2{,}27\times10^{-3}\) T. La energía (3,4 µJ) no hace falta.</li>
+      </ol>
+      <div class="answer">\(B = E/c \approx 2{,}3\) mT</div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <p class="note">El circuito RL virtual es la segunda parte del <b>Lab 8</b>: está en la ficha del <a href="#tema-1">Tema 1</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="repaso">
+  <div class="sec-head"><h2>Repaso final de la Unidad VIII</h2><span class="tag">después de los 2 temas</span></div>
+  <p class="lead">Hacé la autoevaluación y rehacé sin mirar el P8. Antes de pasar a la U11, asegurate de poder escribir \(\oint\vec E\cdot d\vec l = -d\Phi_B/dt\) y explicar qué significa: es una de las cuatro ecuaciones de Maxwell.</p>
+</section>
+
+<section class="block" id="vf">
+  <div class="sec-head"><h2>Autoevaluación de la Unidad VIII</h2><span class="score" id="score">27 preguntas</span></div>
+  <p class="lead"><b>Tarjetas</b> para memorizar, <b>verdadero o falso</b> como en el teórico, <b>múltiple opción</b> con cuentas cortas, <b>completar</b> y <b>relacionar</b>. Lo que respondés queda guardado; con «Solo las que erré» repasás lo que falló.</p>
+  <div class="ae" id="ae"></div>
+  <p class="note">Las V/F marcadas «Preguntero 2º parcial» salen del preguntero de 1º y 2º parcial (<code>04-coloquio/pregunteros/preguntas-1er-y-2do-parcial-FB.pdf</code>). Donde el preguntero duda o se equivoca, acá está corregido.</p>
+  <script type="application/json" id="ae-data">{"ns": "u8", "temas": {"1": "Faraday-Lenz", "2": "Inductancia y RL"}, "tarjetas": [{"id": "c-faraday", "t": 1, "q": "Ley de Faraday-Lenz", "a": "\\(\\varepsilon = -N\\,d\\Phi_B/dt\\). Cualquier cambio de flujo (de B, del área o del ángulo) induce una fem."}, {"id": "c-lenz", "t": 1, "q": "Ley de Lenz (el signo menos)", "a": "La corriente inducida crea un campo que se opone al cambio de flujo: si el flujo aumenta, campo opuesto; si disminuye, campo en el mismo sentido. Es conservación de la energía."}, {"id": "c-alternador", "t": 1, "q": "fem de una espira que gira", "a": "\\(\\Phi = BS\\cos\\omega t\\), \\(\\varepsilon = NBS\\omega\\operatorname{sen}\\omega t\\), máximo \\(NBS\\omega\\) cuando el flujo es cero. Con conmutador: continua pulsante, media \\(2NBS\\omega/\\pi\\)."}, {"id": "c-barra", "t": 1, "q": "Barra corrediza: fem, fuerza y potencia", "a": "\\(\\varepsilon = Blv\\), \\(I = Blv/R\\), \\(F = B^2l^2v/R\\) contra el movimiento; \\(P_{mec} = Fv = I^2R\\)."}, {"id": "c-disco", "t": 1, "q": "Disco de Faraday", "a": "\\(\\varepsilon = \\int_0^R\\omega rB\\,dr = \\omega BR^2/2\\), continua, entre el eje y el borde."}, {"id": "c-induc", "t": 1, "q": "Campo eléctrico inducido", "a": "\\(\\oint\\vec E\\cdot d\\vec l = -d\\Phi_B/dt\\). Lo crea un B variable, no cargas; es no conservativo y sus líneas son cerradas. Es una ecuación de Maxwell."}, {"id": "c-foucault", "t": 1, "q": "Corrientes de Foucault", "a": "Corrientes en remolino inducidas en masas metálicas; frenan y calientan. Se reducen con núcleos laminados. Aplicaciones: frenos, detectores de metales."}, {"id": "c-mutua", "t": 2, "q": "Inductancia mutua", "a": "\\(M = N_2\\Phi_2/i_1 = N_1\\Phi_1/i_2\\), \\(\\varepsilon_2 = -M\\,di_1/dt\\). Depende solo de la geometría. Solenoides concéntricos: \\(\\mu_0N_1N_2S/l\\)."}, {"id": "c-auto", "t": 2, "q": "Autoinducción", "a": "\\(L = N\\Phi/i\\) [H], \\(\\varepsilon = -L\\,di/dt\\): se opone a los cambios de corriente. Solenoide \\(\\mu_0N^2S/l\\); toroide \\(\\mu_0N^2S/2\\pi r\\)."}, {"id": "c-energia", "t": 2, "q": "Energía magnética", "a": "\\(U = \\frac12LI^2\\) (de \\(dU = Li\\,di\\)); densidad \\(u = B^2/2\\mu_0\\). La energía está en el campo."}, {"id": "c-rl", "t": 2, "q": "Circuito RL", "a": "Cierre: \\(i = \\frac{\\varepsilon}{R}(1 - e^{-t/\\tau})\\), \\(v_L = \\varepsilon e^{-t/\\tau}\\). Apertura: \\(i = I_0e^{-t/\\tau}\\). \\(\\tau = L/R\\); en \\(\\tau\\), 63 %."}], "vf": [{"id": "fb-l-corriente", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "El coeficiente de autoinducción de un solenoide es inversamente proporcional a la corriente que circula por él.", "e": "El preguntero duda («V?»), pero es falso: \\(L = \\mu_0N^2S/l\\) depende solo de la geometría. Al subir \\(i\\) sube el flujo en la misma proporción."}, {"id": "fb-l-producto", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "Se denomina coeficiente de autoinducción L al producto entre el flujo propio y la intensidad.", "e": "Es el <b>cociente<\/b>: \\(L = N\\Phi/i\\)."}, {"id": "fb-toro-flujo", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "En un toroide de N espiras, el coeficiente de autoinducción es L = μ0NS/(2πr).", "e": "Falta una N: \\(L = \\mu_0N^2S/2\\pi r\\)."}, {"id": "fb-toro-u", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "En un toroide con núcleo de aire, la densidad de energía magnética es u = B²/2μ0.", "e": "Es la densidad de energía del campo magnético en el vacío."}, {"id": "fb-barra-fem", "t": 1, "src": "Preguntero 2º parcial", "v": true, "q": "Una barra horizontal que cae en un campo B perpendicular al plano experimenta una fem inducida entre sus extremos.", "e": "Se mueve perpendicular a B: \\(\\varepsilon = BLv\\). Como no hay circuito cerrado, no circula corriente."}, {"id": "fb-gauss", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "La fem inducida en una bobina está determinada por la ley integral de Gauss para campos magnéticos.", "e": "La determina la ley de <b>Faraday<\/b>. Gauss para B dice que el flujo por una superficie cerrada es cero."}, {"id": "v-quieto", "t": 1, "v": false, "q": "Un imán quieto dentro de una bobina induce una corriente constante.", "e": "Sin cambio de flujo no hay fem: la corriente es cero."}, {"id": "v-lenz-flujo", "t": 1, "v": false, "q": "La corriente inducida siempre produce un campo opuesto al campo externo.", "e": "Se opone al <b>cambio<\/b>: si el flujo disminuye, el campo inducido va en el mismo sentido que el externo."}, {"id": "v-alt-max", "t": 1, "v": true, "q": "En un alternador, la fem es máxima en el instante en que el flujo a través de la espira es cero.", "e": "\\(\\varepsilon\\propto\\operatorname{sen}\\omega t\\) y \\(\\Phi\\propto\\cos\\omega t\\): la fem es máxima donde el flujo cambia más rápido."}, {"id": "v-conservativo", "t": 1, "v": false, "q": "El campo eléctrico inducido por un B variable es conservativo.", "e": "Su circulación por una curva cerrada es la fem, distinta de cero: no es conservativo y no tiene potencial."}, {"id": "v-laminado", "t": 1, "v": true, "q": "Los núcleos de los transformadores se hacen laminados para reducir las pérdidas por corrientes de Foucault.", "e": "Las chapas aisladas cortan los caminos de las corrientes parásitas."}, {"id": "v-m-geo", "t": 2, "v": true, "q": "Si a un solenoide se le duplican las espiras y también el largo, la inductancia mutua con una bobina arrollada encima no cambia.", "e": "\\(M = \\mu_0(N_1/l)N_2S\\): las espiras por metro siguen iguales."}, {"id": "v-n2", "t": 2, "v": true, "q": "Duplicar el número de vueltas de un solenoide cuadruplica su autoinductancia.", "e": "\\(L\\propto N^2\\)."}, {"id": "v-rl-0", "t": 2, "v": true, "q": "Al cerrar el interruptor en un circuito RL, la corriente en t = 0 es cero.", "e": "El inductor no deja que la corriente cambie de golpe."}, {"id": "v-dc", "t": 2, "v": true, "q": "Con corriente continua y en régimen, un inductor ideal se comporta como un cable.", "e": "\\(di/dt = 0\\), así que \\(V_L = 0\\)."}], "mo": [{"id": "m-p8", "t": 1, "q": "100 espiras de 20 cm de radio, B = (4t² + 5t + 7) T perpendicular. La fem en t = 10 s es:", "ops": ["107 V", "1068 V", "4,3×10³ V", "85 V"], "ok": 1, "e": "\\(NS\\,dB/dt = 100\\cdot0{,}1257\\cdot85 = 1068\\) V (2º parcial 2025)."}, {"id": "m-barra", "t": 1, "q": "Barra de 10 cm a 0,8 m/s en 0,4 T. La fem es:", "ops": ["3,2 mV", "32 mV", "0,32 V", "0,32 mV"], "ok": 1, "e": "\\(Blv = 0{,}4\\cdot0{,}1\\cdot0{,}8 = 0{,}032\\) V."}, {"id": "m-disco", "t": 1, "q": "Barra de 0,2 m que gira a 60 rad/s alrededor de un extremo en 1,2 T. La fem es:", "ops": ["0,72 V", "1,44 V", "2,88 V", "14,4 V"], "ok": 1, "e": "\\(\\omega BL^2/2 = 60\\cdot1{,}2\\cdot0{,}04/2 = 1{,}44\\) V."}, {"id": "m-l-fem", "t": 2, "q": "2 H con 0,5 A que se cortan en 10 ms. La fem autoinducida media es:", "ops": ["1 V", "10 V", "100 V", "0,01 V"], "ok": 2, "e": "\\(L\\Delta I/\\Delta t = 2\\cdot0{,}5/0{,}01 = 100\\) V."}, {"id": "m-tau", "t": 2, "q": "RL con 20 mH y 2 kΩ. τ vale:", "ops": ["10 µs", "40 s", "0,1 ms", "10 ms"], "ok": 0, "e": "\\(L/R = 0{,}02/2000 = 10^{-5}\\) s."}, {"id": "m-toro", "t": 2, "q": "Un toroide con el doble de espiras y el doble de radio medio tiene una inductancia:", "ops": ["igual", "doble", "cuádruple", "mitad"], "ok": 1, "e": "\\(L\\propto N^2/r\\): \\(4/2 = 2\\)."}, {"id": "m-u", "t": 2, "q": "Un inductor de 8,2 µH con 0,77 A guarda:", "ops": ["2,4×10⁻⁸ J", "2,4×10⁻⁶ J", "6,3×10⁻⁶ J", "3,2×10⁻⁶ J"], "ok": 1, "e": "\\(\\frac12LI^2 = 2{,}43\\times10^{-6}\\) J (la resolución del intensivo 33.1 pone ⁻⁸ por error)."}], "completar": [{"id": "k-lenz", "t": 1, "q": "La corriente inducida se opone al [[0]] del flujo; esto es consecuencia de la conservación de la [[1]].", "blanks": [{"ops": ["sentido", "cambio", "valor"], "ok": 1}, {"ops": ["energía", "cantidad de movimiento", "carga"], "ok": 0}]}, {"id": "k-rl", "t": 2, "q": "En el RL la constante de tiempo es [[0]]; en el RC era [[1]].", "blanks": [{"ops": ["LR", "L/R", "R/L"], "ok": 1}, {"ops": ["C/R", "RC", "R/C"], "ok": 1}]}, {"id": "k-energia", "t": 2, "q": "La energía de un inductor es [[0]] y la densidad de energía del campo magnético es [[1]].", "blanks": [{"ops": ["½LI", "½LI²", "LI"], "ok": 1}, {"ops": ["ε0E²/2", "B²/2μ0", "μ0B²/2"], "ok": 1}]}], "relacionar": [{"id": "r-form", "t": 1, "q": "Relacioná cada situación con su fem.", "pares": [["Bobina en B(t)", "\\(NS\\,dB/dt\\)"], ["Espira que gira", "\\(NBS\\omega\\operatorname{sen}\\omega t\\)"], ["Barra corrediza", "\\(Blv\\)"], ["Disco de Faraday", "\\(\\omega BR^2/2\\)"], ["Autoinducción", "\\(-L\\,di/dt\\)"]]}, {"id": "r-analog", "t": 2, "q": "Relacioná cada magnitud del capacitor con su par del inductor.", "pares": [["C", "L"], ["½CV²", "½LI²"], ["ε0E²/2", "B²/2μ0"], ["τ = RC", "τ = L/R"]]}]}</script>
+</section>
+
+<section class="block" id="coloquio">
+  <div class="sec-head"><h2>Coloquio · cómo desarrollar el tema</h2><span class="tag">Bloque 2</span></div>
+  <div class="sheet">
+    <h3>8.1 y 8.2 · Faraday-Lenz, espira rotante, fem de movimiento, disco <span class="chip" style="margin-left:6px"><b>5</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Experimentos de Faraday y Henry: qué hace aparecer la corriente.</li>
+      <li>Flujo magnético y ley \(\varepsilon = -N\,d\Phi/dt\); ley de Lenz con un ejemplo de sentido y la conservación de la energía.</li>
+      <li>Alternador: \(\Phi = BS\cos\omega t\), \(\varepsilon = NBS\omega\operatorname{sen}\omega t\); generador de continua con conmutador.</li>
+      <li>Barra corrediza: \(Blv\), fuerza de frenado y potencia mecánica = disipada; explicación con \(q\vec v\times\vec B\).</li>
+      <li>Disco de Faraday: \(\omega BR^2/2\).</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-faraday">Tema 1</a>. Clase 08 hasta 21:40.</p>
+  </div>
+  <div class="sheet">
+    <h3>8.3 · Campos eléctricos inducidos, Foucault <span class="chip" style="margin-left:6px"><b>2</b>/42</span></h3>
+    <ol class="outline">
+      <li>Solenoide con corriente variable y espira: aparece corriente sin movimiento.</li>
+      <li>\(\oint\vec E\cdot d\vec l = -d\Phi_B/dt\); \(E = \frac{1}{2\pi r}\frac{d\Phi}{dt}\).</li>
+      <li>Diferencias con el campo electrostático: no conservativo, líneas cerradas, sin potencial.</li>
+      <li>Corrientes de Foucault: qué son, pérdidas, núcleo laminado, aplicaciones.</li>
+    </ol>
+  </div>
+  <div class="sheet">
+    <h3>8.4 a 8.6 · Inductancia, energía, RL <span class="chip" style="margin-left:6px"><b>5</b>/42</span></h3>
+    <ol class="outline">
+      <li>Inductancia mutua: definición, \(\varepsilon_2 = -M\,di_1/dt\), dos solenoides concéntricos, depende de la geometría.</li>
+      <li>Autoinducción: \(L = N\Phi/i\), \(\varepsilon = -L\,di/dt\); L del toroide (o solenoide).</li>
+      <li>Energía \(\frac12LI^2\) con la integral y densidad \(B^2/2\mu_0\).</li>
+      <li>RL: ecuación de la malla, \(i(t)\), \(\tau = L/R\), apertura.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-inductancia">Tema 2</a>. Clase 08 desde 28:40.</p>
+  </div>
+</section>
+
+<section class="block" id="mas-practica">
+  <div class="sec-head"><h2>Más práctica</h2></div>
+  <div class="sheet">
+    <h3 class="nocheck">Para seguir practicando</h3>
+    <ul>
+      <li>El <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">intensivo de Lazarte</a> tiene 9 ejercicios de esta unidad, todos resueltos: están al final de la página.</li>
+      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025</a>, capítulo 8, y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, secciones 29 a 34.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="clases">
+  <div class="sec-head"><h2>Clases grabadas de esta unidad</h2><span class="tag">para ver o repasar</span></div>
+  <p class="lead">Si un link de Drive no abre, probalo con la cuenta <code>@mi.unc.edu.ar</code>. Lista completa en <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/INDICE-VIDEOS.md" target="_blank" rel="noopener">el índice de videos</a>.</p>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Gustavo Lazarte <span class="chip hot" style="margin-left:6px">recomendado</span></h3>
+    <p class="src">Una sola clase de 46 minutos, con transcripción.</p>
+    <ul class="vlist">
+      <li data-k="laz-08" data-t="08 · Inducción electromagnética"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view" target="_blank" rel="noopener">08 · Inducción electromagnética</a> <span class="src">· toda la unidad</span><div class="moms"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1" target="_blank" rel="noopener">00:01 Experimentos</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=194" target="_blank" rel="noopener">03:14 Faraday-Lenz</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=327" target="_blank" rel="noopener">05:27 Signo de Lenz</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=595" target="_blank" rel="noopener">09:55 Alternador</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=726" target="_blank" rel="noopener">12:06 Barra corrediza</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1179" target="_blank" rel="noopener">19:39 Disco</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1300" target="_blank" rel="noopener">21:40 Campo inducido</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1555" target="_blank" rel="noopener">25:55 Foucault</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1751" target="_blank" rel="noopener">29:11 Mutua</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1941" target="_blank" rel="noopener">32:21 Autoinducción</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2328" target="_blank" rel="noopener">38:48 Energía</a> <a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2519" target="_blank" rel="noopener">41:59 RL</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/08_InduccionElectromagnetica.md" target="_blank" rel="noopener">transcripción</a></div></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Rubén Rocchietti</h3>
+    <ul class="vlist">
+      <li data-k="roc-8-1" data-t="VIII · Faraday-Lenz: espira rotante, conductor recto, disco de Faraday. Foucault"><a href="https://drive.google.com/file/d/1RHXhTztgdtDCPNF_v3Rvc9RQaevoAFnr/view" target="_blank" rel="noopener">VIII · Faraday-Lenz: espira rotante, conductor recto, disco de Faraday. Foucault</a> <span class="src">· 8.1 a 8.3</span></li>
+      <li data-k="roc-8-2" data-t="VIII · Mutua y autoinducción. Energía en inductancia. Circuito RL"><a href="https://drive.google.com/file/d/1kWMTu4CKSLopcGu76g1jYW84qEE8IsZd/view" target="_blank" rel="noopener">VIII · Mutua y autoinducción. Energía en inductancia. Circuito RL</a> <span class="src">· 8.4 a 8.6</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="todos-practicos">
+  <div class="sec-head"><h2>Todos los prácticos de la Unidad VIII</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
+  <p class="lead">Acá está todo lo que hay en el material para cada tema: los ejercicios del intensivo que no quedaron arriba, los del cuadernillo 2025 de la cátedra (cada uno dice si tiene resolución y dónde) y los de la guía de Rocchietti (Calvo no resolvió esta unidad: las respuestas son nuestras). Hacelos después de los tres resueltos de cada tema.</p>
+  <div class="part todos" data-part="practico" id="todos-t1">
+    <div class="part-h">Tema 1 · Faraday-Lenz <span>· <a href="#tema-1">volver a la teoría</a></span></div>
+    <p class="note">El P8 del 2º parcial 2025, el 8.2.12 del cuadernillo y el 30.5 del intensivo están resueltos paso a paso en el <a href="#tema-1">práctico del Tema 1</a>.</p>
+<div class="subpart">Práctico intensivo de Pérez Lucero y Lazarte · con resolución de la cátedra</div>
+<div class="sheet problem">
+    <h3>Intensivo 29.1 · Barra corrediza: fuerza para mantener 0,8 m/s y destino de la potencia</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 8.2.1 del cuadernillo · hecho en la teoría: \(F = 2{,}56\times10^{-3}\) N y \(P_{mec} = I^2R = 2{,}05\) mW</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i02.webp" target="_blank" rel="noopener"><img src="media/intensivo/i02.webp" alt="Enunciado del 29.1" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner"><a class="pg" href="media/intensivo/i03.webp" target="_blank" rel="noopener"><img src="media/intensivo/i03.webp" alt="Resolución de la cátedra del 29.1" loading="lazy"></a></div></details>
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 29.3 · Barra que gira: la fem es proporcional a L²</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 8.2.3 · \(\varepsilon = \omega BL^2/2 = 1{,}44\) V (la cátedra la hace girar alrededor de un extremo)</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i04.webp" target="_blank" rel="noopener"><img src="media/intensivo/i04.webp" alt="Enunciado del 29.3" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner"><a class="pg" href="media/intensivo/i05.webp" target="_blank" rel="noopener"><img src="media/intensivo/i05.webp" alt="Resolución de la cátedra del 29.3" loading="lazy"></a></div></details>
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 30.1 · Ley de Lenz: cuatro situaciones para el sentido de la corriente</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · práctica de sentidos: imán que se aleja, interruptor que se cierra, corriente que baja, barra que se mueve</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i06.webp" target="_blank" rel="noopener"><img src="media/intensivo/i06.webp" alt="Enunciado del 30.1" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner"><a class="pg" href="media/intensivo/i07.webp" target="_blank" rel="noopener"><img src="media/intensivo/i07.webp" alt="Resolución de la cátedra del 30.1" loading="lazy"></a><a class="pg" href="media/intensivo/i08.webp" target="_blank" rel="noopener"><img src="media/intensivo/i08.webp" alt="Resolución de la cátedra del 30.1" loading="lazy"></a></div></details>
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 31.1 · Campo eléctrico inducido por B = (0,03t² + 1,4) T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 8.2.6 · hecho en la teoría: \(1{,}8\times10^{-3}\) V/m, antihorario</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i11.webp" target="_blank" rel="noopener"><img src="media/intensivo/i11.webp" alt="Enunciado del 31.1" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner"><a class="pg" href="media/intensivo/i12.webp" target="_blank" rel="noopener"><img src="media/intensivo/i12.webp" alt="Resolución de la cátedra del 31.1" loading="lazy"></a></div></details>
+  </div>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas: las de acá son nuestras)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.1.1 · resuelto por la cátedra</h3>
+    <p>Espira rectangular de 10 cm de ancho que sale de un campo de 0,5 T a 6 m/s, con 0,4 Ω.</p>
+    <p class="res-note">Resolución de la cátedra: \(\varepsilon = Blv = 0{,}3\) V, \(I = 0{,}75\) A, en sentido horario.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.2.2</h3>
+    <p>Alambre de 5 m este-oeste que se mueve hacia el norte a 10 m/s; componente vertical del campo terrestre 40 µT hacia abajo. fem y extremo positivo.</p>
+    <p class="res-note">Sin resolución en el material. \(\varepsilon = Blv = 40\times10^{-6}\cdot5\cdot10 = 2\) mV. Fuerza sobre una carga positiva: \(\vec v\times\vec B = \hat\jmath\times(-\hat k) = -\hat\imath\): las positivas van al extremo <b>oeste</b>, que queda positivo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.2.4</h3>
+    <p>Anillo de cobre de 10 cm de diámetro hecho con alambre de 2 mm. ¿A qué ritmo debe variar B para que circulen 10 A?</p>
+    <p class="res-note">Sin resolución en el material. \(R = \rho\,l/S = 1{,}7\times10^{-8}\cdot0{,}314/3{,}14\times10^{-6} = 1{,}7\times10^{-3}\) Ω; \(\varepsilon = IR = 0{,}017\) V; \(dB/dt = \varepsilon/\pi r^2 = 0{,}017/7{,}85\times10^{-3} = 2{,}2\) T/s.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.2.14</h3>
+    <p>Disco de radio a que gira con ω en un B paralelo al eje: diferencia de potencial entre el centro y el borde.</p>
+    <p class="res-note">Es la teoría del punto 4: \(\omega Ba^2/2\).</p>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t2">
+    <div class="part-h">Tema 2 · Inductancia y RL <span>· <a href="#tema-2">volver a la teoría</a></span></div>
+    <p class="note">Los ejercicios 8.2.15, 8.2.8 y 8.2.10 del cuadernillo están resueltos paso a paso en el <a href="#tema-2">práctico del Tema 2</a>.</p>
+<div class="subpart">Práctico intensivo de Pérez Lucero y Lazarte · con resolución de la cátedra</div>
+<div class="sheet problem">
+    <h3>Intensivo 32.1 · Inductor de 2 H con 0,5 A que se corta en 10 ms</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 8.2.7 · resuelto en la misma página: \(\varepsilon = L\Delta I/\Delta t = 100\) V</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i13.webp" target="_blank" rel="noopener"><img src="media/intensivo/i13.webp" alt="Enunciado del 32.1" loading="lazy"></a></figure>
+    
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 32.3 · Flujo en una bobina de 300 vueltas y 7,2 mH con 10 mA</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · resuelto en la misma página: \(\Phi = LI/N = 0{,}24\) µWb</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i14.webp" target="_blank" rel="noopener"><img src="media/intensivo/i14.webp" alt="Enunciado del 32.3" loading="lazy"></a></figure>
+    
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 33.1 · Energía en un solenoide de 68 vueltas con 0,77 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · resuelto en la misma página, pero el resultado es \(2{,}43\times10^{-6}\) J, no \(10^{-8}\) como figura</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i15.webp" target="_blank" rel="noopener"><img src="media/intensivo/i15.webp" alt="Enunciado del 33.1" loading="lazy"></a></figure>
+    
+  </div>
+<div class="sheet problem">
+    <h3>Intensivo 34.1 · RL de 20 mH y 2 kΩ: τ y el 99 %</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 8.2.11 · resuelto en la misma página: \(\tau = 10\) µs, 99 % a los 4,6τ = 46 µs</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i16.webp" target="_blank" rel="noopener"><img src="media/intensivo/i16.webp" alt="Enunciado del 34.1" loading="lazy"></a></figure>
+    
+  </div>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a> (sin respuestas: las de acá son nuestras)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.2.9</h3>
+    <p>Solenoides A (400 vueltas) y B (700) en el mismo eje. 3,5 A en A dan 300 µWb en B. a) M. b) L de A. c) fem en B si \(I_A\) sube a 0,5 A/s.</p>
+    <p class="res-note">Sin resolución en el material. a) \(M = N_B\Phi_B/I_A = 700\cdot3\times10^{-4}/3{,}5 = 0{,}06\) H. c) \(\varepsilon_B = M\,dI_A/dt = 0{,}03\) V. b) Falta el flujo propio de A: si se supone que también son 300 µWb por vuelta, \(L_A = 400\cdot3\times10^{-4}/3{,}5 = 34\) mH.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 8.2.13</h3>
+    <p><i>Opcional.</i> Espira de 0,2 × 0,5 m que se mueve en un campo \(B_x = (6 - y)\) T, con velocidad constante o acelerada.</p>
+    <p class="res-note">Sin resolución en el material. El campo varía con la posición: el flujo es \(\int B\,dS\) sobre la espira, función de dónde está; se deriva con la regla de la cadena, \(d\Phi/dt = (d\Phi/dy)\,v\). Si se mueve paralela a \(z\), B no cambia sobre ella y la fem es cero.</p>
+  </div>
+  </div>
+</section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
+<script>
+(function(){
+  const all=[...new Set([...document.querySelectorAll('.slides .sl, .fil .sl')].map(b=>+b.dataset.n))].sort((a,b)=>a-b);
+  const lb=document.getElementById('lb'), img=lb.querySelector('img'), n=lb.querySelector('.n');
+  let cur=0, last=null;
+  const show=i=>{cur=Math.max(0,Math.min(all.length-1,i));const p=all[cur];img.src='media/filminas/f'+String(p).padStart(3,'0')+'.webp';img.alt='Filmina '+p;n.textContent='Filmina '+p+' · '+(cur+1)+'/'+all.length;};
+  document.querySelectorAll('.slides .sl, .fil .sl').forEach(b=>b.addEventListener('click',()=>{last=b;show(all.indexOf(+b.dataset.n));lb.classList.add('open');lb.querySelector('.x').focus();}));
+  const close=()=>{lb.classList.remove('open');last&&last.focus();};
+  lb.querySelector('.x').onclick=close; lb.querySelector('.prev').onclick=()=>show(cur-1); lb.querySelector('.next').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  let x0=null; img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+})();
+</script>
+<footer>
+  <div class="wrap">Guía armada con el material del repo <a href="https://github.com/IgnacioQuintana57/fisica-2" target="_blank" rel="noopener">fisica-2</a>. Filminas de Pérez Lucero y Lazarte. Página anterior: <a href="../unidad-07/index.html">Unidad VII</a>. Fichas de laboratorio: <a href="../laboratorio/index.html">labs 1 a 11</a>.</div>
+</footer>
+
+<script>
+/* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
+(function () {
+  const LS = "fisica2-u8-visto";
+  const state = {};            // key -> true
+  let db = null, col = null;
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const items = [];             // {key, input, label}
+  const used = {};
+  function makeCheck(key, text, title) {
+    if (used[key]) key += "-" + (++used[key]); else used[key] = 1;
+    const lab = document.createElement("label");
+    lab.className = "seen";
+    const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("aria-label", text + ": " + title);
+    lab.appendChild(inp); lab.appendChild(document.createTextNode(text));
+    inp.addEventListener("change", () => toggle(key, inp.checked));
+    items.push({ key, input: inp, title });
+    return lab;
+  }
+  const headText = el => (el.cloneNode(true).textContent || "").replace(/\s+/g, " ").trim();
+
+  // h3 de teoría, lab, práctico y coloquio
+  const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  const sel = id => id === "coloquio" ? "#coloquio" : '.part[data-part="' + id + '"]';
+  Object.entries(sect).forEach(([id, [pre, txt]]) => {
+    document.querySelectorAll(sel(id) + " h3:not(.nocheck)").forEach(h => {
+      const t = headText(h);
+      if (/^para seguir practicando/i.test(t)) return;
+      h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
+    });
+  });
+  // demostraciones
+  document.querySelectorAll(".deriv").forEach(d => {
+    const b = d.querySelector("b"); const t = b ? headText(b) : "demostracion";
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("d-" + slug(t), "Lo entendí", t));
+    d.appendChild(row);
+  });
+  // fragmentos de video
+  document.querySelectorAll("figure.clip").forEach(f => {
+    const v = f.querySelector("video source, video"); const src = v && (v.getAttribute("src") || "");
+    const name = (src.split("/").pop() || "clip").replace(/\.\w+$/, "");
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
+    f.appendChild(row);
+  });
+
+  // podcast
+  document.querySelectorAll("figure.podcast").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("a-" + f.dataset.k, "Escuchado", "podcast " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // filminas
+  document.querySelectorAll("figure.slides").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("f-" + f.dataset.k, "Filminas vistas", "filminas " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // clases grabadas
+  document.querySelectorAll("#clases li[data-k]").forEach(li => {
+    li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
+  });
+
+  // marca ✓ en el programa (cuando el tema destino está tildado)
+  const progLinks = [...document.querySelectorAll("#programa a.pitem")];
+  function keyForTarget(id) {
+    const el = document.getElementById(id); if (!el) return null;
+    const h = el.tagName === "H3" ? el : el.querySelector("h3");
+    const inp = h && h.querySelector(".seen input");
+    const it = items.find(i => i.input === inp); return it ? it.key : null;
+  }
+
+  // caja de avance arriba de la teoría
+  const box = document.createElement("div");
+  box.className = "sheet"; box.id = "avance-box";
+  box.innerHTML = '<b style="color:var(--ink)">Tu avance en esta guía</b><div class="bar"><i></i></div><span class="txt"></span>';
+  const prog = document.getElementById("programa"); prog && prog.after(box);
+
+  function render() {
+    items.forEach(i => { i.input.checked = !!state[i.key]; });
+    const n = items.filter(i => state[i.key]).length;
+    const pct = items.length ? Math.round(100 * n / items.length) : 0;
+    document.getElementById("avance").innerHTML = "<b>" + n + "</b>/" + items.length + " ✓";
+    box.querySelector(".bar i").style.width = pct + "%";
+    const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
+    box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
+      " · podcast " + by("a-") + " · videos " + by("v-") + " · filminas " + by("f-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
+      (db ? "" : " · (guardado solo en este navegador)");
+    progLinks.forEach(a => {
+      const k = keyForTarget((a.getAttribute("href") || "").slice(1));
+      let m = a.querySelector(".done-mark");
+      if (k && state[k]) { if (!m) { m = document.createElement("span"); m.className = "done-mark"; m.textContent = "✓"; (a.querySelector(".pt") || a).appendChild(m); } }
+      else if (m) m.remove();
+    });
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+  render();
+
+  async function toggle(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    saveLocal(); render();
+    if (!col) return;
+    try {
+      if (on) await col.doc(key).set({ done: true, at: new Date().toISOString() });
+      else await col.doc(key).delete();
+    } catch (e) { console.warn("no se pudo guardar", e); }
+  }
+
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use("db");
+      if (!db) { render(); return; }
+      col = db.collection("visto");
+      const timer = setTimeout(() => {}, 10000);
+      col.onSnapshot(snap => {
+        clearTimeout(timer);
+        const docs = snap.docs || snap;
+        Object.keys(state).forEach(k => delete state[k]);
+        docs.forEach(d => { const v = typeof d.data === "function" ? d.data() : d.data; if (v && v.done) state[d.id] = true; });
+        saveLocal(); render();
+      }, err => { clearTimeout(timer); console.warn(err); });
+    } catch (e) { console.warn(e); db = null; col = null; render(); }
+  })();
+})();
+</script>
+
+<!--AUTOEVAL-->
+<style id="autoeval-css">
+/* ---------- Autoevaluación (esqueleto/autoeval.html, se inserta con add_autoeval.py) ---------- */
+.ae-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.ae-tabs button { font-family: var(--f-mono); font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.ae-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-tabs button .n { font-size: 11.5px; opacity: .8; }
+.ae-tools { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.ae-tools .lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ae-tools .chipbtn { font: inherit; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-tools .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ae-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ae-tools .reset { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.ae-panel[hidden] { display: none !important; }
+.ae-empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+.ae-q { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ae-q:last-child { border-bottom: 0; }
+.ae-q[hidden] { display: none !important; }
+.ae-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ae-meta .st-ok { color: var(--ok); font-weight: 600; }
+.ae-meta .st-bad { color: var(--bad); font-weight: 600; }
+.ae-txt { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ae-txt mjx-container, .ae-op mjx-container, .ae-right mjx-container, .ae-card mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.ae-vf { display: flex; gap: 6px; }
+.ae-vf button, .ae-op, .ae-check { font-family: var(--f-body); font-size: 15.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-vf button { font-family: var(--f-mono); font-weight: 600; width: 92px; height: 38px; }
+.ae-ops { display: grid; gap: 6px; }
+.ae-op { text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-op .l { font-family: var(--f-mono); font-weight: 600; color: var(--muted); flex: none; }
+.ae-op span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ae-vf button:hover, .ae-op:hover, .ae-check:hover { border-color: var(--accent); }
+.ae-q.answered .ae-vf button, .ae-q.answered .ae-op { cursor: default; }
+.ae-q.answered .ae-vf button:hover, .ae-q.answered .ae-op:hover { border-color: var(--line); }
+.ae-vf button.right, .ae-op.right, select.right { background: var(--ok-soft); border-color: var(--ok) !important; color: var(--ok); }
+.ae-vf button.wrong, .ae-op.wrong, select.wrong { background: var(--bad-soft); border-color: var(--bad) !important; color: var(--bad); }
+.ae-q select { font: inherit; font-size: 15px; max-width: 100%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); }
+.ae-fill { line-height: 2.1; overflow-wrap: anywhere; }
+.ae-check { font-family: var(--f-mono); font-size: 13.5px; padding: 6px 14px; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+.ae-left .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.ae-left .row span { min-width: 0; overflow-wrap: anywhere; }
+.ae-left select { flex: none; }
+.ae-right { margin: 0; padding: 0; list-style: none; }
+.ae-right li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-right li b { font-family: var(--f-mono); color: var(--accent); flex: none; }
+.ae-fb { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.ae-fb b.r { color: var(--ok); }
+.ae-fb b.w { color: var(--bad); }
+.ae-fb a { white-space: nowrap; }
+.ae-fb .again { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+/* tarjetas */
+.ae-card { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px 18px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--line); }
+.ae-card[hidden] { display: none !important; }
+.ae-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ae-card .side { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ae-card .face { font-size: 18px; overflow-wrap: anywhere; }
+.ae-card .front { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.3; }
+.ae-card .back { display: none; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ae-card.flipped .back { display: block; }
+.ae-card .tap { margin-top: auto; font-size: 13px; color: var(--muted); }
+.ae-card.flipped .tap { display: none; }
+.ae-card.k-1 { border-color: var(--ok); }
+.ae-card.k-0 { border-color: var(--bad); }
+.ae-fc-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ae-fc-ctrl button { font-family: var(--f-mono); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-fc-ctrl .no { border-color: var(--bad); color: var(--bad); }
+.ae-fc-ctrl .si { border-color: var(--ok); color: var(--ok); }
+.ae-fc-ctrl .cnt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: auto; }
+.ae-fc-list { display: none; }
+@media (max-width: 560px) {
+  .ae-match { grid-template-columns: minmax(0, 1fr); }
+  .ae-right { order: -1; }
+  .ae-vf button { width: 72px; }
+  .ae-card .front { font-size: 19px; }
+  .ae-fc-ctrl .cnt { margin-left: 0; width: 100%; }
+}
+@media print {
+  .ae-tabs, .ae-tools, .ae-fc, .ae-check, .ae-fb .again { display: none !important; }
+  .ae-panel, .ae-panel[hidden], .ae-q[hidden] { display: block !important; }
+  .ae-panel::before { content: attr(data-title); display: block; font-family: var(--f-display); font-weight: 600; font-size: 15pt; margin: 4mm 0 2mm; }
+  .ae-fc-list { display: block; }
+  .ae-fc-list .ae-q { break-inside: avoid; }
+  .ae-q { break-inside: avoid; padding: 2mm 0 !important; }
+  .ae-fb { display: none !important; }
+  .ae-vf button { width: 48px; height: 26px; }
+  .ae-op { padding: 2px 8px; }
+}
+</style>
+<script>
+/* Autoevaluación: datos en <script type="application/json" id="ae-data"> dentro de section#vf.
+   Respuestas guardadas en localStorage y en la base del artifact (colección "autoeval"). */
+(function () {
+  var dataEl = document.getElementById("ae-data"), root = document.getElementById("ae");
+  if (!dataEl || !root) return;
+  var D = JSON.parse(dataEl.textContent);
+  var LS = "fisica2-" + D.ns + "-autoeval";
+  var st = {};             // id -> {ok:bool, a:any} | fc: {k:0|1}
+  var col = null;
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  var TABS = [
+    ["fc", "Tarjetas", D.tarjetas || []],
+    ["vf", "V o F", D.vf || []],
+    ["mo", "Múltiple opción", D.mo || []],
+    ["co", "Completar", D.completar || []],
+    ["re", "Relacionar", D.relacionar || []]
+  ].filter(function (t) { return t[2].length; });
+  var LET = "abcdefghij";
+  var filt = { tema: "all", wrong: false }, cur = TABS[0][0];
+  var allQ = [];           // {tab, id, el, tema, render()}
+  try { var sv = JSON.parse(localStorage.getItem(LS + "-ui") || "{}"); if (sv.tab && TABS.some(function (t) { return t[0] === sv.tab; })) cur = sv.tab; if (sv.tema) filt.tema = sv.tema; } catch (e) {}
+  function saveUi() { try { localStorage.setItem(LS + "-ui", JSON.stringify({ tab: cur, tema: filt.tema })); } catch (e) {} }
+
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function temaName(t) { return (D.temas && D.temas[t]) || ("Tema " + t); }
+  function repasar(t) { return ' <a href="#tema-' + t + '">↪ repasar Tema ' + t + '</a>'; }
+  function typeset(el) {
+    var M = window.MathJax;
+    if (!M) return;
+    var go = function () { if (M.typesetPromise) M.typesetPromise([el]).catch(function (e) { console.warn(e); }); };
+    if (M.startup && M.startup.promise) M.startup.promise.then(go); else go();
+  }
+
+  function save(id, v) {
+    if (v === null) delete st[id]; else st[id] = v;
+    try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+    refreshCounts();
+    if (!col) return;
+    (v === null ? col.doc(id).delete() : col.doc(id).set(Object.assign({ at: new Date().toISOString() }, v)))
+      .catch(function (e) { console.warn("autoeval: no se pudo guardar", e); });
+  }
+
+  /* ---------- armado ---------- */
+  var tabsBar = h("div", "ae-tabs"); tabsBar.setAttribute("role", "tablist");
+  var tools = h("div", "ae-tools");
+  root.appendChild(tabsBar); root.appendChild(tools);
+  var panels = {};
+  TABS.forEach(function (t) {
+    var b = h("button"); b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
+    b.innerHTML = t[1] + ' <span class="n"></span>';
+    b.addEventListener("click", function () { cur = t[0]; saveUi(); show(); });
+    tabsBar.appendChild(b);
+    var p = h("div", "ae-panel sheet"); p.dataset.tab = t[0]; p.dataset.title = t[1]; p.setAttribute("role", "tabpanel");
+    panels[t[0]] = p; root.appendChild(p);
+  });
+
+  // filtros
+  tools.appendChild(h("span", "lbl", "Tema"));
+  var temaBtns = [];
+  ["all"].concat(Object.keys(D.temas || {})).forEach(function (k) {
+    var b = h("button", "chipbtn", k === "all" ? "Todos" : k); b.type = "button";
+    b.title = k === "all" ? "Todos los temas" : temaName(k);
+    b.addEventListener("click", function () { filt.tema = k; saveUi(); show(); });
+    b.dataset.k = k; temaBtns.push(b); tools.appendChild(b);
+  });
+  var wl = h("label"); var wc = h("input"); wc.type = "checkbox";
+  wc.addEventListener("change", function () { filt.wrong = wc.checked; show(); });
+  wl.appendChild(wc); wl.appendChild(document.createTextNode(" Solo las que erré / no sé"));
+  tools.appendChild(wl);
+  var rs = h("button", "reset", "Borrar respuestas de esta pestaña"); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!confirm("¿Borrar las respuestas guardadas de esta pestaña?")) return;
+    allQ.filter(function (q) { return q.tab === cur; }).forEach(function (q) { if (st[q.id]) save(q.id, null); q.render(); });
+    if (cur === "fc") fcGo(0);
+    show();
+  });
+  tools.appendChild(rs);
+
+  function meta(q, tab) {
+    var m = h("div", "ae-meta");
+    m.innerHTML = '<span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span>' + (q.src ? '<span>· ' + q.src + '</span>' : '') + '<span class="stx"></span>';
+    return m;
+  }
+  function setStatus(wrap, s) {
+    var x = wrap.querySelector(".stx"); if (!x) return;
+    x.className = "stx " + (s ? (s.ok ? "st-ok" : "st-bad") : "");
+    x.textContent = s ? (s.ok ? "✓ bien" : "✗ a repasar") : "";
+    wrap.classList.toggle("answered", !!s);
+  }
+  function feedback(wrap, ok, e, t, id, onAgain) {
+    var fb = wrap.querySelector(".ae-fb"); if (!fb) { fb = h("div", "ae-fb"); wrap.appendChild(fb); }
+    fb.innerHTML = (ok ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + (e || "") + repasar(t);
+    var ag = h("button", "again", "volver a intentar"); ag.type = "button";
+    ag.addEventListener("click", function () { save(id, null); onAgain(); show(); });
+    fb.appendChild(ag);
+    fb.hidden = false; typeset(fb);
+  }
+  function clearFb(wrap) { var fb = wrap.querySelector(".ae-fb"); if (fb) { fb.hidden = true; fb.innerHTML = ""; } }
+
+  /* V o F */
+  (D.vf || []).forEach(function (q, i) {
+    var id = "vf-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var bx = h("div", "ae-vf"), bs = {};
+    [["V", true, "Verdadero"], ["F", false, "Falso"]].forEach(function (o) {
+      var b = h("button", "", o[0]); b.type = "button"; b.setAttribute("aria-label", o[2] + ", afirmación " + (i + 1));
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: o[1] === q.v, a: o[1] }); render(); show(); });
+      bs[o[0]] = b; bx.appendChild(b);
+    });
+    w.appendChild(bx);
+    function render() {
+      var s = st[id]; bs.V.className = bs.F.className = "";
+      if (s) { (s.a ? bs.V : bs.F).className = s.ok ? "right" : "wrong"; if (!s.ok) (q.v ? bs.V : bs.F).className = "right"; feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.vf && panels.vf.appendChild(w);
+    allQ.push({ tab: "vf", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Múltiple opción */
+  (D.mo || []).forEach(function (q, i) {
+    var id = "mo-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var ops = h("div", "ae-ops"), bs = [];
+    q.ops.forEach(function (o, j) {
+      var b = h("button", "ae-op", '<span class="l">' + LET[j] + ')</span><span>' + o + '</span>'); b.type = "button";
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: j === q.ok, a: j }); render(); show(); });
+      bs.push(b); ops.appendChild(b);
+    });
+    w.appendChild(ops);
+    function render() {
+      var s = st[id]; bs.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      if (s) { bs[s.a] && bs[s.a].classList.add(s.ok ? "right" : "wrong"); bs[q.ok].classList.add("right"); feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.mo && panels.mo.appendChild(w);
+    allQ.push({ tab: "mo", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Completar: texto con [[0]], [[1]]… y blanks [{ops:[], ok:n}] (opciones en texto plano) */
+  (D.completar || []).forEach(function (q, i) {
+    var id = "co-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    var sels = [];
+    var html = (i + 1) + ". " + q.q.replace(/\[\[(\d+)\]\]/g, function (_, n) { return '<span class="slot" data-n="' + n + '"></span>'; });
+    var p = h("p", "ae-txt ae-fill", html); w.appendChild(p);
+    p.querySelectorAll(".slot").forEach(function (sl) {
+      var b = q.blanks[+sl.dataset.n], s = document.createElement("select");
+      s.setAttribute("aria-label", "Espacio " + (+sl.dataset.n + 1));
+      s.appendChild(new Option("elegí…", ""));
+      b.ops.forEach(function (o, j) { s.appendChild(new Option(o, String(j))); });
+      sl.appendChild(s); sels[+sl.dataset.n] = s;
+    });
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Completá todos los espacios antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, k) { return v === q.blanks[k].ok; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, k) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[k]); sel.classList.add(s.a[k] === q.blanks[k].ok ? "right" : "wrong"); }
+        else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var sol = s.ok ? "" : "Lo correcto: " + q.blanks.map(function (b) { return "<b>" + b.ops[b.ok] + "</b>"; }).join(" · ") + ". ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.co && panels.co.appendChild(w);
+    allQ.push({ tab: "co", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Relacionar: pares [[izq, der], …]; la columna derecha se muestra en orden fijo q.orden (o mezclado estable) */
+  function stableShuffle(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = 0; for (var c = 0; c < seed.length; c++) x = (x * 31 + seed.charCodeAt(c)) >>> 0;
+    for (var j = n - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  (D.relacionar || []).forEach(function (q, i) {
+    var id = "re-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var order = stableShuffle(q.pares.length, q.id);       // posición en la columna derecha -> índice del par
+    var letterOf = {}; order.forEach(function (pi, pos) { letterOf[pi] = pos; });
+    var grid = h("div", "ae-match"), left = h("div", "ae-left"), right = h("ol", "ae-right");
+    order.forEach(function (pi, pos) { right.appendChild(h("li", "", "<b>" + LET[pos].toUpperCase() + "</b><span>" + q.pares[pi][1] + "</span>")); });
+    var sels = q.pares.map(function (par, pi) {
+      var row = h("div", "row", "<span>" + par[0] + "</span>"), s = document.createElement("select");
+      s.setAttribute("aria-label", "Pareja para la fila " + (pi + 1));
+      s.appendChild(new Option("—", ""));
+      order.forEach(function (_, pos) { s.appendChild(new Option(LET[pos].toUpperCase(), String(pos))); });
+      row.appendChild(s); left.appendChild(row); return s;
+    });
+    grid.appendChild(left); grid.appendChild(right); w.appendChild(grid);
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Elegí una letra para cada fila antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, pi) { return v === letterOf[pi]; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, pi) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[pi]); sel.classList.add(s.a[pi] === letterOf[pi] ? "right" : "wrong"); } else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var n = sels.filter(function (_, pi) { return s.a[pi] === letterOf[pi]; }).length;
+        var sol = s.ok ? "" : n + " de " + sels.length + " bien. Lo correcto: " + q.pares.map(function (p, pi) { return LET[letterOf[pi]].toUpperCase(); }).join(" · ") + " (en el orden de las filas). ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.re && panels.re.appendChild(w);
+    allQ.push({ tab: "re", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Tarjetas */
+  var fcIdx = 0, fcCards = [], fcVisible = [];
+  if (panels.fc) {
+    var fcBox = h("div", "ae-fc"); panels.fc.appendChild(fcBox);
+    var list = h("div", "ae-fc-list"); panels.fc.appendChild(list);   // versión impresa
+    (D.tarjetas || []).forEach(function (q, i) {
+      var id = "fc-" + q.id;
+      var c = h("div", "ae-card"); c.tabIndex = 0; c.setAttribute("role", "button"); c.hidden = true;
+      c.innerHTML = '<div class="side"><span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span><span class="kk"></span></div>' +
+        '<div class="face front">' + q.q + '</div><div class="face back">' + q.a + '</div><div class="tap">Tocá la tarjeta para ver la respuesta</div>';
+      var flip = function () { c.classList.toggle("flipped"); };
+      c.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; flip(); });
+      c.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } });
+      fcBox.appendChild(c);
+      function render() {
+        var s = st[id]; c.classList.remove("k-0", "k-1"); var kk = c.querySelector(".kk");
+        if (s) { c.classList.add("k-" + s.k); kk.textContent = s.k ? "✓ la sabía" : "✗ a repasar"; } else kk.textContent = "";
+      }
+      render(); fcCards.push({ id: id, el: c, tema: String(q.t), render: render });
+      allQ.push({ tab: "fc", id: id, el: c, tema: String(q.t), render: render, fc: true });
+      var pq = h("div", "ae-q", '<div class="ae-meta"><span>Tema ' + q.t + '</span></div><p class="ae-txt"><b>' + q.q + '</b></p><p class="ae-txt">' + q.a + '</p>');
+      list.appendChild(pq);
+    });
+    var ctrl = h("div", "ae-fc-ctrl");
+    var bPrev = h("button", "", "‹"), bNo = h("button", "no", "✗ No la sabía"), bSi = h("button", "si", "✓ La sabía"), bNext = h("button", "", "›"), bMix = h("button", "", "Mezclar"), cnt = h("span", "cnt");
+    [bPrev, bNo, bSi, bNext, bMix].forEach(function (b) { b.type = "button"; ctrl.appendChild(b); });
+    bPrev.setAttribute("aria-label", "Tarjeta anterior"); bNext.setAttribute("aria-label", "Tarjeta siguiente");
+    ctrl.appendChild(cnt); fcBox.appendChild(ctrl);
+    var mark = function (k) { var c = fcVisible[fcIdx]; if (!c) return; save(c.id, { k: k, ok: !!k }); c.render(); fcGo(fcIdx + 1); };
+    bNo.addEventListener("click", function () { mark(0); });
+    bSi.addEventListener("click", function () { mark(1); });
+    bPrev.addEventListener("click", function () { fcGo(fcIdx - 1); });
+    bNext.addEventListener("click", function () { fcGo(fcIdx + 1); });
+    bMix.addEventListener("click", function () {
+      for (var j = fcCards.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = fcCards[j]; fcCards[j] = fcCards[k]; fcCards[k] = t; }
+      fcCards.forEach(function (c) { fcBox.insertBefore(c.el, ctrl); });
+      show(); fcGo(0);
+    });
+    fcBox.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") fcGo(fcIdx + 1); if (ev.key === "ArrowLeft") fcGo(fcIdx - 1); });
+    var x0 = null;
+    fcBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fcBox.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) fcGo(fcIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  function fcGo(i) {
+    fcCards.forEach(function (c) { c.el.hidden = true; c.el.classList.remove("flipped"); });
+    var n = fcVisible.length;
+    if (!n) { cnt && (cnt.textContent = "No hay tarjetas con este filtro"); return; }
+    fcIdx = ((i % n) + n) % n;
+    fcVisible[fcIdx].el.hidden = false;
+    var sab = fcVisible.filter(function (c) { return st[c.id] && st[c.id].k; }).length;
+    cnt.textContent = (fcIdx + 1) + " de " + n + " · sabidas " + sab;
+  }
+
+  function pass(q) {
+    if (filt.tema !== "all" && q.tema !== filt.tema) return false;
+    if (filt.wrong) { var s = st[q.id]; if (!s || s.ok) return false; }
+    return true;
+  }
+  function show() {
+    tabsBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === cur ? "true" : "false"); });
+    temaBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === filt.tema); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== cur; });
+    rs.textContent = cur === "fc" ? "Borrar marcas de las tarjetas" : "Borrar respuestas de esta pestaña";
+    allQ.forEach(function (q) { if (!q.fc) q.el.hidden = !pass(q); });
+    if (panels.fc) { var prev = fcVisible[fcIdx]; fcVisible = fcCards.filter(pass); var k = fcVisible.indexOf(prev); if (cur === "fc") fcGo(k < 0 ? 0 : k); }
+    Object.keys(panels).forEach(function (k) {
+      if (k === "fc") return;
+      var em = panels[k].querySelector(".ae-empty");
+      var any = allQ.some(function (q) { return q.tab === k && !q.el.hidden; });
+      if (!any && !em) { em = h("div", "ae-empty", "No hay preguntas con este filtro."); panels[k].appendChild(em); }
+      if (em) em.hidden = any;
+    });
+    refreshCounts();
+  }
+  function refreshCounts() {
+    var tot = 0, ok = 0, ans = 0;
+    TABS.forEach(function (t) {
+      var qs = allQ.filter(function (q) { return q.tab === t[0]; });
+      var a = qs.filter(function (q) { return st[q.id]; }), g = a.filter(function (q) { return st[q.id].ok; });
+      var b = tabsBar.querySelector('[data-tab="' + t[0] + '"] .n');
+      if (b) b.textContent = t[0] === "fc" ? g.length + "/" + qs.length : (a.length ? g.length + "/" + a.length : qs.length);
+      if (t[0] !== "fc") { tot += qs.length; ok += g.length; ans += a.length; }
+    });
+    var sc = document.getElementById("score");
+    var fc = allQ.filter(function (q) { return q.fc; }), fs = fc.filter(function (q) { return st[q.id] && st[q.id].k; }).length;
+    if (sc) sc.textContent = ok + " bien de " + ans + " respondidas · " + tot + " preguntas" + (fc.length ? " · tarjetas " + fs + "/" + fc.length : "");
+  }
+
+  show();
+  typeset(root);
+
+  // sincronización con la base del artifact
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db"); if (!db) return;
+      col = db.collection("autoeval");
+      col.onSnapshot(function (snap) {
+        var docs = snap.docs || snap, nst = {};
+        docs.forEach(function (d) { var v = typeof d.data === "function" ? d.data() : d.data; if (v) { delete v.at; nst[d.id] = v; } });
+        // lo local que todavía no subió se mantiene
+        Object.keys(st).forEach(function (k) { if (!(k in nst)) nst[k] = st[k]; });
+        st = nst; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+        allQ.forEach(function (q) { q.render(); }); show();
+      }, function (e) { console.warn(e); });
+      // subir lo que había solo en este navegador
+      Object.keys(st).forEach(function (k) { col.doc(k).set(Object.assign({ at: new Date().toISOString() }, st[k])).catch(function () {}); });
+    } catch (e) { console.warn("autoeval sin base:", e); col = null; }
+  })();
+})();
+</script>
+<!--/AUTOEVAL-->
+
+<!--IMPRIMIR-->
+<style id="imprimir-css">
+/* ---------- Imprimir / PDF A4 (esqueleto/imprimir.html, se inserta con add_print.py) ---------- */
+.print-btn { flex: none; font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.print-btn:hover { filter: brightness(1.1); }
+#imprimir-dlg { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); font-family: var(--f-body); }
+#imprimir-dlg::backdrop { background: rgba(10, 16, 30, .45); }
+#imprimir-dlg form { padding: 18px 20px 16px; }
+#imprimir-dlg h2 { font-size: 21px; margin: 0 0 4px; }
+#imprimir-dlg .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px 10px; }
+#imprimir-dlg legend { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+#imprimir-dlg label { display: flex; gap: 8px; align-items: baseline; font-size: 15px; padding: 3px 0; cursor: pointer; }
+#imprimir-dlg .cols { columns: 2 170px; column-gap: 14px; }
+#imprimir-dlg .cols label { break-inside: avoid; }
+#imprimir-dlg .mini { font-family: var(--f-mono); font-size: 12px; display: flex; gap: 10px; margin-top: 4px; }
+#imprimir-dlg .mini button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+#imprimir-dlg .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg .acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+#imprimir-dlg .acts .st { flex: 1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 120px; }
+#imprimir-dlg .acts button { font-family: var(--f-mono); font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+#imprimir-dlg .acts button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#imprimir-dlg .acts button:disabled { opacity: .6; cursor: wait; }
+.p-only { display: none; }
+
+@page { size: A4 portrait; margin: 15mm 13mm 16mm; }
+
+@media print {
+  html:root, html:root[data-theme] {
+    --bg: #fff; --grid: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #c9d1de;
+    --accent: #1f4fb0; --accent-soft: #eaf0fc; --pos: #b42318; --neg: #1f4fb0;
+    --ok: #17663a; --ok-soft: #e8f5ee; --bad: #a3221b; --bad-soft: #fcebea; --hot: #9a4a07; --hot-soft: #fdf3e4;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { font-size: 13.5px; line-height: 1.45; }
+  body::before { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+
+  /* lo que en papel no sirve */
+  nav.tabs, #avance-box, .seen, .seen-row, figure.podcast, figure.clip, audio, video, .watch, #lb, .lb,
+  .print-btn, #imprimir-dlg, .more-link, body > footer, .quiz-item .btns, .p-excl, .p-hide { display: none !important; }
+  html:not(.p-filminas) figure.slides { display: none !important; }
+  .p-only { display: block; }
+
+  /* resoluciones escaneadas (imágenes dentro de los desplegables): fuera; el texto queda */
+  details img, details a.pg, details .pages, details .strip { display: none !important; }
+  details.p-solo-img { display: none !important; }
+  .p-ref { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; }
+  html.p-no-hints details.hint { display: none !important; }
+  html.p-no-res details.p-res, html.p-no-res .answer, html.p-no-res .p-ref { display: none !important; }
+
+  /* desplegables abiertos y sin caja */
+  details { border: 0 !important; background: none !important; margin: 6px 0 !important; border-radius: 0; }
+  details > summary { padding: 0 0 2px !important; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: default; }
+  details > summary::before { content: none !important; }
+  details .inner { padding: 0 0 0 10px !important; border-left: 2px solid var(--line); overflow: visible !important; }
+  details.hint > summary { color: var(--hot); }
+  .symbols summary { border: 0 !important; padding: 0 !important; display: block !important; }
+  .symbols dl { margin: 2px 0 !important; padding: 4px 0 4px 10px !important; border: 0 !important; border-left: 2px solid var(--line) !important; border-radius: 0 !important; gap: 2px 12px !important; background: none !important; }
+
+  /* tipografía para A4 */
+  header.top { padding: 0 0 4mm !important; }
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 21px !important; }
+  h3 { font-size: 16.5px !important; margin-top: 14px !important; }
+  h4 { font-size: 14.5px !important; margin-top: 14px !important; padding-top: 8px !important; }
+  .lead2, blockquote.clase, .ex, .trap, .note, .key, .lab-grid, table, .more-link, li { font-size: 13px !important; }
+  .lead2 { font-size: 14px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  section.block { padding: 0 !important; margin: 0 0 6mm; }
+  .sec-head { margin-bottom: 6px; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 10px !important; background: none !important; box-shadow: none !important; }
+  .sheet.problem { border: 1px solid var(--line) !important; border-radius: 6px !important; padding: 8px 10px !important; }
+  .sheet.problem.feat { border-color: var(--accent) !important; }
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .overview .sheet { border: 1px solid var(--line) !important; padding: 8px !important; border-radius: 6px !important; }
+
+  /* saltos de página */
+  section.tema, #repaso, #coloquio, #todos-practicos { break-before: page; }
+  #todos-practicos .part.todos ~ .part.todos { break-before: page; }
+  h2, h3, h4, .part-h, .feat-tag, summary, .sec-head { break-after: avoid; }
+  .formula, blockquote, figure, img, a.pg, .ex, .trap, .key, .lead2, details.symbols, details.hint, tr, .answer,
+  .problem.mini, .quiz-item, .outline li, ol.steps li, .lab-grid dd { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* fórmulas: sin barras de scroll */
+  .formula, .tbl, mjx-container { overflow: visible !important; max-width: none !important; }
+
+  /* imágenes de enunciados */
+  .problem img, a.pg img { width: auto !important; max-width: 100% !important; max-height: 115mm; margin: 4px 0 6px !important; object-fit: contain; border: 0 !important; }
+  .pages { display: block !important; }
+  .pages a.pg { display: block; text-align: center; margin: 0 0 4mm; }
+  .pages a.pg img { display: inline-block !important; max-width: 150mm !important; max-height: 228mm !important; border: 1px solid var(--line) !important; }
+
+  /* filminas (si se eligen): miniaturas en grilla */
+  figure.slides .strip { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; overflow: visible !important; }
+  figure.slides .sl { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  figure.slides .sl img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+  .quiz-item { grid-template-columns: 1fr !important; padding: 6px 0 !important; }
+}
+</style>
+<script>
+/* ---------- Imprimir / PDF A4: elegís qué secciones, se abren los desplegables, se sacan las resoluciones escaneadas ---------- */
+(function () {
+  if (window.__imprimir) return; window.__imprimir = true;
+  var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
+  var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
+  var NUNCA = { "todos-practicos": 1 };             // en papel van solo los 3 resueltos de cada tema; el resto se ve en la compu
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]")).filter(function (s) { return !NUNCA[s.id]; });
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  // botón en la barra de secciones (o arriba de todo si la página no tiene barra)
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "print-btn"; btn.textContent = "🖨️ PDF A4";
+  btn.title = "Imprimir o guardar como PDF (A4)";
+  var bar = document.querySelector("nav.tabs .wrap");
+  if (bar) bar.insertBefore(btn, bar.firstChild);
+  else { btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:20"; document.body.appendChild(btn); }
+
+  var dlg = document.createElement("dialog"); dlg.id = "imprimir-dlg";
+  var secHtml = sections.map(function (s) {
+    var h = s.querySelector(".sec-head h2, h2"); var name = h ? h.textContent.replace(/\s+/g, " ").trim() : s.id;
+    var on = s.id in (saved.sec || {}) ? saved.sec[s.id] : !OFF[s.id];
+    return '<label><input type="checkbox" name="sec" value="' + s.id + '"' + (on ? " checked" : "") + '> ' + name.replace(/</g, "&lt;") + '</label>';
+  }).join("");
+  var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
+  dlg.innerHTML = '<form method="dialog">' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí. Del práctico van solo los ejercicios resueltos de cada tema; la lista completa queda para la compu.</p>' +
+    '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
+    '<fieldset><legend>Incluir</legend>' +
+    '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
+    '<label><input type="checkbox" name="hints"' + opt("hints", true) + '> Pistas</label>' +
+    '<label><input type="checkbox" name="fil"' + opt("fil", false) + '> Filminas (miniaturas)</label></fieldset>' +
+    '<p class="tip">En el diálogo de impresión elegí <b>Guardar como PDF</b> (o tu impresora), tamaño <b>A4</b> y activá <b>Gráficos de fondo</b> para que salgan los recuadros de color.</p>' +
+    '<div class="acts"><span class="st"></span><button type="button" value="cancel" class="no">Cancelar</button><button type="button" class="go">Imprimir</button></div></form>';
+  document.body.appendChild(dlg);
+  var st = dlg.querySelector(".st"), go = dlg.querySelector(".go");
+  dlg.querySelectorAll("[data-all]").forEach(function (b) {
+    b.onclick = function () { var v = b.dataset.all === "1"; dlg.querySelectorAll('input[name="sec"]').forEach(function (i) { i.checked = v; }); };
+  });
+  dlg.querySelector(".no").onclick = function () { dlg.close(); };
+
+  function open() {
+    if (window.self !== window.top) {           // dentro del portal o de un visor: imprimir en pestaña propia
+      var w = null; try { w = window.open(location.href.split("#")[0] + "#imprimir", "_blank"); } catch (e) {}
+      if (w) return;
+    }
+    st.textContent = ""; go.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  btn.addEventListener("click", open);
+
+  // ---- preparar la página para papel y deshacer después ----
+  var undo = [];
+  function mark(el, cls) { el.classList.add(cls); undo.push(function () { el.classList.remove(cls); }); }
+  function add(node, ref, before) { ref.parentNode.insertBefore(node, before ? ref : ref.nextSibling); undo.push(function () { node.remove(); }); }
+  function restore() { while (undo.length) undo.pop()(); }
+
+  function prepare(o) {
+    restore();
+    var root = document.documentElement;
+    mark(root, "imprimiendo");
+    if (!o.res) mark(root, "p-no-res");
+    if (!o.hints) mark(root, "p-no-hints");
+    if (o.fil) mark(root, "p-filminas");
+    sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    Object.keys(NUNCA).forEach(function (id) { var s = document.getElementById(id); if (s) mark(s, "p-excl"); });
+    document.querySelectorAll("details").forEach(function (d) {
+      var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
+      if (/resoluci/i.test(label)) mark(d, "p-res");
+      if (!d.open) { d.open = true; undo.push(function () { d.open = false; }); }
+      if (!d.querySelector("img")) return;
+      var inner = d.cloneNode(true);
+      inner.querySelectorAll("summary, img, a.pg, .pages, .src").forEach(function (x) { x.remove(); });
+      var txt = inner.textContent.replace(/\s+/g, " ").trim();
+      var note = document.createElement("p"); note.className = "p-only p-ref";
+      if (txt.length < 30) {                     // solo fotos: se saca entero y queda una línea de referencia
+        mark(d, "p-solo-img");
+        note.textContent = "↳ " + (label.trim() || "Resolución") + ": escaneada, en la guía digital.";
+        add(note, d, false);
+      } else {                                   // texto propio + foto: queda el texto y una línea por la foto
+        d.querySelectorAll("a.pg, .pages").forEach(function (pg) {
+          if (pg.parentNode.closest(".pages")) return;
+          var prev = pg.previousElementSibling;
+          if (prev && (prev.matches("a.pg, .pages") || prev.classList.contains("p-ref"))) return;   // varias fotos seguidas: una sola línea
+          if (prev && prev.classList.contains("src") && /:\s*$/.test(prev.textContent)) mark(prev, "p-hide");
+          var n = note.cloneNode(); n.textContent = "↳ " + (prev && /:\s*$/.test(prev.textContent) ? prev.textContent.replace(/:\s*$/, "") : "Resolución escaneada") + ": en la guía digital.";
+          add(n, pg, true);
+        });
+      }
+    });
+    // encabezado de cada hoja con el título de la guía (Chrome 131+)
+    var css = document.createElement("style");
+    css.textContent = '@page { @top-left { content: "Física II · ' + title.replace(/["\\]/g, "").replace(/\s+/g, " ").trim() + '"; font: 9pt sans-serif; color: #6b7280; } @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #6b7280; } }';
+    add(css, document.head.lastChild, false);
+    // las imágenes con loading="lazy" que nunca se vieron no salen en el PDF: cargarlas antes
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { return i.offsetParent !== null || getComputedStyle(i).display !== "none"; })
+      .filter(function (i) { return !i.closest(".p-excl, details, html:not(.p-filminas) figure.slides"); });
+    var done = 0;
+    return Promise.all(imgs.map(function (i) {
+      i.loading = "eager";
+      var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+      return p.then(function () { done++; st.textContent = "Cargando imágenes " + done + "/" + imgs.length; });
+    })).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 150); }); }); });
+  }
+
+  function read() {
+    var f = dlg.querySelector("form");
+    var o = { sec: [].slice.call(f.querySelectorAll('input[name="sec"]:checked')).map(function (i) { return i.value; }),
+      res: f.res.checked, hints: f.hints.checked, fil: f.fil.checked };
+    var s = { res: o.res, hints: o.hints, fil: o.fil, sec: {} };
+    f.querySelectorAll('input[name="sec"]').forEach(function (i) { s.sec[i.value] = i.checked; });
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {}
+    return o;
+  }
+
+  go.onclick = function () {
+    var o = read();
+    if (!o.sec.length) { st.textContent = "Elegí al menos una sección"; return; }
+    go.disabled = true; st.textContent = "Preparando…";
+    prepare(o).then(function () {
+      dlg.close();
+      setTimeout(function () { window.print(); }, 50);
+    });
+  };
+  window.addEventListener("afterprint", function () { if (document.documentElement.classList.contains("imprimiendo")) setTimeout(restore, 300); });
+  // Ctrl+P sin pasar por el botón: imprime con la última configuración
+  window.addEventListener("beforeprint", function () {
+    if (!document.documentElement.classList.contains("imprimiendo")) { prepare(read()); }
+  });
+  // para generar el PDF sin diálogo (portal/pdf o pruebas): window.__prepararImpresion({...})
+  window.__prepararImpresion = function (o) {
+    o = o || {}; var base = read();
+    return prepare({ sec: o.sec || base.sec, res: o.res !== undefined ? o.res : base.res, hints: o.hints !== undefined ? o.hints : base.hints, fil: !!o.fil });
+  };
+  if (location.hash === "#imprimir") setTimeout(open, 300);
+})();
+</script>
+<!--/IMPRIMIR-->

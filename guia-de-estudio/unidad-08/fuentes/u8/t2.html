@@ -1,0 +1,74 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Inductancia mutua, autoinducción, energía magnética y circuito RL</h2><span class="tag">puntos 8.4, 8.5 y 8.6 · clase 08 (28:40–46:08)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ:</b> la definición de M y de L (flujo concatenado sobre corriente), \(\varepsilon = -L\,di/dt\), L del solenoide y del toroide, la energía \(\frac12LI^2\) y su densidad \(B^2/2\mu_0\), y el RL con \(\tau = L/R\). En coloquio: 8.4 salió 3/42, 8.5 y 8.6 una vez cada uno.<br>El RL es <b>igual al RC de la U5</b> cambiando \(\tau = RC\) por \(\tau = L/R\): si te acordás del RC, esto sale rápido.</div>
+  <div class="sheet" id="t-inductancia">
+    <h3>Inducción mutua y autoinducción. Energía y densidad de energía magnética. Circuito RL <span class="src">· 8.4 · 8.5 · 8.6</span></h3>
+    <p class="lead2">Si la corriente de una bobina cambia, cambia su campo y el flujo que atraviesa a otra bobina (inducción mutua) o a ella misma (autoinducción). Así aparece un elemento nuevo de circuito, el <b>inductor</b> (o bobina), que es al campo magnético lo que el capacitor es al eléctrico: guarda energía.</p>
+
+    <h4>1. Inductancia mutua <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Dos bobinas cercanas. Por la 1 pasa una corriente \(i_1\) variable. Parte de su campo atraviesa las \(N_2\) espiras de la 2, con un flujo \(\Phi_2\) por espira. Se define:</p>
+    <div class="formula">\[ M = \frac{N_2\,\Phi_2}{i_1} = \frac{N_1\,\Phi_1}{i_2} \qquad\qquad \varepsilon_2 = -M\,\frac{di_1}{dt} \qquad\qquad \varepsilon_1 = -M\,\frac{di_2}{dt} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(M\)</dt><dd>coeficiente de inducción mutua [H, henry = Wb/A]. Es el mismo en los dos sentidos: \(M_{21} = M_{12}\)</dd><dt>\(N_2\Phi_2\)</dt><dd>flujo concatenado: flujo por espira por el número de espiras</dd><dt>\(\varepsilon_2\)</dt><dd>fem inducida en la bobina 2 cuando cambia la corriente de la 1 [V]</dd></dl></details>
+    <p><b>Ejemplo de la filmina 282 · dos solenoides concéntricos.</b> La bobina 1 (larga, \(N_1\) vueltas en un largo \(l\)) produce \(B_1 = \mu_0N_1i_1/l\). La bobina 2 está arrollada encima, con la misma sección \(S\): \(\Phi_2 = B_1S\). Entonces \(M = \dfrac{N_2B_1S}{i_1} = \dfrac{\mu_0N_1N_2S}{l}\).</p>
+    <p class="key">M <b>no depende de la corriente</b> ni del flujo: solo de la geometría (vueltas, área, largo, distancia entre bobinas) y del material del núcleo. Es el principio del <b>transformador</b>.</p>
+{{Q 08 32:24}}Vemos que el coeficiente de mutua inducción solamente depende de la geometría de las bobinas y no depende ni de la corriente ni del campo magnético o del flujo magnético, directamente depende de cómo es la geometría entre las bobinas.{{/Q}}
+
+    <h4>2. Autoinducción <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una sola bobina: su propio campo atraviesa sus propias espiras. Si su corriente cambia, cambia su propio flujo y aparece una fem en ella misma que, por Lenz, <b>se opone al cambio de corriente</b>: un inductor es "perezoso", no deja que la corriente cambie de golpe.</p>
+    <div class="formula">\[ L = \frac{N\,\Phi_B}{i} \qquad\qquad \varepsilon = -L\,\frac{di}{dt} \qquad\qquad V_{ab} = L\,\frac{di}{dt} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(L\)</dt><dd>coeficiente de autoinducción o inductancia [H]</dd><dt>\(\varepsilon\)</dt><dd>fem autoinducida [V]</dd><dt>\(V_{ab}\)</dt><dd>diferencia de potencial entre los bornes del inductor, en el sentido de la corriente</dd></dl></details>
+    <ul>
+      <li><b>Corriente constante:</b> \(di/dt = 0\), no hay fem y el inductor (ideal) es un cable: \(V_{ab} = 0\).</li>
+      <li><b>Corriente que crece:</b> \(V_{ab} &gt; 0\); el inductor frena el aumento.</li>
+      <li><b>Corriente que baja:</b> \(V_{ab} &lt; 0\); el inductor trata de mantenerla. Por eso al abrir un interruptor con una bobina saltan chispas (intensivo 32.1: 2 H, 0,5 A que se cortan en 10 ms dan \(\varepsilon = L\Delta I/\Delta t = 100\) V).</li>
+    </ul>
+{{Q 08 33:30}}Si tomamos derivadas con respecto al tiempo deducimos que la fuerza electromotriz inducida es, por Faraday Lenz, menos n por la derivada de flujo con respecto al tiempo igual a menos L por la derivada de la corriente con respecto al tiempo. Siempre la fuerza electromotriz se va a oponer a los cambios de la corriente eléctrica.{{/Q}}
+
+    <h4>3. Inductancia del solenoide y del toroide <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Siempre la misma receta: <b>1)</b> B con Ampère (U6); <b>2)</b> flujo \(\Phi = BS\); <b>3)</b> \(L = N\Phi/i\). La corriente se cancela.</p>
+    <div class="formula">\[ \text{Solenoide largo: } B = \frac{\mu_0Ni}{l} \Rightarrow L = \frac{\mu_0N^2S}{l} \qquad\qquad \text{Toroide: } B = \frac{\mu_0Ni}{2\pi r} \Rightarrow L = \frac{\mu_0N^2S}{2\pi r} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\)</dt><dd>vueltas</dd><dt>\(S\)</dt><dd>sección transversal [m²]</dd><dt>\(l\)</dt><dd>largo del solenoide [m]</dd><dt>\(r\)</dt><dd>radio medio del toroide [m]; \(2\pi r\) hace el papel de \(l\)</dd><dt>\(\mu_0\)</dt><dd>núcleo de aire o vacío; con un material magnético se usa \(\mu = \mu_0\mu_r\) (U9) y L se multiplica por \(\mu_r\)</dd></dl></details>
+    <p>L va con \(N^2\): duplicar las vueltas cuadruplica la inductancia (una vez porque hay el doble de campo y otra porque hay el doble de espiras que lo concatenan).</p>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 33.1):</b> solenoide de aire, 68 vueltas, 8 cm de largo, 1,2 cm de diámetro. \(S = 1{,}13\times10^{-4}\) m², \(L = \dfrac{4\pi\times10^{-7}\cdot68^2\cdot1{,}13\times10^{-4}}{0{,}08} = 8{,}2\) µH. Con 0,77 A: \(U = \frac12LI^2 = 2{,}43\times10^{-6}\) J. <b>Ojo:</b> la resolución pone \(2{,}43\times10^{-8}\) J; el exponente está mal (\(0{,}5\cdot8{,}2\times10^{-6}\cdot0{,}593 = 2{,}43\times10^{-6}\)).</p>
+
+    <h4>4. Energía almacenada y densidad de energía magnética <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · energía en un inductor (filminas 287–288)</b>
+      <ol class="steps">
+        <li><b>Potencia que entra al inductor:</b> \(P = V_{ab}\,i = L\,i\,\dfrac{di}{dt}\).</li>
+        <li><b>Energía en un \(dt\):</b> \(dU = P\,dt = L\,i\,di\).</li>
+        <li><b>Integrando</b> de 0 a \(I\): \(U = L\displaystyle\int_0^I i\,di = \tfrac12LI^2\).</li>
+        <li><b>Densidad</b> (toroide): volumen \(2\pi rS\), \(L = \mu_0N^2S/2\pi r\) y \(B = \mu_0NI/2\pi r\). Dividiendo y reemplazando: \(u = \dfrac{U}{2\pi rS} = \dfrac{B^2}{2\mu_0}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ U = \tfrac12\,L\,I^2 \qquad\qquad u_B = \frac{B^2}{2\mu_0} \qquad\qquad \text{con material: } u_B = \frac{B^2}{2\mu} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(U\)</dt><dd>energía guardada en el inductor [J]</dd><dt>\(u_B\)</dt><dd>densidad de energía del campo magnético [J/m³]</dd></dl></details>
+    <p class="key"><b>Comparalo con la U3:</b> capacitor \(U = \frac12CV^2\) y \(u_E = \frac12\varepsilon_0E^2\); inductor \(U = \frac12LI^2\) y \(u_B = B^2/2\mu_0\). La energía no está "en la bobina": está en el <b>campo</b>, donde haya B. Esta idea se usa en la U11 para la energía de las ondas.</p>
+
+    <h4>5. Circuito RL serie <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Cierre (t = 0):</b> fuente \(\varepsilon\), resistencia \(R\) e inductor \(L\) en serie. Kirchhoff: \(\varepsilon - iR - L\dfrac{di}{dt} = 0\). Separando variables e integrando, igual que en el RC:</p>
+    <div class="formula">\[ i(t) = \frac{\varepsilon}{R}\left(1 - e^{-t/\tau}\right) \qquad v_L(t) = \varepsilon\,e^{-t/\tau} \qquad \tau = \frac{L}{R} \qquad\qquad \text{apertura: } i(t) = I_0\,e^{-t/\tau} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\tau = L/R\)</dt><dd>constante de tiempo [s] (henry/ohm = segundo)</dd><dt>\(\varepsilon/R\)</dt><dd>corriente final: cuando ya no cambia, el inductor es un cable</dd><dt>\(v_L\)</dt><dd>tensión en el inductor: toda la fem al principio, cero al final</dd></dl></details>
+    <ul>
+      <li><b>Al cerrar:</b> en \(t = 0\) la corriente es <b>cero</b>, porque el inductor no la deja saltar, y crece hasta \(\varepsilon/R\). En \(t = \tau\) llega al 63 %; en \(5\tau\), prácticamente al final.</li>
+      <li><b>Comparación con el RC:</b> en el RC lo que no puede saltar es la <b>tensión</b> del capacitor; en el RL, la <b>corriente</b> del inductor.</li>
+      <li><b>Energía:</b> mientras sube, la fuente entrega energía que en parte se disipa en R y en parte queda en L como \(\frac12LI^2\).</li>
+      <li><b>Al abrir</b> (se saca la fuente y queda R con L): la corriente sigue en el mismo sentido y decae como \(I_0e^{-t/\tau}\). Toda la energía del inductor termina como calor en R.</li>
+    </ul>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 34.1):</b> \(L = 20\) mH, \(R = 2000\) Ω, 12 V. \(\tau = L/R = 10\) µs. Para llegar al 99 %: \(e^{-t/\tau} = 0{,}01\), así que \(t = \tau\ln100 = 4{,}6\tau = 46\) µs.</p>
+{{Q 08 44:00}}Se define en el circuito RL serie la constante de tiempo como el cociente entre el coeficiente de autoinducción y la resistencia. Ese tiempo, constante de tiempo tau, se mide en segundos cuando el coeficiente de autoinducción se mide en henry y la resistencia en ohm. Cuando estamos en un tiempo t igual a tau, la corriente alcanza aproximadamente un 63% del máximo.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1751" target="_blank" rel="noopener">08 · 29:11 Inductancia mutua</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1941" target="_blank" rel="noopener">08 · 32:21 Autoinducción</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2263" target="_blank" rel="noopener">08 · 37:43 Toroide</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2328" target="_blank" rel="noopener">08 · 38:48 Energía</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=2519" target="_blank" rel="noopener">08 · 41:59 Circuito RL</a></div>
+    <figure class="slides" data-k="inductancia">
+      <figcaption><b>Filminas de la cátedra</b> · Inductancia mutua (281–282) · autoinducción (283–285) · toroide (286) · energía y densidad (287–288) · circuito RL (289–291).</figcaption>
+      <div class="strip">{{STRIP:281-291}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

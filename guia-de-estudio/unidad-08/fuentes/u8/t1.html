@@ -1,0 +1,115 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Ley de Faraday-Lenz, fem de movimiento y campo eléctrico inducido</h2><span class="tag">puntos 8.1, 8.2 y 8.3 · clase 08 (00:00–28:40) · es el P8 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ casi todo.</b> Faraday-Lenz es la base de la Unidad XI: una de las cuatro ecuaciones de Maxwell <b>es</b> esta ley. También es el <b>P8 del final</b> (bobina en un B(t): fem, corriente y sentido). En coloquio salieron 2 o 3 veces cada punto.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> la ley con el signo de Lenz, la espira rotante (alternador), la barra corrediza con el balance de potencias, el disco de Faraday y el campo eléctrico inducido.</li>
+    <li><b>Para tener en cuenta:</b> el generador de continua y las corrientes de Foucault.</li>
+  </ul></div>
+  <div class="sheet" id="t-faraday">
+    <h3>Ley de Faraday-Lenz. fem por movimiento. Campos eléctricos inducidos. Corrientes de Foucault <span class="src">· 8.1 · 8.2 · 8.3</span></h3>
+    <p class="lead2">Hasta ahora: las cargas producen \(\vec E\) (U1), las corrientes producen \(\vec B\) (U6) y \(\vec B\) empuja corrientes (U7). Ahora, lo que descubrieron Faraday y Henry hacia 1830: un campo magnético que <b>cambia</b> produce una fem. No importa qué cambie (el campo, el área o el ángulo): si cambia el flujo, aparece una corriente inducida.</p>
+
+    <h4>1. Experimentos y ley de Faraday-Lenz <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Lo que se observa</b> (filminas 266–268), con una bobina conectada a un amperímetro:</p>
+    <ul>
+      <li>Imán quieto frente a la bobina: no hay corriente.</li>
+      <li>Imán moviéndose, acercándose o alejándose: hay corriente, y cambia de sentido entre acercar y alejar.</li>
+      <li>Lo mismo con otra bobina con corriente en lugar del imán, o al cerrar y abrir su interruptor.</li>
+      <li>Deformar la espira, girarla o sacarla del campo: también hay corriente.</li>
+      <li>Cuanto más <b>rápido</b> es el cambio, mayor es la corriente.</li>
+    </ul>
+    <p>Lo común a todos los casos es que cambia el <b>flujo magnético</b> \(\Phi_B = \iint\vec B\cdot d\vec S\) (U7), que con B uniforme vale \(BS\cos\phi\). El flujo cambia si cambia \(B\), si cambia el área \(S\) o si cambia el ángulo \(\phi\).</p>
+    <div class="formula">\[ \varepsilon = -\frac{d\Phi_B}{dt} \qquad\qquad \text{con } N \text{ espiras: } \varepsilon = -N\,\frac{d\Phi_B}{dt} \qquad\qquad I = \frac{\varepsilon}{R} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\varepsilon\)</dt><dd>fem inducida en la espira [V]</dd><dt>\(\Phi_B\)</dt><dd>flujo magnético a través de la espira [Wb = T·m²]</dd><dt>\(N\)</dt><dd>número de vueltas: cada una suma la misma fem</dd><dt>\(R\)</dt><dd>resistencia del circuito; si está cerrado, circula \(I = \varepsilon/R\)</dd></dl></details>
+{{Q 08 04:25}}La ley de Faraday Lenz establece que si existe una variación del flujo magnético en el tiempo aparece una fuerza electromotriz inducida tal que esa fem épsilon en la espira cerrada es igual a menos la derivada del flujo con respecto al tiempo. Cuando el flujo está en weber y el tiempo en segundos la fuerza electromotriz se mide en volt.{{/Q}}
+    <p><b>Ley de Lenz: el signo menos.</b> La corriente inducida circula en el sentido que produce un campo que <b>se opone al cambio de flujo</b> que la origina. No se opone al flujo, se opone a que <b>cambie</b>:</p>
+    <ul>
+      <li>Si el flujo <b>aumenta</b>, la corriente inducida crea un campo <b>opuesto</b> al externo.</li>
+      <li>Si el flujo <b>disminuye</b>, crea un campo en el <b>mismo sentido</b> que el externo, para "sostenerlo".</li>
+    </ul>
+    <p><b>Receta para el sentido</b> (como en el P8):</p>
+    <ol class="steps">
+      <li>¿Hacia dónde apunta \(\vec B\) dentro de la espira, y el flujo aumenta o disminuye?</li>
+      <li>Decidí hacia dónde tiene que apuntar el campo inducido \(\vec B_{\text{ind}}\) (opuesto si aumenta, igual si disminuye).</li>
+      <li>Con la mano derecha, pulgar en \(\vec B_{\text{ind}}\): los dedos dan el sentido de la corriente.</li>
+    </ol>
+    <p>Lenz es la <b>conservación de la energía</b>. Si la corriente inducida ayudara al cambio, el cambio se aceleraría solo y se sacaría energía de la nada. Por eso, al acercar un imán, la bobina lo repele, y hay que hacer trabajo para moverlo.</p>
+    <p class="trap"><b>Forma de la cátedra (filmina 270):</b> se elige el vector \(\vec S\); el pulgar en \(\vec S\) da el sentido "positivo" de la corriente. Si \(d\Phi/dt &gt; 0\), \(\varepsilon\) e \(I\) son negativas: la corriente va al revés de los dedos. Da lo mismo que la receta; usá la que te resulte más segura.</p>
+
+    <h4>2. Espira rotante: generador de alterna y de continua <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una espira (o bobina de \(N\) vueltas) de área \(S\) gira con velocidad angular constante \(\omega\) en un campo uniforme \(\vec B\). El ángulo entre \(\vec S\) y \(\vec B\) es \(\phi = \omega t\):</p>
+    <div class="deriv"><b>Demostración · alternador (filmina 271)</b>
+      <ol class="steps">
+        <li><b>Flujo:</b> \(\Phi_B = BS\cos(\omega t)\). Va y viene entre \(+BS\) y \(-BS\).</li>
+        <li><b>fem:</b> \(\varepsilon = -N\dfrac{d\Phi_B}{dt} = NBS\omega\operatorname{sen}(\omega t)\).</li>
+        <li><b>Valor máximo:</b> \(\varepsilon_{\max} = NBS\omega\). Crece con más vueltas, más campo, más área o más velocidad.</li>
+        <li><b>Desfase:</b> la fem es máxima cuando el flujo es <b>cero</b> (la espira paralela a B) y cero cuando el flujo es máximo, porque ahí el flujo cambia más rápido o más lento.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \varepsilon(t) = N\,B\,S\,\omega\,\operatorname{sen}(\omega t) \qquad\qquad \varepsilon_{\max} = N\,B\,S\,\omega \qquad\qquad \text{continua (media): } \varepsilon_{\text{med}} = \frac{2\,N\,B\,S\,\omega}{\pi} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\omega\)</dt><dd>velocidad angular [rad/s]; \(\omega = 2\pi f\)</dd><dt>\(S\)</dt><dd>área de la espira [m²]</dd><dt>\(\varepsilon_{\text{med}}\)</dt><dd>valor medio de \(|\varepsilon|\) en el generador de continua</dd></dl></details>
+    <ul>
+      <li><b>Alternador:</b> los extremos de la espira van a dos <b>anillos colectores</b> con escobillas. La fem sale senoidal: es la corriente alterna de la Unidad X.</li>
+      <li><b>Generador de continua</b> (<i>para tener en cuenta</i>): con un <b>conmutador de anillo partido</b>, como el del motor de la U7, que invierte la conexión cada media vuelta. Sale \(|\operatorname{sen}\omega t|\): siempre del mismo signo, "pulsante", con valor medio \(2NBS\omega/\pi\).</li>
+      <li><b>Fuerza contraelectromotriz:</b> un motor de continua que gira también es un generador. Su fem inducida se opone a la de la fuente: es la fcem (filmina 272).</li>
+    </ul>
+{{Q 08 11:05}}Como la fuerza electromotriz es menos la derivada del flujo con respecto al tiempo, frente al flujo cosenoidal la fuerza electromotriz inducida es una función senoidal en omega t, donde el valor máximo de fuerza electromotriz es igual al producto del campo magnético por la superficie por la velocidad angular.{{/Q}}
+
+    <h4>3. fem de movimiento: barra corrediza <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Una barra de largo \(l\) se desliza con velocidad \(v\) sobre un riel en forma de U, dentro de un campo \(B\) perpendicular. Ahora lo que cambia es el <b>área</b>.</p>
+    <div class="deriv"><b>Demostración · fem y balance de potencias (filminas 273–275)</b>
+      <ol class="steps">
+        <li><b>Área.</b> En un \(dt\) la barra avanza \(v\,dt\) y el área crece \(dS = l\,v\,dt\).</li>
+        <li><b>fem.</b> \(|\varepsilon| = \dfrac{d\Phi}{dt} = B\dfrac{dS}{dt} = Blv\).</li>
+        <li><b>Corriente.</b> Con el circuito cerrado: \(I = Blv/R\).</li>
+        <li><b>Fuerza de frenado.</b> Ahora la barra es un cable con corriente en un campo (U7): \(F = IlB = \dfrac{B^2l^2v}{R}\). Apunta <b>contra</b> el movimiento: es Lenz.</li>
+        <li><b>Potencias.</b> Para mantener \(v\) constante hay que empujar con esa fuerza: \(P_{\text{mec}} = Fv = \dfrac{B^2l^2v^2}{R}\). En la resistencia se disipa \(P = I^2R = \dfrac{B^2l^2v^2}{R}\). Son iguales: <b>toda la potencia mecánica se convierte en calor</b>.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \varepsilon = B\,l\,v \qquad\qquad F = \frac{B^2\,l^2\,v}{R} \qquad\qquad P = \frac{B^2\,l^2\,v^2}{R} \qquad\qquad \text{en general: } \varepsilon = \oint(\vec v\times\vec B)\cdot d\vec l \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(l\)</dt><dd>largo de la barra (la parte entre los rieles) [m]</dd><dt>\(v\)</dt><dd>velocidad de la barra, perpendicular a ella y a B [m/s]</dd><dt>\(F\)</dt><dd>fuerza magnética sobre la barra, opuesta a \(v\) [N]</dd></dl></details>
+    <p><b>Por qué aparece la fem, sin flujo</b> (filmina 275): las cargas de la barra se mueven con \(\vec v\) en \(\vec B\) y sienten \(q\vec v\times\vec B\) (U7). Las positivas se van a un extremo y las negativas al otro. Se acumulan hasta que el campo eléctrico que forman equilibra la fuerza magnética, \(qE = qvB\), y la diferencia de potencial entre los extremos es \(El = vBl\). Es la misma idea que el efecto Hall.</p>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 29.1):</b> \(R = 0{,}5\) Ω, \(v = 0{,}8\) m/s, \(B = 0{,}4\) T, \(l = 10\) cm. \(\varepsilon = 0{,}4\cdot0{,}1\cdot0{,}8 = 0{,}032\) V, \(I = 0{,}064\) A, \(F = IlB = 2{,}56\times10^{-3}\) N. \(P_{\text{mec}} = Fv = 2{,}05\) mW, que es igual a \(I^2R = 2{,}05\) mW.</p>
+{{Q 08 16:20}}Veamos cuánto vale la potencia mecánica que uno aplica a la varilla. Esa potencia es la fuerza por la velocidad y podemos ver que los valores coinciden con los de potencia disipada. Entonces en otras palabras la potencia mecánica aplicada se transforma en potencia disipada en el conductor.{{/Q}}
+
+    <h4>4. Disco de Faraday <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Un disco conductor de radio \(R\) gira con \(\omega\) en un campo \(B\) paralelo a su eje. Un contacto toca el eje y otro el borde. Cada radio del disco es una "barra" que gira: un pedacito \(dr\) a distancia \(r\) del centro se mueve con \(v = \omega r\).</p>
+    <div class="formula">\[ d\varepsilon = v\,B\,dr = \omega\,r\,B\,dr \qquad\Rightarrow\qquad \varepsilon = \int_0^R \omega B\,r\,dr = \frac{\omega\,B\,R^2}{2} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(R\)</dt><dd>radio del disco [m]</dd><dt>\(\omega\)</dt><dd>velocidad angular [rad/s]</dd><dt>\(\varepsilon\)</dt><dd>fem entre el eje y el borde [V]: es <b>continua</b>, no alterna</dd></dl></details>
+    <p>Las cargas positivas se van hacia el borde y las negativas hacia el centro. Es la misma cuenta que la de una barra que gira alrededor de un extremo (intensivo 29.3: \(\varepsilon = \omega BL^2/2\); con \(L = 0{,}2\) m, \(\omega = 60\) rad/s y \(B = 1{,}2\) T da 1,44 V).</p>
+
+    <h4>5. Campo eléctrico inducido <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Si la espira está <b>quieta</b> y lo que cambia es \(B\), no hay \(\vec v\times\vec B\) que empuje las cargas. ¿Qué las mueve? Un <b>campo eléctrico inducido</b>: un \(\vec B\) que varía en el tiempo crea un \(\vec E\), haya o no haya espira. La espira solo sirve para detectarlo.</p>
+    <div class="formula">\[ \oint\vec E\cdot d\vec l = -\frac{d\Phi_B}{dt} \qquad\qquad \text{simetría circular: } E\,2\pi r = \Big|\frac{d\Phi_B}{dt}\Big| \ \Rightarrow\ E = \frac{1}{2\pi r}\Big|\frac{d\Phi_B}{dt}\Big| \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec E\)</dt><dd>campo eléctrico inducido [N/C = V/m]</dd><dt>\(\oint\)</dt><dd>circulación a lo largo de una curva cerrada (la espira, o cualquier curva)</dd><dt>\(r\)</dt><dd>radio del camino circular [m]</dd></dl></details>
+    <p>Es la <b>ley de Faraday en forma integral</b>, una de las cuatro ecuaciones de Maxwell (U11). Este campo es distinto del de la U1:</p>
+    <ul>
+      <li>El electrostático lo producen <b>cargas</b>; el inducido, un <b>B variable</b>.</li>
+      <li>El electrostático es <b>conservativo</b> (\(\oint\vec E\cdot d\vec l = 0\), se puede definir un potencial); el inducido <b>no</b> lo es (su circulación es la fem): no tiene potencial.</li>
+      <li>Las líneas del electrostático empiezan y terminan en cargas; las del inducido son <b>cerradas</b>, como las de B.</li>
+    </ul>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (intensivo 31.1):</b> \(B = (0{,}03t^2 + 1{,}4)\) T entrante, en un círculo de 2,5 cm de radio. En \(r = 2\) cm y \(t = 3\) s: \(E\,2\pi r = \pi r^2\,\dfrac{dB}{dt}\), así que \(E = \dfrac r2\dfrac{dB}{dt} = 0{,}01\cdot0{,}06\cdot3 = 1{,}8\times10^{-3}\) V/m. Como B entrante aumenta, por Lenz el campo inducido circula en sentido <b>antihorario</b>.</p>
+{{Q 08 24:54}}Cada vez que el campo magnético cambie en el tiempo va a aparecer un campo eléctrico inducido. Ese campo eléctrico genera la fuerza electromotriz. Este campo eléctrico inducido es un campo no conservativo, es no electrostático, así que la integral a lo largo de la curva cerrada nos da el valor de la fuerza electromotriz inducida.{{/Q}}
+
+    <h4>6. Corrientes de Foucault (parásitas) <span class="prio read">Para tener en cuenta</span></h4>
+    <p>En un bloque de metal (no un cable) que se mueve en un campo, o que está en un campo variable, el campo inducido hace circular corrientes en remolinos dentro del metal: las <b>corrientes de Foucault</b> (o parásitas, o de "eddy"). Por Lenz se oponen al cambio, así que <b>frenan</b> el movimiento y disipan energía como calor.</p>
+    <ul>
+      <li><b>Problema:</b> en los núcleos de hierro de los transformadores son pérdidas de energía. Se reducen haciendo el núcleo <b>laminado</b> (chapas finas aisladas), que corta los caminos de las corrientes.</li>
+      <li><b>Aplicaciones:</b> frenos magnéticos (trenes), amortiguación de la aguja de los galvanómetros (U7), detectores de metales y hornos de inducción.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1" target="_blank" rel="noopener">08 · 00:01 Experimentos</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=194" target="_blank" rel="noopener">08 · 03:14 Faraday-Lenz</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=327" target="_blank" rel="noopener">08 · 05:27 El signo de Lenz</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=595" target="_blank" rel="noopener">08 · 09:55 Alternador</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=726" target="_blank" rel="noopener">08 · 12:06 Barra corrediza</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1179" target="_blank" rel="noopener">08 · 19:39 Disco de Faraday</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1300" target="_blank" rel="noopener">08 · 21:40 Campo inducido</a><a href="https://drive.google.com/file/d/1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL/view?t=1555" target="_blank" rel="noopener">08 · 25:55 Foucault</a></div>
+    <figure class="slides" data-k="faraday">
+      <figcaption><b>Filminas de la cátedra</b> · Experimentos (266–268) · Faraday-Lenz y sentido de la corriente (269–270) · alternador y generador de continua (271–272) · barra corrediza (273–275) · disco de Faraday (276) · campo inducido (277–278) · Foucault (279–280).</figcaption>
+      <div class="strip">{{STRIP:266-280}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

@@ -80,6 +80,7 @@ window.UNIDADES = [
   {
     n: "8", titulo: "Inducción electromagnética", bloque: 2, romano: ["VIII"],
     puntos: ["8.1 Faraday-Lenz", "8.2 fem por movimiento", "8.3 Campos inducidos", "8.4 Inductancia", "8.5 Energía", "8.6 RL"],
+    guia: "guia-de-estudio/unidad-08/index.html",
     clases: ["07-clases-grabadas/transcripciones/08_InduccionElectromagnetica.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/08-induccion-electromagnetica.pdf"],
     resueltos: ["03-parciales/practicos/lazarte-maglione-2025/resolucion-2do-parcial-practico.pdf"],

@@ -1,0 +1,15 @@
+{
+  "temas": {
+    "1": "Faraday-Lenz",
+    "2": "Inductancia y RL"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El P8 del 2º parcial 2025, el 8.2.12 del cuadernillo y el 30.5 del intensivo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">Los ejercicios 8.2.15, 8.2.8 y 8.2.10 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>"
+  },
+  "videos": {
+    "08": "1WcnHF371qQKSVGq38U0DuZhCyd-ulPmL"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad VIII",
+  "nav_texto": "Prácticos U-VIII"
+}
