@@ -327,7 +327,7 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
       <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
       <tr><td><b>7.1</b> Lorentz</td><td>\(q\vec v\times\vec B\) con mano derecha y signo · flujo y Gauss para B · movimiento circular (R, ω, f) · selector de velocidades · Thomson · espectrómetro · efecto Hall · <b>P7 del práctico</b></td><td>Hélice, botella magnética, Van Allen, ciclotrón</td></tr>
       <tr><td><b>7.2</b> Conductores</td><td>\(I\vec l\times\vec B\) con su deducción · fuerza entre conductores paralelos (atracción o repulsión) · <b>P9 del práctico</b></td><td>Conductor curvo · definición del ampere (vieja y actual)</td></tr>
-      <tr><td><b>7.3</b> Espira</td><td>Par sobre una espira · \(\vec\mu = NI\vec S\), \(\vec\tau = \vec\mu\times\vec B\) · \(U = -\vec\mu\cdot\vec B\) · motor de continua · <b>P10 del práctico</b></td><td>Galvanómetro de d'Arsonval (ya visto en la Unidad V)</td></tr>
+      <tr><td><b>7.3</b> Espira</td><td>Par sobre una espira · \(\vec\mu = NI\vec S\), \(\vec\tau = \vec\mu\times\vec B\) · \(U = -\vec\mu\cdot\vec B\) · galvanómetro de d'Arsonval (por qué θ ∝ I) · motor de continua · <b>P10 del práctico</b></td><td>Galvanómetro balístico</td></tr>
     </table>
   </div>
   <div class="overview">
@@ -750,7 +750,7 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
     <li>Las fuerzas sobre la espira rectangular y por qué dan par y no fuerza neta.</li>
     <li>\(\vec\mu = NI\vec S\) y \(\vec\tau = \vec\mu\times\vec B\), con su dirección.</li>
     <li>La energía \(U = -\vec\mu\cdot\vec B\).</li>
-    <li>La idea del galvanómetro y del motor de continua.</li>
+    <li>El galvanómetro de d'Arsonval (por qué el ángulo es proporcional a la corriente) y el motor de continua.</li>
   </ul></div>
   <div class="sheet" id="t-torque">
     <h3>Torque sobre una espira. Momento magnético. Galvanómetro, motor de continua <span class="src">· 7.3</span></h3>
@@ -804,14 +804,84 @@ h4 .prio.read { margin-left: 6px; margin-right: 0; }
     </ul>
     <p>El signo menos indica que, a medida que el par actúa y \(\phi\) disminuye, la energía baja.</p>
 
-    <h4>4. Galvanómetro de bobina móvil (d'Arsonval) <span class="prio read">Para tener en cuenta</span></h4>
-    <p>Es la aplicación directa del par. Una bobina de \(N\) vueltas puede girar entre los polos de un imán permanente, que tiene caras curvas y un núcleo de hierro en el medio. Así el campo es <b>radial</b> y siempre queda en el plano de la bobina (\(\phi = 90°\) en cualquier posición).</p>
-    <ul>
-      <li>El par magnético es \(NISB\), proporcional a \(I\).</li>
-      <li>Un resorte espiral hace un par contrario, \(k\theta\), proporcional al ángulo girado.</li>
-      <li>En equilibrio, \(NISB = k\theta\), así que \(\theta = \dfrac{NSB}{k}\,I\): <b>el ángulo de la aguja es proporcional a la corriente</b>, y la escala puede ser lineal.</li>
+    <h4>4. Galvanómetro de bobina móvil (d'Arsonval) <span class="prio must">SÍ O SÍ</span></h4>
+    <p class="key"><b>¿Lo toman?</b> Sí. Está nombrado en dos puntos del programa:</p>
+    <figure class="fil" data-k="fil7-galva"><div class="fil-g"><button type="button" class="sl" data-n="174" aria-label="Filmina 174, ampliar"><img src="media/filminas/f174.webp" alt="Filmina 174 de Pérez Lucero y Lazarte" loading="lazy"><span>174</span></button></div><figcaption><b>Filmina 174</b> · Galvanómetro de d'Arsonval: imán con caras curvas, núcleo de hierro, bobina articulada y resorte. Par magnético contra par del resorte; desviación de escala completa a 90°.</figcaption></figure>
+    <ul style="margin-top:-6px">
+      <li>en el <b>5.2</b> ("Instrumentos de medición eléctrica: galvanómetro D'Arsonval, amperímetro y voltímetro"), que es el punto más tomado de la Unidad V (6/42);</li>
+      <li>en el <b>7.3</b> ("Galvanómetro, motor de continua").</li>
     </ul>
-    <p>Cómo se lo convierte en amperímetro o voltímetro está en la <a href="../unidad-05/index.html#t-instrumentos">guía de la Unidad V</a>. Rocchietti también nombra el galvanómetro "de cuadro pivotado" (es el mismo) y el balístico, que mide carga con un pulso corto de corriente.</p>
+    <p>En la U5 se ve cómo se <b>usa</b> (shunt, resistencia en serie). Acá se ve <b>por qué funciona</b>: es la aplicación directa del par \(\vec\tau = \vec\mu\times\vec B\) que acabás de ver.</p>
+
+    <p><b>a) Para qué sirve.</b> Es el instrumento básico de los medidores analógicos (de aguja). Detecta y mide corrientes chicas, de microamperes a miliamperes. Con una resistencia agregada se convierte en amperímetro, voltímetro u óhmetro.</p>
+
+    <p><b>b) Las partes</b> (filmina 174):</p>
+    <ul>
+      <li><b>Imán permanente</b> con las caras de los polos <b>curvas</b> (cóncavas).</li>
+      <li><b>Núcleo de hierro dulce</b> cilíndrico, fijo, en el medio. Entre el núcleo y los polos queda un espacio estrecho en forma de anillo.</li>
+      <li><b>Bobina móvil</b> ("articulada"): \(N\) vueltas de alambre fino, de área \(S\), montadas sobre un eje con pivotes, que giran en ese espacio. Por ella pasa la corriente a medir.</li>
+      <li><b>Resorte espiral</b>, fijo al eje: se opone al giro.</li>
+      <li><b>Aguja</b> unida a la bobina y <b>escala graduada</b>.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Los elementos que lo forman son una bobina móvil que produce un campo magnético cuando pasa corriente a través de ella, un imán permanente que genera un campo magnético fijo, un resorte cuya función es equilibrar la rotación de la bobina móvil, una aguja indicadora sujeta a la bobina móvil y una escala graduada. Cuando circula la corriente, el campo magnético ejerce un par de torsión sobre la bobina que es proporcional a dicha intensidad de corriente eléctrica.”</p><footer><a href="https://drive.google.com/file/d/1Zxe7aVxWpBaA5__IvLdklGQQ8-Pc33IR/view?t=774" target="_blank" rel="noopener">▶ 05 · 12:54</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <p><b>c) Cómo funciona.</b></p>
+    <ol class="steps">
+      <li><b>Sin corriente,</b> el resorte deja la aguja en cero.</li>
+      <li><b>Con corriente,</b> la bobina es una espira con momento magnético \(\mu = NIS\), y el campo del imán le hace un par que la hace girar (punto 2).</li>
+      <li><b>A medida que gira,</b> el resorte se retuerce y hace un par contrario, el "par restaurador", proporcional al ángulo girado: \(\tau_r = k\theta\) (como la ley de Hooke, pero para giros).</li>
+      <li><b>La bobina se detiene</b> donde los dos pares se igualan. Ese ángulo es la lectura.</li>
+    </ol>
+
+    <p><b>d) Por qué el campo es radial, y por qué eso importa.</b> Con las caras curvas y el núcleo de hierro, las líneas de campo en el espacio donde gira la bobina apuntan siempre hacia el centro: son <b>radiales</b> (las flechitas azules de la filmina), con el mismo módulo \(B\) en todo el anillo. Entonces, gire lo que gire la bobina, el campo siempre está <b>en el plano de la bobina</b>: el ángulo entre \(\vec\mu\) y \(\vec B\) es siempre 90° y \(\operatorname{sen}\phi = 1\).</p>
+    <p>Si el campo fuera uniforme, el par sería \(NISB\operatorname{sen}\phi\): iría cambiando a medida que la bobina gira y la escala no sería pareja. Con el campo radial, el par magnético <b>no depende del ángulo</b>, solo de la corriente, y la escala queda <b>lineal</b> (marcas igualmente espaciadas).</p>
+
+    <div class="deriv"><b>Demostración · el ángulo es proporcional a la corriente</b>
+      <ol class="steps">
+        <li><b>Par magnético</b> (campo radial, \(\phi = 90°\) siempre): \(\tau_m = \mu B = NISB\).</li>
+        <li><b>Par del resorte:</b> \(\tau_r = k\,\theta\), con \(k\) la constante de torsión del resorte [N·m/rad].</li>
+        <li><b>Equilibrio:</b> \(NISB = k\,\theta\).</li>
+        <li><b>Despejando:</b> \(\theta = \dfrac{NSB}{k}\,I\). Todo lo que está delante de \(I\) es constante del aparato: el ángulo es <b>proporcional a la corriente</b>, y se puede calibrar la escala directamente en amperes.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \tau_m = N\,I\,S\,B \qquad \tau_r = k\,\theta \\ \theta = \frac{N\,S\,B}{k}\,I \qquad \frac{\theta}{I} = \frac{N\,S\,B}{k} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(N\)</dt><dd>vueltas de la bobina</dd><dt>\(S\)</dt><dd>área de cada vuelta [m²]</dd><dt>\(B\)</dt><dd>campo radial del imán en el espacio donde gira la bobina [T]</dd><dt>\(k\)</dt><dd>constante de torsión del resorte [N·m/rad]</dd><dt>\(\theta\)</dt><dd>ángulo que gira la aguja [rad]</dd><dt>sensibilidad</dt><dd>cuánto gira por cada ampere [rad/A]: aumenta con más vueltas, más área, un imán más fuerte o un resorte más blando</dd></dl></details>
+
+    <p><b>e) Las dos características del aparato.</b> Son los datos que te dan siempre en los problemas:</p>
+    <ul>
+      <li><b>Corriente de escala completa \(I_{fs}\):</b> la que lleva la aguja al tope de la escala (en la filmina, unos 90°). Es chica, de µA a mA. Si pasa más, el instrumento se daña.</li>
+      <li><b>Resistencia de la bobina \(R_c\):</b> el alambre fino tiene resistencia propia. Por eso, a escala completa, el galvanómetro solo aguanta una tensión \(V_v = I_{fs}R_c\), también chica.</li>
+    </ul>
+    <p>Además:</p>
+    <ul>
+      <li><b>Tiene polaridad</b> (bornes + y −). Si la corriente entra al revés, la aguja intenta ir por debajo de cero.</li>
+      <li><b>Galvanómetro de cero central:</b> el cero está en el medio de la escala y marca para los dos lados. Es el que se usa como detector de "corriente nula" en el puente de Wheatstone y en el potenciómetro.</li>
+      <li><b>Solo sirve para continua.</b> Con corriente alterna el par cambia de sentido muchas veces por segundo, la bobina no llega a seguirlo y la aguja se queda en cero. Para alterna se le agrega un rectificador.</li>
+    </ul>
+
+    <p><b>f) Cómo se convierte en otros instrumentos</b> (desarrollado en la <a href="../unidad-05/index.html#t-instrumentos">guía de la Unidad V</a>, Tema 2):</p>
+    <ul>
+      <li><b>Amperímetro</b> (filmina 175). Se conecta en serie. Para medir una \(I_a\) mayor que \(I_{fs}\) se le pone en <b>paralelo</b> una resistencia de derivación (shunt), por donde se va el resto de la corriente: \(R_{sh} = \dfrac{I_{fs}R_c}{I_a - I_{fs}}\). Ejemplo (Rocchietti 18.10): con un medidor de 100 Ω y 25 µA, para medir 1 A hace falta un shunt de \(2{,}5\times10^{-3}\) Ω.</li>
+      <li><b>Voltímetro</b> (filmina 176). Se conecta en paralelo. Para medir una \(V_{ab}\) mayor que \(V_v\) se le pone en <b>serie</b> una resistencia: \(R_s = \dfrac{V_{ab}}{I_{fs}} - R_c\). Ejemplo (cuadernillo 5.2.6): con un galvanómetro de 60 Ω y 0,5 mA, para medir 1 V hace falta \(R_s = 1940\) Ω.</li>
+      <li><b>Óhmetro</b> (filmina 178). Se arma con una pila y una resistencia en serie. Cuanto mayor es la resistencia que se mide, menos corriente pasa, así que la escala va <b>al revés</b>: el cero está a la derecha (escala completa) y ∞ a la izquierda.</li>
+    </ul>
+
+    <p><b>g) Diferencia con el galvanómetro de tangentes (Lab 9).</b> Son dos aparatos distintos y se confunden en los V/F:</p>
+    <ul>
+      <li><b>D'Arsonval:</b> el imán está fijo y gira la <b>bobina</b>. Mide corriente con un resorte calibrado.</li>
+      <li><b>Tangentes:</b> la bobina está fija y gira el <b>imán</b> (la aguja de una brújula), por la suma del campo de la bobina y el de la Tierra: \(\tan\theta = B_{\text{bobina}}/B_t\).</li>
+    </ul>
+    <div class="note"><b>Para tener en cuenta:</b>
+      <ul style="margin:4px 0 0">
+        <li><b>Galvanómetro balístico:</b> está en Rocchietti. Mide la carga de un pulso corto de corriente, por el primer giro máximo de la bobina.</li>
+        <li><b>Amortiguación:</b> para que la aguja no oscile mucho antes de quedarse quieta, la bobina se arma sobre un marco de aluminio. Ahí se inducen corrientes que la frenan; es de la Unidad VIII.</li>
+      </ul>
+    </div>
+    <p class="key"><b>Para el coloquio, en este orden:</b> 1) para qué sirve; 2) las partes, con el dibujo; 3) el par \(NISB\) y el del resorte \(k\theta\); 4) el equilibrio y que \(\theta\propto I\); 5) por qué el campo radial hace la escala lineal; 6) \(I_{fs}\) y \(R_c\); 7) cómo se pasa a amperímetro (shunt en paralelo) y voltímetro (resistencia en serie).</p>
+    <figure class="slides" data-k="galvanometro">
+      <figcaption><b>Filminas de la cátedra</b> (de la Unidad V) · Galvanómetro de d'Arsonval (174) · amperímetro con shunt (175) · voltímetro con resistencia en serie (176) · óhmetro (178).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="174" aria-label="Filmina 174"><img src="media/filminas/f174.webp" alt="Filmina 174 de Pérez Lucero y Lazarte" loading="lazy"><span>174</span></button><button type="button" class="sl" data-n="175" aria-label="Filmina 175"><img src="media/filminas/f175.webp" alt="Filmina 175 de Pérez Lucero y Lazarte" loading="lazy"><span>175</span></button><button type="button" class="sl" data-n="176" aria-label="Filmina 176"><img src="media/filminas/f176.webp" alt="Filmina 176 de Pérez Lucero y Lazarte" loading="lazy"><span>176</span></button><button type="button" class="sl" data-n="178" aria-label="Filmina 178"><img src="media/filminas/f178.webp" alt="Filmina 178 de Pérez Lucero y Lazarte" loading="lazy"><span>178</span></button></div>
+    </figure>
 
     <h4>5. Motor de corriente continua <span class="prio must">SÍ O SÍ</span></h4>
     <p>Transforma energía eléctrica en mecánica. Tiene dos partes:</p>

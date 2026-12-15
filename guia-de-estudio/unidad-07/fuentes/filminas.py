@@ -19,5 +19,6 @@ FILMINAS = [
     # Tema 3
     ("fil7-espira", "h4:1. Fuerzas y par sobre una espira", [260, 261], "Espira rectangular en B uniforme: las fuerzas \\(F'\\) se cancelan en la misma recta, las \\(F = IaB\\) forman un par; casos de par máximo, nulo estable e inestable."),
     ("fil7-mu", "h4:2. Momento magnético", [262], "\\(\\tau = IBS\\operatorname{sen}\\phi\\), \\(\\vec\\mu = I\\vec S\\), \\(\\vec\\tau = \\vec\\mu\\times\\vec B\\) y \\(U = -\\vec\\mu\\cdot\\vec B\\)."),
+    ("fil7-galva", "h4:4. Galvanómetro de bobina", [174], "Galvanómetro de d'Arsonval: imán con caras curvas, núcleo de hierro, bobina articulada y resorte. Par magnético contra par del resorte; desviación de escala completa a 90°."),
     ("fil7-motor", "h4:5. Motor de corriente continua", [263], "Motor de continua: estator, rotor, escobillas y conmutador de delgas partidas que invierte la corriente cada media vuelta."),
 ]

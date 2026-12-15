@@ -68,7 +68,7 @@ mapa = '''<section class="block" id="mapa">
       <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
       <tr><td><b>7.1</b> Lorentz</td><td>\\(q\\vec v\\times\\vec B\\) con mano derecha y signo · flujo y Gauss para B · movimiento circular (R, ω, f) · selector de velocidades · Thomson · espectrómetro · efecto Hall · <b>P7 del práctico</b></td><td>Hélice, botella magnética, Van Allen, ciclotrón</td></tr>
       <tr><td><b>7.2</b> Conductores</td><td>\\(I\\vec l\\times\\vec B\\) con su deducción · fuerza entre conductores paralelos (atracción o repulsión) · <b>P9 del práctico</b></td><td>Conductor curvo · definición del ampere (vieja y actual)</td></tr>
-      <tr><td><b>7.3</b> Espira</td><td>Par sobre una espira · \\(\\vec\\mu = NI\\vec S\\), \\(\\vec\\tau = \\vec\\mu\\times\\vec B\\) · \\(U = -\\vec\\mu\\cdot\\vec B\\) · motor de continua · <b>P10 del práctico</b></td><td>Galvanómetro de d'Arsonval (ya visto en la Unidad V)</td></tr>
+      <tr><td><b>7.3</b> Espira</td><td>Par sobre una espira · \\(\\vec\\mu = NI\\vec S\\), \\(\\vec\\tau = \\vec\\mu\\times\\vec B\\) · \\(U = -\\vec\\mu\\cdot\\vec B\\) · galvanómetro de d'Arsonval (por qué θ ∝ I) · motor de continua · <b>P10 del práctico</b></td><td>Galvanómetro balístico</td></tr>
     </table>
   </div>
   <div class="overview">
