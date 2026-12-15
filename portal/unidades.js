@@ -90,6 +90,7 @@ window.UNIDADES = [
   {
     n: "9", titulo: "Propiedades magnéticas de la materia", bloque: 3, romano: ["IX"],
     puntos: ["9.1 M, H, B (7/42)", "9.2 Histéresis", "9.3 Hopkinson", "9.4 Imanes"],
+    guia: "guia-de-estudio/unidad-09/index.html",
     clases: ["07-clases-grabadas/transcripciones/09_PropiedadesMagneticas.md"],
     practico: ["01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf"],
     resueltos: [],

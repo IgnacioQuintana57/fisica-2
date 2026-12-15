@@ -1,0 +1,1603 @@
+<title>Física II · Unidad IX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cuaderno cuadriculado de la facu — una columna de lectura, barra de secciones fija, cajas de "pizarrón" para videos y problemas */
+:root {
+  --bg: #f6f8fb;
+  --grid: #e3e9f2;
+  --paper: #ffffff;
+  --ink: #17233a;
+  --muted: #5a6780;
+  --line: #d4dcea;
+  --accent: #1f5fd6;      /* campo E */
+  --accent-soft: #e4ecfc;
+  --pos: #c8372d;          /* carga + */
+  --neg: #1f5fd6;          /* carga − */
+  --ok: #1d7a46;
+  --ok-soft: #e3f4ea;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --hot: #b45309;
+  --hot-soft: #fdf0dd;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+    --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+    --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+  --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+  --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 36px 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 8px 0 12px; text-wrap: balance; }
+h1 .q { color: var(--accent); }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 26px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 62ch; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs a { flex: none; font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+nav.tabs a:hover { border-color: var(--accent); color: var(--accent); }
+
+section.block { padding-block: 34px 8px; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head .tag { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+.sheet > h3:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12.5px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); }
+.chip b { color: var(--accent); }
+.chip.hot { background: var(--hot-soft); }
+.chip.hot b { color: var(--hot); }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.overview .sheet { margin: 0; }
+.overview h3 { margin: 0 0 8px; font-size: 16px; }
+.overview ul { margin: 0; padding-left: 18px; font-size: 15px; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+
+.formula { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; overflow-x: auto; }
+.formula mjx-container { margin: 4px 0 !important; }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 10px 0; }
+.key { border-left: 3px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+
+.watch { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 13px; margin: 8px 0 12px; }
+.watch a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent); }
+.watch a::before { content: "▶"; font-size: 10px; }
+.watch a:hover { background: var(--accent-soft); }
+
+figure.clip { margin: 14px 0 16px; background: var(--ink); border-radius: 10px; overflow: hidden; }
+figure.clip video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16/9; background: #000; }
+figure.clip figcaption { font-family: var(--f-mono); font-size: 12.5px; color: var(--bg); padding: 8px 12px; }
+
+.tbl { overflow-x: auto; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+
+svg.plot text { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+svg.plot .ax { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg.plot .c1 { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+svg.plot .c2 { stroke: var(--pos); stroke-width: 2.5; fill: none; }
+svg.plot .dash { stroke: var(--line); stroke-dasharray: 4 4; fill: none; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+
+.problem img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); margin: 6px 0 12px; }
+.src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--paper); }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--f-mono); color: var(--accent); width: 14px; }
+details[open] > summary::before { content: "−"; }
+details .inner { padding: 0 14px 12px; overflow-x: auto; }
+details.hint > summary { color: var(--hot); }
+details.hint > summary::before { color: var(--hot); }
+.answer { font-family: var(--f-mono); font-size: 14px; background: var(--ok-soft); border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+
+ol.steps { padding-left: 20px; margin: 6px 0; }
+ol.steps li { margin-bottom: 6px; }
+
+.quiz-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.quiz-item:last-child { border-bottom: 0; }
+.quiz-item .btns { display: flex; gap: 6px; }
+.quiz-item button { font-family: var(--f-mono); font-weight: 600; font-size: 14px; width: 42px; height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.quiz-item button:hover { border-color: var(--accent); }
+.quiz-item button.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.quiz-item button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.quiz-item .fb { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+.quiz-item .fb b.r { color: var(--ok); }
+.quiz-item .fb b.w { color: var(--bad); }
+.score { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+
+.outline { counter-reset: o; list-style: none; padding: 0; margin: 8px 0; }
+.outline li { counter-increment: o; position: relative; padding-left: 34px; margin-bottom: 8px; }
+.outline li::before { content: counter(o); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--f-mono); font-size: 12px; display: grid; place-items: center; font-weight: 600; }
+
+.lab-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 16px; font-size: 15.5px; }
+.lab-grid dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
+.lab-grid dd { margin: 0; }
+@media (max-width: 560px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid dd { margin-bottom: 8px; } }
+
+.prog { padding: 6px 0; }
+.pitem { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.pitem:last-child { border-bottom: 0; }
+.pitem:hover { background: var(--accent-soft); }
+.pitem .pc { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.pitem .pt { font-size: 15.5px; }
+.pitem .pf { font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); white-space: nowrap; }
+.pitem .pf.hot { background: var(--hot-soft); color: var(--hot); }
+.pitem .pf.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 560px) { .pitem { grid-template-columns: 38px minmax(0, 1fr); } .pitem .pf { grid-column: 2; justify-self: start; } }
+.deriv { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.deriv > b:first-child { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); display: block; margin-bottom: 6px; }
+[id^="t-"] { scroll-margin-top: 64px; }
+
+footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+.vlist { list-style: none; padding: 0; margin: 0; }
+.vlist li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vlist li:first-child { border-top: 0; }
+.vlist li > a { font-weight: 600; }
+.vlist .seen { margin-left: auto; }
+.vlist .moms { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 12px; }
+.vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.vlist .moms a:hover { border-color: var(--accent); }
+.vlist .moms a.tr { border-style: dashed; }
+.slides { margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.slides figcaption { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.slides .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.slides .sl { flex: none; width: 200px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; position: relative; scroll-snap-align: start; overflow: hidden; }
+.slides .sl:hover, .slides .sl:focus-visible { border-color: var(--accent); }
+.slides .sl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.slides .sl span { position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.slides .seen-row { margin-top: 8px; }
+#lb { position: fixed; inset: 0; background: rgba(10,12,20,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+#lb.open { display: flex; }
+#lb img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
+#lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
+#lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+#lb .x { position: absolute; top: 12px; right: 12px; }
+.tema > .sec-head h2 { font-size: 1.6em; }
+.part { margin: 18px 0 30px; }
+.part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
+.part-h span { font-weight: 400; color: var(--muted); }
+.part > .sheet + .sheet { margin-top: 18px; }
+.symbols { margin: -4px 0 14px; font-size: 14px; }
+.symbols summary { cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; display: inline-block; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+.symbols summary::-webkit-details-marker { display: none; }
+.symbols[open] summary { color: var(--accent); border-color: var(--accent); }
+.symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.symbols dt { font-weight: 600; text-align: right; }
+.symbols dd { margin: 0; color: var(--ink); }
+.problem .enun { margin: 10px 0; }
+.problem a.pg { display: block; margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.problem a.pg img { display: block; width: 100%; height: auto; }
+summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.subpart { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 26px 0 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.problem.mini { padding-top: 14px; padding-bottom: 12px; }
+.problem.mini h3 { font-size: 16px; margin-bottom: 6px; }
+.problem .res-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.problem .pages { display: grid; gap: 10px; }
+@media (min-width: 900px) { .problem .pages { grid-template-columns: 1fr 1fr; } }
+.podcast { margin: 0 0 18px; padding: 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--paper); }
+.podcast figcaption { font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
+.podcast .pd { color: var(--muted); font-size: 13.5px; }
+.podcast audio { width: 100%; }
+.podcast .dl { display: inline-block; margin-top: 8px; font-family: var(--f-mono); font-size: 12.5px; }
+.podcast .seen-row { margin-top: 8px; }
+/* checks de avance */
+.seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
+.seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
+.seen input:checked { background: var(--ok); border-color: var(--ok); }
+.seen input:checked::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.seen:has(input:checked) { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.seen:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seen-row { margin: 10px 0 0; }
+.done-mark { color: var(--ok); font-weight: 700; margin-left: 4px; }
+#avance { flex: none; margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 6px 4px 6px 10px; white-space: nowrap; }
+#avance b { color: var(--ok); }
+#avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+#avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
+#avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }
+
+/* Filminas en grande dentro de la teoría (esqueleto/add_filminas.py) */
+.fil { margin: 14px 0 16px; }
+.fil-g { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.fil-g.multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.fil .sl { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; position: relative; }
+.fil .sl:hover, .fil .sl:focus-visible { border-color: var(--accent); }
+.fil .sl img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+.fil .sl span { position: absolute; left: 6px; bottom: 6px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.fil figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fil figcaption b { color: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+@media print { .fil { break-inside: avoid; } .fil-g.multi { grid-template-columns: 1fr 1fr; } .fil .sl img { max-height: 70mm; } .fil .sl span { display: none; } }
+
+/* Prioridades SÍ O SÍ / Para tener en cuenta (U4 en adelante) */
+.prio { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.prio.must { background: var(--hot); color: #fff; }
+.prio.read { color: var(--muted); border: 1px dashed var(--line); font-weight: 400; margin-left: 0; margin-right: 6px; }
+h4 .prio.read { margin-left: 6px; margin-right: 0; }
+.prio-box { border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
+.prio-box.must { background: var(--hot-soft); border-left: 4px solid var(--hot); }
+.prio-box.read { background: var(--accent-soft); border-left: 4px dashed var(--muted); }
+.prio-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prio-tab td, .prio-tab th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.prio-tab th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) {
+  .prio-tab, .prio-tab tbody, .prio-tab tr, .prio-tab td { display: block; width: auto; }
+  .prio-tab tr:first-child { display: none; }
+  .prio-tab tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .prio-tab td { border: 0; padding: 3px 0; }
+  .prio-tab td:nth-child(2)::before { content: "SÍ O SÍ · "; color: var(--hot); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+  .prio-tab td:nth-child(3)::before { content: "Para tener en cuenta · "; color: var(--muted); font-family: var(--f-mono); font-size: 12px; }
+}
+@media print { .prio.must { color: #000; border: 1.5px solid #000; background: none; } .prio-box { border: 1px solid #999; } }
+
+.lab-fig { margin: 10px 0 12px; }
+.lab-fig img { display: block; max-width: 100%; height: auto; max-height: 280px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; margin: 0 auto; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Física II · Libre · Unidad IX · versión exprés</div>
+    <h1>Unidad IX: <span class="q">propiedades magnéticas de la materia</span></h1>
+    <p class="lead">Qué pasa cuando se pone un núcleo dentro de una bobina: los vectores B, M y H, los materiales dia, para y ferromagnéticos, la histéresis y los circuitos magnéticos (ley de Hopkinson). El 9.1 salió 7 veces en coloquio y el preguntero tiene muchas V/F de esta unidad. Versión exprés: todos los conceptos con su marca <span class="prio must" style="margin-left:0">SÍ O SÍ</span> o <span class="prio read">Para tener en cuenta</span> y el intensivo resuelto por la cátedra.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#mapa">Qué se toma</a>
+    <a href="#programa">Programa</a>
+    <a href="#tema-1">1 · B, M y H</a>
+    <a href="#tema-2">2 · Histéresis y Hopkinson</a>
+    <a href="#repaso">Repaso</a>
+    <a href="#vf">Autoevaluación</a>
+    <a href="#coloquio">Coloquio</a>
+    <a href="#clases">Clases grabadas</a>
+    <a href="#todos-practicos">Prácticos U-IX</a>
+    <span id="avance" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="mapa">
+  <div class="sec-head"><h2>Qué se toma de esta unidad</h2><span class="tag">empezá por acá</span></div>
+  <div class="prio-box must"><b>Si tenés una hora y cuarto:</b> el Tema 1 entero (la cadena \(k_m\) → M → H → \(\chi\) → \(B = \mu_0(H + M)\) y los tres modelos) con el 36.3 del intensivo. Del Tema 2: el ciclo de histéresis y Hopkinson con el 38.1. Después, la autoevaluación: tiene 13 V/F del preguntero.</div>
+  <div class="sheet">
+    <table class="prio-tab">
+      <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
+      <tr><td><b>9.1</b> B, M, H</td><td>\(k_m\), clasificación, M, H y Ampère generalizada, \(\chi\), \(B = \mu_0(H + M)\), modelos dia, para y ferro</td><td>Detalle del modelo de dos electrones</td></tr>
+      <tr><td><b>9.2</b> Ferromagnéticos</td><td>Curva de primera imanación, saturación, ciclo de histéresis, energía del ciclo</td><td>Temperatura de Curie, desmagnetización</td></tr>
+      <tr><td><b>9.3</b> Circuitos magnéticos</td><td>Reluctancia y ley de Hopkinson, entrehierro</td><td>Serie y paralelo</td></tr>
+      <tr><td><b>9.4</b> Imán permanente</td><td>—</td><td>Los tres vectores en una barra, campo desmagnetizante</td></tr>
+    </table>
+  </div>
+  <div class="overview">
+    <div class="sheet">
+      <h3>🎓 Coloquio</h3>
+      <div class="chips" style="margin-bottom:8px">
+        <span class="chip hot"><b>9.1</b> · 7/42</span><span class="chip"><b>9.2</b> · 2/42</span><span class="chip"><b>9.3</b> · 2/42</span><span class="chip"><b>9.4</b> · 0/42</span>
+      </div>
+      <p class="src">El 9.1 es el tema del bloque 3 más pedido después de Maxwell.</p>
+    </div>
+    <div class="sheet">
+      <h3>📐 Práctico</h3>
+      <ul><li>Ningún problema del final (P1 a P11) es de esta unidad; los ejercicios de toroide y entrehierro del intensivo sirven para el teórico.</li></ul>
+    </div>
+    <div class="sheet">
+      <h3>🔬 Laboratorio</h3>
+      <ul><li>No hay laboratorio de esta unidad.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="programa">
+  <div class="sec-head"><h2>Programa de esta unidad</h2><span class="tag">texto oficial · tocá un punto para ir a su teoría</span></div>
+  <div class="sheet prog">
+    <a class="pitem" href="#t-magnetizacion"><span class="pc">9.1</span><span class="pt">Campos magnéticos en los medios materiales. Permeabilidad. Clasificación. Vector magnetización. Corrientes magnetizantes. Vector excitación. Susceptibilidad. Relación entre los tres vectores. Modelos del dia, para y ferromagnetismo. <span class="prio must">SÍ O SÍ</span></span><span class="pf hot">7/42 +</span></a>
+    <a class="pitem" href="#t-ferro"><span class="pc">9.2</span><span class="pt">Sustancias ferromagnéticas. Curvas características. Ciclo de histéresis. Energía del ciclo. <span class="prio must">SÍ O SÍ</span></span><span class="pf">2/42</span></a>
+    <a class="pitem" href="#t-ferro"><span class="pc">9.3</span><span class="pt">Circuitos magnéticos. Ley de Hopkinson. <span class="prio must">SÍ O SÍ</span></span><span class="pf">2/42</span></a>
+    <a class="pitem" href="#t-ferro"><span class="pc">9.4</span><span class="pt">Cuerpos magnetizados. Los tres vectores en un imán permanente. Polos o masas magnéticas. Campo desmagnetizante. <span class="prio read">en parte para leer</span></span><span class="pf none">no salió</span></a>
+  </div>
+  <p class="note">Texto del programa vigente (el de los modelos de coloquio 2025).</p>
+</section>
+
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Magnetización: los vectores B, M y H, y los tres tipos de materiales</h2><span class="tag">punto 9.1 · clase 09 (00:00–15:06)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ.</b> El 9.1 salió <b>7 veces de 42</b> en coloquio: es de los temas de bloque 3 más pedidos después de Maxwell. Tenés que poder hacer la cadena completa en el toroide: permeabilidad relativa → magnetización M (corrientes amperianas) → Ampère generalizada → excitación H → susceptibilidad → \(B = \mu_0(H + M)\), y explicar con un modelo los tres tipos de materiales.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> puntos 1 a 4.</li>
+    <li><b>Para tener en cuenta:</b> el modelo de los dos electrones del diamagnetismo, con la fuerza de Lorentz (punto 5).</li>
+  </ul></div>
+  <div class="sheet" id="t-magnetizacion">
+    <h3>Campos magnéticos en medios materiales. Magnetización, excitación y susceptibilidad <span class="src">· 9.1</span></h3>
+    <p class="lead2">Hasta acá todos los campos magnéticos estaban en el vacío. Si adentro de un toroide se pone un núcleo de hierro, el campo se multiplica por cientos o miles. La razón es que los átomos son pequeñas espiras de corriente (electrones girando) que el campo externo alinea, y que suman su propio campo.</p>
+
+    <h4>1. Permeabilidad relativa y clasificación de los materiales <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Toroide de \(N\) vueltas y radio medio \(R_m\) con corriente \(I\) (filmina 294). En vacío, Ampère da \(B_0\); con un núcleo material, el campo se multiplica por \(k_m\):</p>
+    <div class="formula">\[ \begin{gathered} B_0 = \frac{\mu_0NI}{2\pi R_m} \\[6pt] B = k_mB_0 = \mu_rB_0 \\[6pt] \mu = k_m\mu_0 \ \ [\text{T·m/A}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(B_0\)</dt><dd>campo con el núcleo vacío [T]</dd><dt>\(k_m = \mu_r\)</dt><dd>permeabilidad magnética relativa (sin unidades)</dd><dt>\(\mu\)</dt><dd>permeabilidad magnética absoluta del material</dd><dt>\(R_m\)</dt><dd>radio medio del toroide; \(2\pi R_m\) es la longitud del camino magnético</dd></dl></details>
+    <figure class="fil" data-k="fil9-clasif"><div class="fil-g multi"><button type="button" class="sl" data-n="294" aria-label="Filmina 294, ampliar"><img src="media/filminas/f294.webp" alt="Filmina 294 de Pérez Lucero y Lazarte" loading="lazy"><span>294</span></button><button type="button" class="sl" data-n="295" aria-label="Filmina 295, ampliar"><img src="media/filminas/f295.webp" alt="Filmina 295 de Pérez Lucero y Lazarte" loading="lazy"><span>295</span></button><button type="button" class="sl" data-n="296" aria-label="Filmina 296, ampliar"><img src="media/filminas/f296.webp" alt="Filmina 296 de Pérez Lucero y Lazarte" loading="lazy"><span>296</span></button></div><figcaption><b>Filminas 294, 295, 296</b> · Toroide con núcleo: \(B = k_mB_0\). Diamagnéticos, paramagnéticos y ferromagnéticos, y \(k_m\) en función de \(B_0\).</figcaption></figure>
+    <div class="tbl"><table>
+      <tr><th>Tipo</th><th>\(k_m\)</th><th>¿Depende de \(B_0\)?</th><th>Ejemplos</th></tr>
+      <tr><td><b>Diamagnético</b></td><td>apenas menor que 1</td><td>no (sí de la temperatura)</td><td>helio, argón, agua, bismuto, cobre</td></tr>
+      <tr><td><b>Paramagnético</b></td><td>apenas mayor que 1</td><td>no (sí de la temperatura)</td><td>oxígeno, sodio, aluminio, platino</td></tr>
+      <tr><td><b>Ferromagnético</b></td><td>mucho mayor que 1 (cientos a miles)</td><td><b>sí</b>, y de la temperatura</td><td>hierro, níquel, cobalto, gadolinio</td></tr>
+    </table></div>
+    <p>En el gráfico \(k_m(B_0)\) (filmina 296) dia y para son rectas horizontales pegadas a 1; el ferro es una curva con un máximo.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En vacío, el campo magnético generado obtenido a partir de la ley de Ampère es B sub cero igual a mu sub cero por N por I sobre 2 pi por R sub m. Se deduce que con un medio material como núcleo ese campo magnético se ve incrementado con respecto al campo en el vacío un valor k sub m o mu sub r, que se denomina permeabilidad magnética relativa del material.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1" target="_blank" rel="noopener">▶ 09 · 00:01</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. Vector magnetización M: corrientes amperianas <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Teoría de Ampère</b> (filmina 297): dentro del material hay <b>corrientes magnetizantes</b> (amperianas), cada una con su momento magnético \(d\vec m = I\,d\vec S\). Sin campo externo están orientadas al azar y la suma da cero; con campo, se alinean y la suma ya no es cero.</p>
+    <div class="formula">\[ \begin{gathered} \vec M = \frac{\sum d\vec m}{dV} \ \ [\text{A/m}] \\[6pt] \text{toroide: } M = I_m\frac{N}{l} = \frac{I_mN}{2\pi R_m} \\[6pt] \oint\vec M\cdot d\vec l = NI_m \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec M\)</dt><dd>magnetización: momento magnético por unidad de volumen [A/m]</dd><dt>\(I_m\)</dt><dd>corriente magnetizante (amperiana) que equivale al material</dd><dt>\(N/l\)</dt><dd>vueltas por unidad de longitud del arrollamiento</dd></dl></details>
+    <figure class="fil" data-k="fil9-M"><div class="fil-g multi"><button type="button" class="sl" data-n="297" aria-label="Filmina 297, ampliar"><img src="media/filminas/f297.webp" alt="Filmina 297 de Pérez Lucero y Lazarte" loading="lazy"><span>297</span></button><button type="button" class="sl" data-n="299" aria-label="Filmina 299, ampliar"><img src="media/filminas/f299.webp" alt="Filmina 299 de Pérez Lucero y Lazarte" loading="lazy"><span>299</span></button><button type="button" class="sl" data-n="300" aria-label="Filmina 300, ampliar"><img src="media/filminas/f300.webp" alt="Filmina 300 de Pérez Lucero y Lazarte" loading="lazy"><span>300</span></button></div><figcaption><b>Filminas 297, 299, 300</b> · Corrientes amperianas, bobina imaginaria con \(I_m\) y \(M = I_mN/l\).</figcaption></figure>
+    <p><b>Cómo se llega</b> (filminas 298–300): se imagina una "bobina imaginaria" en la superficie del núcleo, con tantas espiras como la real y corriente \(I_m\). Para una tajada de sección \(S\) y largo \(\Delta l\): \(M = \dfrac{I_mS\,n\Delta l}{S\Delta l} = I_mn\). Multiplicando por \(2\pi R\) sale la circulación de M.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando el material se encuentra desmagnetizado, la suma de los diferenciales de momento magnético es igual a cero, en tanto que cuando el material está magnetizado la suma de todos los diferenciales de momento magnético resulta distinta de cero. Se define el vector magnetización como la sumatoria de todos los diferenciales de momento magnético por unidad de volumen. La unidad de medida de este vector es el ampere sobre metro.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=250" target="_blank" rel="noopener">▶ 09 · 04:10</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Vector excitación H y ley de Ampère generalizada <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · de Ampère a H (filminas 301–303)</b>
+      <ol class="steps">
+        <li>Ampère con <b>todas</b> las corrientes encerradas, la de conducción y la magnetizante: \(\oint\vec B\cdot d\vec l = \mu_0(NI + NI_m)\).</li>
+        <li>Se reemplaza \(NI_m = \oint\vec M\cdot d\vec l\): \(\oint\vec B\cdot d\vec l = \mu_0NI + \mu_0\oint\vec M\cdot d\vec l\).</li>
+        <li>Se pasa todo a un lado: \(\oint\left(\dfrac{\vec B}{\mu_0} - \vec M\right)\cdot d\vec l = NI\).</li>
+        <li>Se define la <b>excitación magnética</b> \(\vec H = \dfrac{\vec B}{\mu_0} - \vec M\). Queda \(\oint\vec H\cdot d\vec l = NI\): <b>H depende solo de las corrientes de conducción</b>, las que uno controla.</li>
+        <li>Toroide: \(H = \dfrac{NI}{l} = \dfrac{NI}{2\pi R_m}\), con el núcleo que sea.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \vec H = \frac{\vec B}{\mu_0} - \vec M \ \ [\text{A·v/m}] \\[6pt] \oint\vec H\cdot d\vec l = NI = \text{fmm} \\[6pt] \vec B = \mu_0(\vec H + \vec M) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec H\)</dt><dd>excitación (o intensidad) magnética [A·vuelta/m]: la parte del campo que ponen las corrientes de conducción</dd><dt>\(NI\)</dt><dd>fuerza magnetomotriz (fmm) [A·vuelta]</dd><dt>\(\vec B\)</dt><dd>campo magnético total [T]: lo que hace fuerza</dd></dl></details>
+    <figure class="fil" data-k="fil9-H"><div class="fil-g multi"><button type="button" class="sl" data-n="301" aria-label="Filmina 301, ampliar"><img src="media/filminas/f301.webp" alt="Filmina 301 de Pérez Lucero y Lazarte" loading="lazy"><span>301</span></button><button type="button" class="sl" data-n="302" aria-label="Filmina 302, ampliar"><img src="media/filminas/f302.webp" alt="Filmina 302 de Pérez Lucero y Lazarte" loading="lazy"><span>302</span></button><button type="button" class="sl" data-n="303" aria-label="Filmina 303, ampliar"><img src="media/filminas/f303.webp" alt="Filmina 303 de Pérez Lucero y Lazarte" loading="lazy"><span>303</span></button></div><figcaption><b>Filminas 301, 302, 303</b> · Ampère con \(I + I_m\) → \(\vec H = \vec B/\mu_0 - \vec M\), \(\oint\vec H\cdot d\vec l = NI\).</figcaption></figure>
+    <p class="trap"><b>Los tres vectores, en una frase cada uno:</b> \(\vec H\) es lo que ponés con la corriente; \(\vec M\) es la respuesta del material; \(\vec B\) es el resultado, \(\mu_0(\vec H + \vec M)\). Las tres circulaciones (\(\oint\vec B\), \(\oint\vec M\), \(\oint\vec H\)) forman la <b>ley de Ampère generalizada</b>.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Por la ley de Ampère, la circulación de B a lo largo de ese camino cerrado es igual a mu sub cero por el total de corriente encerrada, que en este caso es N por la corriente de conducción más N por la corriente de magnetización. Podemos deducir que la circulación de B sobre mu sub cero menos M por el diferencial de l es igual a N por I. El integrando B sobre mu sub cero menos M se denomina vector excitación magnética y se mide en ampere vuelta sobre metro.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=443" target="_blank" rel="noopener">▶ 09 · 07:23</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Susceptibilidad magnética <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \chi_r = \frac{M}{H} \\[6pt] B = \mu_0H\left(1 + \frac MH\right) = B_0(1 + \chi_r) \\[6pt] k_m = 1 + \chi_r = \frac{\mu}{\mu_0} \\[6pt] \chi = \mu_0\chi_r \ \ [\text{T·m/A}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\chi_r\)</dt><dd>susceptibilidad magnética relativa (sin unidades): cuánto se magnetiza el material por cada A/m de excitación</dd><dt>\(\chi\)</dt><dd>susceptibilidad absoluta</dd><dt>\(B_0 = \mu_0H\)</dt><dd>el campo que habría sin núcleo</dd></dl></details>
+    <figure class="fil" data-k="fil9-chi"><div class="fil-g"><button type="button" class="sl" data-n="304" aria-label="Filmina 304, ampliar"><img src="media/filminas/f304.webp" alt="Filmina 304 de Pérez Lucero y Lazarte" loading="lazy"><span>304</span></button></div><figcaption><b>Filmina 304</b> · \(B = B_0(1 + \chi_r)\), \(k_m = 1 + \chi_r\).</figcaption></figure>
+    <ul>
+      <li>Diamagnéticos: \(\chi_r &lt; 0\) (muy chica). Paramagnéticos: \(\chi_r &gt; 0\) (muy chica). Ferromagnéticos: \(\chi_r \gg 0\) y variable.</li>
+      <li><b>Ejemplo (intensivo 36.3, cuadernillo 9.2.2):</b> toroide de 500 vueltas, \(l = 0{,}5\) m, 0,3 A, \(\mu_r = 600\). \(H = NI/l = 300\) A·v/m; \(B = \mu_0\mu_rH = 0{,}226\) T; \(M = (\mu_r - 1)H = 179\,700\) A/m. Casi todo el campo lo pone el material.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“El campo magnético total es igual a mu sub cero por H más mu sub cero por M. Sacando factor común mu sub cero por H nos queda un paréntesis de 1 más M sobre H, pero M sobre H es lo que denominamos chi sub r, y mu sub cero por H es el campo magnético con núcleo vacío. A la suma de 1 más chi sub r se le llama permeabilidad magnética relativa, que es el cociente entre mu y mu sub cero.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=578" target="_blank" rel="noopener">▶ 09 · 09:38</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>5. Modelos del diamagnetismo, paramagnetismo y ferromagnetismo <span class="prio must">SÍ O SÍ</span></h4>
+    <ul>
+      <li><b>Diamagnetismo</b> (\(\chi_r &lt; 0\), \(\vec M\) opuesto a \(\vec H\), \(B &lt; B_0\); filminas 305–307). Los átomos <b>no</b> tienen momento magnético propio: dos electrones giran en sentidos contrarios y sus momentos se cancelan. Al aplicar B, la fuerza de Lorentz \(-e\vec v\times\vec B\) se suma a la atracción eléctrica en uno y se resta en el otro. Como el radio no cambia, cambian las velocidades (\(F_e + F_m = mv_1^2/R\), \(F_e - F_m = mv_2^2/R\), entonces \(v_1 &gt; v_2\)) y aparece un momento neto <b>opuesto</b> al campo (Lenz a escala atómica). La \(I_m\) circula contraria a \(I\), y \(I_m \ll I\). Está en todos los materiales, pero en los para y ferro queda tapado.</li>
+      <li><b>Paramagnetismo</b> (\(\chi_r &gt; 0\), \(\vec M\) en el sentido de \(\vec H\); filmina 308). Los átomos <b>sí</b> tienen momento dipolar propio, orientado al azar por la agitación térmica. El campo externo los alinea un poco. \(I_m\) en el mismo sentido que \(I\), con \(I_m \ll I\). Cuanto más frío, más se alinean: \(\chi \propto 1/T\) (ley de Curie, cuadernillo 9.2.9).</li>
+      <li><b>Ferromagnetismo</b> (\(\chi_r \gg 0\), relación no lineal, \(I_m \gg I\); filmina 309). Los momentos están acoplados y forman <b>dominios</b>: regiones donde todos apuntan igual. Sin campo, los dominios apuntan para cualquier lado (desimanación global). Con campo, crecen los dominios alineados y rotan los otros. Por eso hay saturación y <b>histéresis</b> (Tema 2).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Comencemos con el diamagnetismo. En estos materiales la susceptibilidad magnética relativa es menor que cero. Eso implica que el campo magnético en el interior de estos materiales es menor que el campo magnético con núcleo vacío, y que la magnetización es un vector opuesto al campo de excitación magnética H.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=650" target="_blank" rel="noopener">▶ 09 · 10:50</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <figure class="fil" data-k="fil9-modelos"><div class="fil-g multi"><button type="button" class="sl" data-n="305" aria-label="Filmina 305, ampliar"><img src="media/filminas/f305.webp" alt="Filmina 305 de Pérez Lucero y Lazarte" loading="lazy"><span>305</span></button><button type="button" class="sl" data-n="306" aria-label="Filmina 306, ampliar"><img src="media/filminas/f306.webp" alt="Filmina 306 de Pérez Lucero y Lazarte" loading="lazy"><span>306</span></button><button type="button" class="sl" data-n="308" aria-label="Filmina 308, ampliar"><img src="media/filminas/f308.webp" alt="Filmina 308 de Pérez Lucero y Lazarte" loading="lazy"><span>308</span></button><button type="button" class="sl" data-n="309" aria-label="Filmina 309, ampliar"><img src="media/filminas/f309.webp" alt="Filmina 309 de Pérez Lucero y Lazarte" loading="lazy"><span>309</span></button></div><figcaption><b>Filminas 305, 306, 308, 309</b> · Diamagnetismo con dos electrones y Lorentz; paramagnetismo con dipolos propios; ferromagnetismo con dominios.</figcaption></figure>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En los materiales paramagnéticos la susceptibilidad magnética relativa es mayor que cero, el campo magnético es mayor que el campo en el vacío y M tiene el sentido de H. Los átomos poseen un momento dipolar magnético sin necesidad de campo magnético inductor, y en presencia de un campo magnético exterior los dipolos se alinean.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=840" target="_blank" rel="noopener">▶ 09 · 14:00</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="watch"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1" target="_blank" rel="noopener">09 · 00:01 Toroide y k<sub>m</sub></a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=64" target="_blank" rel="noopener">09 · 01:04 Clasificación</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=188" target="_blank" rel="noopener">09 · 03:08 Magnetización</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=443" target="_blank" rel="noopener">09 · 07:23 Excitación H</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=578" target="_blank" rel="noopener">09 · 09:38 Susceptibilidad</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=650" target="_blank" rel="noopener">09 · 10:50 Modelos</a></div>
+    <figure class="slides" data-k="magnetizacion">
+      <figcaption><b>Filminas de la cátedra</b> · Toroide y clasificación (294–296) · magnetización M (297–300) · excitación H y susceptibilidad (301–304) · modelos dia, para y ferro (305–309).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="294" aria-label="Filmina 294"><img src="media/filminas/f294.webp" alt="Filmina 294 de Pérez Lucero y Lazarte" loading="lazy"><span>294</span></button><button type="button" class="sl" data-n="295" aria-label="Filmina 295"><img src="media/filminas/f295.webp" alt="Filmina 295 de Pérez Lucero y Lazarte" loading="lazy"><span>295</span></button><button type="button" class="sl" data-n="296" aria-label="Filmina 296"><img src="media/filminas/f296.webp" alt="Filmina 296 de Pérez Lucero y Lazarte" loading="lazy"><span>296</span></button><button type="button" class="sl" data-n="297" aria-label="Filmina 297"><img src="media/filminas/f297.webp" alt="Filmina 297 de Pérez Lucero y Lazarte" loading="lazy"><span>297</span></button><button type="button" class="sl" data-n="298" aria-label="Filmina 298"><img src="media/filminas/f298.webp" alt="Filmina 298 de Pérez Lucero y Lazarte" loading="lazy"><span>298</span></button><button type="button" class="sl" data-n="299" aria-label="Filmina 299"><img src="media/filminas/f299.webp" alt="Filmina 299 de Pérez Lucero y Lazarte" loading="lazy"><span>299</span></button><button type="button" class="sl" data-n="300" aria-label="Filmina 300"><img src="media/filminas/f300.webp" alt="Filmina 300 de Pérez Lucero y Lazarte" loading="lazy"><span>300</span></button><button type="button" class="sl" data-n="301" aria-label="Filmina 301"><img src="media/filminas/f301.webp" alt="Filmina 301 de Pérez Lucero y Lazarte" loading="lazy"><span>301</span></button><button type="button" class="sl" data-n="302" aria-label="Filmina 302"><img src="media/filminas/f302.webp" alt="Filmina 302 de Pérez Lucero y Lazarte" loading="lazy"><span>302</span></button><button type="button" class="sl" data-n="303" aria-label="Filmina 303"><img src="media/filminas/f303.webp" alt="Filmina 303 de Pérez Lucero y Lazarte" loading="lazy"><span>303</span></button><button type="button" class="sl" data-n="304" aria-label="Filmina 304"><img src="media/filminas/f304.webp" alt="Filmina 304 de Pérez Lucero y Lazarte" loading="lazy"><span>304</span></button><button type="button" class="sl" data-n="305" aria-label="Filmina 305"><img src="media/filminas/f305.webp" alt="Filmina 305 de Pérez Lucero y Lazarte" loading="lazy"><span>305</span></button><button type="button" class="sl" data-n="306" aria-label="Filmina 306"><img src="media/filminas/f306.webp" alt="Filmina 306 de Pérez Lucero y Lazarte" loading="lazy"><span>306</span></button><button type="button" class="sl" data-n="307" aria-label="Filmina 307"><img src="media/filminas/f307.webp" alt="Filmina 307 de Pérez Lucero y Lazarte" loading="lazy"><span>307</span></button><button type="button" class="sl" data-n="308" aria-label="Filmina 308"><img src="media/filminas/f308.webp" alt="Filmina 308 de Pérez Lucero y Lazarte" loading="lazy"><span>308</span></button><button type="button" class="sl" data-n="309" aria-label="Filmina 309"><img src="media/filminas/f309.webp" alt="Filmina 309 de Pérez Lucero y Lazarte" loading="lazy"><span>309</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · B, H y M en un toroide con núcleo</div>
+    <h3>Intensivo 36.3 · toroide de 500 vueltas, 50 cm, 0,3 A, μ<sub>r</sub> = 600</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.2 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i02.webp" target="_blank" rel="noopener"><img src="media/intensivo/i02.webp" alt="Enunciado del 36.3: toroide de 500 vueltas con circunferencia media de 50 cm y 0,3 A, permeabilidad relativa 600. a) Campo magnético en el núcleo. b) Intensidad magnética. c) Parte del campo debida a las corrientes superficiales." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(H = NI/l\) no depende del núcleo. \(B = \mu_0\mu_rH\). Las corrientes superficiales son la magnetización: \(M = \chi_rH = (\mu_r - 1)H\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>b) H:</b> \(H = \dfrac{NI}{l} = \dfrac{500\cdot0{,}3}{0{,}5} = 300\) A·v/m.</li>
+        <li><b>a) B:</b> \(B = \mu_0\mu_rH = 4\pi\times10^{-7}\cdot600\cdot300 = 0{,}226\) T.</li>
+        <li><b>c) M:</b> \(M = (\mu_r - 1)H = 599\cdot300 = 179\,700\) A/m. Su aporte al campo es \(\mu_0M = 0{,}2258\) T, el 99,8 % de B: casi todo el campo lo ponen las corrientes amperianas.</li>
+      </ol>
+      <div class="answer">B = 0,22 T · H = 300 A·v/m · M = 179 700 A/m (coinciden con la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i03.webp" target="_blank" rel="noopener"><img src="media/intensivo/i03.webp" alt="Resolución de la cátedra del 36.3" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · lo mismo, en un anillo de Rowland</div>
+    <h3>Cuadernillo 9.2.12 · anillo de Rowland de 500 vueltas, 12 cm de diámetro, 0,3 A, μ<sub>r</sub> = 600</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 9.2.12 · con respuestas de la cátedra</p>
+    <p>Un anillo de Rowland de 500 vueltas y 12 cm de diámetro medio lleva 0,3 A; la permeabilidad relativa del núcleo es 600. a) Densidad de flujo en el núcleo. b) Excitación magnética. c) ¿Qué parte de B se debe a corrientes superficiales? d) Dibujar los vectores.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El largo del camino es \(\pi d\). La parte de las corrientes superficiales es \(\mu_0M/B = (\mu_r - 1)/\mu_r\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>b)</b> \(l = \pi\cdot0{,}12 = 0{,}377\) m → \(H = 150/0{,}377 = 398\) A·v/m.</li>
+        <li><b>a)</b> \(B = \mu_0\cdot600\cdot398 = 0{,}300\) T.</li>
+        <li><b>c)</b> \(\dfrac{\mu_0M}{B} = \dfrac{\mu_r - 1}{\mu_r} = \dfrac{599}{600} = 99{,}83\) %.</li>
+        <li><b>d)</b> Dentro del núcleo, \(\vec B\), \(\vec H\) y \(\vec M\) son tangentes a la circunferencia media y apuntan para el mismo lado (paramagnético o ferro), con \(\mu_0M\) casi igual a B y \(\mu_0H\) 600 veces más chico.</li>
+      </ol>
+      <div class="answer">0,301 T · 398 A·v/m · 99,83 % (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · permeabilidad y momento magnético por átomo</div>
+    <h3>Intensivo adicional · solenoide con 6,5×10⁻⁴ T en vacío y 1,4 T con hierro</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.6 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i08.webp" target="_blank" rel="noopener"><img src="media/intensivo/i08.webp" alt="Enunciado: un solenoide tiene 6,5 por 10 a la menos 4 T con núcleo vacío y 1,4 T lleno de hierro. a) Permeabilidad relativa. b) Momento magnético promedio de un átomo de hierro, con densidad 7,87 por 10 a la 3 kg por metro cúbico y masa molar 0,0558 kg por mol." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\mu_r = B/B_0\). La magnetización es \(M = (B - B_0)/\mu_0\), momento por volumen: dividila por los átomos por metro cúbico, \(n = \delta N_A/U\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(\mu_r = 1{,}4/6{,}5\times10^{-4} = 2154 \approx 2200\).</li>
+        <li><b>M:</b> \(M = \dfrac{B - B_0}{\mu_0} = \dfrac{1{,}399}{4\pi\times10^{-7}} = 1{,}11\times10^6\) A/m.</li>
+        <li><b>Átomos por m³:</b> \(n = \dfrac{7870\cdot6{,}02\times10^{23}}{0{,}0558} = 8{,}49\times10^{28}\).</li>
+        <li><b>b)</b> \(m = M/n = 1{,}31\times10^{-23}\) J/T (A·m²), del orden de un magnetón de Bohr (\(9{,}27\times10^{-24}\)).</li>
+      </ol>
+      <div class="answer">μ<sub>r</sub> ≈ 2200 · 1,31×10⁻²³ J/T por átomo (coinciden con la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i09.webp" target="_blank" rel="noopener"><img src="media/intensivo/i09.webp" alt="Resolución de la cátedra del adicional" loading="lazy"></a></div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <p class="note">Esta unidad no tiene laboratorio. Las fichas de todos están en <a href="../laboratorio/index.html">laboratorio</a>.</p>
+  </div>
+</section>
+
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Ferromagnetismo, histéresis, imanes y circuitos magnéticos</h2><span class="tag">puntos 9.2, 9.3 y 9.4 · clase 09 (15:06–28:00)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ la histéresis y Hopkinson.</b> El 9.2 (curvas y ciclo de histéresis) y el 9.3 (circuitos magnéticos) salieron 2 veces cada uno en coloquio; el 9.4 (imán permanente), nunca. Los ejercicios de toroide con entrehierro son la versión de esta unidad del práctico.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> curva de primera imanación y saturación, ciclo de histéresis con remanencia y coercitividad, energía del ciclo, reluctancia y ley de Hopkinson.</li>
+    <li><b>Para tener en cuenta:</b> los tres vectores en un imán permanente, circuitos serie y paralelo.</li>
+  </ul></div>
+  <div class="sheet" id="t-ferro">
+    <h3>Sustancias ferromagnéticas. Histéresis. Imán permanente. Circuitos magnéticos <span class="src">· 9.2 · 9.3 · 9.4</span></h3>
+    <p class="lead2">En los ferromagnéticos B no es proporcional a H: depende de cuánto H se aplicó y también de la historia del material. Eso permite hacer imanes permanentes (el material "recuerda") y también núcleos de transformadores, donde se busca lo contrario.</p>
+
+    <h4>1. Curvas características: primera imanación y saturación <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Anillo de Rowland desmagnetizado; se aumenta la corriente desde cero y se mide B en función de H (filminas 310–311):</p>
+    <figure class="fil" data-k="fil9-curvas"><div class="fil-g multi"><button type="button" class="sl" data-n="310" aria-label="Filmina 310, ampliar"><img src="media/filminas/f310.webp" alt="Filmina 310 de Pérez Lucero y Lazarte" loading="lazy"><span>310</span></button><button type="button" class="sl" data-n="311" aria-label="Filmina 311, ampliar"><img src="media/filminas/f311.webp" alt="Filmina 311 de Pérez Lucero y Lazarte" loading="lazy"><span>311</span></button></div><figcaption><b>Filminas 310, 311</b> · B(H) no lineal, permeabilidad máxima y saturación.</figcaption></figure>
+    <ul>
+      <li>\(B(H)\) <b>no es lineal</b>: sube despacio, después muy rápido (los dominios se alinean) y al final casi se aplana.</li>
+      <li><b>Saturación:</b> a partir de cierto \(H_s\) todos los dominios ya están alineados y \(M\) es constante. B solo crece por el término \(\mu_0H\), lineal y con pendiente \(\mu_0\).</li>
+      <li>La permeabilidad \(\mu = B/H\) no es constante: tiene un <b>máximo</b> en el punto donde la recta desde el origen es tangente a la curva B(H). La susceptibilidad tiene la misma forma.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Vemos que las curvas de campo magnético y de permeabilidad absoluta son curvas no lineales. El valor máximo de permeabilidad absoluta resulta de la tangente a la recta que parte del origen y corta la curva de B. A partir de un valor H llamado de saturación, B crece linealmente en función de H. Esto es así porque llegada la saturación del material la magnetización es una constante.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=975" target="_blank" rel="noopener">▶ 09 · 16:15</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. Ciclo de histéresis <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Con una corriente que va y viene (por ejemplo senoidal) en el anillo (filmina 312):</p>
+    <ol class="steps">
+      <li>Desde el origen, B sigue la <b>curva de primera imanación</b> hasta \(H'\).</li>
+      <li>Se baja la corriente: B <b>no vuelve</b> por el mismo camino, queda por arriba. Con \(I = 0\) (\(H = 0\)) queda un campo <b>remanente</b> \(B_r = \mu_0M\): el material quedó imantado.</li>
+      <li>Para anular B hay que invertir la corriente hasta \(-H_c\), la excitación <b>coercitiva</b>.</li>
+      <li>Se sigue hasta \(-H'\), se vuelve hasta \(+H'\), y se cierra un lazo: el <b>ciclo de histéresis</b> (del griego "retraso").</li>
+    </ol>
+    <ul>
+      <li><b>Memoria:</b> para un mismo H, B puede tener tres valores distintos según la historia.</li>
+      <li><b>Desmagnetizar:</b> aplicar alterna cuya amplitud baja de a poco hasta cero, o calentar por encima de la <b>temperatura de Curie</b> (el material pasa a paramagnético) y enfriar sin campo.</li>
+      <li><b>Duros y blandos:</b> ciclo ancho (gran \(H_c\) y \(B_r\)) para imanes permanentes; ciclo angosto para núcleos de transformadores y motores, que se recorren 50 veces por segundo.</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} \oint H\,dB = \text{área del ciclo} \ \ [\text{J/m}^3] \\[6pt] P_{\text{hist}} = (\text{área})\cdot V\cdot f \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>área</dt><dd>energía por unidad de volumen que se disipa como calor en cada ciclo (A/m · T = J/m³)</dd><dt>\(V\)</dt><dd>volumen del núcleo</dd><dt>\(f\)</dt><dd>ciclos por segundo</dd></dl></details>
+    <figure class="fil" data-k="fil9-hist"><div class="fil-g"><button type="button" class="sl" data-n="312" aria-label="Filmina 312, ampliar"><img src="media/filminas/f312.webp" alt="Filmina 312 de Pérez Lucero y Lazarte" loading="lazy"><span>312</span></button></div><figcaption><b>Filmina 312</b> · Ciclo de histéresis: remanente \(B_r\) y coercitivo \(H_c\).</figcaption></figure>
+    <p><b>Energía del ciclo:</b> recorrer el ciclo cuesta energía que se convierte en calor en el núcleo. Se suma a las pérdidas por corrientes de Foucault (U8). Por eso los transformadores usan materiales de ciclo angosto y núcleos laminados.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Cuando la corriente es cero, H es igual a cero ampere vuelta sobre metro y el valor de B es el del campo magnético remanente, que es igual a mu sub cero por M. Sigue disminuyendo la intensidad de corriente hasta que se hace cero el campo magnético. En ese punto se alcanza el valor de excitación magnética coercitiva H sub c. Entonces el material queda magnetizado, o con memoria del estado anterior.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1105" target="_blank" rel="noopener">▶ 09 · 18:25</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Para que el material recorra el ciclo hay que aportar energía, y ésta se transforma en calor en el núcleo además de la energía por efecto Joule de las corrientes inducidas o parásitas. El análisis dimensional del área del ciclo de histéresis muestra que H por B es joule sobre metro cúbico.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1236" target="_blank" rel="noopener">▶ 09 · 20:36</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Los tres vectores en un imán permanente <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Barra ferromagnética magnetizada uniforme, sin corrientes de conducción (filminas 313–314):</p>
+    <figure class="fil" data-k="fil9-iman"><div class="fil-g multi"><button type="button" class="sl" data-n="313" aria-label="Filmina 313, ampliar"><img src="media/filminas/f313.webp" alt="Filmina 313 de Pérez Lucero y Lazarte" loading="lazy"><span>313</span></button><button type="button" class="sl" data-n="314" aria-label="Filmina 314, ampliar"><img src="media/filminas/f314.webp" alt="Filmina 314 de Pérez Lucero y Lazarte" loading="lazy"><span>314</span></button></div><figcaption><b>Filminas 313, 314</b> · Líneas de B, de \(\mu_0M\) y de \(\mu_0H\) en una barra imantada.</figcaption></figure>
+    <ul>
+      <li><b>\(\vec B\):</b> líneas cerradas (\(\oint\vec B\cdot d\vec S = 0\)); adentro van de S a N, afuera de N a S. Es como un solenoide con corriente \(I_m\).</li>
+      <li><b>\(\mu_0\vec M\):</b> solo existe <b>dentro</b> del material, de S a N.</li>
+      <li><b>\(\mu_0\vec H = \vec B - \mu_0\vec M\):</b> afuera coincide con B. Adentro, como \(\oint\vec H\cdot d\vec l = 0\) (no hay corriente de conducción) y afuera H va en el sentido de recorrido, adentro tiene que ir <b>al revés</b>: \(\mu_0|M| &gt; |B|\) y H apunta de N a S. Es el <b>campo desmagnetizante</b>.</li>
+      <li>Las líneas de H <b>no son cerradas</b>: nacen en el polo norte y mueren en el sur, como las de E en cargas. De ahí el concepto de <b>polos o masas magnéticas</b>.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Las líneas de H entonces no son continuas en sentido: nacen en el polo superior norte y terminan en el polo inferior sur, por lo que el flujo de H a través de la superficie gaussiana no es nulo como el del campo magnético B.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1371" target="_blank" rel="noopener">▶ 09 · 22:51</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>4. Circuitos magnéticos: ley de Hopkinson <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · anillo de Rowland (filminas 315–318)</b>
+      <ol class="steps">
+        <li><b>Circuito magnético:</b> el camino cerrado que forman las líneas de B (el núcleo).</li>
+        <li>Ampère para H: \(\oint\vec H\cdot d\vec l = NI\).</li>
+        <li>Flujo: \(\Phi = BS = \mu HS\), así que \(H = \dfrac{\Phi}{\mu S}\).</li>
+        <li>Reemplazando: \(\Phi\oint\dfrac{dl}{\mu S} = NI\). La integral es la <b>reluctancia</b> \(\mathcal R\).</li>
+        <li><b>Hopkinson:</b> \(\Phi = \dfrac{NI}{\mathcal R}\). Anillo de Rowland: \(\mathcal R = \dfrac{2\pi r_m}{\mu S}\), \(\Phi = \dfrac{NI\,\mu S}{2\pi r_m}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \Phi = \frac{\text{fmm}}{\mathcal R} = \frac{NI}{\mathcal R} \\[6pt] \mathcal R = \oint\frac{dl}{\mu S} = \frac{l}{\mu S} \ \ [\text{A·v/Wb}] \\[6pt] \text{serie: } \mathcal R = \mathcal R_1 + \mathcal R_2 + \dots \\[6pt] \text{paralelo: } \frac{1}{\mathcal R} = \frac{1}{\mathcal R_1} + \frac{1}{\mathcal R_2} + \dots \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi\)</dt><dd>flujo magnético en el núcleo [Wb] (hace de "corriente")</dd><dt>\(NI\)</dt><dd>fuerza magnetomotriz [A·vuelta] (hace de "fem")</dd><dt>\(\mathcal R\)</dt><dd>reluctancia [A·v/Wb] (hace de "resistencia"): crece con el largo, baja con μ y con la sección</dd></dl></details>
+    <figure class="fil" data-k="fil9-hopk"><div class="fil-g multi"><button type="button" class="sl" data-n="316" aria-label="Filmina 316, ampliar"><img src="media/filminas/f316.webp" alt="Filmina 316 de Pérez Lucero y Lazarte" loading="lazy"><span>316</span></button><button type="button" class="sl" data-n="317" aria-label="Filmina 317, ampliar"><img src="media/filminas/f317.webp" alt="Filmina 317 de Pérez Lucero y Lazarte" loading="lazy"><span>317</span></button><button type="button" class="sl" data-n="319" aria-label="Filmina 319, ampliar"><img src="media/filminas/f319.webp" alt="Filmina 319 de Pérez Lucero y Lazarte" loading="lazy"><span>319</span></button><button type="button" class="sl" data-n="320" aria-label="Filmina 320, ampliar"><img src="media/filminas/f320.webp" alt="Filmina 320 de Pérez Lucero y Lazarte" loading="lazy"><span>320</span></button></div><figcaption><b>Filminas 316, 317, 319, 320</b> · Reluctancia \(\oint dl/\mu S\), ley de Hopkinson y circuitos serie y paralelo.</figcaption></figure>
+    <ul>
+      <li><b>Es la ley de Ohm magnética:</b> fmm ↔ fem, flujo ↔ corriente, reluctancia ↔ resistencia, \(\mu\) ↔ conductividad.</li>
+      <li><b>Serie</b> (filmina 319): las líneas pasan por varios materiales uno detrás de otro, por ejemplo hierro y un <b>entrehierro</b> de aire.</li>
+      <li><b>Entrehierro:</b> como \(\mu_{\text{aire}} = \mu_0\) es miles de veces menor que la del hierro, un milímetro de aire puede tener más reluctancia que todo el núcleo. En el intensivo 38.1: 20 cm de hierro con \(\mu_r = 8000\) aportan \(0{,}2/8000 = 2{,}5\times10^{-5}\) m "equivalentes" y 1 mm de aire aporta \(10^{-3}\) m: el aire se lleva el 98 %.</li>
+      <li><b>Paralelo</b> (filmina 320): el flujo se reparte entre ramas del núcleo.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Ese valor de reluctancia magnética, que es la resistencia que presenta el material magnético a las líneas de campo magnético, se mide en ampere vuelta sobre weber. Y la ley de Ohm magnética, también llamada ley de Hopkinson, establece que el flujo magnético es igual a la fuerza magnetomotriz sobre la reluctancia.”</p><footer><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1568" target="_blank" rel="noopener">▶ 09 · 26:08</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="watch"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=906" target="_blank" rel="noopener">09 · 15:06 Ferromagnetismo</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1040" target="_blank" rel="noopener">09 · 17:20 Histéresis</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1236" target="_blank" rel="noopener">09 · 20:36 Imán permanente</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1440" target="_blank" rel="noopener">09 · 24:00 Hopkinson</a></div>
+    <figure class="slides" data-k="ferro">
+      <figcaption><b>Filminas de la cátedra</b> · Curvas características (310–311) · ciclo de histéresis (312) · imán permanente (313–314) · Hopkinson (315–318) · serie y paralelo (319–320).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="310" aria-label="Filmina 310"><img src="media/filminas/f310.webp" alt="Filmina 310 de Pérez Lucero y Lazarte" loading="lazy"><span>310</span></button><button type="button" class="sl" data-n="311" aria-label="Filmina 311"><img src="media/filminas/f311.webp" alt="Filmina 311 de Pérez Lucero y Lazarte" loading="lazy"><span>311</span></button><button type="button" class="sl" data-n="312" aria-label="Filmina 312"><img src="media/filminas/f312.webp" alt="Filmina 312 de Pérez Lucero y Lazarte" loading="lazy"><span>312</span></button><button type="button" class="sl" data-n="313" aria-label="Filmina 313"><img src="media/filminas/f313.webp" alt="Filmina 313 de Pérez Lucero y Lazarte" loading="lazy"><span>313</span></button><button type="button" class="sl" data-n="314" aria-label="Filmina 314"><img src="media/filminas/f314.webp" alt="Filmina 314 de Pérez Lucero y Lazarte" loading="lazy"><span>314</span></button><button type="button" class="sl" data-n="315" aria-label="Filmina 315"><img src="media/filminas/f315.webp" alt="Filmina 315 de Pérez Lucero y Lazarte" loading="lazy"><span>315</span></button><button type="button" class="sl" data-n="316" aria-label="Filmina 316"><img src="media/filminas/f316.webp" alt="Filmina 316 de Pérez Lucero y Lazarte" loading="lazy"><span>316</span></button><button type="button" class="sl" data-n="317" aria-label="Filmina 317"><img src="media/filminas/f317.webp" alt="Filmina 317 de Pérez Lucero y Lazarte" loading="lazy"><span>317</span></button><button type="button" class="sl" data-n="318" aria-label="Filmina 318"><img src="media/filminas/f318.webp" alt="Filmina 318 de Pérez Lucero y Lazarte" loading="lazy"><span>318</span></button><button type="button" class="sl" data-n="319" aria-label="Filmina 319"><img src="media/filminas/f319.webp" alt="Filmina 319 de Pérez Lucero y Lazarte" loading="lazy"><span>319</span></button><button type="button" class="sl" data-n="320" aria-label="Filmina 320"><img src="media/filminas/f320.webp" alt="Filmina 320 de Pérez Lucero y Lazarte" loading="lazy"><span>320</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · circuito magnético con entrehierro (Hopkinson)</div>
+    <h3>Intensivo 38.1 · núcleo de 20 cm, μ<sub>r</sub> = 8000, entrehierro de 1 mm, flujo de 10⁻⁴ Wb</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.4 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i06.webp" target="_blank" rel="noopener"><img src="media/intensivo/i06.webp" alt="Enunciado del 38.1: a) corriente en el arrollamiento para producir un flujo de 10 a la menos 4 Wb con permeabilidad relativa 8000. b) fmm necesaria con entrehierro. Datos: l total 20 cm, l0 1 mm, A 3 cm cuadrados, N 1000." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hierro y aire en serie: \(\mathcal R = \dfrac{l - l_0}{\mu_0\mu_rA} + \dfrac{l_0}{\mu_0A}\). Después fmm \(= \Phi\mathcal R\) e \(I = \text{fmm}/N\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Reluctancia:</b> \(\mathcal R = \dfrac{1}{\mu_0A}\left(\dfrac{0{,}199}{8000} + 0{,}001\right) = \dfrac{1{,}025\times10^{-3}}{4\pi\times10^{-7}\cdot3\times10^{-4}} = 2{,}72\times10^6\) A·v/Wb.</li>
+        <li><b>b) fmm:</b> \(\Phi\mathcal R = 10^{-4}\cdot2{,}72\times10^6 = 272\) A·v.</li>
+        <li><b>a) Corriente:</b> \(I = 272/1000 = 0{,}27\) A.</li>
+        <li><b>Ojo con el enunciado:</b> el a) dice 800 vueltas, pero los datos dicen \(N = 1000\), y la cátedra usa 1000. Con 800 daría 0,34 A.</li>
+        <li><b>Lo importante:</b> el milímetro de aire tiene \(\approx40\) veces más reluctancia que los 20 cm de hierro.</li>
+      </ol>
+      <div class="answer">fmm ≈ 271 A·v · I ≈ 0,271 A (con N = 1000, como la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i07.webp" target="_blank" rel="noopener"><img src="media/intensivo/i07.webp" alt="Resolución de la cátedra del 38.1" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · toroide con núcleo y energía (resuelto por la cátedra)</div>
+    <h3>Cuadernillo 9.1.1 · toroide de 20 cm, 4 cm², 700 vueltas, χ = 100, 2 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio resuelto 9.1.1</p>
+    <p>Un toroide de radio medio 20 cm, sección 4 cm² y 700 vueltas se llena con un acero de susceptibilidad magnética 100. Con 2 A: a) B dentro del toroide; b) energía magnética almacenada.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\mu_r = 1 + \chi = 101\). Para la energía, \(L = N^2/\mathcal R = \mu N^2S/l\) y \(U = \frac12LI^2\) (U8).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(B = \mu_0\mu_r\dfrac{NI}{2\pi r} = 4\pi\times10^{-7}\cdot101\cdot\dfrac{1400}{1{,}257} = 0{,}14\) T.</li>
+        <li><b>b)</b> \(L = \dfrac{\mu N^2S}{l} = \dfrac{4\pi\times10^{-7}\cdot101\cdot700^2\cdot4\times10^{-4}}{1{,}257} = 0{,}0197\) H → \(U = \frac12LI^2 = 0{,}039\) J.</li>
+        <li>Fijate que \(L = N^2/\mathcal R\): una inductancia es grande si su núcleo tiene poca reluctancia.</li>
+      </ol>
+      <div class="answer">B = 0,14 T · U = 0,039 J (resolución de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · coercitividad: desimanar una barra</div>
+    <h3>Cuadernillo 9.2.13 · barra con fuerza coercitiva 4×10³ A/m en un solenoide de 12 cm y 60 espiras</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 9.2.13 · con respuesta de la cátedra</p>
+    <p>Una barra imanada tiene una fuerza coercitiva de \(4\times10^3\) A/m. Se la quiere desimanar dentro de un solenoide de 12 cm y 60 espiras. ¿Qué corriente hay que hacer circular? Explicar cómo se haría la experiencia.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay que llegar a \(H = H_c\) en sentido contrario a la magnetización: \(H = NI/l\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(I = \dfrac{H_cl}{N} = \dfrac{4000\cdot0{,}12}{60} = 8\) A.</li>
+        <li><b>Cómo:</b> se pone la barra en el solenoide con la corriente en el sentido que crea H <b>opuesto</b> a la magnetización y se sube hasta 8 A. Al llegar a \(H_c\), B se anula.</li>
+        <li>Pero si se corta la corriente ahí, el material no queda en cero: sigue su ciclo y vuelve a tener algo de remanencia. Para desmagnetizar bien: alterna con amplitud que baja de a poco hasta cero (o calentar por encima de la temperatura de Curie).</li>
+      </ol>
+      <div class="answer">I = 8 A (coincide con la respuesta de la cátedra)</div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <p class="note">Esta unidad no tiene laboratorio. Las fichas de todos están en <a href="../laboratorio/index.html">laboratorio</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="repaso">
+  <div class="sec-head"><h2>Repaso final de la Unidad IX</h2><span class="tag">después de los 2 temas</span></div>
+  <p class="lead">Hacé la autoevaluación (tiene muchas V/F del preguntero). En una hoja: la deducción de H en el toroide y el ciclo de histéresis dibujado con \(B_r\) y \(H_c\) marcados.</p>
+</section>
+
+<section class="block" id="vf">
+  <div class="sec-head"><h2>Autoevaluación de la Unidad IX</h2><span class="score" id="score">29 preguntas</span></div>
+  <p class="lead"><b>Tarjetas</b> para memorizar, <b>verdadero o falso</b> como en el teórico, <b>múltiple opción</b> con cuentas cortas, <b>completar</b> y <b>relacionar</b>. Lo que respondés queda guardado; con «Solo las que erré» repasás lo que falló.</p>
+  <div class="ae" id="ae"></div>
+  <p class="note">Las V/F marcadas «Preguntero 2º parcial» salen del preguntero de 1º y 2º parcial (<code>04-coloquio/pregunteros/preguntas-1er-y-2do-parcial-FB.pdf</code>). Donde el preguntero se equivoca, acá está corregido.</p>
+  <script type="application/json" id="ae-data">{"ns": "u9", "temas": {"1": "Magnetización: B, M y H", "2": "Histéresis y Hopkinson"}, "tarjetas": [{"id": "c-km", "t": 1, "q": "Permeabilidad relativa", "a": "\\(B = k_mB_0\\), \\(\\mu = k_m\\mu_0\\). Dia: apenas menor que 1. Para: apenas mayor que 1. Ferro: mucho mayor y depende de \\(B_0\\)."}, {"id": "c-M", "t": 1, "q": "Vector magnetización", "a": "\\(\\vec M = \\sum d\\vec m/dV\\) [A/m]: momento magnético por unidad de volumen, de las corrientes amperianas. Toroide: \\(M = I_mN/l\\)."}, {"id": "c-H", "t": 1, "q": "Vector excitación y Ampère generalizada", "a": "\\(\\vec H = \\vec B/\\mu_0 - \\vec M\\) [A·v/m]; \\(\\oint\\vec H\\cdot d\\vec l = NI\\): solo depende de las corrientes de conducción. Toroide: \\(H = NI/l\\)."}, {"id": "c-BHM", "t": 1, "q": "Relación entre los tres vectores", "a": "\\(\\vec B = \\mu_0(\\vec H + \\vec M)\\). H lo ponés con la corriente, M es la respuesta del material, B es el total."}, {"id": "c-chi", "t": 1, "q": "Susceptibilidad", "a": "\\(\\chi_r = M/H\\); \\(B = B_0(1 + \\chi_r)\\); \\(k_m = 1 + \\chi_r\\). Dia: \\(\\chi_r < 0\\); para: \\(> 0\\) chica; ferro: \\(\\gg 0\\)."}, {"id": "c-dia", "t": 1, "q": "Modelo del diamagnetismo", "a": "Átomos sin momento propio. El campo cambia las velocidades de los electrones (Lorentz) y aparece un momento opuesto: M opuesto a H, \\(I_m\\) contraria a I."}, {"id": "c-para", "t": 1, "q": "Modelo del paramagnetismo", "a": "Átomos con momento propio, desordenados por la temperatura; el campo los alinea un poco. M en el sentido de H. \\(\\chi\\propto1/T\\) (Curie)."}, {"id": "c-ferro", "t": 1, "q": "Modelo del ferromagnetismo", "a": "Dominios con momentos alineados espontáneamente; el campo hace crecer los alineados. No lineal, \\(I_m \\gg I\\), saturación e histéresis."}, {"id": "c-hist", "t": 2, "q": "Ciclo de histéresis", "a": "Curva de primera imanación, remanencia \\(B_r = \\mu_0M\\) con H = 0, coercitividad \\(H_c\\) para anular B. Área = energía disipada por m³ y por ciclo."}, {"id": "c-curie", "t": 2, "q": "Cómo desmagnetizar", "a": "Alterna con amplitud que baja de a poco a cero, o calentar por encima de la temperatura de Curie (pasa a paramagnético) y enfriar sin campo."}, {"id": "c-iman", "t": 2, "q": "Los tres vectores en un imán", "a": "B: líneas cerradas. \\(\\mu_0M\\): solo adentro, de S a N. H: afuera igual a \\(B/\\mu_0\\); adentro opuesto a B (desmagnetizante), nace en N y muere en S."}, {"id": "c-hopk", "t": 2, "q": "Ley de Hopkinson", "a": "\\(\\Phi = NI/\\mathcal R\\), \\(\\mathcal R = \\oint dl/\\mu S\\) [A·v/Wb]. Serie: se suman; paralelo: se suman las inversas. Un entrehierro de aire domina la reluctancia."}], "vf": [{"id": "fb-para-iman", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "El paramagnetismo es el fenómeno mediante el cual se logran construir imanes permanentes de gran intensidad.", "e": "El preguntero lo marca V (y en otra versión «V-¿F?»), pero es falso: los imanes permanentes se hacen con <b>ferromagnéticos<\/b>, por su remanencia."}, {"id": "fb-ferro-crece", "t": 1, "src": "Preguntero 2º parcial", "v": true, "q": "Los materiales ferromagnéticos son aquellos en los cuales el campo magnético crece fuertemente con el incremento de la excitación magnética aplicada.", "e": "\\(k_m\\) de cientos a miles."}, {"id": "fb-dia-lineal", "t": 1, "src": "Preguntero 2º parcial", "v": true, "q": "En los materiales diamagnéticos el campo magnético crece linealmente con la excitación magnética aplicada.", "e": "\\(k_m\\) es constante (apenas menor que 1): B es proporcional a H."}, {"id": "fb-dia-chi", "t": 1, "src": "Preguntero 2º parcial", "v": false, "q": "En un material diamagnético la susceptibilidad magnética relativa es ligeramente mayor que cero.", "e": "Es ligeramente <b>menor<\/b> que cero: M es opuesto a H."}, {"id": "fb-dia-M", "t": 1, "src": "Preguntero 2º parcial", "v": true, "q": "En un material diamagnético el vector magnetización es opuesto al vector excitación magnética.", "e": "\\(\\chi_r &lt; 0\\)."}, {"id": "fb-dia-dipolo", "t": 1, "src": "Preguntero 2º parcial", "v": true, "q": "El diamagnetismo se manifiesta principalmente en materiales cuyos átomos tienen momento dipolar magnético despreciable.", "e": "Si los átomos tienen momento propio, el paramagnetismo lo tapa."}, {"id": "fb-dia-dominios", "t": 1, "src": "Preguntero 2º parcial", "v": false, "q": "El diamagnetismo depende de la existencia de dominios magnéticos.", "e": "Los dominios son del ferromagnetismo."}, {"id": "fb-ferro-lineal", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "Los ferromagnéticos presentan una relación lineal entre B y H y, por lo tanto, no tienen histéresis.", "e": "Es no lineal y tienen histéresis."}, {"id": "fb-ferro-rem", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "Los ferromagnéticos presentan campos magnéticos remanentes, que permiten construir imanes permanentes.", "e": "Con H = 0 queda \\(B_r = \\mu_0M\\)."}, {"id": "fb-iman-dentro", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "En el interior de una barra imantada, B, H y M tienen la misma dirección y sentido.", "e": "Adentro H es opuesto a B y M (campo desmagnetizante)."}, {"id": "fb-iman-fuera", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "En el exterior de una barra imantada, B y H tienen la misma dirección y sentido.", "e": "Afuera M = 0 y \\(\\vec B = \\mu_0\\vec H\\)."}, {"id": "fb-iman-cond", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "En una barra imantada no existen corrientes de conducción.", "e": "Solo corrientes de magnetización (amperianas); por eso \\(\\oint\\vec H\\cdot d\\vec l = 0\\)."}, {"id": "fb-hopk-B", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "Según la ley de Hopkinson, el campo magnético en el interior del bobinado es el cociente entre la fuerza magnetomotriz y la reluctancia.", "e": "Lo que da el cociente es el <b>flujo<\/b> \\(\\Phi\\), no B."}, {"id": "fb-fmm-N2", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "La fuerza magnetomotriz de un bobinado toroidal depende del cuadrado del número de espiras.", "e": "fmm = NI (lineal en N). El que tiene \\(N^2\\) es L."}, {"id": "fb-serie", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "La reluctancia de un circuito magnético formado por dos tramos de distinto material es la suma de las reluctancias de cada tramo.", "e": "Están en serie."}, {"id": "fb-paralelo", "t": 2, "src": "Preguntero 2º parcial", "v": false, "q": "En un circuito magnético paralelo, la reluctancia equivalente es igual a la suma de las inversas de las reluctancias.", "e": "Es la <b>inversa<\/b> de la equivalente la que es igual a la suma de las inversas."}, {"id": "fb-aire", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "En un circuito magnético con entrehierro, el aire presenta el mayor valor de reluctancia.", "e": "\\(\\mu_{aire} = \\mu_0\\), miles de veces menor que la del hierro."}, {"id": "fb-rel-ciclo", "t": 2, "src": "Preguntero 2º parcial", "v": true, "q": "Para calcular la reluctancia de un ferromagnético hay que saber en qué punto del ciclo de histéresis se encuentra.", "e": "\\(\\mathcal R = l/\\mu S\\) y μ depende del punto de trabajo."}, {"id": "v-H-indep", "t": 1, "v": true, "q": "En un toroide, la excitación H es la misma con núcleo de aire que con núcleo de hierro, para la misma corriente.", "e": "\\(H = NI/l\\): solo depende de las corrientes de conducción."}], "mo": [{"id": "m-H", "t": 1, "q": "Toroide de 500 vueltas, l = 0,5 m, 0,3 A, μ<sub>r<\/sub> = 600. H vale:", "ops": ["300 A·v/m", "180 000 A·v/m", "0,226 A·v/m", "75 A·v/m"], "ok": 0, "e": "\\(NI/l\\) (intensivo 36.3)."}, {"id": "m-B", "t": 1, "q": "En ese toroide, B vale:", "ops": ["0,38 mT", "0,226 T", "2,26 T", "0,113 T"], "ok": 1, "e": "\\(\\mu_0\\mu_rH\\)."}, {"id": "m-chi", "t": 1, "q": "Un material con susceptibilidad relativa 10⁻⁴ tiene k<sub>m<\/sub>:", "ops": ["10⁻⁴", "0,9999", "1,0001", "10⁴"], "ok": 2, "e": "\\(k_m = 1 + \\chi_r\\) (cuadernillo 9.2.1): paramagnético."}, {"id": "m-desiman", "t": 2, "q": "Para anular una barra de H<sub>c<\/sub> = 4000 A/m en un solenoide de 12 cm y 60 espiras hace falta:", "ops": ["0,8 A", "8 A", "80 A", "2 A"], "ok": 1, "e": "\\(I = H_cl/N\\) (cuadernillo 9.2.13)."}, {"id": "m-fmm", "t": 2, "q": "Un flujo de 10⁻⁴ Wb en un circuito de reluctancia 2,71×10⁶ A·v/Wb requiere una fmm de:", "ops": ["27,1 A·v", "271 A·v", "2710 A·v", "0,271 A·v"], "ok": 1, "e": "\\(\\Phi\\mathcal R\\) (intensivo 38.1)."}, {"id": "m-area", "t": 2, "q": "El área del ciclo de histéresis tiene unidades de:", "ops": ["J/m³", "W", "T·m", "A·v"], "ok": 0, "e": "A/m · T = J/m³: energía por unidad de volumen y por ciclo."}], "completar": [{"id": "k-BHM", "t": 1, "q": "\\(\\vec B = \\mu_0(\\)[[0]]\\( + \\)[[1]]\\()\\), y \\(\\oint\\vec H\\cdot d\\vec l\\) es igual a [[2]].", "blanks": [{"ops": ["B", "χ", "H"], "ok": 2}, {"ops": ["Φ", "M", "μ"], "ok": 1}, {"ops": ["NI + NIm", "NI", "cero"], "ok": 1}]}, {"id": "k-hist", "t": 2, "q": "Con H = 0 queda el campo [[0]]; para anular B hay que aplicar la excitación [[1]].", "blanks": [{"ops": ["remanente", "de saturación", "coercitivo"], "ok": 0}, {"ops": ["de Curie", "coercitiva", "remanente"], "ok": 1}]}], "relacionar": [{"id": "r-mat", "t": 1, "q": "Relacioná cada tipo de material con un ejemplo.", "pares": [["Diamagnético", "bismuto"], ["Paramagnético", "aluminio"], ["Ferromagnético", "hierro"]]}, {"id": "r-ohm", "t": 2, "q": "Relacioná cada magnitud magnética con su análoga eléctrica.", "pares": [["Fuerza magnetomotriz NI", "fem"], ["Flujo Φ", "corriente"], ["Reluctancia", "resistencia"], ["Permeabilidad μ", "conductividad"]]}]}</script>
+</section>
+
+<section class="block" id="coloquio">
+  <div class="sec-head"><h2>Coloquio · cómo desarrollar el tema</h2><span class="tag">Bloque 3</span></div>
+  <div class="sheet">
+    <h3>9.1 · Campos magnéticos en medios materiales. Los tres vectores <span class="chip hot" style="margin-left:6px"><b>7</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Toroide: \(B_0 = \mu_0NI/2\pi R_m\); con núcleo, \(B = k_mB_0\), \(\mu = k_m\mu_0\).</li>
+      <li>Clasificación: dia, para y ferro con su \(k_m\), dependencia con \(B_0\) y T, y ejemplos.</li>
+      <li>Modelo de Ampère: corrientes magnetizantes; \(\vec M = \sum d\vec m/dV\); en el toroide \(M = I_mN/l\) y \(\oint\vec M\cdot d\vec l = NI_m\).</li>
+      <li>Ampère con \(I + I_m\) → \(\vec H = \vec B/\mu_0 - \vec M\), \(\oint\vec H\cdot d\vec l = NI\) (fmm): ley de Ampère generalizada.</li>
+      <li>\(\chi_r = M/H\), \(B = B_0(1 + \chi_r)\), \(k_m = 1 + \chi_r\).</li>
+      <li>Modelos: diamagnetismo con los dos electrones y Lorentz; paramagnetismo con dipolos propios; ferromagnetismo con dominios.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-magnetizacion">Tema 1</a>. Clase 09 hasta 15:06.</p>
+  </div>
+  <div class="sheet">
+    <h3>9.2 · Sustancias ferromagnéticas. Histéresis <span class="chip" style="margin-left:6px"><b>2</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Anillo de Rowland desmagnetizado: curva B(H) no lineal, μ(H) con máximo, saturación (M constante).</li>
+      <li>Ciclo: primera imanación, remanencia \(B_r = \mu_0M\), coercitividad \(H_c\), lazo completo; memoria.</li>
+      <li>Desmagnetización: alterna decreciente o temperatura de Curie.</li>
+      <li>Energía del ciclo: área en J/m³, se disipa como calor (más Foucault); materiales duros y blandos.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-ferro">Tema 2</a>, puntos 1 y 2. Clase 09, 15:06 a 20:36.</p>
+  </div>
+  <div class="sheet">
+    <h3>9.3 · Circuitos magnéticos. Hopkinson <span class="chip" style="margin-left:6px"><b>2</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Circuito magnético: el camino cerrado de las líneas de B.</li>
+      <li>\(\oint\vec H\cdot d\vec l = NI\) con \(H = \Phi/\mu S\) → \(\Phi\oint dl/\mu S = NI\): reluctancia y \(\Phi = NI/\mathcal R\).</li>
+      <li>Analogía con Ohm; anillo de Rowland; serie y paralelo; el entrehierro.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-ferro">Tema 2</a>, punto 4. Clase 09 desde 24:00.</p>
+  </div>
+  <div class="sheet">
+    <h3>9.4 · Imán permanente <span class="chip" style="margin-left:6px"><b>0</b>/42</span></h3>
+    <ol class="outline">
+      <li>Barra magnetizada uniforme, sin corriente de conducción.</li>
+      <li>Líneas de B (cerradas), de \(\mu_0M\) (solo adentro) y de \(\mu_0H\) (de N a S, opuesta a B adentro: campo desmagnetizante).</li>
+      <li>Por qué: \(\oint\vec H\cdot d\vec l = 0\). Polos o masas magnéticas.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-ferro">Tema 2</a>, punto 3. Clase 09, 20:36 a 24:00.</p>
+  </div>
+</section>
+
+<section class="block" id="mas-practica">
+  <div class="sec-head"><h2>Más práctica</h2></div>
+  <div class="sheet">
+    <h3 class="nocheck">Para seguir practicando</h3>
+    <ul>
+      <li>El <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">intensivo de Lazarte</a> tiene 4 ejercicios de esta unidad, todos resueltos: están en esta página.</li>
+      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025</a>, capítulo 9, y <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/guia-rocchietti.pdf" target="_blank" rel="noopener">guía de Rocchietti</a>, secciones 36 a 38.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="clases">
+  <div class="sec-head"><h2>Clases grabadas de esta unidad</h2><span class="tag">para ver o repasar</span></div>
+  <p class="lead">Si un link de Drive no abre, probalo con la cuenta <code>@mi.unc.edu.ar</code>. Lista completa en <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/INDICE-VIDEOS.md" target="_blank" rel="noopener">el índice de videos</a>.</p>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Gustavo Lazarte <span class="chip hot" style="margin-left:6px">recomendado</span></h3>
+    <p class="src">Una clase de 28 minutos, con transcripción.</p>
+    <ul class="vlist">
+      <li data-k="laz-09" data-t="09 · Propiedades magnéticas"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view" target="_blank" rel="noopener">09 · Propiedades magnéticas</a> <span class="src">· toda la unidad</span><div class="moms"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1" target="_blank" rel="noopener">00:01 Toroide</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=64" target="_blank" rel="noopener">01:04 Clasificación</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=188" target="_blank" rel="noopener">03:08 Magnetización</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=443" target="_blank" rel="noopener">07:23 Excitación H</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=578" target="_blank" rel="noopener">09:38 Susceptibilidad</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=650" target="_blank" rel="noopener">10:50 Modelos</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=906" target="_blank" rel="noopener">15:06 Ferro</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1040" target="_blank" rel="noopener">17:20 Histéresis</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1236" target="_blank" rel="noopener">20:36 Imán</a> <a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1440" target="_blank" rel="noopener">24:00 Hopkinson</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/09_PropiedadesMagneticas.md" target="_blank" rel="noopener">transcripción</a></div></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Rubén Rocchietti</h3>
+    <ul class="vlist">
+      <li data-k="roc-9-1" data-t="IX · Propiedades magnéticas, parte 1"><a href="https://drive.google.com/file/d/1RqJVWtRqFMum-gUDweM18n9wO8byN6b-/view" target="_blank" rel="noopener">IX · Propiedades magnéticas, parte 1</a> <span class="src">· 9.1</span></li>
+      <li data-k="roc-9-2" data-t="IX · Propiedades magnéticas, parte 2"><a href="https://drive.google.com/file/d/139DuBt0y-flW8ohrU6uOei3xiJp9s9CE/view" target="_blank" rel="noopener">IX · Propiedades magnéticas, parte 2</a> <span class="src">· 9.2 a 9.4</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="todos-practicos">
+  <div class="sec-head"><h2>Todos los prácticos de la Unidad IX</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
+  <p class="lead">Acá está todo lo que hay en el material para cada tema: los ejercicios del intensivo que no quedaron arriba, los del cuadernillo 2025 de la cátedra (cada uno dice si tiene resolución y dónde) y los de la guía de Rocchietti (Calvo no resolvió esta unidad: las respuestas son nuestras). Hacelos después de los tres resueltos de cada tema.</p>
+  <div class="part todos" data-part="practico" id="todos-t1">
+    <div class="part-h">Tema 1 · Magnetización: B, M y H <span>· <a href="#tema-1">volver a la teoría</a></span></div>
+    <p class="note">El 36.3 y el adicional del intensivo y el 9.2.12 del cuadernillo están resueltos paso a paso en el <a href="#tema-1">práctico del Tema 1</a>.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, capítulo 9 (con respuestas de la cátedra)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 9.2.1</h3>
+    <p>¿Cuál es la permeabilidad relativa de un material con susceptibilidad \(10^{-4}\)?</p>
+    <p class="res-note">Respuesta de la cátedra: 1,0001. \(k_m = 1 + \chi_r\): es paramagnético.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 9.2.8</h3>
+    <p>Solenoide con núcleo de hierro, sección 10 cm², flujo 1,4 mWb, L = 0,44 H, largo 1 m. a) Permeabilidad del núcleo. b) Corriente.</p>
+    <p class="res-note">Respuestas de la cátedra: 1400 y 1,6 A. a) \(B = \Phi/S = 1{,}4\) T; falta la curva B(H) del hierro (el problema la supone): con 1,4 T da \(H \approx 800\) A/m y \(\mu_r = B/\mu_0H \approx 1400\). b) \(NI = Hl = 800\) A·v y \(L = N\Phi/I\) da \(N = 314\,I\): \(314I^2 = 800\), \(I = 1{,}6\) A.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 9.2.9</h3>
+    <p>Susceptibilidad del alumbre férrico amónico a distintas temperaturas: graficar \(1/\chi\) contra T y ver si cumple la ley de Curie.</p>
+    <p class="res-note">Respuesta de la cátedra: constante de Curie 0,194 K. Si \(\chi = C/T\), \(1/\chi\) contra T es una recta por el origen: con 300 K y \(6{,}5\times10^{-4}\), \(C = \chi T = 0{,}195\) K.</p>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t2">
+    <div class="part-h">Tema 2 · Histéresis y Hopkinson <span>· <a href="#tema-2">volver a la teoría</a></span></div>
+    <p class="note">El 38.1 del intensivo y los 9.1.1 y 9.2.13 del cuadernillo están resueltos paso a paso en el <a href="#tema-2">práctico del Tema 2</a>.</p>
+<div class="subpart">Práctico intensivo de Pérez Lucero y Lazarte · con resolución de la cátedra</div>
+<div class="sheet problem">
+    <h3>Intensivo 36.4 · B en un toroide lleno de hierro dulce, con la curva de imanación</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> · es el 9.2.3 · \(H = B_0/\mu_0 = 796\) A/m; de la curva, \(J = 1{,}65\) T; \(B = J + B_0 = 1{,}651\) T</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i04.webp" target="_blank" rel="noopener"><img src="media/intensivo/i04.webp" alt="Enunciado del 36.4" loading="lazy"></a></figure>
+    <details><summary>Resolución de la cátedra</summary><div class="inner"><a class="pg" href="media/intensivo/i05.webp" target="_blank" rel="noopener"><img src="media/intensivo/i05.webp" alt="Resolución de la cátedra del 36.4" loading="lazy"></a></div></details>
+  </div>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, capítulo 9 (con respuestas de la cátedra)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 9.2.10</h3>
+    <p>Electroimán del ciclotrón del MIT: entrehierro de 14 cm, 5,5 m de hierro de 1,3 m de diámetro, polos de 107 cm, \(\chi = 5400\), dos bobinas de 1000 espiras. ¿Qué corriente da 1 T en el entrehierro?</p>
+    <p class="res-note">Respuesta de la cátedra: 55,7 A. \(\Phi = 1\cdot\pi(0{,}535)^2 = 0{,}90\) Wb. Aire: \(Hl = (1/\mu_0)\cdot0{,}14 = 111\,400\) A·v. Hierro: \(B = 0{,}90/1{,}33 = 0{,}68\) T, \(H = B/\mu_0\mu_r = 100\) A/m, \(Hl = 550\) A·v. Total ≈ 112 000 A·v con 2000 espiras: 56 A. Casi todo es el entrehierro.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 9.2.11</h3>
+    <p>Tabla B(H) del acero al silicio: permeabilidad máxima, inicial y a H = 800 000 A/m; graficar.</p>
+    <p class="res-note">Respuestas de la cátedra: 0,0108; 0,005 y \(3{,}7\times10^{-6}\) Wb/A·m. μ = B/H en cada punto: máxima cerca de H = 40–50 (0,43/40 = 0,0108), inicial 0,05/10 = 0,005 y en saturación 2,92/800 000. Es la curva de la filmina 310 con números.</p>
+  </div>
+  </div>
+</section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
+<script>
+(function(){
+  const all=[...new Set([...document.querySelectorAll('.slides .sl, .fil .sl')].map(b=>+b.dataset.n))].sort((a,b)=>a-b);
+  const lb=document.getElementById('lb'), img=lb.querySelector('img'), n=lb.querySelector('.n');
+  let cur=0, last=null;
+  const show=i=>{cur=Math.max(0,Math.min(all.length-1,i));const p=all[cur];img.src='media/filminas/f'+String(p).padStart(3,'0')+'.webp';img.alt='Filmina '+p;n.textContent='Filmina '+p+' · '+(cur+1)+'/'+all.length;};
+  document.querySelectorAll('.slides .sl, .fil .sl').forEach(b=>b.addEventListener('click',()=>{last=b;show(all.indexOf(+b.dataset.n));lb.classList.add('open');lb.querySelector('.x').focus();}));
+  const close=()=>{lb.classList.remove('open');last&&last.focus();};
+  lb.querySelector('.x').onclick=close; lb.querySelector('.prev').onclick=()=>show(cur-1); lb.querySelector('.next').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  let x0=null; img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+})();
+</script>
+<footer>
+  <div class="wrap">Guía armada con el material del repo <a href="https://github.com/IgnacioQuintana57/fisica-2" target="_blank" rel="noopener">fisica-2</a>. Filminas de Pérez Lucero y Lazarte. Página anterior: <a href="../unidad-08/index.html">Unidad VIII</a>. Fichas de laboratorio: <a href="../laboratorio/index.html">labs 1 a 11</a>.</div>
+</footer>
+
+<script>
+/* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
+(function () {
+  const LS = "fisica2-u9-visto";
+  const state = {};            // key -> true
+  let db = null, col = null;
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const items = [];             // {key, input, label}
+  const used = {};
+  function makeCheck(key, text, title) {
+    if (used[key]) key += "-" + (++used[key]); else used[key] = 1;
+    const lab = document.createElement("label");
+    lab.className = "seen";
+    const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("aria-label", text + ": " + title);
+    lab.appendChild(inp); lab.appendChild(document.createTextNode(text));
+    inp.addEventListener("change", () => toggle(key, inp.checked));
+    items.push({ key, input: inp, title });
+    return lab;
+  }
+  const headText = el => (el.cloneNode(true).textContent || "").replace(/\s+/g, " ").trim();
+
+  // h3 de teoría, lab, práctico y coloquio
+  const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  const sel = id => id === "coloquio" ? "#coloquio" : '.part[data-part="' + id + '"]';
+  Object.entries(sect).forEach(([id, [pre, txt]]) => {
+    document.querySelectorAll(sel(id) + " h3:not(.nocheck)").forEach(h => {
+      const t = headText(h);
+      if (/^para seguir practicando/i.test(t)) return;
+      h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
+    });
+  });
+  // demostraciones
+  document.querySelectorAll(".deriv").forEach(d => {
+    const b = d.querySelector("b"); const t = b ? headText(b) : "demostracion";
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("d-" + slug(t), "Lo entendí", t));
+    d.appendChild(row);
+  });
+  // fragmentos de video
+  document.querySelectorAll("figure.clip").forEach(f => {
+    const v = f.querySelector("video source, video"); const src = v && (v.getAttribute("src") || "");
+    const name = (src.split("/").pop() || "clip").replace(/\.\w+$/, "");
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
+    f.appendChild(row);
+  });
+
+  // podcast
+  document.querySelectorAll("figure.podcast").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("a-" + f.dataset.k, "Escuchado", "podcast " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // filminas
+  document.querySelectorAll("figure.slides").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("f-" + f.dataset.k, "Filminas vistas", "filminas " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // clases grabadas
+  document.querySelectorAll("#clases li[data-k]").forEach(li => {
+    li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
+  });
+
+  // marca ✓ en el programa (cuando el tema destino está tildado)
+  const progLinks = [...document.querySelectorAll("#programa a.pitem")];
+  function keyForTarget(id) {
+    const el = document.getElementById(id); if (!el) return null;
+    const h = el.tagName === "H3" ? el : el.querySelector("h3");
+    const inp = h && h.querySelector(".seen input");
+    const it = items.find(i => i.input === inp); return it ? it.key : null;
+  }
+
+  // caja de avance arriba de la teoría
+  const box = document.createElement("div");
+  box.className = "sheet"; box.id = "avance-box";
+  box.innerHTML = '<b style="color:var(--ink)">Tu avance en esta guía</b><div class="bar"><i></i></div><span class="txt"></span>';
+  const prog = document.getElementById("programa"); prog && prog.after(box);
+
+  function render() {
+    items.forEach(i => { i.input.checked = !!state[i.key]; });
+    const n = items.filter(i => state[i.key]).length;
+    const pct = items.length ? Math.round(100 * n / items.length) : 0;
+    document.getElementById("avance").innerHTML = "<b>" + n + "</b>/" + items.length + " ✓";
+    box.querySelector(".bar i").style.width = pct + "%";
+    const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
+    box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
+      " · podcast " + by("a-") + " · videos " + by("v-") + " · filminas " + by("f-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
+      (db ? "" : " · (guardado solo en este navegador)");
+    progLinks.forEach(a => {
+      const k = keyForTarget((a.getAttribute("href") || "").slice(1));
+      let m = a.querySelector(".done-mark");
+      if (k && state[k]) { if (!m) { m = document.createElement("span"); m.className = "done-mark"; m.textContent = "✓"; (a.querySelector(".pt") || a).appendChild(m); } }
+      else if (m) m.remove();
+    });
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+  render();
+
+  async function toggle(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    saveLocal(); render();
+    if (!col) return;
+    try {
+      if (on) await col.doc(key).set({ done: true, at: new Date().toISOString() });
+      else await col.doc(key).delete();
+    } catch (e) { console.warn("no se pudo guardar", e); }
+  }
+
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use("db");
+      if (!db) { render(); return; }
+      col = db.collection("visto");
+      const timer = setTimeout(() => {}, 10000);
+      col.onSnapshot(snap => {
+        clearTimeout(timer);
+        const docs = snap.docs || snap;
+        Object.keys(state).forEach(k => delete state[k]);
+        docs.forEach(d => { const v = typeof d.data === "function" ? d.data() : d.data; if (v && v.done) state[d.id] = true; });
+        saveLocal(); render();
+      }, err => { clearTimeout(timer); console.warn(err); });
+    } catch (e) { console.warn(e); db = null; col = null; render(); }
+  })();
+})();
+</script>
+
+<!--AUTOEVAL-->
+<style id="autoeval-css">
+/* ---------- Autoevaluación (esqueleto/autoeval.html, se inserta con add_autoeval.py) ---------- */
+.ae-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.ae-tabs button { font-family: var(--f-mono); font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.ae-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-tabs button .n { font-size: 11.5px; opacity: .8; }
+.ae-tools { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.ae-tools .lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ae-tools .chipbtn { font: inherit; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-tools .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ae-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ae-tools .reset { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.ae-panel[hidden] { display: none !important; }
+.ae-empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+.ae-q { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ae-q:last-child { border-bottom: 0; }
+.ae-q[hidden] { display: none !important; }
+.ae-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ae-meta .st-ok { color: var(--ok); font-weight: 600; }
+.ae-meta .st-bad { color: var(--bad); font-weight: 600; }
+.ae-txt { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ae-txt mjx-container, .ae-op mjx-container, .ae-right mjx-container, .ae-card mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.ae-vf { display: flex; gap: 6px; }
+.ae-vf button, .ae-op, .ae-check { font-family: var(--f-body); font-size: 15.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-vf button { font-family: var(--f-mono); font-weight: 600; width: 92px; height: 38px; }
+.ae-ops { display: grid; gap: 6px; }
+.ae-op { text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-op .l { font-family: var(--f-mono); font-weight: 600; color: var(--muted); flex: none; }
+.ae-op span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ae-vf button:hover, .ae-op:hover, .ae-check:hover { border-color: var(--accent); }
+.ae-q.answered .ae-vf button, .ae-q.answered .ae-op { cursor: default; }
+.ae-q.answered .ae-vf button:hover, .ae-q.answered .ae-op:hover { border-color: var(--line); }
+.ae-vf button.right, .ae-op.right, select.right { background: var(--ok-soft); border-color: var(--ok) !important; color: var(--ok); }
+.ae-vf button.wrong, .ae-op.wrong, select.wrong { background: var(--bad-soft); border-color: var(--bad) !important; color: var(--bad); }
+.ae-q select { font: inherit; font-size: 15px; max-width: 100%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); }
+.ae-fill { line-height: 2.1; overflow-wrap: anywhere; }
+.ae-check { font-family: var(--f-mono); font-size: 13.5px; padding: 6px 14px; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+.ae-left .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.ae-left .row span { min-width: 0; overflow-wrap: anywhere; }
+.ae-left select { flex: none; }
+.ae-right { margin: 0; padding: 0; list-style: none; }
+.ae-right li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-right li b { font-family: var(--f-mono); color: var(--accent); flex: none; }
+.ae-fb { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.ae-fb b.r { color: var(--ok); }
+.ae-fb b.w { color: var(--bad); }
+.ae-fb a { white-space: nowrap; }
+.ae-fb .again { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+/* tarjetas */
+.ae-card { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px 18px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--line); }
+.ae-card[hidden] { display: none !important; }
+.ae-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ae-card .side { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ae-card .face { font-size: 18px; overflow-wrap: anywhere; }
+.ae-card .front { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.3; }
+.ae-card .back { display: none; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ae-card.flipped .back { display: block; }
+.ae-card .tap { margin-top: auto; font-size: 13px; color: var(--muted); }
+.ae-card.flipped .tap { display: none; }
+.ae-card.k-1 { border-color: var(--ok); }
+.ae-card.k-0 { border-color: var(--bad); }
+.ae-fc-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ae-fc-ctrl button { font-family: var(--f-mono); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-fc-ctrl .no { border-color: var(--bad); color: var(--bad); }
+.ae-fc-ctrl .si { border-color: var(--ok); color: var(--ok); }
+.ae-fc-ctrl .cnt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: auto; }
+.ae-fc-list { display: none; }
+@media (max-width: 560px) {
+  .ae-match { grid-template-columns: minmax(0, 1fr); }
+  .ae-right { order: -1; }
+  .ae-vf button { width: 72px; }
+  .ae-card .front { font-size: 19px; }
+  .ae-fc-ctrl .cnt { margin-left: 0; width: 100%; }
+}
+@media print {
+  .ae-tabs, .ae-tools, .ae-fc, .ae-check, .ae-fb .again { display: none !important; }
+  .ae-panel, .ae-panel[hidden], .ae-q[hidden] { display: block !important; }
+  .ae-panel::before { content: attr(data-title); display: block; font-family: var(--f-display); font-weight: 600; font-size: 15pt; margin: 4mm 0 2mm; }
+  .ae-fc-list { display: block; }
+  .ae-fc-list .ae-q { break-inside: avoid; }
+  .ae-q { break-inside: avoid; padding: 2mm 0 !important; }
+  .ae-fb { display: none !important; }
+  .ae-vf button { width: 48px; height: 26px; }
+  .ae-op { padding: 2px 8px; }
+}
+</style>
+<script>
+/* Autoevaluación: datos en <script type="application/json" id="ae-data"> dentro de section#vf.
+   Respuestas guardadas en localStorage y en la base del artifact (colección "autoeval"). */
+(function () {
+  var dataEl = document.getElementById("ae-data"), root = document.getElementById("ae");
+  if (!dataEl || !root) return;
+  var D = JSON.parse(dataEl.textContent);
+  var LS = "fisica2-" + D.ns + "-autoeval";
+  var st = {};             // id -> {ok:bool, a:any} | fc: {k:0|1}
+  var col = null;
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  var TABS = [
+    ["fc", "Tarjetas", D.tarjetas || []],
+    ["vf", "V o F", D.vf || []],
+    ["mo", "Múltiple opción", D.mo || []],
+    ["co", "Completar", D.completar || []],
+    ["re", "Relacionar", D.relacionar || []]
+  ].filter(function (t) { return t[2].length; });
+  var LET = "abcdefghij";
+  var filt = { tema: "all", wrong: false }, cur = TABS[0][0];
+  var allQ = [];           // {tab, id, el, tema, render()}
+  try { var sv = JSON.parse(localStorage.getItem(LS + "-ui") || "{}"); if (sv.tab && TABS.some(function (t) { return t[0] === sv.tab; })) cur = sv.tab; if (sv.tema) filt.tema = sv.tema; } catch (e) {}
+  function saveUi() { try { localStorage.setItem(LS + "-ui", JSON.stringify({ tab: cur, tema: filt.tema })); } catch (e) {} }
+
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function temaName(t) { return (D.temas && D.temas[t]) || ("Tema " + t); }
+  function repasar(t) { return ' <a href="#tema-' + t + '">↪ repasar Tema ' + t + '</a>'; }
+  function typeset(el) {
+    var M = window.MathJax;
+    if (!M) return;
+    var go = function () { if (M.typesetPromise) M.typesetPromise([el]).catch(function (e) { console.warn(e); }); };
+    if (M.startup && M.startup.promise) M.startup.promise.then(go); else go();
+  }
+
+  function save(id, v) {
+    if (v === null) delete st[id]; else st[id] = v;
+    try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+    refreshCounts();
+    if (!col) return;
+    (v === null ? col.doc(id).delete() : col.doc(id).set(Object.assign({ at: new Date().toISOString() }, v)))
+      .catch(function (e) { console.warn("autoeval: no se pudo guardar", e); });
+  }
+
+  /* ---------- armado ---------- */
+  var tabsBar = h("div", "ae-tabs"); tabsBar.setAttribute("role", "tablist");
+  var tools = h("div", "ae-tools");
+  root.appendChild(tabsBar); root.appendChild(tools);
+  var panels = {};
+  TABS.forEach(function (t) {
+    var b = h("button"); b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
+    b.innerHTML = t[1] + ' <span class="n"></span>';
+    b.addEventListener("click", function () { cur = t[0]; saveUi(); show(); });
+    tabsBar.appendChild(b);
+    var p = h("div", "ae-panel sheet"); p.dataset.tab = t[0]; p.dataset.title = t[1]; p.setAttribute("role", "tabpanel");
+    panels[t[0]] = p; root.appendChild(p);
+  });
+
+  // filtros
+  tools.appendChild(h("span", "lbl", "Tema"));
+  var temaBtns = [];
+  ["all"].concat(Object.keys(D.temas || {})).forEach(function (k) {
+    var b = h("button", "chipbtn", k === "all" ? "Todos" : k); b.type = "button";
+    b.title = k === "all" ? "Todos los temas" : temaName(k);
+    b.addEventListener("click", function () { filt.tema = k; saveUi(); show(); });
+    b.dataset.k = k; temaBtns.push(b); tools.appendChild(b);
+  });
+  var wl = h("label"); var wc = h("input"); wc.type = "checkbox";
+  wc.addEventListener("change", function () { filt.wrong = wc.checked; show(); });
+  wl.appendChild(wc); wl.appendChild(document.createTextNode(" Solo las que erré / no sé"));
+  tools.appendChild(wl);
+  var rs = h("button", "reset", "Borrar respuestas de esta pestaña"); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!confirm("¿Borrar las respuestas guardadas de esta pestaña?")) return;
+    allQ.filter(function (q) { return q.tab === cur; }).forEach(function (q) { if (st[q.id]) save(q.id, null); q.render(); });
+    if (cur === "fc") fcGo(0);
+    show();
+  });
+  tools.appendChild(rs);
+
+  function meta(q, tab) {
+    var m = h("div", "ae-meta");
+    m.innerHTML = '<span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span>' + (q.src ? '<span>· ' + q.src + '</span>' : '') + '<span class="stx"></span>';
+    return m;
+  }
+  function setStatus(wrap, s) {
+    var x = wrap.querySelector(".stx"); if (!x) return;
+    x.className = "stx " + (s ? (s.ok ? "st-ok" : "st-bad") : "");
+    x.textContent = s ? (s.ok ? "✓ bien" : "✗ a repasar") : "";
+    wrap.classList.toggle("answered", !!s);
+  }
+  function feedback(wrap, ok, e, t, id, onAgain) {
+    var fb = wrap.querySelector(".ae-fb"); if (!fb) { fb = h("div", "ae-fb"); wrap.appendChild(fb); }
+    fb.innerHTML = (ok ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + (e || "") + repasar(t);
+    var ag = h("button", "again", "volver a intentar"); ag.type = "button";
+    ag.addEventListener("click", function () { save(id, null); onAgain(); show(); });
+    fb.appendChild(ag);
+    fb.hidden = false; typeset(fb);
+  }
+  function clearFb(wrap) { var fb = wrap.querySelector(".ae-fb"); if (fb) { fb.hidden = true; fb.innerHTML = ""; } }
+
+  /* V o F */
+  (D.vf || []).forEach(function (q, i) {
+    var id = "vf-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var bx = h("div", "ae-vf"), bs = {};
+    [["V", true, "Verdadero"], ["F", false, "Falso"]].forEach(function (o) {
+      var b = h("button", "", o[0]); b.type = "button"; b.setAttribute("aria-label", o[2] + ", afirmación " + (i + 1));
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: o[1] === q.v, a: o[1] }); render(); show(); });
+      bs[o[0]] = b; bx.appendChild(b);
+    });
+    w.appendChild(bx);
+    function render() {
+      var s = st[id]; bs.V.className = bs.F.className = "";
+      if (s) { (s.a ? bs.V : bs.F).className = s.ok ? "right" : "wrong"; if (!s.ok) (q.v ? bs.V : bs.F).className = "right"; feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.vf && panels.vf.appendChild(w);
+    allQ.push({ tab: "vf", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Múltiple opción */
+  (D.mo || []).forEach(function (q, i) {
+    var id = "mo-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var ops = h("div", "ae-ops"), bs = [];
+    q.ops.forEach(function (o, j) {
+      var b = h("button", "ae-op", '<span class="l">' + LET[j] + ')</span><span>' + o + '</span>'); b.type = "button";
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: j === q.ok, a: j }); render(); show(); });
+      bs.push(b); ops.appendChild(b);
+    });
+    w.appendChild(ops);
+    function render() {
+      var s = st[id]; bs.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      if (s) { bs[s.a] && bs[s.a].classList.add(s.ok ? "right" : "wrong"); bs[q.ok].classList.add("right"); feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.mo && panels.mo.appendChild(w);
+    allQ.push({ tab: "mo", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Completar: texto con [[0]], [[1]]… y blanks [{ops:[], ok:n}] (opciones en texto plano) */
+  (D.completar || []).forEach(function (q, i) {
+    var id = "co-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    var sels = [];
+    var html = (i + 1) + ". " + q.q.replace(/\[\[(\d+)\]\]/g, function (_, n) { return '<span class="slot" data-n="' + n + '"></span>'; });
+    var p = h("p", "ae-txt ae-fill", html); w.appendChild(p);
+    p.querySelectorAll(".slot").forEach(function (sl) {
+      var b = q.blanks[+sl.dataset.n], s = document.createElement("select");
+      s.setAttribute("aria-label", "Espacio " + (+sl.dataset.n + 1));
+      s.appendChild(new Option("elegí…", ""));
+      b.ops.forEach(function (o, j) { s.appendChild(new Option(o, String(j))); });
+      sl.appendChild(s); sels[+sl.dataset.n] = s;
+    });
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Completá todos los espacios antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, k) { return v === q.blanks[k].ok; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, k) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[k]); sel.classList.add(s.a[k] === q.blanks[k].ok ? "right" : "wrong"); }
+        else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var sol = s.ok ? "" : "Lo correcto: " + q.blanks.map(function (b) { return "<b>" + b.ops[b.ok] + "</b>"; }).join(" · ") + ". ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.co && panels.co.appendChild(w);
+    allQ.push({ tab: "co", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Relacionar: pares [[izq, der], …]; la columna derecha se muestra en orden fijo q.orden (o mezclado estable) */
+  function stableShuffle(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = 0; for (var c = 0; c < seed.length; c++) x = (x * 31 + seed.charCodeAt(c)) >>> 0;
+    for (var j = n - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  (D.relacionar || []).forEach(function (q, i) {
+    var id = "re-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var order = stableShuffle(q.pares.length, q.id);       // posición en la columna derecha -> índice del par
+    var letterOf = {}; order.forEach(function (pi, pos) { letterOf[pi] = pos; });
+    var grid = h("div", "ae-match"), left = h("div", "ae-left"), right = h("ol", "ae-right");
+    order.forEach(function (pi, pos) { right.appendChild(h("li", "", "<b>" + LET[pos].toUpperCase() + "</b><span>" + q.pares[pi][1] + "</span>")); });
+    var sels = q.pares.map(function (par, pi) {
+      var row = h("div", "row", "<span>" + par[0] + "</span>"), s = document.createElement("select");
+      s.setAttribute("aria-label", "Pareja para la fila " + (pi + 1));
+      s.appendChild(new Option("—", ""));
+      order.forEach(function (_, pos) { s.appendChild(new Option(LET[pos].toUpperCase(), String(pos))); });
+      row.appendChild(s); left.appendChild(row); return s;
+    });
+    grid.appendChild(left); grid.appendChild(right); w.appendChild(grid);
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Elegí una letra para cada fila antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, pi) { return v === letterOf[pi]; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, pi) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[pi]); sel.classList.add(s.a[pi] === letterOf[pi] ? "right" : "wrong"); } else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var n = sels.filter(function (_, pi) { return s.a[pi] === letterOf[pi]; }).length;
+        var sol = s.ok ? "" : n + " de " + sels.length + " bien. Lo correcto: " + q.pares.map(function (p, pi) { return LET[letterOf[pi]].toUpperCase(); }).join(" · ") + " (en el orden de las filas). ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.re && panels.re.appendChild(w);
+    allQ.push({ tab: "re", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Tarjetas */
+  var fcIdx = 0, fcCards = [], fcVisible = [];
+  if (panels.fc) {
+    var fcBox = h("div", "ae-fc"); panels.fc.appendChild(fcBox);
+    var list = h("div", "ae-fc-list"); panels.fc.appendChild(list);   // versión impresa
+    (D.tarjetas || []).forEach(function (q, i) {
+      var id = "fc-" + q.id;
+      var c = h("div", "ae-card"); c.tabIndex = 0; c.setAttribute("role", "button"); c.hidden = true;
+      c.innerHTML = '<div class="side"><span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span><span class="kk"></span></div>' +
+        '<div class="face front">' + q.q + '</div><div class="face back">' + q.a + '</div><div class="tap">Tocá la tarjeta para ver la respuesta</div>';
+      var flip = function () { c.classList.toggle("flipped"); };
+      c.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; flip(); });
+      c.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } });
+      fcBox.appendChild(c);
+      function render() {
+        var s = st[id]; c.classList.remove("k-0", "k-1"); var kk = c.querySelector(".kk");
+        if (s) { c.classList.add("k-" + s.k); kk.textContent = s.k ? "✓ la sabía" : "✗ a repasar"; } else kk.textContent = "";
+      }
+      render(); fcCards.push({ id: id, el: c, tema: String(q.t), render: render });
+      allQ.push({ tab: "fc", id: id, el: c, tema: String(q.t), render: render, fc: true });
+      var pq = h("div", "ae-q", '<div class="ae-meta"><span>Tema ' + q.t + '</span></div><p class="ae-txt"><b>' + q.q + '</b></p><p class="ae-txt">' + q.a + '</p>');
+      list.appendChild(pq);
+    });
+    var ctrl = h("div", "ae-fc-ctrl");
+    var bPrev = h("button", "", "‹"), bNo = h("button", "no", "✗ No la sabía"), bSi = h("button", "si", "✓ La sabía"), bNext = h("button", "", "›"), bMix = h("button", "", "Mezclar"), cnt = h("span", "cnt");
+    [bPrev, bNo, bSi, bNext, bMix].forEach(function (b) { b.type = "button"; ctrl.appendChild(b); });
+    bPrev.setAttribute("aria-label", "Tarjeta anterior"); bNext.setAttribute("aria-label", "Tarjeta siguiente");
+    ctrl.appendChild(cnt); fcBox.appendChild(ctrl);
+    var mark = function (k) { var c = fcVisible[fcIdx]; if (!c) return; save(c.id, { k: k, ok: !!k }); c.render(); fcGo(fcIdx + 1); };
+    bNo.addEventListener("click", function () { mark(0); });
+    bSi.addEventListener("click", function () { mark(1); });
+    bPrev.addEventListener("click", function () { fcGo(fcIdx - 1); });
+    bNext.addEventListener("click", function () { fcGo(fcIdx + 1); });
+    bMix.addEventListener("click", function () {
+      for (var j = fcCards.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = fcCards[j]; fcCards[j] = fcCards[k]; fcCards[k] = t; }
+      fcCards.forEach(function (c) { fcBox.insertBefore(c.el, ctrl); });
+      show(); fcGo(0);
+    });
+    fcBox.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") fcGo(fcIdx + 1); if (ev.key === "ArrowLeft") fcGo(fcIdx - 1); });
+    var x0 = null;
+    fcBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fcBox.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) fcGo(fcIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  function fcGo(i) {
+    fcCards.forEach(function (c) { c.el.hidden = true; c.el.classList.remove("flipped"); });
+    var n = fcVisible.length;
+    if (!n) { cnt && (cnt.textContent = "No hay tarjetas con este filtro"); return; }
+    fcIdx = ((i % n) + n) % n;
+    fcVisible[fcIdx].el.hidden = false;
+    var sab = fcVisible.filter(function (c) { return st[c.id] && st[c.id].k; }).length;
+    cnt.textContent = (fcIdx + 1) + " de " + n + " · sabidas " + sab;
+  }
+
+  function pass(q) {
+    if (filt.tema !== "all" && q.tema !== filt.tema) return false;
+    if (filt.wrong) { var s = st[q.id]; if (!s || s.ok) return false; }
+    return true;
+  }
+  function show() {
+    tabsBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === cur ? "true" : "false"); });
+    temaBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === filt.tema); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== cur; });
+    rs.textContent = cur === "fc" ? "Borrar marcas de las tarjetas" : "Borrar respuestas de esta pestaña";
+    allQ.forEach(function (q) { if (!q.fc) q.el.hidden = !pass(q); });
+    if (panels.fc) { var prev = fcVisible[fcIdx]; fcVisible = fcCards.filter(pass); var k = fcVisible.indexOf(prev); if (cur === "fc") fcGo(k < 0 ? 0 : k); }
+    Object.keys(panels).forEach(function (k) {
+      if (k === "fc") return;
+      var em = panels[k].querySelector(".ae-empty");
+      var any = allQ.some(function (q) { return q.tab === k && !q.el.hidden; });
+      if (!any && !em) { em = h("div", "ae-empty", "No hay preguntas con este filtro."); panels[k].appendChild(em); }
+      if (em) em.hidden = any;
+    });
+    refreshCounts();
+  }
+  function refreshCounts() {
+    var tot = 0, ok = 0, ans = 0;
+    TABS.forEach(function (t) {
+      var qs = allQ.filter(function (q) { return q.tab === t[0]; });
+      var a = qs.filter(function (q) { return st[q.id]; }), g = a.filter(function (q) { return st[q.id].ok; });
+      var b = tabsBar.querySelector('[data-tab="' + t[0] + '"] .n');
+      if (b) b.textContent = t[0] === "fc" ? g.length + "/" + qs.length : (a.length ? g.length + "/" + a.length : qs.length);
+      if (t[0] !== "fc") { tot += qs.length; ok += g.length; ans += a.length; }
+    });
+    var sc = document.getElementById("score");
+    var fc = allQ.filter(function (q) { return q.fc; }), fs = fc.filter(function (q) { return st[q.id] && st[q.id].k; }).length;
+    if (sc) sc.textContent = ok + " bien de " + ans + " respondidas · " + tot + " preguntas" + (fc.length ? " · tarjetas " + fs + "/" + fc.length : "");
+  }
+
+  show();
+  typeset(root);
+
+  // sincronización con la base del artifact
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db"); if (!db) return;
+      col = db.collection("autoeval");
+      col.onSnapshot(function (snap) {
+        var docs = snap.docs || snap, nst = {};
+        docs.forEach(function (d) { var v = typeof d.data === "function" ? d.data() : d.data; if (v) { delete v.at; nst[d.id] = v; } });
+        // lo local que todavía no subió se mantiene
+        Object.keys(st).forEach(function (k) { if (!(k in nst)) nst[k] = st[k]; });
+        st = nst; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+        allQ.forEach(function (q) { q.render(); }); show();
+      }, function (e) { console.warn(e); });
+      // subir lo que había solo en este navegador
+      Object.keys(st).forEach(function (k) { col.doc(k).set(Object.assign({ at: new Date().toISOString() }, st[k])).catch(function () {}); });
+    } catch (e) { console.warn("autoeval sin base:", e); col = null; }
+  })();
+})();
+</script>
+<!--/AUTOEVAL-->
+
+<!--IMPRIMIR-->
+<style id="imprimir-css">
+/* ---------- Imprimir / PDF A4 (esqueleto/imprimir.html, se inserta con add_print.py) ---------- */
+.print-btn { flex: none; font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.print-btn:hover { filter: brightness(1.1); }
+#imprimir-dlg { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); font-family: var(--f-body); }
+#imprimir-dlg::backdrop { background: rgba(10, 16, 30, .45); }
+#imprimir-dlg form { padding: 18px 20px 16px; }
+#imprimir-dlg h2 { font-size: 21px; margin: 0 0 4px; }
+#imprimir-dlg .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px 10px; }
+#imprimir-dlg legend { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+#imprimir-dlg label { display: flex; gap: 8px; align-items: baseline; font-size: 15px; padding: 3px 0; cursor: pointer; }
+#imprimir-dlg .cols { columns: 2 170px; column-gap: 14px; }
+#imprimir-dlg .cols label { break-inside: avoid; }
+#imprimir-dlg .mini { font-family: var(--f-mono); font-size: 12px; display: flex; gap: 10px; margin-top: 4px; }
+#imprimir-dlg .mini button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+#imprimir-dlg .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg .acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+#imprimir-dlg .acts .st { flex: 1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 120px; }
+#imprimir-dlg .acts button { font-family: var(--f-mono); font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+#imprimir-dlg .acts button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#imprimir-dlg .acts button:disabled { opacity: .6; cursor: wait; }
+.p-only { display: none; }
+
+@page { size: A4 portrait; margin: 15mm 13mm 16mm; }
+
+@media print {
+  html:root, html:root[data-theme] {
+    --bg: #fff; --grid: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #c9d1de;
+    --accent: #1f4fb0; --accent-soft: #eaf0fc; --pos: #b42318; --neg: #1f4fb0;
+    --ok: #17663a; --ok-soft: #e8f5ee; --bad: #a3221b; --bad-soft: #fcebea; --hot: #9a4a07; --hot-soft: #fdf3e4;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { font-size: 13.5px; line-height: 1.45; }
+  body::before { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+
+  /* lo que en papel no sirve */
+  nav.tabs, #avance-box, .seen, .seen-row, figure.podcast, figure.clip, audio, video, .watch, #lb, .lb,
+  .print-btn, #imprimir-dlg, .more-link, body > footer, .quiz-item .btns, .p-excl, .p-hide { display: none !important; }
+  html:not(.p-filminas) figure.slides { display: none !important; }
+  .p-only { display: block; }
+
+  /* resoluciones escaneadas (imágenes dentro de los desplegables): fuera; el texto queda */
+  details img, details a.pg, details .pages, details .strip { display: none !important; }
+  details.p-solo-img { display: none !important; }
+  .p-ref { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; }
+  html.p-no-hints details.hint { display: none !important; }
+  html.p-no-res details.p-res, html.p-no-res .answer, html.p-no-res .p-ref { display: none !important; }
+
+  /* desplegables abiertos y sin caja */
+  details { border: 0 !important; background: none !important; margin: 6px 0 !important; border-radius: 0; }
+  details > summary { padding: 0 0 2px !important; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: default; }
+  details > summary::before { content: none !important; }
+  details .inner { padding: 0 0 0 10px !important; border-left: 2px solid var(--line); overflow: visible !important; }
+  details.hint > summary { color: var(--hot); }
+  .symbols summary { border: 0 !important; padding: 0 !important; display: block !important; }
+  .symbols dl { margin: 2px 0 !important; padding: 4px 0 4px 10px !important; border: 0 !important; border-left: 2px solid var(--line) !important; border-radius: 0 !important; gap: 2px 12px !important; background: none !important; }
+
+  /* tipografía para A4 */
+  header.top { padding: 0 0 4mm !important; }
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 21px !important; }
+  h3 { font-size: 16.5px !important; margin-top: 14px !important; }
+  h4 { font-size: 14.5px !important; margin-top: 14px !important; padding-top: 8px !important; }
+  .lead2, blockquote.clase, .ex, .trap, .note, .key, .lab-grid, table, .more-link, li { font-size: 13px !important; }
+  .lead2 { font-size: 14px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  section.block { padding: 0 !important; margin: 0 0 6mm; }
+  .sec-head { margin-bottom: 6px; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 10px !important; background: none !important; box-shadow: none !important; }
+  .sheet.problem { border: 1px solid var(--line) !important; border-radius: 6px !important; padding: 8px 10px !important; }
+  .sheet.problem.feat { border-color: var(--accent) !important; }
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .overview .sheet { border: 1px solid var(--line) !important; padding: 8px !important; border-radius: 6px !important; }
+
+  /* saltos de página */
+  section.tema, #repaso, #coloquio, #todos-practicos { break-before: page; }
+  #todos-practicos .part.todos ~ .part.todos { break-before: page; }
+  h2, h3, h4, .part-h, .feat-tag, summary, .sec-head { break-after: avoid; }
+  .formula, blockquote, figure, img, a.pg, .ex, .trap, .key, .lead2, details.symbols, details.hint, tr, .answer,
+  .problem.mini, .quiz-item, .outline li, ol.steps li, .lab-grid dd { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* fórmulas: sin barras de scroll */
+  .formula, .tbl, mjx-container { overflow: visible !important; max-width: none !important; }
+
+  /* imágenes de enunciados */
+  .problem img, a.pg img { width: auto !important; max-width: 100% !important; max-height: 115mm; margin: 4px 0 6px !important; object-fit: contain; border: 0 !important; }
+  .pages { display: block !important; }
+  .pages a.pg { display: block; text-align: center; margin: 0 0 4mm; }
+  .pages a.pg img { display: inline-block !important; max-width: 150mm !important; max-height: 228mm !important; border: 1px solid var(--line) !important; }
+
+  /* filminas (si se eligen): miniaturas en grilla */
+  figure.slides .strip { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; overflow: visible !important; }
+  figure.slides .sl { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  figure.slides .sl img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+  .quiz-item { grid-template-columns: 1fr !important; padding: 6px 0 !important; }
+}
+</style>
+<script>
+/* ---------- Imprimir / PDF A4: elegís qué secciones, se abren los desplegables, se sacan las resoluciones escaneadas ---------- */
+(function () {
+  if (window.__imprimir) return; window.__imprimir = true;
+  var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
+  var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
+  var NUNCA = { "todos-practicos": 1 };             // en papel van solo los 3 resueltos de cada tema; el resto se ve en la compu
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]")).filter(function (s) { return !NUNCA[s.id]; });
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  // botón en la barra de secciones (o arriba de todo si la página no tiene barra)
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "print-btn"; btn.textContent = "🖨️ PDF A4";
+  btn.title = "Imprimir o guardar como PDF (A4)";
+  var bar = document.querySelector("nav.tabs .wrap");
+  if (bar) bar.insertBefore(btn, bar.firstChild);
+  else { btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:20"; document.body.appendChild(btn); }
+
+  var dlg = document.createElement("dialog"); dlg.id = "imprimir-dlg";
+  var secHtml = sections.map(function (s) {
+    var h = s.querySelector(".sec-head h2, h2"); var name = h ? h.textContent.replace(/\s+/g, " ").trim() : s.id;
+    var on = s.id in (saved.sec || {}) ? saved.sec[s.id] : !OFF[s.id];
+    return '<label><input type="checkbox" name="sec" value="' + s.id + '"' + (on ? " checked" : "") + '> ' + name.replace(/</g, "&lt;") + '</label>';
+  }).join("");
+  var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
+  dlg.innerHTML = '<form method="dialog">' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí. Del práctico van solo los ejercicios resueltos de cada tema; la lista completa queda para la compu.</p>' +
+    '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
+    '<fieldset><legend>Incluir</legend>' +
+    '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
+    '<label><input type="checkbox" name="hints"' + opt("hints", true) + '> Pistas</label>' +
+    '<label><input type="checkbox" name="fil"' + opt("fil", false) + '> Filminas (miniaturas)</label></fieldset>' +
+    '<p class="tip">En el diálogo de impresión elegí <b>Guardar como PDF</b> (o tu impresora), tamaño <b>A4</b> y activá <b>Gráficos de fondo</b> para que salgan los recuadros de color.</p>' +
+    '<div class="acts"><span class="st"></span><button type="button" value="cancel" class="no">Cancelar</button><button type="button" class="go">Imprimir</button></div></form>';
+  document.body.appendChild(dlg);
+  var st = dlg.querySelector(".st"), go = dlg.querySelector(".go");
+  dlg.querySelectorAll("[data-all]").forEach(function (b) {
+    b.onclick = function () { var v = b.dataset.all === "1"; dlg.querySelectorAll('input[name="sec"]').forEach(function (i) { i.checked = v; }); };
+  });
+  dlg.querySelector(".no").onclick = function () { dlg.close(); };
+
+  function open() {
+    if (window.self !== window.top) {           // dentro del portal o de un visor: imprimir en pestaña propia
+      var w = null; try { w = window.open(location.href.split("#")[0] + "#imprimir", "_blank"); } catch (e) {}
+      if (w) return;
+    }
+    st.textContent = ""; go.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  btn.addEventListener("click", open);
+
+  // ---- preparar la página para papel y deshacer después ----
+  var undo = [];
+  function mark(el, cls) { el.classList.add(cls); undo.push(function () { el.classList.remove(cls); }); }
+  function add(node, ref, before) { ref.parentNode.insertBefore(node, before ? ref : ref.nextSibling); undo.push(function () { node.remove(); }); }
+  function restore() { while (undo.length) undo.pop()(); }
+
+  function prepare(o) {
+    restore();
+    var root = document.documentElement;
+    mark(root, "imprimiendo");
+    if (!o.res) mark(root, "p-no-res");
+    if (!o.hints) mark(root, "p-no-hints");
+    if (o.fil) mark(root, "p-filminas");
+    sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    Object.keys(NUNCA).forEach(function (id) { var s = document.getElementById(id); if (s) mark(s, "p-excl"); });
+    document.querySelectorAll("details").forEach(function (d) {
+      var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
+      if (/resoluci/i.test(label)) mark(d, "p-res");
+      if (!d.open) { d.open = true; undo.push(function () { d.open = false; }); }
+      if (!d.querySelector("img")) return;
+      var inner = d.cloneNode(true);
+      inner.querySelectorAll("summary, img, a.pg, .pages, .src").forEach(function (x) { x.remove(); });
+      var txt = inner.textContent.replace(/\s+/g, " ").trim();
+      var note = document.createElement("p"); note.className = "p-only p-ref";
+      if (txt.length < 30) {                     // solo fotos: se saca entero y queda una línea de referencia
+        mark(d, "p-solo-img");
+        note.textContent = "↳ " + (label.trim() || "Resolución") + ": escaneada, en la guía digital.";
+        add(note, d, false);
+      } else {                                   // texto propio + foto: queda el texto y una línea por la foto
+        d.querySelectorAll("a.pg, .pages").forEach(function (pg) {
+          if (pg.parentNode.closest(".pages")) return;
+          var prev = pg.previousElementSibling;
+          if (prev && (prev.matches("a.pg, .pages") || prev.classList.contains("p-ref"))) return;   // varias fotos seguidas: una sola línea
+          if (prev && prev.classList.contains("src") && /:\s*$/.test(prev.textContent)) mark(prev, "p-hide");
+          var n = note.cloneNode(); n.textContent = "↳ " + (prev && /:\s*$/.test(prev.textContent) ? prev.textContent.replace(/:\s*$/, "") : "Resolución escaneada") + ": en la guía digital.";
+          add(n, pg, true);
+        });
+      }
+    });
+    // encabezado de cada hoja con el título de la guía (Chrome 131+)
+    var css = document.createElement("style");
+    css.textContent = '@page { @top-left { content: "Física II · ' + title.replace(/["\\]/g, "").replace(/\s+/g, " ").trim() + '"; font: 9pt sans-serif; color: #6b7280; } @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #6b7280; } }';
+    add(css, document.head.lastChild, false);
+    // las imágenes con loading="lazy" que nunca se vieron no salen en el PDF: cargarlas antes
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { return i.offsetParent !== null || getComputedStyle(i).display !== "none"; })
+      .filter(function (i) { return !i.closest(".p-excl, details, html:not(.p-filminas) figure.slides"); });
+    var done = 0;
+    return Promise.all(imgs.map(function (i) {
+      i.loading = "eager";
+      var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+      return p.then(function () { done++; st.textContent = "Cargando imágenes " + done + "/" + imgs.length; });
+    })).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 150); }); }); });
+  }
+
+  function read() {
+    var f = dlg.querySelector("form");
+    var o = { sec: [].slice.call(f.querySelectorAll('input[name="sec"]:checked')).map(function (i) { return i.value; }),
+      res: f.res.checked, hints: f.hints.checked, fil: f.fil.checked };
+    var s = { res: o.res, hints: o.hints, fil: o.fil, sec: {} };
+    f.querySelectorAll('input[name="sec"]').forEach(function (i) { s.sec[i.value] = i.checked; });
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {}
+    return o;
+  }
+
+  go.onclick = function () {
+    var o = read();
+    if (!o.sec.length) { st.textContent = "Elegí al menos una sección"; return; }
+    go.disabled = true; st.textContent = "Preparando…";
+    prepare(o).then(function () {
+      dlg.close();
+      setTimeout(function () { window.print(); }, 50);
+    });
+  };
+  window.addEventListener("afterprint", function () { if (document.documentElement.classList.contains("imprimiendo")) setTimeout(restore, 300); });
+  // Ctrl+P sin pasar por el botón: imprime con la última configuración
+  window.addEventListener("beforeprint", function () {
+    if (!document.documentElement.classList.contains("imprimiendo")) { prepare(read()); }
+  });
+  // para generar el PDF sin diálogo (portal/pdf o pruebas): window.__prepararImpresion({...})
+  window.__prepararImpresion = function (o) {
+    o = o || {}; var base = read();
+    return prepare({ sec: o.sec || base.sec, res: o.res !== undefined ? o.res : base.res, hints: o.hints !== undefined ? o.hints : base.hints, fil: !!o.fil });
+  };
+  if (location.hash === "#imprimir") setTimeout(open, 300);
+})();
+</script>
+<!--/IMPRIMIR-->

@@ -1,0 +1,84 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Ferromagnetismo, histéresis, imanes y circuitos magnéticos</h2><span class="tag">puntos 9.2, 9.3 y 9.4 · clase 09 (15:06–28:00)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ la histéresis y Hopkinson.</b> El 9.2 (curvas y ciclo de histéresis) y el 9.3 (circuitos magnéticos) salieron 2 veces cada uno en coloquio; el 9.4 (imán permanente), nunca. Los ejercicios de toroide con entrehierro son la versión de esta unidad del práctico.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> curva de primera imanación y saturación, ciclo de histéresis con remanencia y coercitividad, energía del ciclo, reluctancia y ley de Hopkinson.</li>
+    <li><b>Para tener en cuenta:</b> los tres vectores en un imán permanente, circuitos serie y paralelo.</li>
+  </ul></div>
+  <div class="sheet" id="t-ferro">
+    <h3>Sustancias ferromagnéticas. Histéresis. Imán permanente. Circuitos magnéticos <span class="src">· 9.2 · 9.3 · 9.4</span></h3>
+    <p class="lead2">En los ferromagnéticos B no es proporcional a H: depende de cuánto H se aplicó y también de la historia del material. Eso permite hacer imanes permanentes (el material "recuerda") y también núcleos de transformadores, donde se busca lo contrario.</p>
+
+    <h4>1. Curvas características: primera imanación y saturación <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Anillo de Rowland desmagnetizado; se aumenta la corriente desde cero y se mide B en función de H (filminas 310–311):</p>
+    <ul>
+      <li>\(B(H)\) <b>no es lineal</b>: sube despacio, después muy rápido (los dominios se alinean) y al final casi se aplana.</li>
+      <li><b>Saturación:</b> a partir de cierto \(H_s\) todos los dominios ya están alineados y \(M\) es constante. B solo crece por el término \(\mu_0H\), lineal y con pendiente \(\mu_0\).</li>
+      <li>La permeabilidad \(\mu = B/H\) no es constante: tiene un <b>máximo</b> en el punto donde la recta desde el origen es tangente a la curva B(H). La susceptibilidad tiene la misma forma.</li>
+    </ul>
+{{Q 09 16:15}}Vemos que las curvas de campo magnético y de permeabilidad absoluta son curvas no lineales. El valor máximo de permeabilidad absoluta resulta de la tangente a la recta que parte del origen y corta la curva de B. A partir de un valor H llamado de saturación, B crece linealmente en función de H. Esto es así porque llegada la saturación del material la magnetización es una constante.{{/Q}}
+
+    <h4>2. Ciclo de histéresis <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Con una corriente que va y viene (por ejemplo senoidal) en el anillo (filmina 312):</p>
+    <ol class="steps">
+      <li>Desde el origen, B sigue la <b>curva de primera imanación</b> hasta \(H'\).</li>
+      <li>Se baja la corriente: B <b>no vuelve</b> por el mismo camino, queda por arriba. Con \(I = 0\) (\(H = 0\)) queda un campo <b>remanente</b> \(B_r = \mu_0M\): el material quedó imantado.</li>
+      <li>Para anular B hay que invertir la corriente hasta \(-H_c\), la excitación <b>coercitiva</b>.</li>
+      <li>Se sigue hasta \(-H'\), se vuelve hasta \(+H'\), y se cierra un lazo: el <b>ciclo de histéresis</b> (del griego "retraso").</li>
+    </ol>
+    <ul>
+      <li><b>Memoria:</b> para un mismo H, B puede tener tres valores distintos según la historia.</li>
+      <li><b>Desmagnetizar:</b> aplicar alterna cuya amplitud baja de a poco hasta cero, o calentar por encima de la <b>temperatura de Curie</b> (el material pasa a paramagnético) y enfriar sin campo.</li>
+      <li><b>Duros y blandos:</b> ciclo ancho (gran \(H_c\) y \(B_r\)) para imanes permanentes; ciclo angosto para núcleos de transformadores y motores, que se recorren 50 veces por segundo.</li>
+    </ul>
+    <div class="formula">\[ \begin{gathered} \oint H\,dB = \text{área del ciclo} \ \ [\text{J/m}^3] \\[6pt] P_{\text{hist}} = (\text{área})\cdot V\cdot f \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>área</dt><dd>energía por unidad de volumen que se disipa como calor en cada ciclo (A/m · T = J/m³)</dd><dt>\(V\)</dt><dd>volumen del núcleo</dd><dt>\(f\)</dt><dd>ciclos por segundo</dd></dl></details>
+    <p><b>Energía del ciclo:</b> recorrer el ciclo cuesta energía que se convierte en calor en el núcleo. Se suma a las pérdidas por corrientes de Foucault (U8). Por eso los transformadores usan materiales de ciclo angosto y núcleos laminados.</p>
+{{Q 09 18:25}}Cuando la corriente es cero, H es igual a cero ampere vuelta sobre metro y el valor de B es el del campo magnético remanente, que es igual a mu sub cero por M. Sigue disminuyendo la intensidad de corriente hasta que se hace cero el campo magnético. En ese punto se alcanza el valor de excitación magnética coercitiva H sub c. Entonces el material queda magnetizado, o con memoria del estado anterior.{{/Q}}
+{{Q 09 20:36}}Para que el material recorra el ciclo hay que aportar energía, y ésta se transforma en calor en el núcleo además de la energía por efecto Joule de las corrientes inducidas o parásitas. El análisis dimensional del área del ciclo de histéresis muestra que H por B es joule sobre metro cúbico.{{/Q}}
+
+    <h4>3. Los tres vectores en un imán permanente <span class="prio read">Para tener en cuenta</span></h4>
+    <p>Barra ferromagnética magnetizada uniforme, sin corrientes de conducción (filminas 313–314):</p>
+    <ul>
+      <li><b>\(\vec B\):</b> líneas cerradas (\(\oint\vec B\cdot d\vec S = 0\)); adentro van de S a N, afuera de N a S. Es como un solenoide con corriente \(I_m\).</li>
+      <li><b>\(\mu_0\vec M\):</b> solo existe <b>dentro</b> del material, de S a N.</li>
+      <li><b>\(\mu_0\vec H = \vec B - \mu_0\vec M\):</b> afuera coincide con B. Adentro, como \(\oint\vec H\cdot d\vec l = 0\) (no hay corriente de conducción) y afuera H va en el sentido de recorrido, adentro tiene que ir <b>al revés</b>: \(\mu_0|M| &gt; |B|\) y H apunta de N a S. Es el <b>campo desmagnetizante</b>.</li>
+      <li>Las líneas de H <b>no son cerradas</b>: nacen en el polo norte y mueren en el sur, como las de E en cargas. De ahí el concepto de <b>polos o masas magnéticas</b>.</li>
+    </ul>
+{{Q 09 22:51}}Las líneas de H entonces no son continuas en sentido: nacen en el polo superior norte y terminan en el polo inferior sur, por lo que el flujo de H a través de la superficie gaussiana no es nulo como el del campo magnético B.{{/Q}}
+
+    <h4>4. Circuitos magnéticos: ley de Hopkinson <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · anillo de Rowland (filminas 315–318)</b>
+      <ol class="steps">
+        <li><b>Circuito magnético:</b> el camino cerrado que forman las líneas de B (el núcleo).</li>
+        <li>Ampère para H: \(\oint\vec H\cdot d\vec l = NI\).</li>
+        <li>Flujo: \(\Phi = BS = \mu HS\), así que \(H = \dfrac{\Phi}{\mu S}\).</li>
+        <li>Reemplazando: \(\Phi\oint\dfrac{dl}{\mu S} = NI\). La integral es la <b>reluctancia</b> \(\mathcal R\).</li>
+        <li><b>Hopkinson:</b> \(\Phi = \dfrac{NI}{\mathcal R}\). Anillo de Rowland: \(\mathcal R = \dfrac{2\pi r_m}{\mu S}\), \(\Phi = \dfrac{NI\,\mu S}{2\pi r_m}\).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \Phi = \frac{\text{fmm}}{\mathcal R} = \frac{NI}{\mathcal R} \\[6pt] \mathcal R = \oint\frac{dl}{\mu S} = \frac{l}{\mu S} \ \ [\text{A·v/Wb}] \\[6pt] \text{serie: } \mathcal R = \mathcal R_1 + \mathcal R_2 + \dots \\[6pt] \text{paralelo: } \frac{1}{\mathcal R} = \frac{1}{\mathcal R_1} + \frac{1}{\mathcal R_2} + \dots \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\Phi\)</dt><dd>flujo magnético en el núcleo [Wb] (hace de "corriente")</dd><dt>\(NI\)</dt><dd>fuerza magnetomotriz [A·vuelta] (hace de "fem")</dd><dt>\(\mathcal R\)</dt><dd>reluctancia [A·v/Wb] (hace de "resistencia"): crece con el largo, baja con μ y con la sección</dd></dl></details>
+    <ul>
+      <li><b>Es la ley de Ohm magnética:</b> fmm ↔ fem, flujo ↔ corriente, reluctancia ↔ resistencia, \(\mu\) ↔ conductividad.</li>
+      <li><b>Serie</b> (filmina 319): las líneas pasan por varios materiales uno detrás de otro, por ejemplo hierro y un <b>entrehierro</b> de aire.</li>
+      <li><b>Entrehierro:</b> como \(\mu_{\text{aire}} = \mu_0\) es miles de veces menor que la del hierro, un milímetro de aire puede tener más reluctancia que todo el núcleo. En el intensivo 38.1: 20 cm de hierro con \(\mu_r = 8000\) aportan \(0{,}2/8000 = 2{,}5\times10^{-5}\) m "equivalentes" y 1 mm de aire aporta \(10^{-3}\) m: el aire se lleva el 98 %.</li>
+      <li><b>Paralelo</b> (filmina 320): el flujo se reparte entre ramas del núcleo.</li>
+    </ul>
+{{Q 09 26:08}}Ese valor de reluctancia magnética, que es la resistencia que presenta el material magnético a las líneas de campo magnético, se mide en ampere vuelta sobre weber. Y la ley de Ohm magnética, también llamada ley de Hopkinson, establece que el flujo magnético es igual a la fuerza magnetomotriz sobre la reluctancia.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=906" target="_blank" rel="noopener">09 · 15:06 Ferromagnetismo</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1040" target="_blank" rel="noopener">09 · 17:20 Histéresis</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1236" target="_blank" rel="noopener">09 · 20:36 Imán permanente</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1440" target="_blank" rel="noopener">09 · 24:00 Hopkinson</a></div>
+    <figure class="slides" data-k="ferro">
+      <figcaption><b>Filminas de la cátedra</b> · Curvas características (310–311) · ciclo de histéresis (312) · imán permanente (313–314) · Hopkinson (315–318) · serie y paralelo (319–320).</figcaption>
+      <div class="strip">{{STRIP:310-320}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

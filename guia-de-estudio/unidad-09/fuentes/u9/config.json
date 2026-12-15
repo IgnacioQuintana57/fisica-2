@@ -1,0 +1,15 @@
+{
+  "temas": {
+    "1": "Magnetización: B, M y H",
+    "2": "Histéresis y Hopkinson"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El 36.3 y el adicional del intensivo y el 9.2.12 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">El 38.1 del intensivo y los 9.1.1 y 9.2.13 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>"
+  },
+  "videos": {
+    "09": "1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad IX",
+  "nav_texto": "Prácticos U-IX"
+}

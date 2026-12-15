@@ -1,0 +1,102 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · B, H y M en un toroide con núcleo</div>
+    <h3>Intensivo 36.3 · toroide de 500 vueltas, 50 cm, 0,3 A, μ<sub>r</sub> = 600</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.2 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i02.webp" target="_blank" rel="noopener"><img src="media/intensivo/i02.webp" alt="Enunciado del 36.3: toroide de 500 vueltas con circunferencia media de 50 cm y 0,3 A, permeabilidad relativa 600. a) Campo magnético en el núcleo. b) Intensidad magnética. c) Parte del campo debida a las corrientes superficiales." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(H = NI/l\) no depende del núcleo. \(B = \mu_0\mu_rH\). Las corrientes superficiales son la magnetización: \(M = \chi_rH = (\mu_r - 1)H\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>b) H:</b> \(H = \dfrac{NI}{l} = \dfrac{500\cdot0{,}3}{0{,}5} = 300\) A·v/m.</li>
+        <li><b>a) B:</b> \(B = \mu_0\mu_rH = 4\pi\times10^{-7}\cdot600\cdot300 = 0{,}226\) T.</li>
+        <li><b>c) M:</b> \(M = (\mu_r - 1)H = 599\cdot300 = 179\,700\) A/m. Su aporte al campo es \(\mu_0M = 0{,}2258\) T, el 99,8 % de B: casi todo el campo lo ponen las corrientes amperianas.</li>
+      </ol>
+      <div class="answer">B = 0,22 T · H = 300 A·v/m · M = 179 700 A/m (coinciden con la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i03.webp" target="_blank" rel="noopener"><img src="media/intensivo/i03.webp" alt="Resolución de la cátedra del 36.3" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · lo mismo, en un anillo de Rowland</div>
+    <h3>Cuadernillo 9.2.12 · anillo de Rowland de 500 vueltas, 12 cm de diámetro, 0,3 A, μ<sub>r</sub> = 600</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 9.2.12 · con respuestas de la cátedra</p>
+    <p>Un anillo de Rowland de 500 vueltas y 12 cm de diámetro medio lleva 0,3 A; la permeabilidad relativa del núcleo es 600. a) Densidad de flujo en el núcleo. b) Excitación magnética. c) ¿Qué parte de B se debe a corrientes superficiales? d) Dibujar los vectores.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">El largo del camino es \(\pi d\). La parte de las corrientes superficiales es \(\mu_0M/B = (\mu_r - 1)/\mu_r\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>b)</b> \(l = \pi\cdot0{,}12 = 0{,}377\) m → \(H = 150/0{,}377 = 398\) A·v/m.</li>
+        <li><b>a)</b> \(B = \mu_0\cdot600\cdot398 = 0{,}300\) T.</li>
+        <li><b>c)</b> \(\dfrac{\mu_0M}{B} = \dfrac{\mu_r - 1}{\mu_r} = \dfrac{599}{600} = 99{,}83\) %.</li>
+        <li><b>d)</b> Dentro del núcleo, \(\vec B\), \(\vec H\) y \(\vec M\) son tangentes a la circunferencia media y apuntan para el mismo lado (paramagnético o ferro), con \(\mu_0M\) casi igual a B y \(\mu_0H\) 600 veces más chico.</li>
+      </ol>
+      <div class="answer">0,301 T · 398 A·v/m · 99,83 % (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · permeabilidad y momento magnético por átomo</div>
+    <h3>Intensivo adicional · solenoide con 6,5×10⁻⁴ T en vacío y 1,4 T con hierro</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.6 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i08.webp" target="_blank" rel="noopener"><img src="media/intensivo/i08.webp" alt="Enunciado: un solenoide tiene 6,5 por 10 a la menos 4 T con núcleo vacío y 1,4 T lleno de hierro. a) Permeabilidad relativa. b) Momento magnético promedio de un átomo de hierro, con densidad 7,87 por 10 a la 3 kg por metro cúbico y masa molar 0,0558 kg por mol." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\mu_r = B/B_0\). La magnetización es \(M = (B - B_0)/\mu_0\), momento por volumen: dividila por los átomos por metro cúbico, \(n = \delta N_A/U\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(\mu_r = 1{,}4/6{,}5\times10^{-4} = 2154 \approx 2200\).</li>
+        <li><b>M:</b> \(M = \dfrac{B - B_0}{\mu_0} = \dfrac{1{,}399}{4\pi\times10^{-7}} = 1{,}11\times10^6\) A/m.</li>
+        <li><b>Átomos por m³:</b> \(n = \dfrac{7870\cdot6{,}02\times10^{23}}{0{,}0558} = 8{,}49\times10^{28}\).</li>
+        <li><b>b)</b> \(m = M/n = 1{,}31\times10^{-23}\) J/T (A·m²), del orden de un magnetón de Bohr (\(9{,}27\times10^{-24}\)).</li>
+      </ol>
+      <div class="answer">μ<sub>r</sub> ≈ 2200 · 1,31×10⁻²³ J/T por átomo (coinciden con la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i09.webp" target="_blank" rel="noopener"><img src="media/intensivo/i09.webp" alt="Resolución de la cátedra del adicional" loading="lazy"></a></div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 3 · circuito magnético con entrehierro (Hopkinson)</div>
+    <h3>Intensivo 38.1 · núcleo de 20 cm, μ<sub>r</sub> = 8000, entrehierro de 1 mm, flujo de 10⁻⁴ Wb</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/practicos-intensivo-lazarte/09-propiedades-magneticas.pdf" target="_blank" rel="noopener">práctico intensivo de Pérez Lucero y Lazarte</a> (es el 9.2.4 del cuadernillo) · con resolución de la cátedra</p>
+    <figure class="enun"><a class="pg" href="media/intensivo/i06.webp" target="_blank" rel="noopener"><img src="media/intensivo/i06.webp" alt="Enunciado del 38.1: a) corriente en el arrollamiento para producir un flujo de 10 a la menos 4 Wb con permeabilidad relativa 8000. b) fmm necesaria con entrehierro. Datos: l total 20 cm, l0 1 mm, A 3 cm cuadrados, N 1000." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hierro y aire en serie: \(\mathcal R = \dfrac{l - l_0}{\mu_0\mu_rA} + \dfrac{l_0}{\mu_0A}\). Después fmm \(= \Phi\mathcal R\) e \(I = \text{fmm}/N\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>Reluctancia:</b> \(\mathcal R = \dfrac{1}{\mu_0A}\left(\dfrac{0{,}199}{8000} + 0{,}001\right) = \dfrac{1{,}025\times10^{-3}}{4\pi\times10^{-7}\cdot3\times10^{-4}} = 2{,}72\times10^6\) A·v/Wb.</li>
+        <li><b>b) fmm:</b> \(\Phi\mathcal R = 10^{-4}\cdot2{,}72\times10^6 = 272\) A·v.</li>
+        <li><b>a) Corriente:</b> \(I = 272/1000 = 0{,}27\) A.</li>
+        <li><b>Ojo con el enunciado:</b> el a) dice 800 vueltas, pero los datos dicen \(N = 1000\), y la cátedra usa 1000. Con 800 daría 0,34 A.</li>
+        <li><b>Lo importante:</b> el milímetro de aire tiene \(\approx40\) veces más reluctancia que los 20 cm de hierro.</li>
+      </ol>
+      <div class="answer">fmm ≈ 271 A·v · I ≈ 0,271 A (con N = 1000, como la cátedra)</div>
+      <p class="src" style="margin-top:10px">Resolución de la cátedra:</p>
+      <div class="pages"><a class="pg" href="media/intensivo/i07.webp" target="_blank" rel="noopener"><img src="media/intensivo/i07.webp" alt="Resolución de la cátedra del 38.1" loading="lazy"></a></div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 3 · toroide con núcleo y energía (resuelto por la cátedra)</div>
+    <h3>Cuadernillo 9.1.1 · toroide de 20 cm, 4 cm², 700 vueltas, χ = 100, 2 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio resuelto 9.1.1</p>
+    <p>Un toroide de radio medio 20 cm, sección 4 cm² y 700 vueltas se llena con un acero de susceptibilidad magnética 100. Con 2 A: a) B dentro del toroide; b) energía magnética almacenada.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\mu_r = 1 + \chi = 101\). Para la energía, \(L = N^2/\mathcal R = \mu N^2S/l\) y \(U = \frac12LI^2\) (U8).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(B = \mu_0\mu_r\dfrac{NI}{2\pi r} = 4\pi\times10^{-7}\cdot101\cdot\dfrac{1400}{1{,}257} = 0{,}14\) T.</li>
+        <li><b>b)</b> \(L = \dfrac{\mu N^2S}{l} = \dfrac{4\pi\times10^{-7}\cdot101\cdot700^2\cdot4\times10^{-4}}{1{,}257} = 0{,}0197\) H → \(U = \frac12LI^2 = 0{,}039\) J.</li>
+        <li>Fijate que \(L = N^2/\mathcal R\): una inductancia es grande si su núcleo tiene poca reluctancia.</li>
+      </ol>
+      <div class="answer">B = 0,14 T · U = 0,039 J (resolución de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 3 · coercitividad: desimanar una barra</div>
+    <h3>Cuadernillo 9.2.13 · barra con fuerza coercitiva 4×10³ A/m en un solenoide de 12 cm y 60 espiras</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 9.2.13 · con respuesta de la cátedra</p>
+    <p>Una barra imanada tiene una fuerza coercitiva de \(4\times10^3\) A/m. Se la quiere desimanar dentro de un solenoide de 12 cm y 60 espiras. ¿Qué corriente hay que hacer circular? Explicar cómo se haría la experiencia.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay que llegar a \(H = H_c\) en sentido contrario a la magnetización: \(H = NI/l\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(I = \dfrac{H_cl}{N} = \dfrac{4000\cdot0{,}12}{60} = 8\) A.</li>
+        <li><b>Cómo:</b> se pone la barra en el solenoide con la corriente en el sentido que crea H <b>opuesto</b> a la magnetización y se sube hasta 8 A. Al llegar a \(H_c\), B se anula.</li>
+        <li>Pero si se corta la corriente ahí, el material no queda en cero: sigue su ciclo y vuelve a tener algo de remanencia. Para desmagnetizar bien: alterna con amplitud que baja de a poco hasta cero (o calentar por encima de la temperatura de Curie).</li>
+      </ol>
+      <div class="answer">I = 8 A (coincide con la respuesta de la cátedra)</div>
+    </div></details>
+  </div>

@@ -1,0 +1,79 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Magnetización: los vectores B, M y H, y los tres tipos de materiales</h2><span class="tag">punto 9.1 · clase 09 (00:00–15:06)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ.</b> El 9.1 salió <b>7 veces de 42</b> en coloquio: es de los temas de bloque 3 más pedidos después de Maxwell. Tenés que poder hacer la cadena completa en el toroide: permeabilidad relativa → magnetización M (corrientes amperianas) → Ampère generalizada → excitación H → susceptibilidad → \(B = \mu_0(H + M)\), y explicar con un modelo los tres tipos de materiales.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> puntos 1 a 4.</li>
+    <li><b>Para tener en cuenta:</b> el modelo de los dos electrones del diamagnetismo, con la fuerza de Lorentz (punto 5).</li>
+  </ul></div>
+  <div class="sheet" id="t-magnetizacion">
+    <h3>Campos magnéticos en medios materiales. Magnetización, excitación y susceptibilidad <span class="src">· 9.1</span></h3>
+    <p class="lead2">Hasta acá todos los campos magnéticos estaban en el vacío. Si adentro de un toroide se pone un núcleo de hierro, el campo se multiplica por cientos o miles. La razón es que los átomos son pequeñas espiras de corriente (electrones girando) que el campo externo alinea, y que suman su propio campo.</p>
+
+    <h4>1. Permeabilidad relativa y clasificación de los materiales <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Toroide de \(N\) vueltas y radio medio \(R_m\) con corriente \(I\) (filmina 294). En vacío, Ampère da \(B_0\); con un núcleo material, el campo se multiplica por \(k_m\):</p>
+    <div class="formula">\[ \begin{gathered} B_0 = \frac{\mu_0NI}{2\pi R_m} \\[6pt] B = k_mB_0 = \mu_rB_0 \\[6pt] \mu = k_m\mu_0 \ \ [\text{T·m/A}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(B_0\)</dt><dd>campo con el núcleo vacío [T]</dd><dt>\(k_m = \mu_r\)</dt><dd>permeabilidad magnética relativa (sin unidades)</dd><dt>\(\mu\)</dt><dd>permeabilidad magnética absoluta del material</dd><dt>\(R_m\)</dt><dd>radio medio del toroide; \(2\pi R_m\) es la longitud del camino magnético</dd></dl></details>
+    <div class="tbl"><table>
+      <tr><th>Tipo</th><th>\(k_m\)</th><th>¿Depende de \(B_0\)?</th><th>Ejemplos</th></tr>
+      <tr><td><b>Diamagnético</b></td><td>apenas menor que 1</td><td>no (sí de la temperatura)</td><td>helio, argón, agua, bismuto, cobre</td></tr>
+      <tr><td><b>Paramagnético</b></td><td>apenas mayor que 1</td><td>no (sí de la temperatura)</td><td>oxígeno, sodio, aluminio, platino</td></tr>
+      <tr><td><b>Ferromagnético</b></td><td>mucho mayor que 1 (cientos a miles)</td><td><b>sí</b>, y de la temperatura</td><td>hierro, níquel, cobalto, gadolinio</td></tr>
+    </table></div>
+    <p>En el gráfico \(k_m(B_0)\) (filmina 296) dia y para son rectas horizontales pegadas a 1; el ferro es una curva con un máximo.</p>
+{{Q 09 00:01}}En vacío, el campo magnético generado obtenido a partir de la ley de Ampère es B sub cero igual a mu sub cero por N por I sobre 2 pi por R sub m. Se deduce que con un medio material como núcleo ese campo magnético se ve incrementado con respecto al campo en el vacío un valor k sub m o mu sub r, que se denomina permeabilidad magnética relativa del material.{{/Q}}
+
+    <h4>2. Vector magnetización M: corrientes amperianas <span class="prio must">SÍ O SÍ</span></h4>
+    <p><b>Teoría de Ampère</b> (filmina 297): dentro del material hay <b>corrientes magnetizantes</b> (amperianas), cada una con su momento magnético \(d\vec m = I\,d\vec S\). Sin campo externo están orientadas al azar y la suma da cero; con campo, se alinean y la suma ya no es cero.</p>
+    <div class="formula">\[ \begin{gathered} \vec M = \frac{\sum d\vec m}{dV} \ \ [\text{A/m}] \\[6pt] \text{toroide: } M = I_m\frac{N}{l} = \frac{I_mN}{2\pi R_m} \\[6pt] \oint\vec M\cdot d\vec l = NI_m \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec M\)</dt><dd>magnetización: momento magnético por unidad de volumen [A/m]</dd><dt>\(I_m\)</dt><dd>corriente magnetizante (amperiana) que equivale al material</dd><dt>\(N/l\)</dt><dd>vueltas por unidad de longitud del arrollamiento</dd></dl></details>
+    <p><b>Cómo se llega</b> (filminas 298–300): se imagina una "bobina imaginaria" en la superficie del núcleo, con tantas espiras como la real y corriente \(I_m\). Para una tajada de sección \(S\) y largo \(\Delta l\): \(M = \dfrac{I_mS\,n\Delta l}{S\Delta l} = I_mn\). Multiplicando por \(2\pi R\) sale la circulación de M.</p>
+{{Q 09 04:10}}Cuando el material se encuentra desmagnetizado, la suma de los diferenciales de momento magnético es igual a cero, en tanto que cuando el material está magnetizado la suma de todos los diferenciales de momento magnético resulta distinta de cero. Se define el vector magnetización como la sumatoria de todos los diferenciales de momento magnético por unidad de volumen. La unidad de medida de este vector es el ampere sobre metro.{{/Q}}
+
+    <h4>3. Vector excitación H y ley de Ampère generalizada <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · de Ampère a H (filminas 301–303)</b>
+      <ol class="steps">
+        <li>Ampère con <b>todas</b> las corrientes encerradas, la de conducción y la magnetizante: \(\oint\vec B\cdot d\vec l = \mu_0(NI + NI_m)\).</li>
+        <li>Se reemplaza \(NI_m = \oint\vec M\cdot d\vec l\): \(\oint\vec B\cdot d\vec l = \mu_0NI + \mu_0\oint\vec M\cdot d\vec l\).</li>
+        <li>Se pasa todo a un lado: \(\oint\left(\dfrac{\vec B}{\mu_0} - \vec M\right)\cdot d\vec l = NI\).</li>
+        <li>Se define la <b>excitación magnética</b> \(\vec H = \dfrac{\vec B}{\mu_0} - \vec M\). Queda \(\oint\vec H\cdot d\vec l = NI\): <b>H depende solo de las corrientes de conducción</b>, las que uno controla.</li>
+        <li>Toroide: \(H = \dfrac{NI}{l} = \dfrac{NI}{2\pi R_m}\), con el núcleo que sea.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} \vec H = \frac{\vec B}{\mu_0} - \vec M \ \ [\text{A·v/m}] \\[6pt] \oint\vec H\cdot d\vec l = NI = \text{fmm} \\[6pt] \vec B = \mu_0(\vec H + \vec M) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec H\)</dt><dd>excitación (o intensidad) magnética [A·vuelta/m]: la parte del campo que ponen las corrientes de conducción</dd><dt>\(NI\)</dt><dd>fuerza magnetomotriz (fmm) [A·vuelta]</dd><dt>\(\vec B\)</dt><dd>campo magnético total [T]: lo que hace fuerza</dd></dl></details>
+    <p class="trap"><b>Los tres vectores, en una frase cada uno:</b> \(\vec H\) es lo que ponés con la corriente; \(\vec M\) es la respuesta del material; \(\vec B\) es el resultado, \(\mu_0(\vec H + \vec M)\). Las tres circulaciones (\(\oint\vec B\), \(\oint\vec M\), \(\oint\vec H\)) forman la <b>ley de Ampère generalizada</b>.</p>
+{{Q 09 07:23}}Por la ley de Ampère, la circulación de B a lo largo de ese camino cerrado es igual a mu sub cero por el total de corriente encerrada, que en este caso es N por la corriente de conducción más N por la corriente de magnetización. Podemos deducir que la circulación de B sobre mu sub cero menos M por el diferencial de l es igual a N por I. El integrando B sobre mu sub cero menos M se denomina vector excitación magnética y se mide en ampere vuelta sobre metro.{{/Q}}
+
+    <h4>4. Susceptibilidad magnética <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} \chi_r = \frac{M}{H} \\[6pt] B = \mu_0H\left(1 + \frac MH\right) = B_0(1 + \chi_r) \\[6pt] k_m = 1 + \chi_r = \frac{\mu}{\mu_0} \\[6pt] \chi = \mu_0\chi_r \ \ [\text{T·m/A}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\chi_r\)</dt><dd>susceptibilidad magnética relativa (sin unidades): cuánto se magnetiza el material por cada A/m de excitación</dd><dt>\(\chi\)</dt><dd>susceptibilidad absoluta</dd><dt>\(B_0 = \mu_0H\)</dt><dd>el campo que habría sin núcleo</dd></dl></details>
+    <ul>
+      <li>Diamagnéticos: \(\chi_r &lt; 0\) (muy chica). Paramagnéticos: \(\chi_r &gt; 0\) (muy chica). Ferromagnéticos: \(\chi_r \gg 0\) y variable.</li>
+      <li><b>Ejemplo (intensivo 36.3, cuadernillo 9.2.2):</b> toroide de 500 vueltas, \(l = 0{,}5\) m, 0,3 A, \(\mu_r = 600\). \(H = NI/l = 300\) A·v/m; \(B = \mu_0\mu_rH = 0{,}226\) T; \(M = (\mu_r - 1)H = 179\,700\) A/m. Casi todo el campo lo pone el material.</li>
+    </ul>
+{{Q 09 09:38}}El campo magnético total es igual a mu sub cero por H más mu sub cero por M. Sacando factor común mu sub cero por H nos queda un paréntesis de 1 más M sobre H, pero M sobre H es lo que denominamos chi sub r, y mu sub cero por H es el campo magnético con núcleo vacío. A la suma de 1 más chi sub r se le llama permeabilidad magnética relativa, que es el cociente entre mu y mu sub cero.{{/Q}}
+
+    <h4>5. Modelos del diamagnetismo, paramagnetismo y ferromagnetismo <span class="prio must">SÍ O SÍ</span></h4>
+    <ul>
+      <li><b>Diamagnetismo</b> (\(\chi_r &lt; 0\), \(\vec M\) opuesto a \(\vec H\), \(B &lt; B_0\); filminas 305–307). Los átomos <b>no</b> tienen momento magnético propio: dos electrones giran en sentidos contrarios y sus momentos se cancelan. Al aplicar B, la fuerza de Lorentz \(-e\vec v\times\vec B\) se suma a la atracción eléctrica en uno y se resta en el otro. Como el radio no cambia, cambian las velocidades (\(F_e + F_m = mv_1^2/R\), \(F_e - F_m = mv_2^2/R\), entonces \(v_1 &gt; v_2\)) y aparece un momento neto <b>opuesto</b> al campo (Lenz a escala atómica). La \(I_m\) circula contraria a \(I\), y \(I_m \ll I\). Está en todos los materiales, pero en los para y ferro queda tapado.</li>
+      <li><b>Paramagnetismo</b> (\(\chi_r &gt; 0\), \(\vec M\) en el sentido de \(\vec H\); filmina 308). Los átomos <b>sí</b> tienen momento dipolar propio, orientado al azar por la agitación térmica. El campo externo los alinea un poco. \(I_m\) en el mismo sentido que \(I\), con \(I_m \ll I\). Cuanto más frío, más se alinean: \(\chi \propto 1/T\) (ley de Curie, cuadernillo 9.2.9).</li>
+      <li><b>Ferromagnetismo</b> (\(\chi_r \gg 0\), relación no lineal, \(I_m \gg I\); filmina 309). Los momentos están acoplados y forman <b>dominios</b>: regiones donde todos apuntan igual. Sin campo, los dominios apuntan para cualquier lado (desimanación global). Con campo, crecen los dominios alineados y rotan los otros. Por eso hay saturación y <b>histéresis</b> (Tema 2).</li>
+    </ul>
+{{Q 09 10:50}}Comencemos con el diamagnetismo. En estos materiales la susceptibilidad magnética relativa es menor que cero. Eso implica que el campo magnético en el interior de estos materiales es menor que el campo magnético con núcleo vacío, y que la magnetización es un vector opuesto al campo de excitación magnética H.{{/Q}}
+{{Q 09 14:00}}En los materiales paramagnéticos la susceptibilidad magnética relativa es mayor que cero, el campo magnético es mayor que el campo en el vacío y M tiene el sentido de H. Los átomos poseen un momento dipolar magnético sin necesidad de campo magnético inductor, y en presencia de un campo magnético exterior los dipolos se alinean.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=1" target="_blank" rel="noopener">09 · 00:01 Toroide y k<sub>m</sub></a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=64" target="_blank" rel="noopener">09 · 01:04 Clasificación</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=188" target="_blank" rel="noopener">09 · 03:08 Magnetización</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=443" target="_blank" rel="noopener">09 · 07:23 Excitación H</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=578" target="_blank" rel="noopener">09 · 09:38 Susceptibilidad</a><a href="https://drive.google.com/file/d/1S6JGoymlptC8kmmvtTJ5_mmbhbOFRc6I/view?t=650" target="_blank" rel="noopener">09 · 10:50 Modelos</a></div>
+    <figure class="slides" data-k="magnetizacion">
+      <figcaption><b>Filminas de la cátedra</b> · Toroide y clasificación (294–296) · magnetización M (297–300) · excitación H y susceptibilidad (301–304) · modelos dia, para y ferro (305–309).</figcaption>
+      <div class="strip">{{STRIP:294-309}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>
