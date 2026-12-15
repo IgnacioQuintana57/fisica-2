@@ -1,0 +1,93 @@
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Circuito RLC serie y paralelo, resonancia y potencia</h2><span class="tag">puntos 10.3 y 10.4 · clase 11 (13:01–39:59)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ el RLC serie y la resonancia.</b> El 10.3 salió 3 veces en coloquio y el 10.4, una. Las cuentas del cuadernillo (impedancia, corriente, desfasaje, resonancia) son cortas y pueden caer como variante del P11.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> impedancia serie y su triángulo, diagrama fasorial de tensiones, resonancia serie, potencia media con el factor de potencia.</li>
+    <li><b>Para tener en cuenta:</b> RLC paralelo con admitancia, generalización, aplicaciones, triángulo de potencias.</li>
+  </ul></div>
+  <div class="sheet" id="t-rlc">
+    <h3>Circuito RLC serie y paralelo. Impedancia y admitancia. Resonancia. Potencia y energía <span class="src">· 10.3 · 10.4</span></h3>
+    <p class="lead2">Con los tres elementos juntos, las tensiones (o las corrientes) no se suman como números sino como fasores, porque están desfasadas. La cuenta se resuelve con la impedancia compleja \(\vec Z\), que hace en alterna lo que R hacía en continua. Se supone todo ideal y régimen permanente, sin transitorios (filmina 385).</p>
+
+    <h4>1. RLC serie: impedancia <span class="prio must">SÍ O SÍ</span></h4>
+    <p>En serie la <b>corriente es la misma</b> en los tres. Cada elemento se representa como un vector (filminas 386–389): \(R\) sobre el eje real, \(X_L = j\omega L\) hacia arriba, \(X_C = -j/\omega C\) hacia abajo. Se suman:</p>
+    <div class="formula">\[ \begin{gathered} \vec Z = R + j\left(\omega L - \frac{1}{\omega C}\right) = R + jX = |Z|\,e^{j\varphi} \\[6pt] |Z| = \sqrt{R^2 + (X_L - X_C)^2} \\[6pt] \varphi = \operatorname{arctg}\frac{X_L - X_C}{R} \\[6pt] I = \frac{V}{|Z|} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec Z\)</dt><dd>impedancia [Ω]: el "R" de alterna, con módulo y ángulo</dd><dt>\(X = X_L - X_C\)</dt><dd>reactancia total</dd><dt>\(\varphi\)</dt><dd>ángulo de fase: cuánto adelanta la tensión de la fuente a la corriente</dd><dt>\(V,\ I\)</dt><dd>amplitudes (o las dos eficaces)</dd></dl></details>
+    <ul>
+      <li><b>Triángulo de impedancia:</b> catetos \(R\) y \(X\), hipotenusa \(|Z|\), ángulo \(\varphi\).</li>
+      <li>\(X_L &gt; X_C\): \(\varphi &gt; 0\), circuito <b>inductivo</b> (la tensión adelanta). \(X_L &lt; X_C\): \(\varphi &lt; 0\), <b>capacitivo</b>.</li>
+      <li><b>Corriente:</b> \(\vec I = \dfrac{\vec V}{\vec Z} = \dfrac{V_m e^{j\omega t}}{|Z|e^{j\varphi}} = I_m e^{j(\omega t - \varphi)}\), con \(I_m = V_m/|Z|\) (filmina 390).</li>
+    </ul>
+{{Q 11 16:03}}Como los vectores X sub L y X sub C son colineales, se obtiene la reactancia X resultante del circuito, que al sumarse con el vector R da como resultado el vector impedancia eléctrica del circuito. Se obtiene así el diagrama vectorial de impedancia. El módulo de la impedancia es igual a la raíz cuadrada de la suma de los cuadrados de R y X. El argumento del vector Z es el ángulo de fase phi igual al arco tangente de X sobre R.{{/Q}}
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (cuadernillo 11.1.1):</b> \(L = 400\) mH, \(C = 4{,}43\) µF, \(R = 500\) Ω, 50 Hz, \(I_m = 250\) mA. \(X_L = 126\) Ω, \(X_C = 719\) Ω, \(|Z| = \sqrt{500^2 + 593^2} = 776\) Ω. \(V_m = I_m|Z| = 194\) V. \(\varphi = \operatorname{arctg}(-593/500) = -49{,}9°\): capacitivo.</p>
+
+    <h4>2. Diagrama fasorial de tensiones <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Se pone la corriente (común a todos) sobre el eje horizontal (filminas 391–392):</p>
+    <ul>
+      <li>\(\vec V_R\) en fase con \(\vec I\), de largo \(I_mR\).</li>
+      <li>\(\vec V_L\) 90° adelante, de largo \(I_m\omega L\).</li>
+      <li>\(\vec V_C\) 90° atrás, de largo \(I_m/\omega C\).</li>
+      <li>\(\vec V_L\) y \(\vec V_C\) son opuestos: se restan. La suma de los tres es la tensión de la fuente \(\vec V\), a un ángulo \(\varphi\) de la corriente.</li>
+    </ul>
+    <p class="trap"><b>Trampa clásica:</b> las tensiones sobre cada elemento <b>no suman</b> la de la fuente como números. En el cuadernillo 11.2.6 la fuente tiene 150 V de amplitud y \(V_L = 212\) V: un elemento puede tener <b>más</b> tensión que la fuente. Se cumple \(V^2 = V_R^2 + (V_L - V_C)^2\).</p>
+{{Q 11 19:20}}Sobre el eje X se posiciona el fasor corriente eléctrica, que es común a todos los elementos conectados en serie. En fase con ella se ubica el fasor V sub R, en adelanto de 90 grados V sub L y en retraso de 90 grados V sub C. Luego de sumar los fasores V sub L y V sub C, y suponiendo que el circuito es inductivo, resulta el fasor V, que es la tensión aplicada al circuito con un desfasaje en adelanto igual a phi con respecto a la corriente.{{/Q}}
+
+    <h4>3. RLC paralelo: admitancia <span class="prio read">Para tener en cuenta</span></h4>
+    <p>En paralelo la <b>tensión es la misma</b> en los tres y se suman corrientes. Conviene trabajar con las inversas (filminas 393–399):</p>
+    <div class="formula">\[ \begin{gathered} \vec Y = \frac{1}{\vec Z} = G + j\left(\omega C - \frac{1}{\omega L}\right) \\[6pt] G = \frac1R \quad B_C = \omega C \quad B_L = \frac{1}{\omega L} \\[6pt] |Y| = \sqrt{G^2 + (B_C - B_L)^2} \\[6pt] I = V\,|Y| \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec Y\)</dt><dd>admitancia [S, siemens = 1/Ω]</dd><dt>\(G\)</dt><dd>conductancia</dd><dt>\(B_C,\ B_L\)</dt><dd>susceptancias capacitiva e inductiva</dd></dl></details>
+    <ul>
+      <li>Diagrama fasorial de corrientes: \(\vec V\) en el eje; \(\vec I_R\) en fase, \(\vec I_C\) 90° adelante, \(\vec I_L\) 90° atrás.</li>
+      <li><b>Generalización</b> (filmina 400): un circuito mixto se resuelve como en continua, con impedancias complejas: <b>impedancias en serie se suman</b>, <b>admitancias en paralelo se suman</b>.</li>
+    </ul>
+
+    <h4>4. Resonancia <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} X_L = X_C \;\Longrightarrow\; \omega_0 L = \frac{1}{\omega_0 C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{LC}} \\[6pt] f_0 = \frac{1}{2\pi\sqrt{LC}} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\omega_0\)</dt><dd>frecuencia angular de resonancia [rad/s] (serie y paralelo tienen la misma)</dd><dt>\(f_0\)</dt><dd>frecuencia de resonancia [Hz]</dd></dl></details>
+    <ul>
+      <li><b>Serie</b> (filminas 401–403): en resonancia \(\vec Z = R\), resistiva pura, <b>mínima</b>. La corriente es <b>máxima</b>, \(I = V/R\), y está en fase con la tensión. \(\vec V_L = -\vec V_C\): se anulan entre sí, aunque cada una puede ser grande. Para \(\omega\to0\) (C abierto) y \(\omega\to\infty\) (L abierto), la corriente tiende a cero: curva con un pico en \(\omega_0\).</li>
+      <li><b>Paralelo</b> (filminas 404–406): en resonancia \(\vec Y = G\), la admitancia es mínima y la corriente de la fuente es <b>mínima</b>, \(I = V/R\). \(\vec I_L = -\vec I_C\) circulan entre L y C. Para \(\omega\to0\) L es un corto, y para \(\omega\to\infty\) lo es C: la corriente se dispara.</li>
+      <li><b>Aplicación:</b> sintonizar una radio es ajustar C para que \(f_0\) coincida con la emisora (cuadernillo 11.2.7).</li>
+    </ul>
+{{Q 11 26:50}}Un circuito serie está en resonancia cuando el módulo de la reactancia inductiva es igual al módulo de la reactancia capacitiva. De esta manera se deduce que la frecuencia angular de resonancia es igual a la inversa de la raíz cuadrada del producto de la inductancia por la capacidad. En este momento la impedancia del circuito es resistiva pura.{{/Q}}
+
+    <h4>5. Aplicaciones y analogía mecánica <span class="prio read">Para tener en cuenta</span></h4>
+    <ul>
+      <li><b>Analogía con el resorte-masa-amortiguador</b> (filminas 407–410): fuerza ↔ tensión, masa ↔ L, fricción viscosa ↔ R, constante del resorte ↔ 1/C, desplazamiento ↔ carga, velocidad ↔ corriente. Energía potencial del resorte ↔ \(\frac12q^2/C\); cinética ↔ \(\frac12Li^2\).</li>
+      <li><b>Bafles</b> (filmina 411): un capacitor en serie con el tweeter frena los graves; un inductor en serie con el woofer frena los agudos.</li>
+      <li>Impedancia bioeléctrica (grasa corporal, 50 kHz), sintonía de radio, esfera de plasma (filminas 412–413).</li>
+    </ul>
+
+    <h4>6. Potencia en alterna <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Potencia instantánea \(p = vi\). Con \(i = I\cos\omega t\) y \(v = V\cos(\omega t + \varphi)\), el producto tiene un término con \(\cos^2\omega t\) (promedio ½) y otro con \(\cos\omega t\operatorname{sen}\omega t\) (promedio 0). Queda (filminas 414–416):</p>
+    <div class="formula">\[ \begin{gathered} P_{\text{med}} = \frac12VI\cos\varphi = V_{\text{ef}}I_{\text{ef}}\cos\varphi = I_{\text{ef}}^2R \\[6pt] \cos\varphi = \frac{R}{|Z|} \ \ (\text{factor de potencia}) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P_{\text{med}}\)</dt><dd>potencia activa media [W]: la que se convierte en calor o trabajo</dd><dt>\(\cos\varphi\)</dt><dd>factor de potencia, entre 0 y 1</dd></dl></details>
+    <ul>
+      <li><b>Resistor puro:</b> \(\varphi = 0\), \(p\) siempre positiva, \(P = V_{\text{ef}}I_{\text{ef}} = I_{\text{ef}}^2R = V_{\text{ef}}^2/R\).</li>
+      <li><b>Inductor o capacitor puro:</b> \(\varphi = \pm90°\), \(p\) es positiva medio ciclo y negativa el otro: guardan energía y la devuelven. <b>Potencia media cero.</b></li>
+      <li>Solo la <b>R</b> consume potencia en un RLC.</li>
+    </ul>
+{{Q 11 35:16}}En el caso de un circuito inductivo o capacitivo puro, la potencia instantánea es alternativamente positiva y negativa, por lo que la potencia media es cero. El valor medio de coseno cuadrado de omega t en un ciclo es igual a un medio y el valor medio de coseno de omega t por seno de omega t es cero. Entonces la potencia media resulta igual al producto de la tensión eficaz por la corriente eficaz por el coseno de phi.{{/Q}}
+    <p><b>Triángulo de potencias</b> (filmina 417), para tener en cuenta:</p>
+    <div class="formula">\[ \begin{gathered} P = V_{\text{ef}}I_{\text{ef}}\cos\varphi\ [\text{W}] \\[6pt] Q = V_{\text{ef}}I_{\text{ef}}\operatorname{sen}\varphi\ [\text{VAR}] \\[6pt] S = V_{\text{ef}}I_{\text{ef}} = \sqrt{P^2 + Q^2}\ [\text{VA}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P\)</dt><dd>potencia activa (la útil)</dd><dt>\(Q\)</dt><dd>potencia reactiva (va y viene entre la fuente y L o C)</dd><dt>\(S\)</dt><dd>potencia aparente (lo que tiene que soportar la instalación)</dd></dl></details>
+    <ul>
+      <li><b>Por qué importa el factor de potencia:</b> con \(\cos\varphi\) bajo, para la misma potencia útil hace falta más corriente, y eso son más pérdidas \(I^2R\) en las líneas. Las fábricas con motores (inductivos) ponen <b>bancos de capacitores</b> para llevar \(\cos\varphi\) cerca de 1 (cuadernillo 11.2.4).</li>
+      <li><b>Energía:</b> \(E = P\,t\); en la factura se mide en kWh.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=781" target="_blank" rel="noopener">11 · 13:01 RLC serie</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1030" target="_blank" rel="noopener">11 · 17:10 Diagrama fasorial</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1227" target="_blank" rel="noopener">11 · 20:27 RLC paralelo</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1610" target="_blank" rel="noopener">11 · 26:50 Resonancia</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1798" target="_blank" rel="noopener">11 · 29:58 Aplicaciones</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=2052" target="_blank" rel="noopener">11 · 34:12 Potencia</a></div>
+    <figure class="slides" data-k="rlc">
+      <figcaption><b>Filminas de la cátedra</b> · RLC serie e impedancia (385–392) · paralelo y admitancia (393–399) · generalización (400) · resonancia (401–406) · aplicaciones (407–413) · potencia (414–417).</figcaption>
+      <div class="strip">{{STRIP:385-417}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:2}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+{{LAB:2}}
+</section>

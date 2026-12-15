@@ -1,0 +1,92 @@
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Fasores, fuente de alterna y R, L, C en corriente alterna</h2><span class="tag">puntos 10.1 y 10.2 · clase 11 (00:00–13:01) · es el P11 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ el punto 10.2.</b> R, L y C por separado en alterna es el <b>P11 del final</b> (final libre 2020: impedancia y corriente eficaz de cada uno, y qué pasa si se cambia por continua) y salió 5 veces en coloquio. El 10.1 (complejos y fasores) no salió nunca solo, pero es la herramienta para todo lo demás.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> valor eficaz, \(X_L = \omega L\), \(X_C = 1/\omega C\), desfasajes (en el inductor la tensión adelanta 90°, en el capacitor atrasa 90°), qué pasa con continua.</li>
+    <li><b>Para tener en cuenta:</b> complejos y fasores (lo justo para leer los diagramas), generador.</li>
+  </ul></div>
+  <div class="sheet" id="t-fasores">
+    <h3>Números complejos y fasores. Fuente de CA. Circuitos resistivos, inductivos y capacitivos <span class="src">· 10.1 · 10.2</span></h3>
+    <p class="lead2">En alterna la tensión y la corriente son senoidales de frecuencia fija (50 Hz en Argentina). Como todo oscila a la misma \(\omega\), lo único que importa de cada magnitud es su <b>amplitud</b> y su <b>fase</b>: eso se guarda en un número complejo, el <b>fasor</b>, y las ecuaciones diferenciales se vuelven álgebra.</p>
+
+    <h4>1. Números complejos y fasores <span class="prio read">Para tener en cuenta</span></h4>
+    <div class="formula">\[ \begin{gathered} Z = a + jb = |Z|\,e^{j\varphi} = |Z|\cos\varphi + j\,|Z|\operatorname{sen}\varphi \\[6pt] |Z| = \sqrt{a^2 + b^2} \\[6pt] \varphi = \operatorname{arctg}\frac{b}{a} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(j\)</dt><dd>unidad imaginaria, \(j = \sqrt{-1}\) (en electricidad no se usa \(i\) para no confundir con la corriente)</dd><dt>\(a,\ b\)</dt><dd>parte real e imaginaria (forma binómica)</dd><dt>\(|Z|,\ \varphi\)</dt><dd>módulo y argumento (forma polar o exponencial, por la relación de Euler)</dd></dl></details>
+    <ul>
+      <li><b>Fasor</b> (filminas 378–379): un vector de largo igual a la amplitud que <b>gira</b> en sentido antihorario con velocidad \(\omega\): \(I e^{j(\omega t + \varphi_0)}\). La magnitud real es su proyección sobre un eje: \(i(t) = I\cos(\omega t + \varphi_0)\).</li>
+      <li><b>Por qué sirve:</b> multiplicar por \(j = e^{j\pi/2}\) es girar 90° adelante; por \(-j\), 90° atrás. Derivar \(e^{j\omega t}\) es multiplicar por \(j\omega\). Así, un inductor (que deriva) queda como \(j\omega L\) y un capacitor (que integra) como \(1/j\omega C = -j/\omega C\).</li>
+      <li>El <b>diagrama fasorial</b> dibuja todos los fasores juntos en \(t = 0\): como giran todos igual, los ángulos entre ellos no cambian.</li>
+    </ul>
+{{Q 11 04:25}}En general el fasor es una entidad geométrica que permite describir magnitudes físicas que varían de manera sinusoidal en el tiempo. El fasor entonces es un vector giratorio y el diagrama que lo contiene se denomina diagrama fasorial. El valor instantáneo, por ejemplo de la corriente eléctrica, es la proyección sobre un eje horizontal del vector con longitud igual a la amplitud de la corriente.{{/Q}}
+
+    <h4>2. Fuente de alterna: valor medio y valor eficaz <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El generador es la espira rotante de la U8 (filmina 380): \(\varepsilon = NBS\omega\operatorname{sen}\omega t\). La tensión de la fuente es \(v(t) = V\cos\omega t\), con \(V\) el valor máximo (filmina 381).</p>
+    <div class="formula">\[ \begin{gathered} V_{\text{med}} = \frac1T\int_0^T v\,dt = 0 \\[6pt] V_{\text{ef}} = \sqrt{\frac1T\int_0^T v^2\,dt} = \frac{V}{\sqrt2} \\[6pt] I_{\text{ef}} = \frac{I}{\sqrt2} \\[6pt] \omega = 2\pi f = \frac{2\pi}{T} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V,\ I\)</dt><dd>valores máximos (amplitudes)</dd><dt>\(V_{\text{ef}}\)</dt><dd>valor eficaz o rms (raíz del valor medio del cuadrado)</dd><dt>\(T,\ f\)</dt><dd>período y frecuencia; en Argentina \(f = 50\) Hz, \(T = 20\) ms, \(\omega = 314\) rad/s</dd></dl></details>
+    <ul>
+      <li><b>Valor medio cero:</b> la señal es simétrica, lo de arriba se cancela con lo de abajo.</li>
+      <li><b>Significado del eficaz:</b> es la tensión continua que en la misma resistencia produce el <b>mismo calor</b>. Los 220 V de la red son eficaces: el máximo es \(220\sqrt2 = 311\) V.</li>
+      <li>Cuando un enunciado dice "220 V" o "\(V_{\text{ef}}\)", trabajá con eficaces de punta a punta: \(I_{\text{ef}} = V_{\text{ef}}/Z\).</li>
+    </ul>
+{{Q 11 06:39}}El valor eficaz, también llamado valor cuadrático medio, del inglés root mean square, es igual al valor máximo dividido la raíz cuadrada de 2. En nuestro país el valor máximo es 311 volt, por lo que resulta una tensión eficaz igual a 220 volt, en un periodo de 20 milisegundos, o sea una frecuencia de 50 hertz. Físicamente el valor eficaz de una señal es igual al valor de una señal continua que aplicada sobre una determinada resistencia produce los mismos efectos caloríficos.{{/Q}}
+
+    <h4>3. Resistor en alterna <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Con \(i = I\cos\omega t\), Ohm da \(v_R = iR = IR\cos\omega t\) (filmina 382).</p>
+    <div class="formula">\[ \begin{gathered} V_R = I\,R \\[6pt]\text{tensión y corriente en fase} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_R\)</dt><dd>amplitud de la tensión en el resistor</dd><dt>en fase</dt><dd>los fasores son paralelos: llegan a máximo y a cero juntos</dd></dl></details>
+    <p>R no depende de la frecuencia: es igual en continua y en alterna.</p>
+
+    <h4>4. Inductor en alterna: reactancia inductiva <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · inductor puro (filmina 383)</b>
+      <ol class="steps">
+        <li>\(i = I\cos\omega t\). La fem autoinducida (U8) hace \(v_L = L\dfrac{di}{dt} = -I\omega L\operatorname{sen}\omega t\).</li>
+        <li>Como \(-\operatorname{sen}\omega t = \cos(\omega t + 90°)\): \(v_L = I\omega L\cos(\omega t + 90°)\).</li>
+        <li>Amplitud \(V_L = I\,\omega L\) y fase <b>+90°</b>: la tensión <b>adelanta</b> 90° a la corriente.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} X_L = \omega L = 2\pi f L \\[6pt] V_L = I\,X_L \\[6pt] \vec X_L = j\omega L \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(X_L\)</dt><dd>reactancia inductiva [Ω]: lo que "frena" el inductor a la corriente alterna</dd><dt>\(L\)</dt><dd>autoinductancia [H]</dd></dl></details>
+    <ul>
+      <li>\(X_L\) <b>crece</b> con la frecuencia: a más \(\omega\), la corriente cambia más rápido y la fem que se opone es mayor.</li>
+      <li><b>En continua</b> (\(\omega = 0\)): \(X_L = 0\), el inductor ideal es un <b>cable</b> (cortocircuito).</li>
+    </ul>
+{{Q 11 09:45}}V sub L resulta una función cosenoidal con un adelanto de fase de 90 grados con respecto a la corriente eléctrica. Se define la reactancia inductiva X sub L al producto de omega por L; se mide en ohm cuando omega se mide en radianes sobre segundo y L en henry. La amplitud del voltaje entre los extremos del inductor es igual a la amplitud de corriente por X sub L.{{/Q}}
+
+    <h4>5. Capacitor en alterna: reactancia capacitiva <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · capacitor puro (filmina 384)</b>
+      <ol class="steps">
+        <li>\(i = dq/dt = I\cos\omega t\). Integrando: \(q = \dfrac{I}{\omega}\operatorname{sen}\omega t\).</li>
+        <li>\(v_C = \dfrac qC = \dfrac{I}{\omega C}\operatorname{sen}\omega t = \dfrac{I}{\omega C}\cos(\omega t - 90°)\).</li>
+        <li>Amplitud \(V_C = I/\omega C\) y fase <b>−90°</b>: la tensión <b>atrasa</b> 90° respecto de la corriente (o la corriente adelanta).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C} \\[6pt] V_C = I\,X_C \\[6pt] \vec X_C = -\frac{j}{\omega C} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(X_C\)</dt><dd>reactancia capacitiva [Ω]</dd><dt>\(C\)</dt><dd>capacidad [F]</dd></dl></details>
+    <ul>
+      <li>\(X_C\) <b>baja</b> con la frecuencia: a más \(\omega\), el capacitor se carga y descarga más veces por segundo y pasa más corriente.</li>
+      <li><b>En continua</b> (\(\omega = 0\)): \(X_C\to\infty\), el capacitor es un <b>circuito abierto</b>: después de cargarse, no pasa corriente.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>Elemento</th><th>Oposición [Ω]</th><th>Fase de v respecto de i</th><th>En continua</th></tr>
+      <tr><td>R</td><td>\(R\)</td><td>en fase</td><td>igual</td></tr>
+      <tr><td>L</td><td>\(X_L = \omega L\)</td><td>adelanta 90°</td><td>cable</td></tr>
+      <tr><td>C</td><td>\(X_C = 1/\omega C\)</td><td>atrasa 90°</td><td>abierto</td></tr>
+    </table></div>
+    <p class="trap"><b>Regla para acordarse: "ELI the ICE man".</b> En L (<b>ELI</b>) la tensión E va antes que la corriente I; en C (<b>ICE</b>) la corriente I va antes que la tensión E.</p>
+{{Q 11 11:55}}Se define la reactancia capacitiva X sub C a 1 dividido omega por C, que se mide en ohm cuando omega se mide en radianes sobre segundo y C en farad. La amplitud del voltaje entre los extremos del capacitor es igual a la amplitud de corriente por X sub C. Ambas gráficas muestran que el voltaje está 90 grados retrasado con respecto a la corriente.{{/Q}}
+    <div class="watch"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=66" target="_blank" rel="noopener">11 · 01:06 Complejos</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=265" target="_blank" rel="noopener">11 · 04:25 Fasor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=334" target="_blank" rel="noopener">11 · 05:34 Generador y eficaz</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=460" target="_blank" rel="noopener">11 · 07:40 Resistor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=522" target="_blank" rel="noopener">11 · 08:42 Inductor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=647" target="_blank" rel="noopener">11 · 10:47 Capacitor</a></div>
+    <figure class="slides" data-k="fasores">
+      <figcaption><b>Filminas de la cátedra</b> · Complejos y fasores (377–379) · generador y fuente senoidal (380–381) · R, L y C en alterna (382–384).</figcaption>
+      <div class="strip">{{STRIP:376-384}}</div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+{{FEAT:1}}
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+{{LAB:1}}
+</section>

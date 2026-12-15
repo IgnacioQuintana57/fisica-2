@@ -1,0 +1,15 @@
+{
+  "temas": {
+    "1": "Fasores, R, L y C",
+    "2": "RLC, resonancia y potencia"
+  },
+  "extra": {
+    "1": "<p class=\"note\">El P6 del final libre 2020 (el P11 del práctico) y el 11.2.5 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-1\">práctico del Tema 1</a>.</p>",
+    "2": "<p class=\"note\">Los ejercicios 11.2.1, 11.2.6, 11.2.10 y 11.2.8 del cuadernillo están resueltos paso a paso en el <a href=\"#tema-2\">práctico del Tema 2</a>.</p>"
+  },
+  "videos": {
+    "11": "19FzLvEaifq0mAE93guoiMZfs1dHMU1hk"
+  },
+  "todos_titulo": "Todos los prácticos de la Unidad X",
+  "nav_texto": "Prácticos U-X"
+}

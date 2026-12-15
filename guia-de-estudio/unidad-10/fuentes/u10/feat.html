@@ -1,0 +1,106 @@
+<!--FEAT1-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 2 · el P11 del final: R, L y C por separado, en alterna y en continua</div>
+    <h3>Final libre 2020 · Problema 6 · R = 100 Ω, L = 50 mH, C = 100 µF a 220 V y 50 Hz</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">final libre 2020</a>, problema 6 (V2 T1 P6) · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/final-libre-2020-p6.webp" target="_blank" rel="noopener"><img src="media/examenes/final-libre-2020-p6.webp" alt="Enunciado: resistencia de 100 Ω, solenoide de 50 mH y capacitor de 100 µF conectados por separado a una fuente de 220 V eficaces y 50 Hz. a) Impedancia y corriente eficaz en cada caso. b) Qué pasa con la corriente si se reemplaza por una fuente continua de 220 V protegida contra cortocircuitos." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega = 2\pi\cdot50 = 314\) rad/s. Cada circuito tiene un solo elemento: la impedancia es \(R\), \(X_L = \omega L\) o \(X_C = 1/\omega C\), y \(I_{\text{ef}} = 220/Z\). Para b), pensá cuánto valen \(X_L\) y \(X_C\) con \(\omega = 0\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>ω:</b> \(\omega = 2\pi f = 314{,}2\) rad/s.</li>
+        <li><b>Resistor:</b> \(Z = R = 100\) Ω → \(I_{\text{ef}} = 220/100 = 2{,}2\) A, en fase con la tensión.</li>
+        <li><b>Inductor:</b> \(X_L = \omega L = 314{,}2\cdot0{,}05 = 15{,}7\) Ω → \(I_{\text{ef}} = 220/15{,}7 = 14{,}0\) A, atrasada 90° respecto de la tensión.</li>
+        <li><b>Capacitor:</b> \(X_C = \dfrac{1}{\omega C} = \dfrac{1}{314{,}2\cdot10^{-4}} = 31{,}8\) Ω → \(I_{\text{ef}} = 220/31{,}8 = 6{,}91\) A, adelantada 90°.</li>
+        <li><b>b) Con continua de 220 V</b> (\(\omega = 0\)):
+          <ul>
+            <li>Resistor: lo mismo, \(I = 2{,}2\) A (R no depende de la frecuencia).</li>
+            <li>Inductor: \(X_L = 0\), con resistencia despreciable es un <b>cortocircuito</b>: la corriente crece sin límite (en la práctica, hasta que actúa la protección). En la realidad la limitaría la pequeña resistencia del alambre.</li>
+            <li>Capacitor: \(X_C\to\infty\), es un <b>circuito abierto</b>: hay un pulso de corriente mientras se carga a 220 V y después \(I = 0\).</li>
+          </ul></li>
+      </ol>
+      <div class="answer">R: 100 Ω, 2,2 A · L: 15,7 Ω, 14,0 A · C: 31,8 Ω, 6,9 A · En continua: 2,2 A; cortocircuito; cero (después de cargarse)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 2 · ¿a qué frecuencia X<sub>L</sub> = X<sub>C</sub>? (con error en la respuesta del cuadernillo)</div>
+    <h3>Cuadernillo 11.2.5 · inductor de 57 µH y capacitor de 57 µF</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.5 · con respuesta de la cátedra (equivocada en las unidades)</p>
+    <p>¿A qué frecuencia la reactancia inductiva de un inductor de 57 µH es igual a la reactancia capacitiva de un capacitor de 57 µF?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega L = 1/\omega C\) es la condición de resonancia.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\omega = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{57\times10^{-6}\cdot57\times10^{-6}}} = \dfrac{1}{57\times10^{-6}} = 17\,544\) rad/s.</li>
+        <li>\(f = \omega/2\pi = 2792\) Hz \(\approx 2{,}79\) kHz.</li>
+        <li><b>Control:</b> \(X_L = 17\,544\cdot57\times10^{-6} = 1\) Ω y \(X_C = 1/(17\,544\cdot57\times10^{-6}) = 1\) Ω.</li>
+      </ol>
+      <div class="answer">\(f \approx 2{,}79\) kHz (el cuadernillo dice 2,79 Hz: falta el "k")</div>
+    </div></details>
+  </div>
+<!--FEAT2-->
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 4 · RLC serie completo</div>
+    <h3>Cuadernillo 11.2.1 · R = 150 Ω, L = 250 mH, C = 2 µF, 220 V eficaces a 50 Hz</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.1 · con respuestas de la cátedra</p>
+    <p>Un circuito RLC serie tiene \(R = 150\) Ω, \(L = 250\) mH, \(C = 2\) µF y un generador de 220 V eficaces a 50 Hz. Calcular: a) la reactancia inductiva; b) la capacitiva; c) la impedancia; d) la corriente eficaz; e) el ángulo de fase.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(X_L = \omega L\), \(X_C = 1/\omega C\), \(|Z| = \sqrt{R^2 + (X_L - X_C)^2}\), \(I_{\text{ef}} = V_{\text{ef}}/|Z|\), \(\varphi = \operatorname{arctg}[(X_L - X_C)/R]\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(X_L = 314{,}2\cdot0{,}25 = 78{,}5\) Ω.</li>
+        <li><b>b)</b> \(X_C = 1/(314{,}2\cdot2\times10^{-6}) = 1592\) Ω.</li>
+        <li><b>c)</b> \(X = 78{,}5 - 1592 = -1513\) Ω → \(|Z| = \sqrt{150^2 + 1513^2} = 1520\) Ω.</li>
+        <li><b>d)</b> \(I_{\text{ef}} = 220/1520 = 0{,}145\) A.</li>
+        <li><b>e)</b> \(\varphi = \operatorname{arctg}(-1513/150) = -84{,}3°\): muy capacitivo, la corriente adelanta casi 90°.</li>
+      </ol>
+      <div class="answer">78,5 Ω · 1,59 kΩ · 1520 Ω · 0,145 A · −84,3° (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 4 · las tensiones en cada elemento no suman la de la fuente</div>
+    <h3>Cuadernillo 11.2.6 · RLC serie 40 Ω, 185 mH, 65 µF a 50 Hz y 150 V de amplitud</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.6 · con respuestas de la cátedra</p>
+    <p>Un circuito RLC serie (40 Ω; 185 mH; 65 µF) está conectado a una fuente de 50 Hz y 150 V de amplitud. Calcular los voltajes máximos sobre cada elemento.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero \(I_m = V_m/|Z|\); después cada tensión es \(I_m\) por su R o X.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(X_L = 314{,}2\cdot0{,}185 = 58{,}1\) Ω; \(X_C = 1/(314{,}2\cdot65\times10^{-6}) = 49{,}0\) Ω.</li>
+        <li>\(|Z| = \sqrt{40^2 + 9{,}1^2} = 41{,}0\) Ω → \(I_m = 150/41{,}0 = 3{,}66\) A.</li>
+        <li>\(V_R = 3{,}66\cdot40 = 146\) V; \(V_L = 3{,}66\cdot58{,}1 = 212\) V; \(V_C = 3{,}66\cdot49{,}0 = 179\) V.</li>
+        <li><b>Control:</b> \(\sqrt{146^2 + (212 - 179)^2} = 150\) V. La suma 146 + 212 + 179 = 537 V no tiene sentido: son fasores desfasados.</li>
+      </ol>
+      <div class="answer">\(V_R = 146\) V · \(V_L = 212\) V · \(V_C = 179\) V (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 4 · RLC paralelo con corrientes por rama</div>
+    <h3>Cuadernillo 11.2.10 · 80 Ω, 200 mH y 0,15 µF en paralelo a 120 V y 374 rad/s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.10 · con respuestas de la cátedra</p>
+    <p>Un resistor de 80 Ω, un inductor de 200 mH y un capacitor de 0,15 µF están en paralelo con una fuente de 120 V eficaces de 374 rad/s. a) Frecuencia de resonancia. b) a d) Corriente eficaz en R, L y C. e) Corriente de la fuente. f) Desfasaje entre corriente total y tensión.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">En paralelo cada rama tiene los 120 V. \(I_L\) e \(I_C\) son opuestas; la total es \(\sqrt{I_R^2 + (I_L - I_C)^2}\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(f_0 = \dfrac{1}{2\pi\sqrt{0{,}2\cdot0{,}15\times10^{-6}}} = 919\) Hz.</li>
+        <li><b>b)</b> \(I_R = 120/80 = 1{,}5\) A.</li>
+        <li><b>c)</b> \(X_L = 374\cdot0{,}2 = 74{,}8\) Ω → \(I_L = 1{,}60\) A.</li>
+        <li><b>d)</b> \(X_C = 1/(374\cdot0{,}15\times10^{-6}) = 17{,}8\) kΩ → \(I_C = 6{,}73\) mA.</li>
+        <li><b>e)</b> \(I = \sqrt{1{,}5^2 + (1{,}60 - 0{,}0067)^2} = 2{,}19\) A.</li>
+        <li><b>f)</b> \(\varphi = \operatorname{arctg}\dfrac{I_C - I_L}{I_R} = \operatorname{arctg}(-1{,}06) = -46{,}7°\): la corriente atrasa, el circuito es inductivo (a 374 rad/s, muy por debajo de la resonancia, L deja pasar mucho más que C).</li>
+      </ol>
+      <div class="answer">919 Hz · 1,5 A · 1,6 A · 6,73 mA · 2,19 A · −46,7° (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 4 de 4 · resonancia y potencia</div>
+    <h3>Cuadernillo 11.2.8 · 10 Ω, 10 mH, 100 µF a 50 V eficaces, al doble de la frecuencia de resonancia</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.8 · con respuesta de la cátedra</p>
+    <p>Un resistor de 10 Ω, un inductor de 10 mH y un capacitor de 100 µF están en serie con una fuente de 50 V eficaces y frecuencia variable. ¿Qué energía disipa el circuito en un período si la frecuencia es el doble de la de resonancia?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega_0 = 1/\sqrt{LC}\); trabajá a \(2\omega_0\). Solo disipa R: \(P = I_{\text{ef}}^2R\), y la energía en un período es \(P\,T\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\omega_0 = 1/\sqrt{10^{-2}\cdot10^{-4}} = 1000\) rad/s → \(\omega = 2000\) rad/s.</li>
+        <li>\(X_L = 20\) Ω, \(X_C = 5\) Ω → \(|Z| = \sqrt{10^2 + 15^2} = 18{,}0\) Ω.</li>
+        <li>\(I_{\text{ef}} = 50/18{,}0 = 2{,}77\) A → \(P = I_{\text{ef}}^2R = 76{,}9\) W.</li>
+        <li>\(T = 2\pi/\omega = 3{,}14\) ms → \(E = PT = 0{,}242\) J.</li>
+      </ol>
+      <div class="answer">\(E \approx 242\) mJ (coincide con la respuesta de la cátedra)</div>
+    </div></details>
+  </div>

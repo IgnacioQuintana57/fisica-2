@@ -1,0 +1,1623 @@
+<title>Física II · Unidad X</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cuaderno cuadriculado de la facu — una columna de lectura, barra de secciones fija, cajas de "pizarrón" para videos y problemas */
+:root {
+  --bg: #f6f8fb;
+  --grid: #e3e9f2;
+  --paper: #ffffff;
+  --ink: #17233a;
+  --muted: #5a6780;
+  --line: #d4dcea;
+  --accent: #1f5fd6;      /* campo E */
+  --accent-soft: #e4ecfc;
+  --pos: #c8372d;          /* carga + */
+  --neg: #1f5fd6;          /* carga − */
+  --ok: #1d7a46;
+  --ok-soft: #e3f4ea;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --hot: #b45309;
+  --hot-soft: #fdf0dd;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+    --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+    --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+  --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+  --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 36px 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 8px 0 12px; text-wrap: balance; }
+h1 .q { color: var(--accent); }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 26px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 62ch; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs a { flex: none; font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+nav.tabs a:hover { border-color: var(--accent); color: var(--accent); }
+
+section.block { padding-block: 34px 8px; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head .tag { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+.sheet > h3:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12.5px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); }
+.chip b { color: var(--accent); }
+.chip.hot { background: var(--hot-soft); }
+.chip.hot b { color: var(--hot); }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.overview .sheet { margin: 0; }
+.overview h3 { margin: 0 0 8px; font-size: 16px; }
+.overview ul { margin: 0; padding-left: 18px; font-size: 15px; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+
+.formula { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; overflow-x: auto; }
+.formula mjx-container { margin: 4px 0 !important; }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 10px 0; }
+.key { border-left: 3px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+
+.watch { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 13px; margin: 8px 0 12px; }
+.watch a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent); }
+.watch a::before { content: "▶"; font-size: 10px; }
+.watch a:hover { background: var(--accent-soft); }
+
+figure.clip { margin: 14px 0 16px; background: var(--ink); border-radius: 10px; overflow: hidden; }
+figure.clip video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16/9; background: #000; }
+figure.clip figcaption { font-family: var(--f-mono); font-size: 12.5px; color: var(--bg); padding: 8px 12px; }
+
+.tbl { overflow-x: auto; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+
+svg.plot text { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+svg.plot .ax { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg.plot .c1 { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+svg.plot .c2 { stroke: var(--pos); stroke-width: 2.5; fill: none; }
+svg.plot .dash { stroke: var(--line); stroke-dasharray: 4 4; fill: none; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+
+.problem img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); margin: 6px 0 12px; }
+.src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--paper); }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--f-mono); color: var(--accent); width: 14px; }
+details[open] > summary::before { content: "−"; }
+details .inner { padding: 0 14px 12px; overflow-x: auto; }
+details.hint > summary { color: var(--hot); }
+details.hint > summary::before { color: var(--hot); }
+.answer { font-family: var(--f-mono); font-size: 14px; background: var(--ok-soft); border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+
+ol.steps { padding-left: 20px; margin: 6px 0; }
+ol.steps li { margin-bottom: 6px; }
+
+.quiz-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.quiz-item:last-child { border-bottom: 0; }
+.quiz-item .btns { display: flex; gap: 6px; }
+.quiz-item button { font-family: var(--f-mono); font-weight: 600; font-size: 14px; width: 42px; height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.quiz-item button:hover { border-color: var(--accent); }
+.quiz-item button.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.quiz-item button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.quiz-item .fb { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+.quiz-item .fb b.r { color: var(--ok); }
+.quiz-item .fb b.w { color: var(--bad); }
+.score { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+
+.outline { counter-reset: o; list-style: none; padding: 0; margin: 8px 0; }
+.outline li { counter-increment: o; position: relative; padding-left: 34px; margin-bottom: 8px; }
+.outline li::before { content: counter(o); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--f-mono); font-size: 12px; display: grid; place-items: center; font-weight: 600; }
+
+.lab-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 16px; font-size: 15.5px; }
+.lab-grid dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
+.lab-grid dd { margin: 0; }
+@media (max-width: 560px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid dd { margin-bottom: 8px; } }
+
+.prog { padding: 6px 0; }
+.pitem { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.pitem:last-child { border-bottom: 0; }
+.pitem:hover { background: var(--accent-soft); }
+.pitem .pc { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.pitem .pt { font-size: 15.5px; }
+.pitem .pf { font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); white-space: nowrap; }
+.pitem .pf.hot { background: var(--hot-soft); color: var(--hot); }
+.pitem .pf.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 560px) { .pitem { grid-template-columns: 38px minmax(0, 1fr); } .pitem .pf { grid-column: 2; justify-self: start; } }
+.deriv { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.deriv > b:first-child { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); display: block; margin-bottom: 6px; }
+[id^="t-"] { scroll-margin-top: 64px; }
+
+footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+.vlist { list-style: none; padding: 0; margin: 0; }
+.vlist li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vlist li:first-child { border-top: 0; }
+.vlist li > a { font-weight: 600; }
+.vlist .seen { margin-left: auto; }
+.vlist .moms { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 12px; }
+.vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.vlist .moms a:hover { border-color: var(--accent); }
+.vlist .moms a.tr { border-style: dashed; }
+.slides { margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.slides figcaption { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.slides .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.slides .sl { flex: none; width: 200px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; position: relative; scroll-snap-align: start; overflow: hidden; }
+.slides .sl:hover, .slides .sl:focus-visible { border-color: var(--accent); }
+.slides .sl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.slides .sl span { position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.slides .seen-row { margin-top: 8px; }
+#lb { position: fixed; inset: 0; background: rgba(10,12,20,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+#lb.open { display: flex; }
+#lb img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
+#lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
+#lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+#lb .x { position: absolute; top: 12px; right: 12px; }
+.tema > .sec-head h2 { font-size: 1.6em; }
+.part { margin: 18px 0 30px; }
+.part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
+.part-h span { font-weight: 400; color: var(--muted); }
+.part > .sheet + .sheet { margin-top: 18px; }
+.symbols { margin: -4px 0 14px; font-size: 14px; }
+.symbols summary { cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; display: inline-block; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+.symbols summary::-webkit-details-marker { display: none; }
+.symbols[open] summary { color: var(--accent); border-color: var(--accent); }
+.symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.symbols dt { font-weight: 600; text-align: right; }
+.symbols dd { margin: 0; color: var(--ink); }
+.problem .enun { margin: 10px 0; }
+.problem a.pg { display: block; margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.problem a.pg img { display: block; width: 100%; height: auto; }
+summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.subpart { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 26px 0 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.problem.mini { padding-top: 14px; padding-bottom: 12px; }
+.problem.mini h3 { font-size: 16px; margin-bottom: 6px; }
+.problem .res-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.problem .pages { display: grid; gap: 10px; }
+@media (min-width: 900px) { .problem .pages { grid-template-columns: 1fr 1fr; } }
+.podcast { margin: 0 0 18px; padding: 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--paper); }
+.podcast figcaption { font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
+.podcast .pd { color: var(--muted); font-size: 13.5px; }
+.podcast audio { width: 100%; }
+.podcast .dl { display: inline-block; margin-top: 8px; font-family: var(--f-mono); font-size: 12.5px; }
+.podcast .seen-row { margin-top: 8px; }
+/* checks de avance */
+.seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
+.seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
+.seen input:checked { background: var(--ok); border-color: var(--ok); }
+.seen input:checked::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.seen:has(input:checked) { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.seen:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seen-row { margin: 10px 0 0; }
+.done-mark { color: var(--ok); font-weight: 700; margin-left: 4px; }
+#avance { flex: none; margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 6px 4px 6px 10px; white-space: nowrap; }
+#avance b { color: var(--ok); }
+#avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+#avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
+#avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }
+
+/* Filminas en grande dentro de la teoría (esqueleto/add_filminas.py) */
+.fil { margin: 14px 0 16px; }
+.fil-g { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.fil-g.multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.fil .sl { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; position: relative; }
+.fil .sl:hover, .fil .sl:focus-visible { border-color: var(--accent); }
+.fil .sl img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+.fil .sl span { position: absolute; left: 6px; bottom: 6px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.fil figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fil figcaption b { color: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+@media print { .fil { break-inside: avoid; } .fil-g.multi { grid-template-columns: 1fr 1fr; } .fil .sl img { max-height: 70mm; } .fil .sl span { display: none; } }
+
+/* Prioridades SÍ O SÍ / Para tener en cuenta (U4 en adelante) */
+.prio { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.prio.must { background: var(--hot); color: #fff; }
+.prio.read { color: var(--muted); border: 1px dashed var(--line); font-weight: 400; margin-left: 0; margin-right: 6px; }
+h4 .prio.read { margin-left: 6px; margin-right: 0; }
+.prio-box { border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
+.prio-box.must { background: var(--hot-soft); border-left: 4px solid var(--hot); }
+.prio-box.read { background: var(--accent-soft); border-left: 4px dashed var(--muted); }
+.prio-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prio-tab td, .prio-tab th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.prio-tab th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) {
+  .prio-tab, .prio-tab tbody, .prio-tab tr, .prio-tab td { display: block; width: auto; }
+  .prio-tab tr:first-child { display: none; }
+  .prio-tab tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .prio-tab td { border: 0; padding: 3px 0; }
+  .prio-tab td:nth-child(2)::before { content: "SÍ O SÍ · "; color: var(--hot); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+  .prio-tab td:nth-child(3)::before { content: "Para tener en cuenta · "; color: var(--muted); font-family: var(--f-mono); font-size: 12px; }
+}
+@media print { .prio.must { color: #000; border: 1.5px solid #000; background: none; } .prio-box { border: 1px solid #999; } }
+
+.lab-fig { margin: 10px 0 12px; }
+.lab-fig img { display: block; max-width: 100%; height: auto; max-height: 280px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; margin: 0 auto; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Física II · Libre · Unidad X · versión exprés</div>
+    <h1>Unidad X: <span class="q">corriente alterna</span></h1>
+    <p class="lead">Fasores, reactancias, RLC y resonancia, potencia. Es el <b>P11</b> del práctico (R, L y C por separado a 220 V y 50 Hz, final libre 2020) y salió 9 veces en coloquio, sobre todo el 10.2. Versión exprés: todos los conceptos con su marca <span class="prio must" style="margin-left:0">SÍ O SÍ</span> o <span class="prio read">Para tener en cuenta</span>, el P11 resuelto y el capítulo 11 del cuadernillo.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#mapa">Qué se toma</a>
+    <a href="#programa">Programa</a>
+    <a href="#tema-1">1 · R, L, C</a>
+    <a href="#tema-2">2 · RLC y potencia</a>
+    <a href="#repaso">Repaso</a>
+    <a href="#vf">Autoevaluación</a>
+    <a href="#coloquio">Coloquio</a>
+    <a href="#clases">Clases grabadas</a>
+    <a href="#todos-practicos">Prácticos U-X</a>
+    <span id="avance" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="mapa">
+  <div class="sec-head"><h2>Qué se toma de esta unidad</h2><span class="tag">empezá por acá</span></div>
+  <div class="prio-box must"><b>Si tenés una hora y media:</b> Tema 1 puntos 2 a 5 (eficaz, R, L y C con sus desfasajes y qué pasa en continua) con el P11 resuelto. Tema 2 puntos 1, 2, 4 y 6 (impedancia serie, diagrama de tensiones, resonancia y potencia media) con el 11.2.1 del cuadernillo.</div>
+  <div class="sheet">
+    <table class="prio-tab">
+      <tr><th>Punto</th><th><span class="prio must" style="margin-left:0">SÍ O SÍ</span></th><th><span class="prio read">Para tener en cuenta</span></th></tr>
+      <tr><td><b>10.1</b> Fasores</td><td>Valor eficaz \(V/\sqrt2\)</td><td>Complejos, fasor, generador</td></tr>
+      <tr><td><b>10.2</b> R, L, C</td><td>\(X_L = \omega L\), \(X_C = 1/\omega C\), desfasajes, comportamiento en continua · <b>P11</b></td><td>—</td></tr>
+      <tr><td><b>10.3</b> RLC</td><td>Impedancia serie, diagrama de tensiones, resonancia \(1/\sqrt{LC}\)</td><td>Paralelo y admitancia, generalización, aplicaciones</td></tr>
+      <tr><td><b>10.4</b> Potencia</td><td>\(P = V_{ef}I_{ef}\cos\varphi\), L y C no consumen</td><td>Triángulo P, Q, S y corrección del factor de potencia</td></tr>
+    </table>
+  </div>
+  <div class="overview">
+    <div class="sheet">
+      <h3>🎓 Coloquio</h3>
+      <div class="chips" style="margin-bottom:8px">
+        <span class="chip"><b>10.1</b> · 0/42</span><span class="chip hot"><b>10.2</b> · 5/42</span><span class="chip"><b>10.3</b> · 3/42</span><span class="chip"><b>10.4</b> · 1/42</span>
+      </div>
+      <p class="src">El 10.2 (circuitos resistivos, inductivos y capacitivos) es el más pedido.</p>
+    </div>
+    <div class="sheet">
+      <h3>📐 Práctico</h3>
+      <ul><li><b>P11:</b> impedancia y corriente eficaz de R, L y C por separado en alterna, y qué pasa con continua (final libre 2020, P6).</li></ul>
+    </div>
+    <div class="sheet">
+      <h3>🔬 Laboratorio</h3>
+      <ul><li>No hay laboratorio de alterna. El circuito RL (Lab 8) está en la U8.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="programa">
+  <div class="sec-head"><h2>Programa de esta unidad</h2><span class="tag">texto oficial · tocá un punto para ir a su teoría</span></div>
+  <div class="sheet prog">
+    <a class="pitem" href="#t-fasores"><span class="pc">10.1</span><span class="pt">Números complejos y fasores. Forma exponencial de un complejo. Fuente de corriente alterna: representaciones de la misma. <span class="prio read">en parte para leer</span></span><span class="pf none">no salió</span></a>
+    <a class="pitem" href="#t-fasores"><span class="pc">10.2</span><span class="pt">Circuitos en corriente alterna: resistivos, inductivos y capacitivos. Reactancia inductiva y capacitiva. <span class="prio must">SÍ O SÍ</span></span><span class="pf hot">5/42 +</span></a>
+    <a class="pitem" href="#t-rlc"><span class="pc">10.3</span><span class="pt">Circuito RLC en serie. Impedancia serie. Diagrama fasorial de tensiones y corriente. RLC en paralelo. Admitancia. Diagrama fasorial de corrientes y tensión. Generalización. Resonancia. <span class="prio must">SÍ O SÍ</span></span><span class="pf">3/42</span></a>
+    <a class="pitem" href="#t-rlc"><span class="pc">10.4</span><span class="pt">Potencia y energía en corriente alterna. Diferentes tipos. Casos particulares. <span class="prio must">SÍ O SÍ</span></span><span class="pf">1/42</span></a>
+  </div>
+  <p class="note">Texto del programa vigente (el de los modelos de coloquio 2025). En las clases grabadas de Lazarte esta unidad es la XI.</p>
+</section>
+
+<section class="block tema" id="tema-1">
+  <div class="sec-head"><h2>Tema 1 · Fasores, fuente de alterna y R, L, C en corriente alterna</h2><span class="tag">puntos 10.1 y 10.2 · clase 11 (00:00–13:01) · es el P11 del práctico</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ el punto 10.2.</b> R, L y C por separado en alterna es el <b>P11 del final</b> (final libre 2020: impedancia y corriente eficaz de cada uno, y qué pasa si se cambia por continua) y salió 5 veces en coloquio. El 10.1 (complejos y fasores) no salió nunca solo, pero es la herramienta para todo lo demás.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> valor eficaz, \(X_L = \omega L\), \(X_C = 1/\omega C\), desfasajes (en el inductor la tensión adelanta 90°, en el capacitor atrasa 90°), qué pasa con continua.</li>
+    <li><b>Para tener en cuenta:</b> complejos y fasores (lo justo para leer los diagramas), generador.</li>
+  </ul></div>
+  <div class="sheet" id="t-fasores">
+    <h3>Números complejos y fasores. Fuente de CA. Circuitos resistivos, inductivos y capacitivos <span class="src">· 10.1 · 10.2</span></h3>
+    <p class="lead2">En alterna la tensión y la corriente son senoidales de frecuencia fija (50 Hz en Argentina). Como todo oscila a la misma \(\omega\), lo único que importa de cada magnitud es su <b>amplitud</b> y su <b>fase</b>: eso se guarda en un número complejo, el <b>fasor</b>, y las ecuaciones diferenciales se vuelven álgebra.</p>
+
+    <h4>1. Números complejos y fasores <span class="prio read">Para tener en cuenta</span></h4>
+    <div class="formula">\[ \begin{gathered} Z = a + jb = |Z|\,e^{j\varphi} = |Z|\cos\varphi + j\,|Z|\operatorname{sen}\varphi \\[6pt] |Z| = \sqrt{a^2 + b^2} \\[6pt] \varphi = \operatorname{arctg}\frac{b}{a} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(j\)</dt><dd>unidad imaginaria, \(j = \sqrt{-1}\) (en electricidad no se usa \(i\) para no confundir con la corriente)</dd><dt>\(a,\ b\)</dt><dd>parte real e imaginaria (forma binómica)</dd><dt>\(|Z|,\ \varphi\)</dt><dd>módulo y argumento (forma polar o exponencial, por la relación de Euler)</dd></dl></details>
+    <figure class="fil" data-k="fil10-fasor"><div class="fil-g multi"><button type="button" class="sl" data-n="377" aria-label="Filmina 377, ampliar"><img src="media/filminas/f377.webp" alt="Filmina 377 de Pérez Lucero y Lazarte" loading="lazy"><span>377</span></button><button type="button" class="sl" data-n="378" aria-label="Filmina 378, ampliar"><img src="media/filminas/f378.webp" alt="Filmina 378 de Pérez Lucero y Lazarte" loading="lazy"><span>378</span></button><button type="button" class="sl" data-n="379" aria-label="Filmina 379, ampliar"><img src="media/filminas/f379.webp" alt="Filmina 379 de Pérez Lucero y Lazarte" loading="lazy"><span>379</span></button></div><figcaption><b>Filminas 377, 378, 379</b> · Formas binómica, polar y exponencial; el fasor es un vector que gira con ω y su proyección es el valor instantáneo.</figcaption></figure>
+    <ul>
+      <li><b>Fasor</b> (filminas 378–379): un vector de largo igual a la amplitud que <b>gira</b> en sentido antihorario con velocidad \(\omega\): \(I e^{j(\omega t + \varphi_0)}\). La magnitud real es su proyección sobre un eje: \(i(t) = I\cos(\omega t + \varphi_0)\).</li>
+      <li><b>Por qué sirve:</b> multiplicar por \(j = e^{j\pi/2}\) es girar 90° adelante; por \(-j\), 90° atrás. Derivar \(e^{j\omega t}\) es multiplicar por \(j\omega\). Así, un inductor (que deriva) queda como \(j\omega L\) y un capacitor (que integra) como \(1/j\omega C = -j/\omega C\).</li>
+      <li>El <b>diagrama fasorial</b> dibuja todos los fasores juntos en \(t = 0\): como giran todos igual, los ángulos entre ellos no cambian.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En general el fasor es una entidad geométrica que permite describir magnitudes físicas que varían de manera sinusoidal en el tiempo. El fasor entonces es un vector giratorio y el diagrama que lo contiene se denomina diagrama fasorial. El valor instantáneo, por ejemplo de la corriente eléctrica, es la proyección sobre un eje horizontal del vector con longitud igual a la amplitud de la corriente.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=265" target="_blank" rel="noopener">▶ 11 · 04:25</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>2. Fuente de alterna: valor medio y valor eficaz <span class="prio must">SÍ O SÍ</span></h4>
+    <p>El generador es la espira rotante de la U8 (filmina 380): \(\varepsilon = NBS\omega\operatorname{sen}\omega t\). La tensión de la fuente es \(v(t) = V\cos\omega t\), con \(V\) el valor máximo (filmina 381).</p>
+    <div class="formula">\[ \begin{gathered} V_{\text{med}} = \frac1T\int_0^T v\,dt = 0 \\[6pt] V_{\text{ef}} = \sqrt{\frac1T\int_0^T v^2\,dt} = \frac{V}{\sqrt2} \\[6pt] I_{\text{ef}} = \frac{I}{\sqrt2} \\[6pt] \omega = 2\pi f = \frac{2\pi}{T} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V,\ I\)</dt><dd>valores máximos (amplitudes)</dd><dt>\(V_{\text{ef}}\)</dt><dd>valor eficaz o rms (raíz del valor medio del cuadrado)</dd><dt>\(T,\ f\)</dt><dd>período y frecuencia; en Argentina \(f = 50\) Hz, \(T = 20\) ms, \(\omega = 314\) rad/s</dd></dl></details>
+    <figure class="fil" data-k="fil10-fuente"><div class="fil-g multi"><button type="button" class="sl" data-n="380" aria-label="Filmina 380, ampliar"><img src="media/filminas/f380.webp" alt="Filmina 380 de Pérez Lucero y Lazarte" loading="lazy"><span>380</span></button><button type="button" class="sl" data-n="381" aria-label="Filmina 381, ampliar"><img src="media/filminas/f381.webp" alt="Filmina 381 de Pérez Lucero y Lazarte" loading="lazy"><span>381</span></button></div><figcaption><b>Filminas 380, 381</b> · Generador (espira rotante) y fuente senoidal: valor medio cero y eficaz \(V/\sqrt2\).</figcaption></figure>
+    <ul>
+      <li><b>Valor medio cero:</b> la señal es simétrica, lo de arriba se cancela con lo de abajo.</li>
+      <li><b>Significado del eficaz:</b> es la tensión continua que en la misma resistencia produce el <b>mismo calor</b>. Los 220 V de la red son eficaces: el máximo es \(220\sqrt2 = 311\) V.</li>
+      <li>Cuando un enunciado dice "220 V" o "\(V_{\text{ef}}\)", trabajá con eficaces de punta a punta: \(I_{\text{ef}} = V_{\text{ef}}/Z\).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“El valor eficaz, también llamado valor cuadrático medio, del inglés root mean square, es igual al valor máximo dividido la raíz cuadrada de 2. En nuestro país el valor máximo es 311 volt, por lo que resulta una tensión eficaz igual a 220 volt, en un periodo de 20 milisegundos, o sea una frecuencia de 50 hertz. Físicamente el valor eficaz de una señal es igual al valor de una señal continua que aplicada sobre una determinada resistencia produce los mismos efectos caloríficos.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=399" target="_blank" rel="noopener">▶ 11 · 06:39</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. Resistor en alterna <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Con \(i = I\cos\omega t\), Ohm da \(v_R = iR = IR\cos\omega t\) (filmina 382).</p>
+    <div class="formula">\[ \begin{gathered} V_R = I\,R \\[6pt]\text{tensión y corriente en fase} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(V_R\)</dt><dd>amplitud de la tensión en el resistor</dd><dt>en fase</dt><dd>los fasores son paralelos: llegan a máximo y a cero juntos</dd></dl></details>
+    <figure class="fil" data-k="fil10-r"><div class="fil-g"><button type="button" class="sl" data-n="382" aria-label="Filmina 382, ampliar"><img src="media/filminas/f382.webp" alt="Filmina 382 de Pérez Lucero y Lazarte" loading="lazy"><span>382</span></button></div><figcaption><b>Filmina 382</b> · Resistor: tensión y corriente en fase.</figcaption></figure>
+    <p>R no depende de la frecuencia: es igual en continua y en alterna.</p>
+
+    <h4>4. Inductor en alterna: reactancia inductiva <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · inductor puro (filmina 383)</b>
+      <ol class="steps">
+        <li>\(i = I\cos\omega t\). La fem autoinducida (U8) hace \(v_L = L\dfrac{di}{dt} = -I\omega L\operatorname{sen}\omega t\).</li>
+        <li>Como \(-\operatorname{sen}\omega t = \cos(\omega t + 90°)\): \(v_L = I\omega L\cos(\omega t + 90°)\).</li>
+        <li>Amplitud \(V_L = I\,\omega L\) y fase <b>+90°</b>: la tensión <b>adelanta</b> 90° a la corriente.</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} X_L = \omega L = 2\pi f L \\[6pt] V_L = I\,X_L \\[6pt] \vec X_L = j\omega L \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(X_L\)</dt><dd>reactancia inductiva [Ω]: lo que "frena" el inductor a la corriente alterna</dd><dt>\(L\)</dt><dd>autoinductancia [H]</dd></dl></details>
+    <figure class="fil" data-k="fil10-l"><div class="fil-g"><button type="button" class="sl" data-n="383" aria-label="Filmina 383, ampliar"><img src="media/filminas/f383.webp" alt="Filmina 383 de Pérez Lucero y Lazarte" loading="lazy"><span>383</span></button></div><figcaption><b>Filmina 383</b> · Inductor: \(X_L = \omega L\), la tensión adelanta 90°.</figcaption></figure>
+    <ul>
+      <li>\(X_L\) <b>crece</b> con la frecuencia: a más \(\omega\), la corriente cambia más rápido y la fem que se opone es mayor.</li>
+      <li><b>En continua</b> (\(\omega = 0\)): \(X_L = 0\), el inductor ideal es un <b>cable</b> (cortocircuito).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“V sub L resulta una función cosenoidal con un adelanto de fase de 90 grados con respecto a la corriente eléctrica. Se define la reactancia inductiva X sub L al producto de omega por L; se mide en ohm cuando omega se mide en radianes sobre segundo y L en henry. La amplitud del voltaje entre los extremos del inductor es igual a la amplitud de corriente por X sub L.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=585" target="_blank" rel="noopener">▶ 11 · 09:45</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>5. Capacitor en alterna: reactancia capacitiva <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="deriv"><b>Demostración · capacitor puro (filmina 384)</b>
+      <ol class="steps">
+        <li>\(i = dq/dt = I\cos\omega t\). Integrando: \(q = \dfrac{I}{\omega}\operatorname{sen}\omega t\).</li>
+        <li>\(v_C = \dfrac qC = \dfrac{I}{\omega C}\operatorname{sen}\omega t = \dfrac{I}{\omega C}\cos(\omega t - 90°)\).</li>
+        <li>Amplitud \(V_C = I/\omega C\) y fase <b>−90°</b>: la tensión <b>atrasa</b> 90° respecto de la corriente (o la corriente adelanta).</li>
+      </ol>
+    </div>
+    <div class="formula">\[ \begin{gathered} X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C} \\[6pt] V_C = I\,X_C \\[6pt] \vec X_C = -\frac{j}{\omega C} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(X_C\)</dt><dd>reactancia capacitiva [Ω]</dd><dt>\(C\)</dt><dd>capacidad [F]</dd></dl></details>
+    <figure class="fil" data-k="fil10-c"><div class="fil-g"><button type="button" class="sl" data-n="384" aria-label="Filmina 384, ampliar"><img src="media/filminas/f384.webp" alt="Filmina 384 de Pérez Lucero y Lazarte" loading="lazy"><span>384</span></button></div><figcaption><b>Filmina 384</b> · Capacitor: \(X_C = 1/\omega C\), la tensión atrasa 90°.</figcaption></figure>
+    <ul>
+      <li>\(X_C\) <b>baja</b> con la frecuencia: a más \(\omega\), el capacitor se carga y descarga más veces por segundo y pasa más corriente.</li>
+      <li><b>En continua</b> (\(\omega = 0\)): \(X_C\to\infty\), el capacitor es un <b>circuito abierto</b>: después de cargarse, no pasa corriente.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>Elemento</th><th>Oposición [Ω]</th><th>Fase de v respecto de i</th><th>En continua</th></tr>
+      <tr><td>R</td><td>\(R\)</td><td>en fase</td><td>igual</td></tr>
+      <tr><td>L</td><td>\(X_L = \omega L\)</td><td>adelanta 90°</td><td>cable</td></tr>
+      <tr><td>C</td><td>\(X_C = 1/\omega C\)</td><td>atrasa 90°</td><td>abierto</td></tr>
+    </table></div>
+    <p class="trap"><b>Regla para acordarse: "ELI the ICE man".</b> En L (<b>ELI</b>) la tensión E va antes que la corriente I; en C (<b>ICE</b>) la corriente I va antes que la tensión E.</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Se define la reactancia capacitiva X sub C a 1 dividido omega por C, que se mide en ohm cuando omega se mide en radianes sobre segundo y C en farad. La amplitud del voltaje entre los extremos del capacitor es igual a la amplitud de corriente por X sub C. Ambas gráficas muestran que el voltaje está 90 grados retrasado con respecto a la corriente.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=715" target="_blank" rel="noopener">▶ 11 · 11:55</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <div class="watch"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=66" target="_blank" rel="noopener">11 · 01:06 Complejos</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=265" target="_blank" rel="noopener">11 · 04:25 Fasor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=334" target="_blank" rel="noopener">11 · 05:34 Generador y eficaz</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=460" target="_blank" rel="noopener">11 · 07:40 Resistor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=522" target="_blank" rel="noopener">11 · 08:42 Inductor</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=647" target="_blank" rel="noopener">11 · 10:47 Capacitor</a></div>
+    <figure class="slides" data-k="fasores">
+      <figcaption><b>Filminas de la cátedra</b> · Complejos y fasores (377–379) · generador y fuente senoidal (380–381) · R, L y C en alterna (382–384).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="376" aria-label="Filmina 376"><img src="media/filminas/f376.webp" alt="Filmina 376 de Pérez Lucero y Lazarte" loading="lazy"><span>376</span></button><button type="button" class="sl" data-n="377" aria-label="Filmina 377"><img src="media/filminas/f377.webp" alt="Filmina 377 de Pérez Lucero y Lazarte" loading="lazy"><span>377</span></button><button type="button" class="sl" data-n="378" aria-label="Filmina 378"><img src="media/filminas/f378.webp" alt="Filmina 378 de Pérez Lucero y Lazarte" loading="lazy"><span>378</span></button><button type="button" class="sl" data-n="379" aria-label="Filmina 379"><img src="media/filminas/f379.webp" alt="Filmina 379 de Pérez Lucero y Lazarte" loading="lazy"><span>379</span></button><button type="button" class="sl" data-n="380" aria-label="Filmina 380"><img src="media/filminas/f380.webp" alt="Filmina 380 de Pérez Lucero y Lazarte" loading="lazy"><span>380</span></button><button type="button" class="sl" data-n="381" aria-label="Filmina 381"><img src="media/filminas/f381.webp" alt="Filmina 381 de Pérez Lucero y Lazarte" loading="lazy"><span>381</span></button><button type="button" class="sl" data-n="382" aria-label="Filmina 382"><img src="media/filminas/f382.webp" alt="Filmina 382 de Pérez Lucero y Lazarte" loading="lazy"><span>382</span></button><button type="button" class="sl" data-n="383" aria-label="Filmina 383"><img src="media/filminas/f383.webp" alt="Filmina 383 de Pérez Lucero y Lazarte" loading="lazy"><span>383</span></button><button type="button" class="sl" data-n="384" aria-label="Filmina 384"><img src="media/filminas/f384.webp" alt="Filmina 384 de Pérez Lucero y Lazarte" loading="lazy"><span>384</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 2 · el P11 del final: R, L y C por separado, en alterna y en continua</div>
+    <h3>Final libre 2020 · Problema 6 · R = 100 Ω, L = 50 mH, C = 100 µF a 220 V y 50 Hz</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">final libre 2020</a>, problema 6 (V2 T1 P6) · sin resolución en el material: la de abajo es nuestra</p>
+    <figure class="enun"><a class="pg" href="media/examenes/final-libre-2020-p6.webp" target="_blank" rel="noopener"><img src="media/examenes/final-libre-2020-p6.webp" alt="Enunciado: resistencia de 100 Ω, solenoide de 50 mH y capacitor de 100 µF conectados por separado a una fuente de 220 V eficaces y 50 Hz. a) Impedancia y corriente eficaz en cada caso. b) Qué pasa con la corriente si se reemplaza por una fuente continua de 220 V protegida contra cortocircuitos." loading="lazy"></a></figure>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega = 2\pi\cdot50 = 314\) rad/s. Cada circuito tiene un solo elemento: la impedancia es \(R\), \(X_L = \omega L\) o \(X_C = 1/\omega C\), y \(I_{\text{ef}} = 220/Z\). Para b), pensá cuánto valen \(X_L\) y \(X_C\) con \(\omega = 0\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>ω:</b> \(\omega = 2\pi f = 314{,}2\) rad/s.</li>
+        <li><b>Resistor:</b> \(Z = R = 100\) Ω → \(I_{\text{ef}} = 220/100 = 2{,}2\) A, en fase con la tensión.</li>
+        <li><b>Inductor:</b> \(X_L = \omega L = 314{,}2\cdot0{,}05 = 15{,}7\) Ω → \(I_{\text{ef}} = 220/15{,}7 = 14{,}0\) A, atrasada 90° respecto de la tensión.</li>
+        <li><b>Capacitor:</b> \(X_C = \dfrac{1}{\omega C} = \dfrac{1}{314{,}2\cdot10^{-4}} = 31{,}8\) Ω → \(I_{\text{ef}} = 220/31{,}8 = 6{,}91\) A, adelantada 90°.</li>
+        <li><b>b) Con continua de 220 V</b> (\(\omega = 0\)):
+          <ul>
+            <li>Resistor: lo mismo, \(I = 2{,}2\) A (R no depende de la frecuencia).</li>
+            <li>Inductor: \(X_L = 0\), con resistencia despreciable es un <b>cortocircuito</b>: la corriente crece sin límite (en la práctica, hasta que actúa la protección). En la realidad la limitaría la pequeña resistencia del alambre.</li>
+            <li>Capacitor: \(X_C\to\infty\), es un <b>circuito abierto</b>: hay un pulso de corriente mientras se carga a 220 V y después \(I = 0\).</li>
+          </ul></li>
+      </ol>
+      <div class="answer">R: 100 Ω, 2,2 A · L: 15,7 Ω, 14,0 A · C: 31,8 Ω, 6,9 A · En continua: 2,2 A; cortocircuito; cero (después de cargarse)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 2 · ¿a qué frecuencia X<sub>L</sub> = X<sub>C</sub>? (con error en la respuesta del cuadernillo)</div>
+    <h3>Cuadernillo 11.2.5 · inductor de 57 µH y capacitor de 57 µF</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.5 · con respuesta de la cátedra (equivocada en las unidades)</p>
+    <p>¿A qué frecuencia la reactancia inductiva de un inductor de 57 µH es igual a la reactancia capacitiva de un capacitor de 57 µF?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega L = 1/\omega C\) es la condición de resonancia.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\omega = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{57\times10^{-6}\cdot57\times10^{-6}}} = \dfrac{1}{57\times10^{-6}} = 17\,544\) rad/s.</li>
+        <li>\(f = \omega/2\pi = 2792\) Hz \(\approx 2{,}79\) kHz.</li>
+        <li><b>Control:</b> \(X_L = 17\,544\cdot57\times10^{-6} = 1\) Ω y \(X_C = 1/(17\,544\cdot57\times10^{-6}) = 1\) Ω.</li>
+      </ol>
+      <div class="answer">\(f \approx 2{,}79\) kHz (el cuadernillo dice 2,79 Hz: falta el "k")</div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t1">Todos los prácticos · Tema 1</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <p class="note">Esta unidad no tiene laboratorio. El circuito RL virtual (Lab 8) está en la <a href="../unidad-08/index.html">Unidad VIII</a>; las fichas de todos, en <a href="../laboratorio/index.html">laboratorio</a>.</p>
+  </div>
+</section>
+
+<section class="block tema" id="tema-2">
+  <div class="sec-head"><h2>Tema 2 · Circuito RLC serie y paralelo, resonancia y potencia</h2><span class="tag">puntos 10.3 y 10.4 · clase 11 (13:01–39:59)</span></div>
+  <div class="part" data-part="teoria">
+    <div class="part-h">① Teoría</div>
+  <div class="prio-box must"><b>SÍ O SÍ el RLC serie y la resonancia.</b> El 10.3 salió 3 veces en coloquio y el 10.4, una. Las cuentas del cuadernillo (impedancia, corriente, desfasaje, resonancia) son cortas y pueden caer como variante del P11.
+  <ul style="margin:6px 0 0">
+    <li><b>SÍ O SÍ:</b> impedancia serie y su triángulo, diagrama fasorial de tensiones, resonancia serie, potencia media con el factor de potencia.</li>
+    <li><b>Para tener en cuenta:</b> RLC paralelo con admitancia, generalización, aplicaciones, triángulo de potencias.</li>
+  </ul></div>
+  <div class="sheet" id="t-rlc">
+    <h3>Circuito RLC serie y paralelo. Impedancia y admitancia. Resonancia. Potencia y energía <span class="src">· 10.3 · 10.4</span></h3>
+    <p class="lead2">Con los tres elementos juntos, las tensiones (o las corrientes) no se suman como números sino como fasores, porque están desfasadas. La cuenta se resuelve con la impedancia compleja \(\vec Z\), que hace en alterna lo que R hacía en continua. Se supone todo ideal y régimen permanente, sin transitorios (filmina 385).</p>
+
+    <h4>1. RLC serie: impedancia <span class="prio must">SÍ O SÍ</span></h4>
+    <p>En serie la <b>corriente es la misma</b> en los tres. Cada elemento se representa como un vector (filminas 386–389): \(R\) sobre el eje real, \(X_L = j\omega L\) hacia arriba, \(X_C = -j/\omega C\) hacia abajo. Se suman:</p>
+    <div class="formula">\[ \begin{gathered} \vec Z = R + j\left(\omega L - \frac{1}{\omega C}\right) = R + jX = |Z|\,e^{j\varphi} \\[6pt] |Z| = \sqrt{R^2 + (X_L - X_C)^2} \\[6pt] \varphi = \operatorname{arctg}\frac{X_L - X_C}{R} \\[6pt] I = \frac{V}{|Z|} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec Z\)</dt><dd>impedancia [Ω]: el "R" de alterna, con módulo y ángulo</dd><dt>\(X = X_L - X_C\)</dt><dd>reactancia total</dd><dt>\(\varphi\)</dt><dd>ángulo de fase: cuánto adelanta la tensión de la fuente a la corriente</dd><dt>\(V,\ I\)</dt><dd>amplitudes (o las dos eficaces)</dd></dl></details>
+    <figure class="fil" data-k="fil10-z"><div class="fil-g multi"><button type="button" class="sl" data-n="386" aria-label="Filmina 386, ampliar"><img src="media/filminas/f386.webp" alt="Filmina 386 de Pérez Lucero y Lazarte" loading="lazy"><span>386</span></button><button type="button" class="sl" data-n="387" aria-label="Filmina 387, ampliar"><img src="media/filminas/f387.webp" alt="Filmina 387 de Pérez Lucero y Lazarte" loading="lazy"><span>387</span></button><button type="button" class="sl" data-n="388" aria-label="Filmina 388, ampliar"><img src="media/filminas/f388.webp" alt="Filmina 388 de Pérez Lucero y Lazarte" loading="lazy"><span>388</span></button><button type="button" class="sl" data-n="389" aria-label="Filmina 389, ampliar"><img src="media/filminas/f389.webp" alt="Filmina 389 de Pérez Lucero y Lazarte" loading="lazy"><span>389</span></button></div><figcaption><b>Filminas 386, 387, 388, 389</b> · Tabla de los tres elementos, su comportamiento con ω y el triángulo de impedancia.</figcaption></figure>
+    <ul>
+      <li><b>Triángulo de impedancia:</b> catetos \(R\) y \(X\), hipotenusa \(|Z|\), ángulo \(\varphi\).</li>
+      <li>\(X_L &gt; X_C\): \(\varphi &gt; 0\), circuito <b>inductivo</b> (la tensión adelanta). \(X_L &lt; X_C\): \(\varphi &lt; 0\), <b>capacitivo</b>.</li>
+      <li><b>Corriente:</b> \(\vec I = \dfrac{\vec V}{\vec Z} = \dfrac{V_m e^{j\omega t}}{|Z|e^{j\varphi}} = I_m e^{j(\omega t - \varphi)}\), con \(I_m = V_m/|Z|\) (filmina 390).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Como los vectores X sub L y X sub C son colineales, se obtiene la reactancia X resultante del circuito, que al sumarse con el vector R da como resultado el vector impedancia eléctrica del circuito. Se obtiene así el diagrama vectorial de impedancia. El módulo de la impedancia es igual a la raíz cuadrada de la suma de los cuadrados de R y X. El argumento del vector Z es el ángulo de fase phi igual al arco tangente de X sobre R.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=963" target="_blank" rel="noopener">▶ 11 · 16:03</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p class="ex"><b>Ejemplo resuelto por la cátedra (cuadernillo 11.1.1):</b> \(L = 400\) mH, \(C = 4{,}43\) µF, \(R = 500\) Ω, 50 Hz, \(I_m = 250\) mA. \(X_L = 126\) Ω, \(X_C = 719\) Ω, \(|Z| = \sqrt{500^2 + 593^2} = 776\) Ω. \(V_m = I_m|Z| = 194\) V. \(\varphi = \operatorname{arctg}(-593/500) = -49{,}9°\): capacitivo.</p>
+
+    <h4>2. Diagrama fasorial de tensiones <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Se pone la corriente (común a todos) sobre el eje horizontal (filminas 391–392):</p>
+    <figure class="fil" data-k="fil10-fasorial"><div class="fil-g multi"><button type="button" class="sl" data-n="390" aria-label="Filmina 390, ampliar"><img src="media/filminas/f390.webp" alt="Filmina 390 de Pérez Lucero y Lazarte" loading="lazy"><span>390</span></button><button type="button" class="sl" data-n="391" aria-label="Filmina 391, ampliar"><img src="media/filminas/f391.webp" alt="Filmina 391 de Pérez Lucero y Lazarte" loading="lazy"><span>391</span></button><button type="button" class="sl" data-n="392" aria-label="Filmina 392, ampliar"><img src="media/filminas/f392.webp" alt="Filmina 392 de Pérez Lucero y Lazarte" loading="lazy"><span>392</span></button></div><figcaption><b>Filminas 390, 391, 392</b> · Fasor corriente \(I_me^{j(\omega t - \varphi)}\) y diagrama de tensiones en un circuito inductivo.</figcaption></figure>
+    <ul>
+      <li>\(\vec V_R\) en fase con \(\vec I\), de largo \(I_mR\).</li>
+      <li>\(\vec V_L\) 90° adelante, de largo \(I_m\omega L\).</li>
+      <li>\(\vec V_C\) 90° atrás, de largo \(I_m/\omega C\).</li>
+      <li>\(\vec V_L\) y \(\vec V_C\) son opuestos: se restan. La suma de los tres es la tensión de la fuente \(\vec V\), a un ángulo \(\varphi\) de la corriente.</li>
+    </ul>
+    <p class="trap"><b>Trampa clásica:</b> las tensiones sobre cada elemento <b>no suman</b> la de la fuente como números. En el cuadernillo 11.2.6 la fuente tiene 150 V de amplitud y \(V_L = 212\) V: un elemento puede tener <b>más</b> tensión que la fuente. Se cumple \(V^2 = V_R^2 + (V_L - V_C)^2\).</p>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Sobre el eje X se posiciona el fasor corriente eléctrica, que es común a todos los elementos conectados en serie. En fase con ella se ubica el fasor V sub R, en adelanto de 90 grados V sub L y en retraso de 90 grados V sub C. Luego de sumar los fasores V sub L y V sub C, y suponiendo que el circuito es inductivo, resulta el fasor V, que es la tensión aplicada al circuito con un desfasaje en adelanto igual a phi con respecto a la corriente.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1160" target="_blank" rel="noopener">▶ 11 · 19:20</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>3. RLC paralelo: admitancia <span class="prio read">Para tener en cuenta</span></h4>
+    <p>En paralelo la <b>tensión es la misma</b> en los tres y se suman corrientes. Conviene trabajar con las inversas (filminas 393–399):</p>
+    <div class="formula">\[ \begin{gathered} \vec Y = \frac{1}{\vec Z} = G + j\left(\omega C - \frac{1}{\omega L}\right) \\[6pt] G = \frac1R \quad B_C = \omega C \quad B_L = \frac{1}{\omega L} \\[6pt] |Y| = \sqrt{G^2 + (B_C - B_L)^2} \\[6pt] I = V\,|Y| \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\vec Y\)</dt><dd>admitancia [S, siemens = 1/Ω]</dd><dt>\(G\)</dt><dd>conductancia</dd><dt>\(B_C,\ B_L\)</dt><dd>susceptancias capacitiva e inductiva</dd></dl></details>
+    <figure class="fil" data-k="fil10-y"><div class="fil-g multi"><button type="button" class="sl" data-n="393" aria-label="Filmina 393, ampliar"><img src="media/filminas/f393.webp" alt="Filmina 393 de Pérez Lucero y Lazarte" loading="lazy"><span>393</span></button><button type="button" class="sl" data-n="396" aria-label="Filmina 396, ampliar"><img src="media/filminas/f396.webp" alt="Filmina 396 de Pérez Lucero y Lazarte" loading="lazy"><span>396</span></button><button type="button" class="sl" data-n="399" aria-label="Filmina 399, ampliar"><img src="media/filminas/f399.webp" alt="Filmina 399 de Pérez Lucero y Lazarte" loading="lazy"><span>399</span></button></div><figcaption><b>Filminas 393, 396, 399</b> · Admitancia, triángulo de admitancia y diagrama de corrientes.</figcaption></figure>
+    <ul>
+      <li>Diagrama fasorial de corrientes: \(\vec V\) en el eje; \(\vec I_R\) en fase, \(\vec I_C\) 90° adelante, \(\vec I_L\) 90° atrás.</li>
+      <li><b>Generalización</b> (filmina 400): un circuito mixto se resuelve como en continua, con impedancias complejas: <b>impedancias en serie se suman</b>, <b>admitancias en paralelo se suman</b>.</li>
+    </ul>
+
+    <h4>4. Resonancia <span class="prio must">SÍ O SÍ</span></h4>
+    <div class="formula">\[ \begin{gathered} X_L = X_C \;\Longrightarrow\; \omega_0 L = \frac{1}{\omega_0 C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{LC}} \\[6pt] f_0 = \frac{1}{2\pi\sqrt{LC}} \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(\omega_0\)</dt><dd>frecuencia angular de resonancia [rad/s] (serie y paralelo tienen la misma)</dd><dt>\(f_0\)</dt><dd>frecuencia de resonancia [Hz]</dd></dl></details>
+    <figure class="fil" data-k="fil10-res"><div class="fil-g multi"><button type="button" class="sl" data-n="401" aria-label="Filmina 401, ampliar"><img src="media/filminas/f401.webp" alt="Filmina 401 de Pérez Lucero y Lazarte" loading="lazy"><span>401</span></button><button type="button" class="sl" data-n="403" aria-label="Filmina 403, ampliar"><img src="media/filminas/f403.webp" alt="Filmina 403 de Pérez Lucero y Lazarte" loading="lazy"><span>403</span></button><button type="button" class="sl" data-n="404" aria-label="Filmina 404, ampliar"><img src="media/filminas/f404.webp" alt="Filmina 404 de Pérez Lucero y Lazarte" loading="lazy"><span>404</span></button><button type="button" class="sl" data-n="406" aria-label="Filmina 406, ampliar"><img src="media/filminas/f406.webp" alt="Filmina 406 de Pérez Lucero y Lazarte" loading="lazy"><span>406</span></button></div><figcaption><b>Filminas 401, 403, 404, 406</b> · Resonancia serie (corriente máxima) y paralelo (corriente mínima).</figcaption></figure>
+    <ul>
+      <li><b>Serie</b> (filminas 401–403): en resonancia \(\vec Z = R\), resistiva pura, <b>mínima</b>. La corriente es <b>máxima</b>, \(I = V/R\), y está en fase con la tensión. \(\vec V_L = -\vec V_C\): se anulan entre sí, aunque cada una puede ser grande. Para \(\omega\to0\) (C abierto) y \(\omega\to\infty\) (L abierto), la corriente tiende a cero: curva con un pico en \(\omega_0\).</li>
+      <li><b>Paralelo</b> (filminas 404–406): en resonancia \(\vec Y = G\), la admitancia es mínima y la corriente de la fuente es <b>mínima</b>, \(I = V/R\). \(\vec I_L = -\vec I_C\) circulan entre L y C. Para \(\omega\to0\) L es un corto, y para \(\omega\to\infty\) lo es C: la corriente se dispara.</li>
+      <li><b>Aplicación:</b> sintonizar una radio es ajustar C para que \(f_0\) coincida con la emisora (cuadernillo 11.2.7).</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“Un circuito serie está en resonancia cuando el módulo de la reactancia inductiva es igual al módulo de la reactancia capacitiva. De esta manera se deduce que la frecuencia angular de resonancia es igual a la inversa de la raíz cuadrada del producto de la inductancia por la capacidad. En este momento la impedancia del circuito es resistiva pura.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1610" target="_blank" rel="noopener">▶ 11 · 26:50</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+
+    <h4>5. Aplicaciones y analogía mecánica <span class="prio read">Para tener en cuenta</span></h4>
+    <figure class="fil" data-k="fil10-analog"><div class="fil-g multi"><button type="button" class="sl" data-n="409" aria-label="Filmina 409, ampliar"><img src="media/filminas/f409.webp" alt="Filmina 409 de Pérez Lucero y Lazarte" loading="lazy"><span>409</span></button><button type="button" class="sl" data-n="410" aria-label="Filmina 410, ampliar"><img src="media/filminas/f410.webp" alt="Filmina 410 de Pérez Lucero y Lazarte" loading="lazy"><span>410</span></button><button type="button" class="sl" data-n="411" aria-label="Filmina 411, ampliar"><img src="media/filminas/f411.webp" alt="Filmina 411 de Pérez Lucero y Lazarte" loading="lazy"><span>411</span></button></div><figcaption><b>Filminas 409, 410, 411</b> · Analogía mecánica, energía en sistemas oscilatorios y bafles.</figcaption></figure>
+    <ul>
+      <li><b>Analogía con el resorte-masa-amortiguador</b> (filminas 407–410): fuerza ↔ tensión, masa ↔ L, fricción viscosa ↔ R, constante del resorte ↔ 1/C, desplazamiento ↔ carga, velocidad ↔ corriente. Energía potencial del resorte ↔ \(\frac12q^2/C\); cinética ↔ \(\frac12Li^2\).</li>
+      <li><b>Bafles</b> (filmina 411): un capacitor en serie con el tweeter frena los graves; un inductor en serie con el woofer frena los agudos.</li>
+      <li>Impedancia bioeléctrica (grasa corporal, 50 kHz), sintonía de radio, esfera de plasma (filminas 412–413).</li>
+    </ul>
+
+    <h4>6. Potencia en alterna <span class="prio must">SÍ O SÍ</span></h4>
+    <p>Potencia instantánea \(p = vi\). Con \(i = I\cos\omega t\) y \(v = V\cos(\omega t + \varphi)\), el producto tiene un término con \(\cos^2\omega t\) (promedio ½) y otro con \(\cos\omega t\operatorname{sen}\omega t\) (promedio 0). Queda (filminas 414–416):</p>
+    <div class="formula">\[ \begin{gathered} P_{\text{med}} = \frac12VI\cos\varphi = V_{\text{ef}}I_{\text{ef}}\cos\varphi = I_{\text{ef}}^2R \\[6pt] \cos\varphi = \frac{R}{|Z|} \ \ (\text{factor de potencia}) \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P_{\text{med}}\)</dt><dd>potencia activa media [W]: la que se convierte en calor o trabajo</dd><dt>\(\cos\varphi\)</dt><dd>factor de potencia, entre 0 y 1</dd></dl></details>
+    <figure class="fil" data-k="fil10-pot"><div class="fil-g multi"><button type="button" class="sl" data-n="414" aria-label="Filmina 414, ampliar"><img src="media/filminas/f414.webp" alt="Filmina 414 de Pérez Lucero y Lazarte" loading="lazy"><span>414</span></button><button type="button" class="sl" data-n="415" aria-label="Filmina 415, ampliar"><img src="media/filminas/f415.webp" alt="Filmina 415 de Pérez Lucero y Lazarte" loading="lazy"><span>415</span></button><button type="button" class="sl" data-n="416" aria-label="Filmina 416, ampliar"><img src="media/filminas/f416.webp" alt="Filmina 416 de Pérez Lucero y Lazarte" loading="lazy"><span>416</span></button><button type="button" class="sl" data-n="417" aria-label="Filmina 417, ampliar"><img src="media/filminas/f417.webp" alt="Filmina 417 de Pérez Lucero y Lazarte" loading="lazy"><span>417</span></button></div><figcaption><b>Filminas 414, 415, 416, 417</b> · Potencia en R pura, en L o C puros, caso general con cos φ y triángulo de potencias.</figcaption></figure>
+    <ul>
+      <li><b>Resistor puro:</b> \(\varphi = 0\), \(p\) siempre positiva, \(P = V_{\text{ef}}I_{\text{ef}} = I_{\text{ef}}^2R = V_{\text{ef}}^2/R\).</li>
+      <li><b>Inductor o capacitor puro:</b> \(\varphi = \pm90°\), \(p\) es positiva medio ciclo y negativa el otro: guardan energía y la devuelven. <b>Potencia media cero.</b></li>
+      <li>Solo la <b>R</b> consume potencia en un RLC.</li>
+    </ul>
+    <blockquote class="clase"><div class="q-h">Así lo explica Lazarte en la clase</div><p>“En el caso de un circuito inductivo o capacitivo puro, la potencia instantánea es alternativamente positiva y negativa, por lo que la potencia media es cero. El valor medio de coseno cuadrado de omega t en un ciclo es igual a un medio y el valor medio de coseno de omega t por seno de omega t es cero. Entonces la potencia media resulta igual al producto de la tensión eficaz por la corriente eficaz por el coseno de phi.”</p><footer><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=2116" target="_blank" rel="noopener">▶ 11 · 35:16</a> <span>transcripción de la clase, apenas corregida</span></footer></blockquote>
+    <p><b>Triángulo de potencias</b> (filmina 417), para tener en cuenta:</p>
+    <div class="formula">\[ \begin{gathered} P = V_{\text{ef}}I_{\text{ef}}\cos\varphi\ [\text{W}] \\[6pt] Q = V_{\text{ef}}I_{\text{ef}}\operatorname{sen}\varphi\ [\text{VAR}] \\[6pt] S = V_{\text{ef}}I_{\text{ef}} = \sqrt{P^2 + Q^2}\ [\text{VA}] \end{gathered} \]</div>
+    <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(P\)</dt><dd>potencia activa (la útil)</dd><dt>\(Q\)</dt><dd>potencia reactiva (va y viene entre la fuente y L o C)</dd><dt>\(S\)</dt><dd>potencia aparente (lo que tiene que soportar la instalación)</dd></dl></details>
+    <ul>
+      <li><b>Por qué importa el factor de potencia:</b> con \(\cos\varphi\) bajo, para la misma potencia útil hace falta más corriente, y eso son más pérdidas \(I^2R\) en las líneas. Las fábricas con motores (inductivos) ponen <b>bancos de capacitores</b> para llevar \(\cos\varphi\) cerca de 1 (cuadernillo 11.2.4).</li>
+      <li><b>Energía:</b> \(E = P\,t\); en la factura se mide en kWh.</li>
+    </ul>
+    <div class="watch"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=781" target="_blank" rel="noopener">11 · 13:01 RLC serie</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1030" target="_blank" rel="noopener">11 · 17:10 Diagrama fasorial</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1227" target="_blank" rel="noopener">11 · 20:27 RLC paralelo</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1610" target="_blank" rel="noopener">11 · 26:50 Resonancia</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1798" target="_blank" rel="noopener">11 · 29:58 Aplicaciones</a><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=2052" target="_blank" rel="noopener">11 · 34:12 Potencia</a></div>
+    <figure class="slides" data-k="rlc">
+      <figcaption><b>Filminas de la cátedra</b> · RLC serie e impedancia (385–392) · paralelo y admitancia (393–399) · generalización (400) · resonancia (401–406) · aplicaciones (407–413) · potencia (414–417).</figcaption>
+      <div class="strip"><button type="button" class="sl" data-n="385" aria-label="Filmina 385"><img src="media/filminas/f385.webp" alt="Filmina 385 de Pérez Lucero y Lazarte" loading="lazy"><span>385</span></button><button type="button" class="sl" data-n="386" aria-label="Filmina 386"><img src="media/filminas/f386.webp" alt="Filmina 386 de Pérez Lucero y Lazarte" loading="lazy"><span>386</span></button><button type="button" class="sl" data-n="387" aria-label="Filmina 387"><img src="media/filminas/f387.webp" alt="Filmina 387 de Pérez Lucero y Lazarte" loading="lazy"><span>387</span></button><button type="button" class="sl" data-n="388" aria-label="Filmina 388"><img src="media/filminas/f388.webp" alt="Filmina 388 de Pérez Lucero y Lazarte" loading="lazy"><span>388</span></button><button type="button" class="sl" data-n="389" aria-label="Filmina 389"><img src="media/filminas/f389.webp" alt="Filmina 389 de Pérez Lucero y Lazarte" loading="lazy"><span>389</span></button><button type="button" class="sl" data-n="390" aria-label="Filmina 390"><img src="media/filminas/f390.webp" alt="Filmina 390 de Pérez Lucero y Lazarte" loading="lazy"><span>390</span></button><button type="button" class="sl" data-n="391" aria-label="Filmina 391"><img src="media/filminas/f391.webp" alt="Filmina 391 de Pérez Lucero y Lazarte" loading="lazy"><span>391</span></button><button type="button" class="sl" data-n="392" aria-label="Filmina 392"><img src="media/filminas/f392.webp" alt="Filmina 392 de Pérez Lucero y Lazarte" loading="lazy"><span>392</span></button><button type="button" class="sl" data-n="393" aria-label="Filmina 393"><img src="media/filminas/f393.webp" alt="Filmina 393 de Pérez Lucero y Lazarte" loading="lazy"><span>393</span></button><button type="button" class="sl" data-n="394" aria-label="Filmina 394"><img src="media/filminas/f394.webp" alt="Filmina 394 de Pérez Lucero y Lazarte" loading="lazy"><span>394</span></button><button type="button" class="sl" data-n="395" aria-label="Filmina 395"><img src="media/filminas/f395.webp" alt="Filmina 395 de Pérez Lucero y Lazarte" loading="lazy"><span>395</span></button><button type="button" class="sl" data-n="396" aria-label="Filmina 396"><img src="media/filminas/f396.webp" alt="Filmina 396 de Pérez Lucero y Lazarte" loading="lazy"><span>396</span></button><button type="button" class="sl" data-n="397" aria-label="Filmina 397"><img src="media/filminas/f397.webp" alt="Filmina 397 de Pérez Lucero y Lazarte" loading="lazy"><span>397</span></button><button type="button" class="sl" data-n="398" aria-label="Filmina 398"><img src="media/filminas/f398.webp" alt="Filmina 398 de Pérez Lucero y Lazarte" loading="lazy"><span>398</span></button><button type="button" class="sl" data-n="399" aria-label="Filmina 399"><img src="media/filminas/f399.webp" alt="Filmina 399 de Pérez Lucero y Lazarte" loading="lazy"><span>399</span></button><button type="button" class="sl" data-n="400" aria-label="Filmina 400"><img src="media/filminas/f400.webp" alt="Filmina 400 de Pérez Lucero y Lazarte" loading="lazy"><span>400</span></button><button type="button" class="sl" data-n="401" aria-label="Filmina 401"><img src="media/filminas/f401.webp" alt="Filmina 401 de Pérez Lucero y Lazarte" loading="lazy"><span>401</span></button><button type="button" class="sl" data-n="402" aria-label="Filmina 402"><img src="media/filminas/f402.webp" alt="Filmina 402 de Pérez Lucero y Lazarte" loading="lazy"><span>402</span></button><button type="button" class="sl" data-n="403" aria-label="Filmina 403"><img src="media/filminas/f403.webp" alt="Filmina 403 de Pérez Lucero y Lazarte" loading="lazy"><span>403</span></button><button type="button" class="sl" data-n="404" aria-label="Filmina 404"><img src="media/filminas/f404.webp" alt="Filmina 404 de Pérez Lucero y Lazarte" loading="lazy"><span>404</span></button><button type="button" class="sl" data-n="405" aria-label="Filmina 405"><img src="media/filminas/f405.webp" alt="Filmina 405 de Pérez Lucero y Lazarte" loading="lazy"><span>405</span></button><button type="button" class="sl" data-n="406" aria-label="Filmina 406"><img src="media/filminas/f406.webp" alt="Filmina 406 de Pérez Lucero y Lazarte" loading="lazy"><span>406</span></button><button type="button" class="sl" data-n="407" aria-label="Filmina 407"><img src="media/filminas/f407.webp" alt="Filmina 407 de Pérez Lucero y Lazarte" loading="lazy"><span>407</span></button><button type="button" class="sl" data-n="408" aria-label="Filmina 408"><img src="media/filminas/f408.webp" alt="Filmina 408 de Pérez Lucero y Lazarte" loading="lazy"><span>408</span></button><button type="button" class="sl" data-n="409" aria-label="Filmina 409"><img src="media/filminas/f409.webp" alt="Filmina 409 de Pérez Lucero y Lazarte" loading="lazy"><span>409</span></button><button type="button" class="sl" data-n="410" aria-label="Filmina 410"><img src="media/filminas/f410.webp" alt="Filmina 410 de Pérez Lucero y Lazarte" loading="lazy"><span>410</span></button><button type="button" class="sl" data-n="411" aria-label="Filmina 411"><img src="media/filminas/f411.webp" alt="Filmina 411 de Pérez Lucero y Lazarte" loading="lazy"><span>411</span></button><button type="button" class="sl" data-n="412" aria-label="Filmina 412"><img src="media/filminas/f412.webp" alt="Filmina 412 de Pérez Lucero y Lazarte" loading="lazy"><span>412</span></button><button type="button" class="sl" data-n="413" aria-label="Filmina 413"><img src="media/filminas/f413.webp" alt="Filmina 413 de Pérez Lucero y Lazarte" loading="lazy"><span>413</span></button><button type="button" class="sl" data-n="414" aria-label="Filmina 414"><img src="media/filminas/f414.webp" alt="Filmina 414 de Pérez Lucero y Lazarte" loading="lazy"><span>414</span></button><button type="button" class="sl" data-n="415" aria-label="Filmina 415"><img src="media/filminas/f415.webp" alt="Filmina 415 de Pérez Lucero y Lazarte" loading="lazy"><span>415</span></button><button type="button" class="sl" data-n="416" aria-label="Filmina 416"><img src="media/filminas/f416.webp" alt="Filmina 416 de Pérez Lucero y Lazarte" loading="lazy"><span>416</span></button><button type="button" class="sl" data-n="417" aria-label="Filmina 417"><img src="media/filminas/f417.webp" alt="Filmina 417 de Pérez Lucero y Lazarte" loading="lazy"><span>417</span></button></div>
+    </figure>
+  </div>
+  </div>
+  <div class="part" data-part="practico">
+    <div class="part-h">② Práctico <span>· ejercicios resueltos · intentalos antes de abrir la resolución</span></div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 1 de 4 · RLC serie completo</div>
+    <h3>Cuadernillo 11.2.1 · R = 150 Ω, L = 250 mH, C = 2 µF, 220 V eficaces a 50 Hz</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.1 · con respuestas de la cátedra</p>
+    <p>Un circuito RLC serie tiene \(R = 150\) Ω, \(L = 250\) mH, \(C = 2\) µF y un generador de 220 V eficaces a 50 Hz. Calcular: a) la reactancia inductiva; b) la capacitiva; c) la impedancia; d) la corriente eficaz; e) el ángulo de fase.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(X_L = \omega L\), \(X_C = 1/\omega C\), \(|Z| = \sqrt{R^2 + (X_L - X_C)^2}\), \(I_{\text{ef}} = V_{\text{ef}}/|Z|\), \(\varphi = \operatorname{arctg}[(X_L - X_C)/R]\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(X_L = 314{,}2\cdot0{,}25 = 78{,}5\) Ω.</li>
+        <li><b>b)</b> \(X_C = 1/(314{,}2\cdot2\times10^{-6}) = 1592\) Ω.</li>
+        <li><b>c)</b> \(X = 78{,}5 - 1592 = -1513\) Ω → \(|Z| = \sqrt{150^2 + 1513^2} = 1520\) Ω.</li>
+        <li><b>d)</b> \(I_{\text{ef}} = 220/1520 = 0{,}145\) A.</li>
+        <li><b>e)</b> \(\varphi = \operatorname{arctg}(-1513/150) = -84{,}3°\): muy capacitivo, la corriente adelanta casi 90°.</li>
+      </ol>
+      <div class="answer">78,5 Ω · 1,59 kΩ · 1520 Ω · 0,145 A · −84,3° (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 2 de 4 · las tensiones en cada elemento no suman la de la fuente</div>
+    <h3>Cuadernillo 11.2.6 · RLC serie 40 Ω, 185 mH, 65 µF a 50 Hz y 150 V de amplitud</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.6 · con respuestas de la cátedra</p>
+    <p>Un circuito RLC serie (40 Ω; 185 mH; 65 µF) está conectado a una fuente de 50 Hz y 150 V de amplitud. Calcular los voltajes máximos sobre cada elemento.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero \(I_m = V_m/|Z|\); después cada tensión es \(I_m\) por su R o X.</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(X_L = 314{,}2\cdot0{,}185 = 58{,}1\) Ω; \(X_C = 1/(314{,}2\cdot65\times10^{-6}) = 49{,}0\) Ω.</li>
+        <li>\(|Z| = \sqrt{40^2 + 9{,}1^2} = 41{,}0\) Ω → \(I_m = 150/41{,}0 = 3{,}66\) A.</li>
+        <li>\(V_R = 3{,}66\cdot40 = 146\) V; \(V_L = 3{,}66\cdot58{,}1 = 212\) V; \(V_C = 3{,}66\cdot49{,}0 = 179\) V.</li>
+        <li><b>Control:</b> \(\sqrt{146^2 + (212 - 179)^2} = 150\) V. La suma 146 + 212 + 179 = 537 V no tiene sentido: son fasores desfasados.</li>
+      </ol>
+      <div class="answer">\(V_R = 146\) V · \(V_L = 212\) V · \(V_C = 179\) V (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 3 de 4 · RLC paralelo con corrientes por rama</div>
+    <h3>Cuadernillo 11.2.10 · 80 Ω, 200 mH y 0,15 µF en paralelo a 120 V y 374 rad/s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.10 · con respuestas de la cátedra</p>
+    <p>Un resistor de 80 Ω, un inductor de 200 mH y un capacitor de 0,15 µF están en paralelo con una fuente de 120 V eficaces de 374 rad/s. a) Frecuencia de resonancia. b) a d) Corriente eficaz en R, L y C. e) Corriente de la fuente. f) Desfasaje entre corriente total y tensión.</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">En paralelo cada rama tiene los 120 V. \(I_L\) e \(I_C\) son opuestas; la total es \(\sqrt{I_R^2 + (I_L - I_C)^2}\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li><b>a)</b> \(f_0 = \dfrac{1}{2\pi\sqrt{0{,}2\cdot0{,}15\times10^{-6}}} = 919\) Hz.</li>
+        <li><b>b)</b> \(I_R = 120/80 = 1{,}5\) A.</li>
+        <li><b>c)</b> \(X_L = 374\cdot0{,}2 = 74{,}8\) Ω → \(I_L = 1{,}60\) A.</li>
+        <li><b>d)</b> \(X_C = 1/(374\cdot0{,}15\times10^{-6}) = 17{,}8\) kΩ → \(I_C = 6{,}73\) mA.</li>
+        <li><b>e)</b> \(I = \sqrt{1{,}5^2 + (1{,}60 - 0{,}0067)^2} = 2{,}19\) A.</li>
+        <li><b>f)</b> \(\varphi = \operatorname{arctg}\dfrac{I_C - I_L}{I_R} = \operatorname{arctg}(-1{,}06) = -46{,}7°\): la corriente atrasa, el circuito es inductivo (a 374 rad/s, muy por debajo de la resonancia, L deja pasar mucho más que C).</li>
+      </ol>
+      <div class="answer">919 Hz · 1,5 A · 1,6 A · 6,73 mA · 2,19 A · −46,7° (coinciden con las respuestas de la cátedra)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat">
+    <div class="feat-tag">Ejercicio 4 de 4 · resonancia y potencia</div>
+    <h3>Cuadernillo 11.2.8 · 10 Ω, 10 mH, 100 µF a 50 V eficaces, al doble de la frecuencia de resonancia</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, ejercicio 11.2.8 · con respuesta de la cátedra</p>
+    <p>Un resistor de 10 Ω, un inductor de 10 mH y un capacitor de 100 µF están en serie con una fuente de 50 V eficaces y frecuencia variable. ¿Qué energía disipa el circuito en un período si la frecuencia es el doble de la de resonancia?</p>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\omega_0 = 1/\sqrt{LC}\); trabajá a \(2\omega_0\). Solo disipa R: \(P = I_{\text{ef}}^2R\), y la energía en un período es \(P\,T\).</div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps">
+        <li>\(\omega_0 = 1/\sqrt{10^{-2}\cdot10^{-4}} = 1000\) rad/s → \(\omega = 2000\) rad/s.</li>
+        <li>\(X_L = 20\) Ω, \(X_C = 5\) Ω → \(|Z| = \sqrt{10^2 + 15^2} = 18{,}0\) Ω.</li>
+        <li>\(I_{\text{ef}} = 50/18{,}0 = 2{,}77\) A → \(P = I_{\text{ef}}^2R = 76{,}9\) W.</li>
+        <li>\(T = 2\pi/\omega = 3{,}14\) ms → \(E = PT = 0{,}242\) J.</li>
+      </ol>
+      <div class="answer">\(E \approx 242\) mJ (coincide con la respuesta de la cátedra)</div>
+    </div></details>
+  </div>
+    <p class="more-link">Más ejercicios de este tema al final de la página: <a href="#todos-t2">Todos los prácticos · Tema 2</a>.</p>
+  </div>
+<div class="part" data-part="lab">
+    <div class="part-h">③ Laboratorio</div>
+  <p class="note">Esta unidad no tiene laboratorio. El circuito RL virtual (Lab 8) está en la <a href="../unidad-08/index.html">Unidad VIII</a>; las fichas de todos, en <a href="../laboratorio/index.html">laboratorio</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="repaso">
+  <div class="sec-head"><h2>Repaso final de la Unidad X</h2><span class="tag">después de los 2 temas</span></div>
+  <p class="lead">Hacé la autoevaluación y rehacé sin mirar el P11. Tenés que poder dibujar de memoria el diagrama fasorial de un RLC serie inductivo y el triángulo de impedancia.</p>
+</section>
+
+<section class="block" id="vf">
+  <div class="sec-head"><h2>Autoevaluación de la Unidad X</h2><span class="score" id="score">22 preguntas</span></div>
+  <p class="lead"><b>Tarjetas</b> para memorizar, <b>verdadero o falso</b> como en el teórico, <b>múltiple opción</b> con cuentas cortas, <b>completar</b> y <b>relacionar</b>. Lo que respondés queda guardado; con «Solo las que erré» repasás lo que falló.</p>
+  <div class="ae" id="ae"></div>
+  <p class="note">El preguntero de parciales no tiene preguntas de corriente alterna: las de acá están armadas con la clase de Lazarte, el P6 del final libre 2020 y las respuestas del cuadernillo.</p>
+  <script type="application/json" id="ae-data">{"ns": "u10", "temas": {"1": "Fasores, R, L y C", "2": "RLC, resonancia y potencia"}, "tarjetas": [{"id": "c-fasor", "t": 1, "q": "Fasor", "a": "Vector que gira con ω en sentido antihorario; su largo es la amplitud y su proyección, el valor instantáneo. Multiplicar por \\(j\\) = girar 90° adelante."}, {"id": "c-eficaz", "t": 1, "q": "Valor eficaz", "a": "\\(V_{ef} = V/\\sqrt2\\): la continua que produce el mismo calor en una R. Red: 220 V eficaces, 311 V máximos, 50 Hz. El valor medio es cero."}, {"id": "c-R", "t": 1, "q": "Resistor en alterna", "a": "\\(V_R = IR\\), tensión y corriente en fase. No depende de la frecuencia."}, {"id": "c-L", "t": 1, "q": "Inductor en alterna", "a": "\\(X_L = \\omega L\\), la tensión adelanta 90°. Crece con ω; en continua es un cable."}, {"id": "c-C", "t": 1, "q": "Capacitor en alterna", "a": "\\(X_C = 1/\\omega C\\), la tensión atrasa 90°. Baja con ω; en continua es un circuito abierto."}, {"id": "c-Z", "t": 2, "q": "Impedancia RLC serie", "a": "\\(\\vec Z = R + j(X_L - X_C)\\); \\(|Z| = \\sqrt{R^2 + (X_L - X_C)^2}\\); \\(\\varphi = \\operatorname{arctg}[(X_L - X_C)/R]\\); \\(I = V/|Z|\\)."}, {"id": "c-Y", "t": 2, "q": "Admitancia RLC paralelo", "a": "\\(\\vec Y = 1/\\vec Z = G + j(\\omega C - 1/\\omega L)\\) [S]. Misma tensión en las ramas; \\(I = V|Y|\\)."}, {"id": "c-res", "t": 2, "q": "Resonancia", "a": "\\(X_L = X_C\\): \\(\\omega_0 = 1/\\sqrt{LC}\\). Serie: Z = R mínima, corriente máxima, en fase. Paralelo: corriente de la fuente mínima."}, {"id": "c-pot", "t": 2, "q": "Potencia media", "a": "\\(P = V_{ef}I_{ef}\\cos\\varphi = I_{ef}^2R\\); \\(\\cos\\varphi = R/|Z|\\). L y C puros: P media = 0."}, {"id": "c-triang", "t": 2, "q": "Triángulo de potencias", "a": "Activa \\(P = VI\\cos\\varphi\\) [W], reactiva \\(Q = VI\\operatorname{sen}\\varphi\\) [VAR], aparente \\(S = VI\\) [VA], \\(S^2 = P^2 + Q^2\\)."}], "vf": [{"id": "v-media", "t": 1, "v": true, "q": "El valor medio de una tensión senoidal en un período es cero.", "e": "Es simétrica respecto del eje del tiempo."}, {"id": "v-eficaz", "t": 1, "v": false, "q": "Los 220 V de la red domiciliaria son el valor máximo de la tensión.", "e": "Son eficaces; el máximo es \\(220\\sqrt2 = 311\\) V."}, {"id": "v-L-adelanta", "t": 1, "v": true, "q": "En un inductor puro la tensión adelanta 90° a la corriente.", "e": "\\(v_L = L\\,di/dt\\): derivar un coseno lo adelanta 90°."}, {"id": "v-C-adelanta", "t": 1, "v": false, "q": "En un capacitor puro la tensión adelanta 90° a la corriente.", "e": "Atrasa 90° (es la corriente la que adelanta)."}, {"id": "v-XL-f", "t": 1, "v": false, "q": "La reactancia inductiva disminuye al aumentar la frecuencia.", "e": "\\(X_L = \\omega L\\) aumenta. La que disminuye es \\(X_C\\)."}, {"id": "v-C-dc", "t": 1, "v": true, "q": "En continua y en régimen permanente, por un capacitor no circula corriente.", "e": "\\(X_C\\to\\infty\\): es un circuito abierto (solo hay corriente mientras se carga)."}, {"id": "v-suma", "t": 2, "v": false, "q": "En un RLC serie, la suma de las amplitudes de tensión de R, L y C es igual a la amplitud de la fuente.", "e": "Están desfasadas: \\(V^2 = V_R^2 + (V_L - V_C)^2\\). \\(V_L\\) puede ser mayor que la fuente."}, {"id": "v-res-R", "t": 2, "v": true, "q": "En resonancia, un RLC serie se comporta como una resistencia pura.", "e": "\\(X_L = X_C\\): \\(\\vec Z = R\\) y la corriente está en fase con la tensión."}, {"id": "v-res-paralelo", "t": 2, "v": false, "q": "En un RLC paralelo en resonancia la corriente que entrega la fuente es máxima.", "e": "Es mínima (\\(V/R\\)); la máxima es en el serie."}, {"id": "v-pot-L", "t": 2, "v": true, "q": "Un inductor ideal en alterna no consume potencia media.", "e": "\\(\\varphi = 90°\\), \\(\\cos\\varphi = 0\\): guarda energía y la devuelve."}, {"id": "v-fp", "t": 2, "v": false, "q": "Un factor de potencia bajo es conveniente porque reduce la corriente en la línea.", "e": "Al revés: para la misma potencia útil hace falta más corriente y hay más pérdidas \\(I^2R\\). Se corrige con capacitores."}], "mo": [{"id": "m-XL", "t": 1, "q": "Un inductor de 50 mH a 50 Hz tiene una reactancia de:", "ops": ["2,5 Ω", "15,7 Ω", "314 Ω", "0,064 Ω"], "ok": 1, "e": "\\(\\omega L = 314{,}2\\cdot0{,}05\\) (final libre 2020)."}, {"id": "m-XC", "t": 1, "q": "Un capacitor de 100 µF a 50 Hz conectado a 220 V eficaces deja pasar:", "ops": ["6,9 A", "2,2 A", "0,069 A", "14 A"], "ok": 0, "e": "\\(X_C = 31{,}8\\) Ω; \\(220/31{,}8\\) (final libre 2020)."}, {"id": "m-max", "t": 1, "q": "Una tensión de 220 V eficaces tiene un valor máximo de:", "ops": ["156 V", "220 V", "311 V", "440 V"], "ok": 2, "e": "\\(220\\sqrt2\\)."}, {"id": "m-Z", "t": 2, "q": "RLC serie con R = 150 Ω, X<sub>L<\/sub> = 78,5 Ω y X<sub>C<\/sub> = 1592 Ω. |Z| vale:", "ops": ["1820 Ω", "1520 Ω", "1663 Ω", "150 Ω"], "ok": 1, "e": "\\(\\sqrt{150^2 + 1513^2}\\) (cuadernillo 11.2.1)."}, {"id": "m-f0", "t": 2, "q": "Un RLC con L = 10 mH y C = 100 µF resuena a:", "ops": ["1000 rad/s", "100 rad/s", "10⁴ rad/s", "159 rad/s"], "ok": 0, "e": "\\(1/\\sqrt{10^{-6}} = 1000\\) rad/s."}, {"id": "m-fp", "t": 2, "q": "R = 20 Ω y |Z| = 40 Ω. El factor de potencia es:", "ops": ["0,25", "0,5", "0,87", "2"], "ok": 1, "e": "\\(\\cos\\varphi = R/|Z|\\); \\(\\varphi = 60°\\) (cuadernillo 11.2.2)."}, {"id": "m-P", "t": 2, "q": "Por una R de 10 Ω circula una corriente de 2,77 A eficaces. La potencia media es:", "ops": ["27,7 W", "38,4 W", "76,9 W", "153 W"], "ok": 2, "e": "\\(I_{ef}^2R\\)."}], "completar": [{"id": "k-reac", "t": 1, "q": "La reactancia inductiva es [[0]] y la capacitiva es [[1]].", "blanks": [{"ops": ["L/ω", "1/ωL", "ωL"], "ok": 2}, {"ops": ["1/ωC", "C/ω", "ωC"], "ok": 0}]}, {"id": "k-res", "t": 2, "q": "La frecuencia angular de resonancia es [[0]]; en el serie, la impedancia es [[1]].", "blanks": [{"ops": ["√(LC)", "1/(LC)", "1/√(LC)"], "ok": 2}, {"ops": ["máxima", "cero", "mínima e igual a R"], "ok": 2}]}], "relacionar": [{"id": "r-fase", "t": 1, "q": "Relacioná cada elemento con el desfasaje de su tensión respecto de la corriente.", "pares": [["Resistor", "en fase"], ["Inductor", "adelanta 90°"], ["Capacitor", "atrasa 90°"]]}, {"id": "r-pot", "t": 2, "q": "Relacioná cada potencia con su unidad.", "pares": [["Activa P", "W"], ["Reactiva Q", "VAR"], ["Aparente S", "VA"]]}]}</script>
+</section>
+
+<section class="block" id="coloquio">
+  <div class="sec-head"><h2>Coloquio · cómo desarrollar el tema</h2><span class="tag">Bloque 3</span></div>
+  <div class="sheet">
+    <h3>10.1 y 10.2 · Fasores. Circuitos resistivo, inductivo y capacitivo <span class="chip hot" style="margin-left:6px"><b>5</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Generador (espira rotante) y tensión senoidal; valor medio cero y eficaz \(V/\sqrt2\) con su significado (220 V, 311 V, 50 Hz).</li>
+      <li>Fasor: vector giratorio; forma exponencial \(|Z|e^{j\varphi}\); multiplicar por \(j\) es girar 90°.</li>
+      <li>Resistor: \(v = iR\), en fase, diagrama.</li>
+      <li>Inductor: \(v = L\,di/dt\) → adelanta 90°, \(X_L = \omega L\), crece con ω, en continua es un cable.</li>
+      <li>Capacitor: \(q = \int i\,dt\) → atrasa 90°, \(X_C = 1/\omega C\), baja con ω, en continua es un abierto.</li>
+      <li>Gráficas de v e i en el tiempo y diagramas fasoriales de los tres.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-fasores">Tema 1</a>. Clase 11 hasta 13:01.</p>
+  </div>
+  <div class="sheet">
+    <h3>10.3 · RLC serie y paralelo. Resonancia <span class="chip" style="margin-left:6px"><b>3</b>/42</span> <span class="prio must">SÍ O SÍ</span></h3>
+    <ol class="outline">
+      <li>Hipótesis: elementos ideales, régimen permanente.</li>
+      <li>Serie: misma corriente; \(\vec Z = R + j(X_L - X_C)\), triángulo de impedancia, \(|Z|\), \(\varphi\).</li>
+      <li>Diagrama fasorial de tensiones (caso inductivo).</li>
+      <li>Paralelo: misma tensión; \(\vec Y = G + j(B_C - B_L)\), diagrama de corrientes.</li>
+      <li>Generalización: impedancias en serie y admitancias en paralelo se suman.</li>
+      <li>Resonancia: \(\omega_0 = 1/\sqrt{LC}\); serie con corriente máxima, paralelo con corriente mínima; gráfica I(ω). Aplicación: sintonía.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-rlc">Tema 2</a>, puntos 1 a 5. Clase 11, 13:01 a 34:12.</p>
+  </div>
+  <div class="sheet">
+    <h3>10.4 · Potencia y energía en alterna <span class="chip" style="margin-left:6px"><b>1</b>/42</span></h3>
+    <ol class="outline">
+      <li>Potencia instantánea \(p = vi\) y potencia media.</li>
+      <li>Casos: R pura (\(V_{ef}I_{ef}\)), L o C puros (cero), caso general \(V_{ef}I_{ef}\cos\varphi\).</li>
+      <li>Factor de potencia \(R/|Z|\); triángulo P, Q, S; por qué se corrige con capacitores.</li>
+      <li>Energía: \(P\,t\), kWh.</li>
+    </ol>
+    <p class="src">Teoría: <a href="#t-rlc">Tema 2</a>, punto 6. Clase 11 desde 34:12.</p>
+  </div>
+</section>
+
+<section class="block" id="mas-practica">
+  <div class="sec-head"><h2>Más práctica</h2></div>
+  <div class="sheet">
+    <h3 class="nocheck">Para seguir practicando</h3>
+    <ul>
+      <li><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">Cuadernillo 2025</a>, capítulo 11: están todos los ejercicios en esta página, con las respuestas de la cátedra.</li>
+      <li>Sears, Zemansky, Young y Freedman, volumen 2, capítulo 31.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="clases">
+  <div class="sec-head"><h2>Clases grabadas de esta unidad</h2><span class="tag">para ver o repasar</span></div>
+  <p class="lead">Si un link de Drive no abre, probalo con la cuenta <code>@mi.unc.edu.ar</code>. Lista completa en <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/INDICE-VIDEOS.md" target="_blank" rel="noopener">el índice de videos</a>. En la numeración de Lazarte esta unidad es la "XI · Corriente alterna".</p>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Gustavo Lazarte <span class="chip hot" style="margin-left:6px">recomendado</span></h3>
+    <p class="src">Una clase de 40 minutos, con transcripción.</p>
+    <ul class="vlist">
+      <li data-k="laz-11" data-t="11 · Corriente alterna"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view" target="_blank" rel="noopener">11 · Corriente alterna</a> <span class="src">· toda la unidad</span><div class="moms"><a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=66" target="_blank" rel="noopener">01:06 Complejos</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=265" target="_blank" rel="noopener">04:25 Fasor</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=334" target="_blank" rel="noopener">05:34 Generador y eficaz</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=460" target="_blank" rel="noopener">07:40 R</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=522" target="_blank" rel="noopener">08:42 L</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=647" target="_blank" rel="noopener">10:47 C</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=781" target="_blank" rel="noopener">13:01 RLC serie</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1227" target="_blank" rel="noopener">20:27 Paralelo</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1610" target="_blank" rel="noopener">26:50 Resonancia</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=1798" target="_blank" rel="noopener">29:58 Aplicaciones</a> <a href="https://drive.google.com/file/d/19FzLvEaifq0mAE93guoiMZfs1dHMU1hk/view?t=2052" target="_blank" rel="noopener">34:12 Potencia</a> <a class="tr" href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/07-clases-grabadas/transcripciones/11_CorrienteAlterna.md" target="_blank" rel="noopener">transcripción</a></div></li>
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 class="nocheck">Teórico · Rubén Rocchietti</h3>
+    <ul class="vlist">
+      <li data-k="roc-11-1" data-t="XI · Corriente alterna, parte 1"><a href="https://drive.google.com/file/d/1QIZVlGm2K9I0v7vvUaMVdI0ovpcBeCHk/view" target="_blank" rel="noopener">XI · Corriente alterna, parte 1</a> <span class="src">· 10.1 y 10.2</span></li>
+      <li data-k="roc-11-2" data-t="XI · Corriente alterna, parte 2"><a href="https://drive.google.com/file/d/1fplgLkKScvbe1R5_qO6e9FeGLBuqekzN/view" target="_blank" rel="noopener">XI · Corriente alterna, parte 2</a> <span class="src">· 10.3 y 10.4</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="todos-practicos">
+  <div class="sec-head"><h2>Todos los prácticos de la Unidad X</h2><span class="tag">separados por tema · los resueltos al principio de cada tema no se repiten</span></div>
+  <p class="lead">Acá está todo lo que hay en el material para cada tema: los ejercicios del intensivo que no quedaron arriba, los del cuadernillo 2025 de la cátedra (cada uno dice si tiene resolución y dónde) (las respuestas que no son de la cátedra son nuestras). Hacelos después de los tres resueltos de cada tema.</p>
+  <div class="part todos" data-part="practico" id="todos-t1">
+    <div class="part-h">Tema 1 · Fasores, R, L y C <span>· <a href="#tema-1">volver a la teoría</a></span></div>
+    <p class="note">El P6 del final libre 2020 (el P11 del práctico) y el 11.2.5 del cuadernillo están resueltos paso a paso en el <a href="#tema-1">práctico del Tema 1</a>.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, capítulo 11 (con respuestas de la cátedra)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.2.2</h3>
+    <p>Circuito serie de R = 20 Ω y L = 20 mH con impedancia \(40\angle\theta\). Hallar θ y la frecuencia.</p>
+    <p class="res-note">Respuestas de la cátedra: 60° y 275 Hz. \(\cos\theta = 20/40\) → θ = 60°; \(X_L = 40\operatorname{sen}60° = 34{,}6\) Ω → \(\omega = 34{,}6/0{,}02 = 1732\) rad/s → \(f = 276\) Hz.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.2.3</h3>
+    <p>Sumar con el diagrama vectorial \(i_1 = 14{,}14\operatorname{sen}(\omega t + 13{,}2°)\) A e \(i_2 = 8{,}95\operatorname{sen}(\omega t + 121{,}6°)\) A.</p>
+    <p class="res-note">Respuesta de la cátedra: \(10\angle50°\) (en eficaces). En componentes: \(i_1 = (13{,}77;\ 3{,}23)\), \(i_2 = (-4{,}69;\ 7{,}62)\); suma \((9{,}08;\ 10{,}85)\): amplitud 14,15 A (10 A eficaces) a 50,1°.</p>
+  </div>
+  </div>
+
+  <div class="part todos" data-part="practico" id="todos-t2">
+    <div class="part-h">Tema 2 · RLC, resonancia y potencia <span>· <a href="#tema-2">volver a la teoría</a></span></div>
+    <p class="note">Los ejercicios 11.2.1, 11.2.6, 11.2.10 y 11.2.8 del cuadernillo están resueltos paso a paso en el <a href="#tema-2">práctico del Tema 2</a>.</p>
+<div class="subpart">Más ejercicios · <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/01-guias-problemas/cuadernillo-problemas-2025-catedra.pdf" target="_blank" rel="noopener">cuadernillo 2025 de la cátedra</a>, capítulo 11 (con respuestas de la cátedra)</div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.1.1 · resuelto por la cátedra</h3>
+    <p>400 mH, 4,43 µF y 500 Ω en serie a 50 Hz, con corriente máxima de 250 mA. a) Voltaje máximo. b) Desfasaje.</p>
+    <p class="res-note">Resolución de la cátedra: \(X_L = 126\) Ω, \(X_C = 719\) Ω, \(|Z| = 776\) Ω, \(V_m = 194\) V, \(\varphi = -49{,}9°\). Está en la teoría del punto 1.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.2.7</h3>
+    <p>Un RLC serie sintoniza una FM de 99,7 MHz (el enunciado dice µHz, es un error), con R = 12 Ω y L = 1,4 µH. ¿Qué C hace falta?</p>
+    <p class="res-note">Respuesta de la cátedra: 1,82 pF. \(C = 1/(\omega^2L) = 1/[(2\pi\cdot99{,}7\times10^6)^2\cdot1{,}4\times10^{-6}]\).</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.2.9</h3>
+    <p>Diagrama fasorial de impedancia a escala: R = 300 Ω, C = 11 µF, L = 0,2 H, f = 500/π Hz.</p>
+    <p class="res-note">Respuesta de la cátedra: 20°. \(\omega = 1000\) rad/s; \(X_L = 200\) Ω, \(X_C = 90{,}9\) Ω; \(\varphi = \operatorname{arctg}(109/300) = 20°\), inductivo.</p>
+  </div>
+<div class="sheet problem mini">
+    <h3>Cuadernillo 11.2.4</h3>
+    <p>Transformador de 500 kVA a plena carga con factor de potencia 0,6 inductivo; se corrige a 0,9 con capacitores. a) Potencia reactiva de los capacitores. b) Porcentaje de carga del transformador después.</p>
+    <p class="res-note">Respuesta de la cátedra en b): 66,7 % (a quedó sin respuesta). \(P = 300\) kW, \(Q_1 = 400\) kVAR; con 0,9: \(Q_2 = 300\operatorname{tg}(25{,}8°) = 145\) kVAR → capacitores de 255 kVAR. \(S_2 = 300/0{,}9 = 333\) kVA = 66,7 %.</p>
+  </div>
+  </div>
+</section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
+<script>
+(function(){
+  const all=[...new Set([...document.querySelectorAll('.slides .sl, .fil .sl')].map(b=>+b.dataset.n))].sort((a,b)=>a-b);
+  const lb=document.getElementById('lb'), img=lb.querySelector('img'), n=lb.querySelector('.n');
+  let cur=0, last=null;
+  const show=i=>{cur=Math.max(0,Math.min(all.length-1,i));const p=all[cur];img.src='media/filminas/f'+String(p).padStart(3,'0')+'.webp';img.alt='Filmina '+p;n.textContent='Filmina '+p+' · '+(cur+1)+'/'+all.length;};
+  document.querySelectorAll('.slides .sl, .fil .sl').forEach(b=>b.addEventListener('click',()=>{last=b;show(all.indexOf(+b.dataset.n));lb.classList.add('open');lb.querySelector('.x').focus();}));
+  const close=()=>{lb.classList.remove('open');last&&last.focus();};
+  lb.querySelector('.x').onclick=close; lb.querySelector('.prev').onclick=()=>show(cur-1); lb.querySelector('.next').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  let x0=null; img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+})();
+</script>
+<footer>
+  <div class="wrap">Guía armada con el material del repo <a href="https://github.com/IgnacioQuintana57/fisica-2" target="_blank" rel="noopener">fisica-2</a>. Filminas de Pérez Lucero y Lazarte. Página anterior: <a href="../unidad-11/index.html">Unidad XI</a>. Fichas de laboratorio: <a href="../laboratorio/index.html">labs 1 a 11</a>.</div>
+</footer>
+
+<script>
+/* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
+(function () {
+  const LS = "fisica2-u10-visto";
+  const state = {};            // key -> true
+  let db = null, col = null;
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const items = [];             // {key, input, label}
+  const used = {};
+  function makeCheck(key, text, title) {
+    if (used[key]) key += "-" + (++used[key]); else used[key] = 1;
+    const lab = document.createElement("label");
+    lab.className = "seen";
+    const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("aria-label", text + ": " + title);
+    lab.appendChild(inp); lab.appendChild(document.createTextNode(text));
+    inp.addEventListener("change", () => toggle(key, inp.checked));
+    items.push({ key, input: inp, title });
+    return lab;
+  }
+  const headText = el => (el.cloneNode(true).textContent || "").replace(/\s+/g, " ").trim();
+
+  // h3 de teoría, lab, práctico y coloquio
+  const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  const sel = id => id === "coloquio" ? "#coloquio" : '.part[data-part="' + id + '"]';
+  Object.entries(sect).forEach(([id, [pre, txt]]) => {
+    document.querySelectorAll(sel(id) + " h3:not(.nocheck)").forEach(h => {
+      const t = headText(h);
+      if (/^para seguir practicando/i.test(t)) return;
+      h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
+    });
+  });
+  // demostraciones
+  document.querySelectorAll(".deriv").forEach(d => {
+    const b = d.querySelector("b"); const t = b ? headText(b) : "demostracion";
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("d-" + slug(t), "Lo entendí", t));
+    d.appendChild(row);
+  });
+  // fragmentos de video
+  document.querySelectorAll("figure.clip").forEach(f => {
+    const v = f.querySelector("video source, video"); const src = v && (v.getAttribute("src") || "");
+    const name = (src.split("/").pop() || "clip").replace(/\.\w+$/, "");
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
+    f.appendChild(row);
+  });
+
+  // podcast
+  document.querySelectorAll("figure.podcast").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("a-" + f.dataset.k, "Escuchado", "podcast " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // filminas
+  document.querySelectorAll("figure.slides").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("f-" + f.dataset.k, "Filminas vistas", "filminas " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // clases grabadas
+  document.querySelectorAll("#clases li[data-k]").forEach(li => {
+    li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
+  });
+
+  // marca ✓ en el programa (cuando el tema destino está tildado)
+  const progLinks = [...document.querySelectorAll("#programa a.pitem")];
+  function keyForTarget(id) {
+    const el = document.getElementById(id); if (!el) return null;
+    const h = el.tagName === "H3" ? el : el.querySelector("h3");
+    const inp = h && h.querySelector(".seen input");
+    const it = items.find(i => i.input === inp); return it ? it.key : null;
+  }
+
+  // caja de avance arriba de la teoría
+  const box = document.createElement("div");
+  box.className = "sheet"; box.id = "avance-box";
+  box.innerHTML = '<b style="color:var(--ink)">Tu avance en esta guía</b><div class="bar"><i></i></div><span class="txt"></span>';
+  const prog = document.getElementById("programa"); prog && prog.after(box);
+
+  function render() {
+    items.forEach(i => { i.input.checked = !!state[i.key]; });
+    const n = items.filter(i => state[i.key]).length;
+    const pct = items.length ? Math.round(100 * n / items.length) : 0;
+    document.getElementById("avance").innerHTML = "<b>" + n + "</b>/" + items.length + " ✓";
+    box.querySelector(".bar i").style.width = pct + "%";
+    const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
+    box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
+      " · podcast " + by("a-") + " · videos " + by("v-") + " · filminas " + by("f-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
+      (db ? "" : " · (guardado solo en este navegador)");
+    progLinks.forEach(a => {
+      const k = keyForTarget((a.getAttribute("href") || "").slice(1));
+      let m = a.querySelector(".done-mark");
+      if (k && state[k]) { if (!m) { m = document.createElement("span"); m.className = "done-mark"; m.textContent = "✓"; (a.querySelector(".pt") || a).appendChild(m); } }
+      else if (m) m.remove();
+    });
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+  render();
+
+  async function toggle(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    saveLocal(); render();
+    if (!col) return;
+    try {
+      if (on) await col.doc(key).set({ done: true, at: new Date().toISOString() });
+      else await col.doc(key).delete();
+    } catch (e) { console.warn("no se pudo guardar", e); }
+  }
+
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use("db");
+      if (!db) { render(); return; }
+      col = db.collection("visto");
+      const timer = setTimeout(() => {}, 10000);
+      col.onSnapshot(snap => {
+        clearTimeout(timer);
+        const docs = snap.docs || snap;
+        Object.keys(state).forEach(k => delete state[k]);
+        docs.forEach(d => { const v = typeof d.data === "function" ? d.data() : d.data; if (v && v.done) state[d.id] = true; });
+        saveLocal(); render();
+      }, err => { clearTimeout(timer); console.warn(err); });
+    } catch (e) { console.warn(e); db = null; col = null; render(); }
+  })();
+})();
+</script>
+
+<!--AUTOEVAL-->
+<style id="autoeval-css">
+/* ---------- Autoevaluación (esqueleto/autoeval.html, se inserta con add_autoeval.py) ---------- */
+.ae-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.ae-tabs button { font-family: var(--f-mono); font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.ae-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-tabs button .n { font-size: 11.5px; opacity: .8; }
+.ae-tools { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.ae-tools .lbl { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ae-tools .chipbtn { font: inherit; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-tools .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ae-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ae-tools .reset { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.ae-panel[hidden] { display: none !important; }
+.ae-empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+.ae-q { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ae-q:last-child { border-bottom: 0; }
+.ae-q[hidden] { display: none !important; }
+.ae-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ae-meta .st-ok { color: var(--ok); font-weight: 600; }
+.ae-meta .st-bad { color: var(--bad); font-weight: 600; }
+.ae-txt { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ae-txt mjx-container, .ae-op mjx-container, .ae-right mjx-container, .ae-card mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.ae-vf { display: flex; gap: 6px; }
+.ae-vf button, .ae-op, .ae-check { font-family: var(--f-body); font-size: 15.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-vf button { font-family: var(--f-mono); font-weight: 600; width: 92px; height: 38px; }
+.ae-ops { display: grid; gap: 6px; }
+.ae-op { text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-op .l { font-family: var(--f-mono); font-weight: 600; color: var(--muted); flex: none; }
+.ae-op span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ae-vf button:hover, .ae-op:hover, .ae-check:hover { border-color: var(--accent); }
+.ae-q.answered .ae-vf button, .ae-q.answered .ae-op { cursor: default; }
+.ae-q.answered .ae-vf button:hover, .ae-q.answered .ae-op:hover { border-color: var(--line); }
+.ae-vf button.right, .ae-op.right, select.right { background: var(--ok-soft); border-color: var(--ok) !important; color: var(--ok); }
+.ae-vf button.wrong, .ae-op.wrong, select.wrong { background: var(--bad-soft); border-color: var(--bad) !important; color: var(--bad); }
+.ae-q select { font: inherit; font-size: 15px; max-width: 100%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); }
+.ae-fill { line-height: 2.1; overflow-wrap: anywhere; }
+.ae-check { font-family: var(--f-mono); font-size: 13.5px; padding: 6px 14px; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ae-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+.ae-left .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.ae-left .row span { min-width: 0; overflow-wrap: anywhere; }
+.ae-left select { flex: none; }
+.ae-right { margin: 0; padding: 0; list-style: none; }
+.ae-right li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ae-right li b { font-family: var(--f-mono); color: var(--accent); flex: none; }
+.ae-fb { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.ae-fb b.r { color: var(--ok); }
+.ae-fb b.w { color: var(--bad); }
+.ae-fb a { white-space: nowrap; }
+.ae-fb .again { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+/* tarjetas */
+.ae-card { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px 18px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--line); }
+.ae-card[hidden] { display: none !important; }
+.ae-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ae-card .side { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ae-card .face { font-size: 18px; overflow-wrap: anywhere; }
+.ae-card .front { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.3; }
+.ae-card .back { display: none; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ae-card.flipped .back { display: block; }
+.ae-card .tap { margin-top: auto; font-size: 13px; color: var(--muted); }
+.ae-card.flipped .tap { display: none; }
+.ae-card.k-1 { border-color: var(--ok); }
+.ae-card.k-0 { border-color: var(--bad); }
+.ae-fc-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ae-fc-ctrl button { font-family: var(--f-mono); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ae-fc-ctrl .no { border-color: var(--bad); color: var(--bad); }
+.ae-fc-ctrl .si { border-color: var(--ok); color: var(--ok); }
+.ae-fc-ctrl .cnt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: auto; }
+.ae-fc-list { display: none; }
+@media (max-width: 560px) {
+  .ae-match { grid-template-columns: minmax(0, 1fr); }
+  .ae-right { order: -1; }
+  .ae-vf button { width: 72px; }
+  .ae-card .front { font-size: 19px; }
+  .ae-fc-ctrl .cnt { margin-left: 0; width: 100%; }
+}
+@media print {
+  .ae-tabs, .ae-tools, .ae-fc, .ae-check, .ae-fb .again { display: none !important; }
+  .ae-panel, .ae-panel[hidden], .ae-q[hidden] { display: block !important; }
+  .ae-panel::before { content: attr(data-title); display: block; font-family: var(--f-display); font-weight: 600; font-size: 15pt; margin: 4mm 0 2mm; }
+  .ae-fc-list { display: block; }
+  .ae-fc-list .ae-q { break-inside: avoid; }
+  .ae-q { break-inside: avoid; padding: 2mm 0 !important; }
+  .ae-fb { display: none !important; }
+  .ae-vf button { width: 48px; height: 26px; }
+  .ae-op { padding: 2px 8px; }
+}
+</style>
+<script>
+/* Autoevaluación: datos en <script type="application/json" id="ae-data"> dentro de section#vf.
+   Respuestas guardadas en localStorage y en la base del artifact (colección "autoeval"). */
+(function () {
+  var dataEl = document.getElementById("ae-data"), root = document.getElementById("ae");
+  if (!dataEl || !root) return;
+  var D = JSON.parse(dataEl.textContent);
+  var LS = "fisica2-" + D.ns + "-autoeval";
+  var st = {};             // id -> {ok:bool, a:any} | fc: {k:0|1}
+  var col = null;
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  var TABS = [
+    ["fc", "Tarjetas", D.tarjetas || []],
+    ["vf", "V o F", D.vf || []],
+    ["mo", "Múltiple opción", D.mo || []],
+    ["co", "Completar", D.completar || []],
+    ["re", "Relacionar", D.relacionar || []]
+  ].filter(function (t) { return t[2].length; });
+  var LET = "abcdefghij";
+  var filt = { tema: "all", wrong: false }, cur = TABS[0][0];
+  var allQ = [];           // {tab, id, el, tema, render()}
+  try { var sv = JSON.parse(localStorage.getItem(LS + "-ui") || "{}"); if (sv.tab && TABS.some(function (t) { return t[0] === sv.tab; })) cur = sv.tab; if (sv.tema) filt.tema = sv.tema; } catch (e) {}
+  function saveUi() { try { localStorage.setItem(LS + "-ui", JSON.stringify({ tab: cur, tema: filt.tema })); } catch (e) {} }
+
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function temaName(t) { return (D.temas && D.temas[t]) || ("Tema " + t); }
+  function repasar(t) { return ' <a href="#tema-' + t + '">↪ repasar Tema ' + t + '</a>'; }
+  function typeset(el) {
+    var M = window.MathJax;
+    if (!M) return;
+    var go = function () { if (M.typesetPromise) M.typesetPromise([el]).catch(function (e) { console.warn(e); }); };
+    if (M.startup && M.startup.promise) M.startup.promise.then(go); else go();
+  }
+
+  function save(id, v) {
+    if (v === null) delete st[id]; else st[id] = v;
+    try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+    refreshCounts();
+    if (!col) return;
+    (v === null ? col.doc(id).delete() : col.doc(id).set(Object.assign({ at: new Date().toISOString() }, v)))
+      .catch(function (e) { console.warn("autoeval: no se pudo guardar", e); });
+  }
+
+  /* ---------- armado ---------- */
+  var tabsBar = h("div", "ae-tabs"); tabsBar.setAttribute("role", "tablist");
+  var tools = h("div", "ae-tools");
+  root.appendChild(tabsBar); root.appendChild(tools);
+  var panels = {};
+  TABS.forEach(function (t) {
+    var b = h("button"); b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
+    b.innerHTML = t[1] + ' <span class="n"></span>';
+    b.addEventListener("click", function () { cur = t[0]; saveUi(); show(); });
+    tabsBar.appendChild(b);
+    var p = h("div", "ae-panel sheet"); p.dataset.tab = t[0]; p.dataset.title = t[1]; p.setAttribute("role", "tabpanel");
+    panels[t[0]] = p; root.appendChild(p);
+  });
+
+  // filtros
+  tools.appendChild(h("span", "lbl", "Tema"));
+  var temaBtns = [];
+  ["all"].concat(Object.keys(D.temas || {})).forEach(function (k) {
+    var b = h("button", "chipbtn", k === "all" ? "Todos" : k); b.type = "button";
+    b.title = k === "all" ? "Todos los temas" : temaName(k);
+    b.addEventListener("click", function () { filt.tema = k; saveUi(); show(); });
+    b.dataset.k = k; temaBtns.push(b); tools.appendChild(b);
+  });
+  var wl = h("label"); var wc = h("input"); wc.type = "checkbox";
+  wc.addEventListener("change", function () { filt.wrong = wc.checked; show(); });
+  wl.appendChild(wc); wl.appendChild(document.createTextNode(" Solo las que erré / no sé"));
+  tools.appendChild(wl);
+  var rs = h("button", "reset", "Borrar respuestas de esta pestaña"); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!confirm("¿Borrar las respuestas guardadas de esta pestaña?")) return;
+    allQ.filter(function (q) { return q.tab === cur; }).forEach(function (q) { if (st[q.id]) save(q.id, null); q.render(); });
+    if (cur === "fc") fcGo(0);
+    show();
+  });
+  tools.appendChild(rs);
+
+  function meta(q, tab) {
+    var m = h("div", "ae-meta");
+    m.innerHTML = '<span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span>' + (q.src ? '<span>· ' + q.src + '</span>' : '') + '<span class="stx"></span>';
+    return m;
+  }
+  function setStatus(wrap, s) {
+    var x = wrap.querySelector(".stx"); if (!x) return;
+    x.className = "stx " + (s ? (s.ok ? "st-ok" : "st-bad") : "");
+    x.textContent = s ? (s.ok ? "✓ bien" : "✗ a repasar") : "";
+    wrap.classList.toggle("answered", !!s);
+  }
+  function feedback(wrap, ok, e, t, id, onAgain) {
+    var fb = wrap.querySelector(".ae-fb"); if (!fb) { fb = h("div", "ae-fb"); wrap.appendChild(fb); }
+    fb.innerHTML = (ok ? '<b class="r">Bien.</b> ' : '<b class="w">No.</b> ') + (e || "") + repasar(t);
+    var ag = h("button", "again", "volver a intentar"); ag.type = "button";
+    ag.addEventListener("click", function () { save(id, null); onAgain(); show(); });
+    fb.appendChild(ag);
+    fb.hidden = false; typeset(fb);
+  }
+  function clearFb(wrap) { var fb = wrap.querySelector(".ae-fb"); if (fb) { fb.hidden = true; fb.innerHTML = ""; } }
+
+  /* V o F */
+  (D.vf || []).forEach(function (q, i) {
+    var id = "vf-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var bx = h("div", "ae-vf"), bs = {};
+    [["V", true, "Verdadero"], ["F", false, "Falso"]].forEach(function (o) {
+      var b = h("button", "", o[0]); b.type = "button"; b.setAttribute("aria-label", o[2] + ", afirmación " + (i + 1));
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: o[1] === q.v, a: o[1] }); render(); show(); });
+      bs[o[0]] = b; bx.appendChild(b);
+    });
+    w.appendChild(bx);
+    function render() {
+      var s = st[id]; bs.V.className = bs.F.className = "";
+      if (s) { (s.a ? bs.V : bs.F).className = s.ok ? "right" : "wrong"; if (!s.ok) (q.v ? bs.V : bs.F).className = "right"; feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.vf && panels.vf.appendChild(w);
+    allQ.push({ tab: "vf", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Múltiple opción */
+  (D.mo || []).forEach(function (q, i) {
+    var id = "mo-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var ops = h("div", "ae-ops"), bs = [];
+    q.ops.forEach(function (o, j) {
+      var b = h("button", "ae-op", '<span class="l">' + LET[j] + ')</span><span>' + o + '</span>'); b.type = "button";
+      b.addEventListener("click", function () { if (st[id]) return; save(id, { ok: j === q.ok, a: j }); render(); show(); });
+      bs.push(b); ops.appendChild(b);
+    });
+    w.appendChild(ops);
+    function render() {
+      var s = st[id]; bs.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      if (s) { bs[s.a] && bs[s.a].classList.add(s.ok ? "right" : "wrong"); bs[q.ok].classList.add("right"); feedback(w, s.ok, q.e, q.t, id, render); }
+      else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.mo && panels.mo.appendChild(w);
+    allQ.push({ tab: "mo", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Completar: texto con [[0]], [[1]]… y blanks [{ops:[], ok:n}] (opciones en texto plano) */
+  (D.completar || []).forEach(function (q, i) {
+    var id = "co-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    var sels = [];
+    var html = (i + 1) + ". " + q.q.replace(/\[\[(\d+)\]\]/g, function (_, n) { return '<span class="slot" data-n="' + n + '"></span>'; });
+    var p = h("p", "ae-txt ae-fill", html); w.appendChild(p);
+    p.querySelectorAll(".slot").forEach(function (sl) {
+      var b = q.blanks[+sl.dataset.n], s = document.createElement("select");
+      s.setAttribute("aria-label", "Espacio " + (+sl.dataset.n + 1));
+      s.appendChild(new Option("elegí…", ""));
+      b.ops.forEach(function (o, j) { s.appendChild(new Option(o, String(j))); });
+      sl.appendChild(s); sels[+sl.dataset.n] = s;
+    });
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Completá todos los espacios antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, k) { return v === q.blanks[k].ok; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, k) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[k]); sel.classList.add(s.a[k] === q.blanks[k].ok ? "right" : "wrong"); }
+        else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var sol = s.ok ? "" : "Lo correcto: " + q.blanks.map(function (b) { return "<b>" + b.ops[b.ok] + "</b>"; }).join(" · ") + ". ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.co && panels.co.appendChild(w);
+    allQ.push({ tab: "co", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Relacionar: pares [[izq, der], …]; la columna derecha se muestra en orden fijo q.orden (o mezclado estable) */
+  function stableShuffle(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = 0; for (var c = 0; c < seed.length; c++) x = (x * 31 + seed.charCodeAt(c)) >>> 0;
+    for (var j = n - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  (D.relacionar || []).forEach(function (q, i) {
+    var id = "re-" + q.id, w = h("div", "ae-q"); w.appendChild(meta(q));
+    w.appendChild(h("p", "ae-txt", (i + 1) + ". " + q.q));
+    var order = stableShuffle(q.pares.length, q.id);       // posición en la columna derecha -> índice del par
+    var letterOf = {}; order.forEach(function (pi, pos) { letterOf[pi] = pos; });
+    var grid = h("div", "ae-match"), left = h("div", "ae-left"), right = h("ol", "ae-right");
+    order.forEach(function (pi, pos) { right.appendChild(h("li", "", "<b>" + LET[pos].toUpperCase() + "</b><span>" + q.pares[pi][1] + "</span>")); });
+    var sels = q.pares.map(function (par, pi) {
+      var row = h("div", "row", "<span>" + par[0] + "</span>"), s = document.createElement("select");
+      s.setAttribute("aria-label", "Pareja para la fila " + (pi + 1));
+      s.appendChild(new Option("—", ""));
+      order.forEach(function (_, pos) { s.appendChild(new Option(LET[pos].toUpperCase(), String(pos))); });
+      row.appendChild(s); left.appendChild(row); return s;
+    });
+    grid.appendChild(left); grid.appendChild(right); w.appendChild(grid);
+    var chk = h("button", "ae-check", "Corregir"); chk.type = "button"; w.appendChild(chk);
+    chk.addEventListener("click", function () {
+      if (sels.some(function (s) { return s.value === ""; })) { alert("Elegí una letra para cada fila antes de corregir."); return; }
+      var a = sels.map(function (s) { return +s.value; });
+      save(id, { ok: a.every(function (v, pi) { return v === letterOf[pi]; }), a: a }); render(); show();
+    });
+    function render() {
+      var s = st[id];
+      sels.forEach(function (sel, pi) {
+        sel.classList.remove("right", "wrong"); sel.disabled = !!s;
+        if (s) { sel.value = String(s.a[pi]); sel.classList.add(s.a[pi] === letterOf[pi] ? "right" : "wrong"); } else sel.value = "";
+      });
+      chk.hidden = !!s;
+      if (s) {
+        var n = sels.filter(function (_, pi) { return s.a[pi] === letterOf[pi]; }).length;
+        var sol = s.ok ? "" : n + " de " + sels.length + " bien. Lo correcto: " + q.pares.map(function (p, pi) { return LET[letterOf[pi]].toUpperCase(); }).join(" · ") + " (en el orden de las filas). ";
+        feedback(w, s.ok, sol + (q.e || ""), q.t, id, render);
+      } else clearFb(w);
+      setStatus(w, s);
+    }
+    render(); panels.re && panels.re.appendChild(w);
+    allQ.push({ tab: "re", id: id, el: w, tema: String(q.t), render: render });
+  });
+
+  /* Tarjetas */
+  var fcIdx = 0, fcCards = [], fcVisible = [];
+  if (panels.fc) {
+    var fcBox = h("div", "ae-fc"); panels.fc.appendChild(fcBox);
+    var list = h("div", "ae-fc-list"); panels.fc.appendChild(list);   // versión impresa
+    (D.tarjetas || []).forEach(function (q, i) {
+      var id = "fc-" + q.id;
+      var c = h("div", "ae-card"); c.tabIndex = 0; c.setAttribute("role", "button"); c.hidden = true;
+      c.innerHTML = '<div class="side"><span>Tema ' + q.t + ' · ' + temaName(q.t) + '</span><span class="kk"></span></div>' +
+        '<div class="face front">' + q.q + '</div><div class="face back">' + q.a + '</div><div class="tap">Tocá la tarjeta para ver la respuesta</div>';
+      var flip = function () { c.classList.toggle("flipped"); };
+      c.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; flip(); });
+      c.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } });
+      fcBox.appendChild(c);
+      function render() {
+        var s = st[id]; c.classList.remove("k-0", "k-1"); var kk = c.querySelector(".kk");
+        if (s) { c.classList.add("k-" + s.k); kk.textContent = s.k ? "✓ la sabía" : "✗ a repasar"; } else kk.textContent = "";
+      }
+      render(); fcCards.push({ id: id, el: c, tema: String(q.t), render: render });
+      allQ.push({ tab: "fc", id: id, el: c, tema: String(q.t), render: render, fc: true });
+      var pq = h("div", "ae-q", '<div class="ae-meta"><span>Tema ' + q.t + '</span></div><p class="ae-txt"><b>' + q.q + '</b></p><p class="ae-txt">' + q.a + '</p>');
+      list.appendChild(pq);
+    });
+    var ctrl = h("div", "ae-fc-ctrl");
+    var bPrev = h("button", "", "‹"), bNo = h("button", "no", "✗ No la sabía"), bSi = h("button", "si", "✓ La sabía"), bNext = h("button", "", "›"), bMix = h("button", "", "Mezclar"), cnt = h("span", "cnt");
+    [bPrev, bNo, bSi, bNext, bMix].forEach(function (b) { b.type = "button"; ctrl.appendChild(b); });
+    bPrev.setAttribute("aria-label", "Tarjeta anterior"); bNext.setAttribute("aria-label", "Tarjeta siguiente");
+    ctrl.appendChild(cnt); fcBox.appendChild(ctrl);
+    var mark = function (k) { var c = fcVisible[fcIdx]; if (!c) return; save(c.id, { k: k, ok: !!k }); c.render(); fcGo(fcIdx + 1); };
+    bNo.addEventListener("click", function () { mark(0); });
+    bSi.addEventListener("click", function () { mark(1); });
+    bPrev.addEventListener("click", function () { fcGo(fcIdx - 1); });
+    bNext.addEventListener("click", function () { fcGo(fcIdx + 1); });
+    bMix.addEventListener("click", function () {
+      for (var j = fcCards.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = fcCards[j]; fcCards[j] = fcCards[k]; fcCards[k] = t; }
+      fcCards.forEach(function (c) { fcBox.insertBefore(c.el, ctrl); });
+      show(); fcGo(0);
+    });
+    fcBox.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") fcGo(fcIdx + 1); if (ev.key === "ArrowLeft") fcGo(fcIdx - 1); });
+    var x0 = null;
+    fcBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fcBox.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) fcGo(fcIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+  function fcGo(i) {
+    fcCards.forEach(function (c) { c.el.hidden = true; c.el.classList.remove("flipped"); });
+    var n = fcVisible.length;
+    if (!n) { cnt && (cnt.textContent = "No hay tarjetas con este filtro"); return; }
+    fcIdx = ((i % n) + n) % n;
+    fcVisible[fcIdx].el.hidden = false;
+    var sab = fcVisible.filter(function (c) { return st[c.id] && st[c.id].k; }).length;
+    cnt.textContent = (fcIdx + 1) + " de " + n + " · sabidas " + sab;
+  }
+
+  function pass(q) {
+    if (filt.tema !== "all" && q.tema !== filt.tema) return false;
+    if (filt.wrong) { var s = st[q.id]; if (!s || s.ok) return false; }
+    return true;
+  }
+  function show() {
+    tabsBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === cur ? "true" : "false"); });
+    temaBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === filt.tema); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== cur; });
+    rs.textContent = cur === "fc" ? "Borrar marcas de las tarjetas" : "Borrar respuestas de esta pestaña";
+    allQ.forEach(function (q) { if (!q.fc) q.el.hidden = !pass(q); });
+    if (panels.fc) { var prev = fcVisible[fcIdx]; fcVisible = fcCards.filter(pass); var k = fcVisible.indexOf(prev); if (cur === "fc") fcGo(k < 0 ? 0 : k); }
+    Object.keys(panels).forEach(function (k) {
+      if (k === "fc") return;
+      var em = panels[k].querySelector(".ae-empty");
+      var any = allQ.some(function (q) { return q.tab === k && !q.el.hidden; });
+      if (!any && !em) { em = h("div", "ae-empty", "No hay preguntas con este filtro."); panels[k].appendChild(em); }
+      if (em) em.hidden = any;
+    });
+    refreshCounts();
+  }
+  function refreshCounts() {
+    var tot = 0, ok = 0, ans = 0;
+    TABS.forEach(function (t) {
+      var qs = allQ.filter(function (q) { return q.tab === t[0]; });
+      var a = qs.filter(function (q) { return st[q.id]; }), g = a.filter(function (q) { return st[q.id].ok; });
+      var b = tabsBar.querySelector('[data-tab="' + t[0] + '"] .n');
+      if (b) b.textContent = t[0] === "fc" ? g.length + "/" + qs.length : (a.length ? g.length + "/" + a.length : qs.length);
+      if (t[0] !== "fc") { tot += qs.length; ok += g.length; ans += a.length; }
+    });
+    var sc = document.getElementById("score");
+    var fc = allQ.filter(function (q) { return q.fc; }), fs = fc.filter(function (q) { return st[q.id] && st[q.id].k; }).length;
+    if (sc) sc.textContent = ok + " bien de " + ans + " respondidas · " + tot + " preguntas" + (fc.length ? " · tarjetas " + fs + "/" + fc.length : "");
+  }
+
+  show();
+  typeset(root);
+
+  // sincronización con la base del artifact
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db"); if (!db) return;
+      col = db.collection("autoeval");
+      col.onSnapshot(function (snap) {
+        var docs = snap.docs || snap, nst = {};
+        docs.forEach(function (d) { var v = typeof d.data === "function" ? d.data() : d.data; if (v) { delete v.at; nst[d.id] = v; } });
+        // lo local que todavía no subió se mantiene
+        Object.keys(st).forEach(function (k) { if (!(k in nst)) nst[k] = st[k]; });
+        st = nst; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
+        allQ.forEach(function (q) { q.render(); }); show();
+      }, function (e) { console.warn(e); });
+      // subir lo que había solo en este navegador
+      Object.keys(st).forEach(function (k) { col.doc(k).set(Object.assign({ at: new Date().toISOString() }, st[k])).catch(function () {}); });
+    } catch (e) { console.warn("autoeval sin base:", e); col = null; }
+  })();
+})();
+</script>
+<!--/AUTOEVAL-->
+
+<!--IMPRIMIR-->
+<style id="imprimir-css">
+/* ---------- Imprimir / PDF A4 (esqueleto/imprimir.html, se inserta con add_print.py) ---------- */
+.print-btn { flex: none; font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.print-btn:hover { filter: brightness(1.1); }
+#imprimir-dlg { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); font-family: var(--f-body); }
+#imprimir-dlg::backdrop { background: rgba(10, 16, 30, .45); }
+#imprimir-dlg form { padding: 18px 20px 16px; }
+#imprimir-dlg h2 { font-size: 21px; margin: 0 0 4px; }
+#imprimir-dlg .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px 10px; }
+#imprimir-dlg legend { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+#imprimir-dlg label { display: flex; gap: 8px; align-items: baseline; font-size: 15px; padding: 3px 0; cursor: pointer; }
+#imprimir-dlg .cols { columns: 2 170px; column-gap: 14px; }
+#imprimir-dlg .cols label { break-inside: avoid; }
+#imprimir-dlg .mini { font-family: var(--f-mono); font-size: 12px; display: flex; gap: 10px; margin-top: 4px; }
+#imprimir-dlg .mini button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+#imprimir-dlg .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg .acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+#imprimir-dlg .acts .st { flex: 1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 120px; }
+#imprimir-dlg .acts button { font-family: var(--f-mono); font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+#imprimir-dlg .acts button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#imprimir-dlg .acts button:disabled { opacity: .6; cursor: wait; }
+.p-only { display: none; }
+
+@page { size: A4 portrait; margin: 15mm 13mm 16mm; }
+
+@media print {
+  html:root, html:root[data-theme] {
+    --bg: #fff; --grid: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #c9d1de;
+    --accent: #1f4fb0; --accent-soft: #eaf0fc; --pos: #b42318; --neg: #1f4fb0;
+    --ok: #17663a; --ok-soft: #e8f5ee; --bad: #a3221b; --bad-soft: #fcebea; --hot: #9a4a07; --hot-soft: #fdf3e4;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { font-size: 13.5px; line-height: 1.45; }
+  body::before { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+
+  /* lo que en papel no sirve */
+  nav.tabs, #avance-box, .seen, .seen-row, figure.podcast, figure.clip, audio, video, .watch, #lb, .lb,
+  .print-btn, #imprimir-dlg, .more-link, body > footer, .quiz-item .btns, .p-excl, .p-hide { display: none !important; }
+  html:not(.p-filminas) figure.slides { display: none !important; }
+  .p-only { display: block; }
+
+  /* resoluciones escaneadas (imágenes dentro de los desplegables): fuera; el texto queda */
+  details img, details a.pg, details .pages, details .strip { display: none !important; }
+  details.p-solo-img { display: none !important; }
+  .p-ref { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; }
+  html.p-no-hints details.hint { display: none !important; }
+  html.p-no-res details.p-res, html.p-no-res .answer, html.p-no-res .p-ref { display: none !important; }
+
+  /* desplegables abiertos y sin caja */
+  details { border: 0 !important; background: none !important; margin: 6px 0 !important; border-radius: 0; }
+  details > summary { padding: 0 0 2px !important; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: default; }
+  details > summary::before { content: none !important; }
+  details .inner { padding: 0 0 0 10px !important; border-left: 2px solid var(--line); overflow: visible !important; }
+  details.hint > summary { color: var(--hot); }
+  .symbols summary { border: 0 !important; padding: 0 !important; display: block !important; }
+  .symbols dl { margin: 2px 0 !important; padding: 4px 0 4px 10px !important; border: 0 !important; border-left: 2px solid var(--line) !important; border-radius: 0 !important; gap: 2px 12px !important; background: none !important; }
+
+  /* tipografía para A4 */
+  header.top { padding: 0 0 4mm !important; }
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 21px !important; }
+  h3 { font-size: 16.5px !important; margin-top: 14px !important; }
+  h4 { font-size: 14.5px !important; margin-top: 14px !important; padding-top: 8px !important; }
+  .lead2, blockquote.clase, .ex, .trap, .note, .key, .lab-grid, table, .more-link, li { font-size: 13px !important; }
+  .lead2 { font-size: 14px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  section.block { padding: 0 !important; margin: 0 0 6mm; }
+  .sec-head { margin-bottom: 6px; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 10px !important; background: none !important; box-shadow: none !important; }
+  .sheet.problem { border: 1px solid var(--line) !important; border-radius: 6px !important; padding: 8px 10px !important; }
+  .sheet.problem.feat { border-color: var(--accent) !important; }
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .overview .sheet { border: 1px solid var(--line) !important; padding: 8px !important; border-radius: 6px !important; }
+
+  /* saltos de página */
+  section.tema, #repaso, #coloquio, #todos-practicos { break-before: page; }
+  #todos-practicos .part.todos ~ .part.todos { break-before: page; }
+  h2, h3, h4, .part-h, .feat-tag, summary, .sec-head { break-after: avoid; }
+  .formula, blockquote, figure, img, a.pg, .ex, .trap, .key, .lead2, details.symbols, details.hint, tr, .answer,
+  .problem.mini, .quiz-item, .outline li, ol.steps li, .lab-grid dd { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* fórmulas: sin barras de scroll */
+  .formula, .tbl, mjx-container { overflow: visible !important; max-width: none !important; }
+
+  /* imágenes de enunciados */
+  .problem img, a.pg img { width: auto !important; max-width: 100% !important; max-height: 115mm; margin: 4px 0 6px !important; object-fit: contain; border: 0 !important; }
+  .pages { display: block !important; }
+  .pages a.pg { display: block; text-align: center; margin: 0 0 4mm; }
+  .pages a.pg img { display: inline-block !important; max-width: 150mm !important; max-height: 228mm !important; border: 1px solid var(--line) !important; }
+
+  /* filminas (si se eligen): miniaturas en grilla */
+  figure.slides .strip { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; overflow: visible !important; }
+  figure.slides .sl { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  figure.slides .sl img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+  .quiz-item { grid-template-columns: 1fr !important; padding: 6px 0 !important; }
+}
+</style>
+<script>
+/* ---------- Imprimir / PDF A4: elegís qué secciones, se abren los desplegables, se sacan las resoluciones escaneadas ---------- */
+(function () {
+  if (window.__imprimir) return; window.__imprimir = true;
+  var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
+  var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
+  var NUNCA = { "todos-practicos": 1 };             // en papel van solo los 3 resueltos de cada tema; el resto se ve en la compu
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]")).filter(function (s) { return !NUNCA[s.id]; });
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  // botón en la barra de secciones (o arriba de todo si la página no tiene barra)
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "print-btn"; btn.textContent = "🖨️ PDF A4";
+  btn.title = "Imprimir o guardar como PDF (A4)";
+  var bar = document.querySelector("nav.tabs .wrap");
+  if (bar) bar.insertBefore(btn, bar.firstChild);
+  else { btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:20"; document.body.appendChild(btn); }
+
+  var dlg = document.createElement("dialog"); dlg.id = "imprimir-dlg";
+  var secHtml = sections.map(function (s) {
+    var h = s.querySelector(".sec-head h2, h2"); var name = h ? h.textContent.replace(/\s+/g, " ").trim() : s.id;
+    var on = s.id in (saved.sec || {}) ? saved.sec[s.id] : !OFF[s.id];
+    return '<label><input type="checkbox" name="sec" value="' + s.id + '"' + (on ? " checked" : "") + '> ' + name.replace(/</g, "&lt;") + '</label>';
+  }).join("");
+  var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
+  dlg.innerHTML = '<form method="dialog">' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí. Del práctico van solo los ejercicios resueltos de cada tema; la lista completa queda para la compu.</p>' +
+    '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
+    '<fieldset><legend>Incluir</legend>' +
+    '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
+    '<label><input type="checkbox" name="hints"' + opt("hints", true) + '> Pistas</label>' +
+    '<label><input type="checkbox" name="fil"' + opt("fil", false) + '> Filminas (miniaturas)</label></fieldset>' +
+    '<p class="tip">En el diálogo de impresión elegí <b>Guardar como PDF</b> (o tu impresora), tamaño <b>A4</b> y activá <b>Gráficos de fondo</b> para que salgan los recuadros de color.</p>' +
+    '<div class="acts"><span class="st"></span><button type="button" value="cancel" class="no">Cancelar</button><button type="button" class="go">Imprimir</button></div></form>';
+  document.body.appendChild(dlg);
+  var st = dlg.querySelector(".st"), go = dlg.querySelector(".go");
+  dlg.querySelectorAll("[data-all]").forEach(function (b) {
+    b.onclick = function () { var v = b.dataset.all === "1"; dlg.querySelectorAll('input[name="sec"]').forEach(function (i) { i.checked = v; }); };
+  });
+  dlg.querySelector(".no").onclick = function () { dlg.close(); };
+
+  function open() {
+    if (window.self !== window.top) {           // dentro del portal o de un visor: imprimir en pestaña propia
+      var w = null; try { w = window.open(location.href.split("#")[0] + "#imprimir", "_blank"); } catch (e) {}
+      if (w) return;
+    }
+    st.textContent = ""; go.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  btn.addEventListener("click", open);
+
+  // ---- preparar la página para papel y deshacer después ----
+  var undo = [];
+  function mark(el, cls) { el.classList.add(cls); undo.push(function () { el.classList.remove(cls); }); }
+  function add(node, ref, before) { ref.parentNode.insertBefore(node, before ? ref : ref.nextSibling); undo.push(function () { node.remove(); }); }
+  function restore() { while (undo.length) undo.pop()(); }
+
+  function prepare(o) {
+    restore();
+    var root = document.documentElement;
+    mark(root, "imprimiendo");
+    if (!o.res) mark(root, "p-no-res");
+    if (!o.hints) mark(root, "p-no-hints");
+    if (o.fil) mark(root, "p-filminas");
+    sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    Object.keys(NUNCA).forEach(function (id) { var s = document.getElementById(id); if (s) mark(s, "p-excl"); });
+    document.querySelectorAll("details").forEach(function (d) {
+      var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
+      if (/resoluci/i.test(label)) mark(d, "p-res");
+      if (!d.open) { d.open = true; undo.push(function () { d.open = false; }); }
+      if (!d.querySelector("img")) return;
+      var inner = d.cloneNode(true);
+      inner.querySelectorAll("summary, img, a.pg, .pages, .src").forEach(function (x) { x.remove(); });
+      var txt = inner.textContent.replace(/\s+/g, " ").trim();
+      var note = document.createElement("p"); note.className = "p-only p-ref";
+      if (txt.length < 30) {                     // solo fotos: se saca entero y queda una línea de referencia
+        mark(d, "p-solo-img");
+        note.textContent = "↳ " + (label.trim() || "Resolución") + ": escaneada, en la guía digital.";
+        add(note, d, false);
+      } else {                                   // texto propio + foto: queda el texto y una línea por la foto
+        d.querySelectorAll("a.pg, .pages").forEach(function (pg) {
+          if (pg.parentNode.closest(".pages")) return;
+          var prev = pg.previousElementSibling;
+          if (prev && (prev.matches("a.pg, .pages") || prev.classList.contains("p-ref"))) return;   // varias fotos seguidas: una sola línea
+          if (prev && prev.classList.contains("src") && /:\s*$/.test(prev.textContent)) mark(prev, "p-hide");
+          var n = note.cloneNode(); n.textContent = "↳ " + (prev && /:\s*$/.test(prev.textContent) ? prev.textContent.replace(/:\s*$/, "") : "Resolución escaneada") + ": en la guía digital.";
+          add(n, pg, true);
+        });
+      }
+    });
+    // encabezado de cada hoja con el título de la guía (Chrome 131+)
+    var css = document.createElement("style");
+    css.textContent = '@page { @top-left { content: "Física II · ' + title.replace(/["\\]/g, "").replace(/\s+/g, " ").trim() + '"; font: 9pt sans-serif; color: #6b7280; } @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #6b7280; } }';
+    add(css, document.head.lastChild, false);
+    // las imágenes con loading="lazy" que nunca se vieron no salen en el PDF: cargarlas antes
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { return i.offsetParent !== null || getComputedStyle(i).display !== "none"; })
+      .filter(function (i) { return !i.closest(".p-excl, details, html:not(.p-filminas) figure.slides"); });
+    var done = 0;
+    return Promise.all(imgs.map(function (i) {
+      i.loading = "eager";
+      var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+      return p.then(function () { done++; st.textContent = "Cargando imágenes " + done + "/" + imgs.length; });
+    })).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 150); }); }); });
+  }
+
+  function read() {
+    var f = dlg.querySelector("form");
+    var o = { sec: [].slice.call(f.querySelectorAll('input[name="sec"]:checked')).map(function (i) { return i.value; }),
+      res: f.res.checked, hints: f.hints.checked, fil: f.fil.checked };
+    var s = { res: o.res, hints: o.hints, fil: o.fil, sec: {} };
+    f.querySelectorAll('input[name="sec"]').forEach(function (i) { s.sec[i.value] = i.checked; });
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {}
+    return o;
+  }
+
+  go.onclick = function () {
+    var o = read();
+    if (!o.sec.length) { st.textContent = "Elegí al menos una sección"; return; }
+    go.disabled = true; st.textContent = "Preparando…";
+    prepare(o).then(function () {
+      dlg.close();
+      setTimeout(function () { window.print(); }, 50);
+    });
+  };
+  window.addEventListener("afterprint", function () { if (document.documentElement.classList.contains("imprimiendo")) setTimeout(restore, 300); });
+  // Ctrl+P sin pasar por el botón: imprime con la última configuración
+  window.addEventListener("beforeprint", function () {
+    if (!document.documentElement.classList.contains("imprimiendo")) { prepare(read()); }
+  });
+  // para generar el PDF sin diálogo (portal/pdf o pruebas): window.__prepararImpresion({...})
+  window.__prepararImpresion = function (o) {
+    o = o || {}; var base = read();
+    return prepare({ sec: o.sec || base.sec, res: o.res !== undefined ? o.res : base.res, hints: o.hints !== undefined ? o.hints : base.hints, fil: !!o.fil });
+  };
+  if (location.hash === "#imprimir") setTimeout(open, 300);
+})();
+</script>
+<!--/IMPRIMIR-->

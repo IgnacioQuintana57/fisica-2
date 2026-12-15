@@ -98,6 +98,7 @@ window.UNIDADES = [
   {
     n: "10", titulo: "Corriente alterna", bloque: 3, romano: ["XI"],
     puntos: ["10.1 Fasores", "10.2 R, L, C y reactancias (5/42)", "10.3 RLC y resonancia", "10.4 Potencia"],
+    guia: "guia-de-estudio/unidad-10/index.html",
     clases: ["07-clases-grabadas/transcripciones/11_CorrienteAlterna.md"],
     practico: [], resueltos: [],
     lab: [],
