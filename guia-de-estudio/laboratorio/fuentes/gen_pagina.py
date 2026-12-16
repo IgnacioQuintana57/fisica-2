@@ -39,6 +39,13 @@ ul.qs li { margin-bottom: 4px; }
 .cheat td, .cheat th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
 .cheat th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .cheat td:first-child { font-family: var(--f-mono); font-weight: 600; white-space: nowrap; }
+.vid-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.vid-row figure, .vid-lab { margin: 0; }
+.vid-row video, .vid-lab video { display: block; width: 100%; max-height: 78vh; aspect-ratio: 9 / 16; background: #12252b; border-radius: 10px; }
+.vid-row figcaption { font-size: 14.5px; margin-top: 8px; }
+.vid-lab { margin: 14px 0 4px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.vid-lab summary { cursor: pointer; font-weight: 600; }
+.vid-lab video { max-width: 400px; margin: 12px auto 4px; }
 @media (max-width: 640px) {
   .cheat, .cheat tbody, .cheat tr, .cheat td { display: block; width: auto; }
   .cheat tr:first-child { display: none; }
@@ -77,6 +84,7 @@ header = '''<header class="top">
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap">
     <a href="#mapa">Cómo estudiarlo</a>
+    <a href="#videos">Videos</a>
     <a href="#tabla">Las 11 en una tabla</a>
 %s    <span id="avance" aria-live="polite"></span>
   </div>
@@ -126,9 +134,38 @@ tabla = ('<section class="block" id="tabla">\n  <div class="sec-head"><h2>Las 11
   + '    </table>\n  </div>\n</section>\n')
 
 fichas = (LAB / "fuentes" / "fichas.html").read_text(encoding="utf8")
+
+# Videos (guia-de-estudio/videos/media): los tres completos arriba y, en cada ficha, el tramo de esa práctica.
+V = "../videos/media/"
+COMPLETOS = [("lab-01-02", "Labs 1 y 2 · Electrostática y capacitores", "4:43"),
+             ("lab-03-07", "Labs 3 a 7 · Circuitos", "6:14"),
+             ("lab-08-11", "Labs 8 a 11 · Magnetismo y óptica", "5:37")]
+# práctica: (video, segundo inicial, segundo final)
+TRAMOS = {
+    1: ("lab-01-02", 16.3, 162.5),
+    2: ("lab-01-02", 162.5, 249.3),
+    3: ("lab-03-07", 17.3, 121.4),
+    4: ("lab-03-07", 121.4, 179.8),
+    5: ("lab-03-07", 179.8, 229.3),
+    6: ("lab-03-07", 229.3, 277.3),
+    7: ("lab-03-07", 277.3, 338.9),
+    8: ("lab-08-11", 15.8, 79.9),
+    9: ("lab-08-11", 79.9, 158.8),
+    10: ("lab-08-11", 158.8, 233.0),
+    11: ("lab-08-11", 233.0, 292.9),
+}
+videos = ('<section class="block" id="videos">\n  <div class="sec-head"><h2>Videos de las prácticas</h2><span class="tag">objetivo, materiales, qué se hace, qué se observa y conclusión</span></div>\n'
+  '  <p>Lo que aparece en el papelito <b>«Decilo así»</b> es para escribirlo tal cual. Cada práctica termina con una ficha para capturar. El tramo de cada lab está también adentro de su ficha, más abajo.</p>\n  <div class="vid-row">\n'
+  + "".join('    <figure><video src="%s%s.mp4" poster="%s%s.jpg" controls preload="none" playsinline></video><figcaption><b>%s</b> · %s</figcaption></figure>\n' % (V, f, V, f, t, d) for f, t, d in COMPLETOS)
+  + '  </div>\n</section>\n')
+for n, (f, a, b) in TRAMOS.items():
+    bloque = ('<details class="vid-lab"><summary>▶ Video de esta práctica (%d:%02d)</summary><video src="%s%s.mp4#t=%s,%s" controls preload="none" playsinline></video></details>'
+              % (*divmod(round(b - a), 60), V, f, a, b))
+    fichas, k = re.subn(r'(<section class="block tema" id="lab-%d">.*?<p class="obj">.*?</p>)' % n, lambda m: m.group(1) + "\n    " + bloque, fichas, count=1, flags=re.S)
+    assert k == 1, "no encontré la ficha %d" % n
 vf = '<section class="block" id="vf"></section>\n'
 
-main = '<main class="wrap">\n\n' + mapa + "\n" + tabla + "\n" + fichas + "\n" + vf + "\n</main>"
+main = '<main class="wrap">\n\n' + mapa + "\n" + videos + "\n" + tabla + "\n" + fichas + "\n" + vf + "\n</main>"
 page = head + header + "\n" + main + tail
 page = re.sub(r"<!--AUTOEVAL-->.*?<!--/AUTOEVAL-->\n*", "", page, flags=re.S)
 out = LAB / "index.html"

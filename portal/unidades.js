@@ -1,10 +1,12 @@
 // Material por unidad del programa vigente (el de los modelos de coloquio 2025).
 // "romano" es la numeración del programa 2005 que usan las clases grabadas y los índices viejos:
 // cambian de lugar Alterna (X ↔ XI) y Ondas/Maxwell; Acústica era parte de la XII.
+// "video" es el resumen propio de guia-de-estudio/videos/media/<slug>.mp4 (ancho: true si es horizontal).
 // Las rutas son relativas a la raíz del repo. Los videos se toman solos de 07-clases-grabadas/INDICE-VIDEOS.md.
 window.UNIDADES = [
   {
     n: "1", titulo: "Campo eléctrico y ley de Gauss", bloque: 1, romano: ["I"],
+    video: { slug: "unidad-01", texto: "Carga, Coulomb, campo y Gauss · 4:56" },
     puntos: ["1.1 Coulomb", "1.2 Campo eléctrico", "1.3 Gauss (6/42)"],
     guia: "guia-de-estudio/unidad-01-02/index.html",
     podcast: ["guia-de-estudio/unidad-01-02/media/podcast/tema-1-coulomb.mp3", "guia-de-estudio/unidad-01-02/media/podcast/tema-2-campo.mp3", "guia-de-estudio/unidad-01-02/media/podcast/tema-3-gauss.mp3"],
@@ -28,6 +30,7 @@ window.UNIDADES = [
   },
   {
     n: "3", titulo: "Propiedades eléctricas de la materia y capacitores", bloque: 1, romano: ["III"],
+    video: { slug: "unidad-03", texto: "Conductores, dieléctricos, capacidad y energía · 4:29" },
     puntos: ["3.1 Conductores", "3.2 Dieléctricos (9/42)", "3.3 Capacidad", "3.4 Energía (5/42)"],
     guia: "guia-de-estudio/unidad-03/index.html",
     clases: ["07-clases-grabadas/transcripciones/03a_InduccionElectrostatica.md", "07-clases-grabadas/transcripciones/03b_Dielectricos.md"],

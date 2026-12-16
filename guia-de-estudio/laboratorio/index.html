@@ -306,6 +306,13 @@ ul.qs li { margin-bottom: 4px; }
 .cheat td, .cheat th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
 .cheat th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .cheat td:first-child { font-family: var(--f-mono); font-weight: 600; white-space: nowrap; }
+.vid-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.vid-row figure, .vid-lab { margin: 0; }
+.vid-row video, .vid-lab video { display: block; width: 100%; max-height: 78vh; aspect-ratio: 9 / 16; background: #12252b; border-radius: 10px; }
+.vid-row figcaption { font-size: 14.5px; margin-top: 8px; }
+.vid-lab { margin: 14px 0 4px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.vid-lab summary { cursor: pointer; font-weight: 600; }
+.vid-lab video { max-width: 400px; margin: 12px auto 4px; }
 @media (max-width: 640px) {
   .cheat, .cheat tbody, .cheat tr, .cheat td { display: block; width: auto; }
   .cheat tr:first-child { display: none; }
@@ -328,6 +335,7 @@ ul.qs li { margin-bottom: 4px; }
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap">
     <a href="#mapa">Cómo estudiarlo</a>
+    <a href="#videos">Videos</a>
     <a href="#tabla">Las 11 en una tabla</a>
     <a href="#lab-1">1 · Electrostática</a>
     <a href="#lab-2">2 · Capacitores</a>
@@ -369,6 +377,16 @@ ul.qs li { margin-bottom: 4px; }
   </div>
 </section>
 
+<section class="block" id="videos">
+  <div class="sec-head"><h2>Videos de las prácticas</h2><span class="tag">objetivo, materiales, qué se hace, qué se observa y conclusión</span></div>
+  <p>Lo que aparece en el papelito <b>«Decilo así»</b> es para escribirlo tal cual. Cada práctica termina con una ficha para capturar. El tramo de cada lab está también adentro de su ficha, más abajo.</p>
+  <div class="vid-row">
+    <figure><video src="../videos/media/lab-01-02.mp4" poster="../videos/media/lab-01-02.jpg" controls preload="none" playsinline></video><figcaption><b>Labs 1 y 2 · Electrostática y capacitores</b> · 4:43</figcaption></figure>
+    <figure><video src="../videos/media/lab-03-07.mp4" poster="../videos/media/lab-03-07.jpg" controls preload="none" playsinline></video><figcaption><b>Labs 3 a 7 · Circuitos</b> · 6:14</figcaption></figure>
+    <figure><video src="../videos/media/lab-08-11.mp4" poster="../videos/media/lab-08-11.jpg" controls preload="none" playsinline></video><figcaption><b>Labs 8 a 11 · Magnetismo y óptica</b> · 5:37</figcaption></figure>
+  </div>
+</section>
+
 <section class="block" id="tabla">
   <div class="sec-head"><h2>Las 11 prácticas en una tabla</h2><span class="tag">repaso de la previa</span></div>
   <div class="sheet">
@@ -395,6 +413,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 1 · Electrostática: péndulo, electroscopio, electróforo y jaula de Faraday <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> observar cómo se cargan los cuerpos (frotamiento, contacto e inducción), detectar carga con el péndulo eléctrico y el electroscopio, cargar el electróforo de Volta por inducción y comprobar que adentro de una jaula de Faraday no hay campo.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (2:26)</summary><video src="../videos/media/lab-01-02.mp4#t=16.3,162.5" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> péndulo eléctrico (esferita liviana de telgopor forrada en aluminio, colgada de un hilo aislante), electroscopio casero (frasco de vidrio, varilla metálica con una hojuela fija y una de aluminio, placa redondeada arriba), electróforo de Volta (disco de telgopor y placa metálica con mango aislante), paño de lana o franela, cilindros metálicos con base aislante, esferitas con mango, jaula o recipiente metálico.</p>
     <h4>Qué se hace y qué hay que saber explicar</h4>
     <ul>
@@ -427,6 +446,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 2 · Capacitores (virtual) <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> entender el capacitor plano con el simulador: cómo cambian carga, tensión, capacidad, campo y energía al mover las placas, desconectar la fuente, meter un dieléctrico y conectar capacitores en serie y en paralelo.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:27)</summary><video src="../videos/media/lab-01-02.mp4#t=162.5,249.3" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> simulador "Laboratorio de capacitores" de PhET (pila de 1,5 V, voltímetro, detector de campo, dieléctricos). Datos de la guía: 1,5 V, 10 mm y 100 mm²; después 5 mm y 400 mm². Serie: \(C_1 = 2\times10^{-13}\) F y \(C_2 = 3\times10^{-13}\) F; paralelo: \(1\times10^{-13}\) y \(2\times10^{-13}\) F.</p>
     <div class="formula">\[ C = \frac{\varepsilon_0A}{d} \qquad Q = CV \qquad E = \frac{V}{d} = \frac{\sigma}{\varepsilon_0} \qquad U = \tfrac12CV^2 \qquad K = \frac{E_0}{E} = \frac{C}{C_0} \]</div>
     <details class="symbols"><summary>¿Qué es cada letra?</summary><dl><dt>\(A, d\)</dt><dd>área de las placas y separación [m², m]</dd><dt>\(E_0, E\)</dt><dd>campo sin y con dieléctrico [V/m]</dd><dt>\(K\)</dt><dd>constante dieléctrica (adimensional)</dd><dt>\(U\)</dt><dd>energía almacenada [J]</dd></dl></details>
@@ -453,6 +473,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 3 · Ley de Ohm y conexión de resistores <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo (textual de la guía, resumido):</b> verificar la ley de Ohm conectando baterías y resistores y midiendo corriente y caída de tensión; aplicar la ley de Ohm generalizada. Segunda parte: armar circuitos serie, paralelo y mixto y medir corrientes y tensiones en distintos puntos.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:44)</summary><video src="../videos/media/lab-03-07.mp4#t=17.3,121.4" controls preload="none" playsinline></video></details>
     <p><b>Materiales y datos:</b> fuente de continua regulable (\(E\) variable), resistor \(R = 4700\ \Omega\), amperímetro, voltímetro, multímetro digital. Conexión de resistores: \(R_1 = 1000\ \Omega\), \(R_2 = 820\ \Omega\), \(R_3 = 4700\ \Omega\), \(R_4 = 1000\ \Omega\), \(E = 6\) V.</p>
     <figure class="lab-fig"><img src="media/lab3-circuito.webp" alt="Circuito del Lab 3: fuente E, amperímetro en serie con R y voltímetro en paralelo" loading="lazy"><figcaption>Amperímetro en serie con \(R\), voltímetro en paralelo. (Guía, página 24.)</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -486,6 +507,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 4 · Reglas de Kirchhoff <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> verificar experimentalmente las reglas de Kirchhoff en un circuito resistivo con varias fuentes.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (0:58)</summary><video src="../videos/media/lab-03-07.mp4#t=121.4,179.8" controls preload="none" playsinline></video></details>
     <p><b>Materiales y datos:</b> \(R_1 = 3300\ \Omega\), \(R_2 = 1000\ \Omega\), \(R_3 = 820\ \Omega\), \(R_4 = 4700\ \Omega\), \(E_1 = E_2 = 6\) V (los valores pueden cambiar según lo que haya), amperímetro y voltímetro (o multímetros), \(R_5 = 3300\ \Omega\) para el segundo paso.</p>
     <figure class="lab-fig"><img src="media/lab4-circuito.webp" alt="Circuito del Lab 4 con E1, E2, E3, R1 a R4 y los puntos A y B" loading="lazy"><figcaption>Circuito de la guía (página 36). Entre A y B al principio no hay nada; después se conecta \(R_5\).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -508,6 +530,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 5 · Puente de Wheatstone <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> construir y calibrar un puente de Wheatstone y con él medir una resistencia incógnita \(R_x\).</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (0:50)</summary><video src="../videos/media/lab-03-07.mp4#t=179.8,229.3" controls preload="none" playsinline></video></details>
     <p><b>Materiales y datos:</b> \(R_1 = 820\ \Omega\), \(R_2 = 3300\ \Omega\), \(R_3\) caja de resistencias (o resistencia variable), fuente de continua \(E\), galvanómetro \(G\) de cero central, \(R_x\) incógnita.</p>
     <figure class="lab-fig"><img src="media/lab5-puente.webp" alt="Puente de Wheatstone: R1 y Rx arriba, R2 y R3 abajo, galvanómetro G en el medio, fuente E" loading="lazy"><figcaption>El puente de la guía (página 39).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -530,6 +553,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 6 · Circuito potenciométrico (virtual) <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> medir la fem de una pila incógnita \(E_x\) sin que circule corriente por ella (comparándola con una caída de tensión conocida).</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (0:48)</summary><video src="../videos/media/lab-03-07.mp4#t=229.3,277.3" controls preload="none" playsinline></video></details>
     <p><b>Datos:</b> \(E_1 = 9{,}5\) V, \(E_x = 4{,}5\) V, \(R_1 = 120\ \Omega\), \(R_2\) formada por una resistencia chica y una grande (10 Ω y 1000 Ω al empezar), resistencia interna de las pilas 10 Ω, amperímetro en la rama de \(E_x\).</p>
     <figure class="lab-fig"><img src="media/lab6-potenciometro.webp" alt="Circuito potenciométrico: E1 con R1 y R2 entre A y B, rama con amperímetro y Ex" loading="lazy"><figcaption>Circuito del simulador (página 42).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -551,6 +575,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 7 · Circuito RC: carga y descarga <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> graficar las curvas de carga y descarga de un RC serie, determinar experimentalmente la constante de tiempo y ver el proceso en un osciloscopio.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:02)</summary><video src="../videos/media/lab-03-07.mp4#t=277.3,338.9" controls preload="none" playsinline></video></details>
     <p><b>Materiales y datos:</b> \(R = 4700\ \Omega\), \(C = 4700\ \mu\)F, \(E = 6\) V, voltímetro, cronómetro. Para el osciloscopio, la figura usa un generador de onda cuadrada, \(R = 10\) kΩ y \(C = 0{,}22\ \mu\)F.</p>
     <figure class="lab-fig"><img src="media/lab7-rc.webp" alt="Circuito RC con generador de onda cuadrada, R de 10 k, C de 0,22 µF y osciloscopio" loading="lazy"><figcaption>Versión con osciloscopio (página 44).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -573,6 +598,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 8 · Ley de Faraday-Lenz (y circuito RL virtual) <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> verificar cualitativamente que un flujo magnético variable induce una fem (Faraday) y que el sentido de la corriente inducida se opone al cambio (Lenz).</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:04)</summary><video src="../videos/media/lab-08-11.mp4#t=15.8,79.9" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> una bobina y un amperímetro (galvanómetro) solos, sin fuente; un imán. Con SparkVue se grafica la fem inducida en el tiempo.</p>
     <h4>Qué se observa (respuestas a las preguntas de la guía)</h4>
     <ul>
@@ -597,6 +623,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 9 · Galvanómetro de tangentes <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> verificar que el campo en el centro de una bobina circular es perpendicular al plano de las espiras y proporcional a \(N\,i\), usando una brújula y tomando como unidad la componente horizontal del campo terrestre.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:19)</summary><video src="../videos/media/lab-08-11.mp4#t=79.9,158.8" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> brújula, bobina con número de vueltas variable, fuente, amperímetro (lejos de la bobina, para no desviar la brújula), reóstato, cables.</p>
     <figure class="lab-fig multi"><img src="media/lab9-bobina.webp" alt="Bobina con soporte para la brújula en el centro" loading="lazy"><img src="media/lab9-vectores.webp" alt="Diagrama vectorial: Bt hacia el norte, B hacia el este, resultante BR a un ángulo theta" loading="lazy"><figcaption>La bobina y la composición de campos (página 51).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -620,6 +647,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 10 · Reflexión y refracción <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> determinar experimentalmente el índice de refracción de una lente de acrílico, su ángulo crítico (reflexión total) y la potencia de una lente convergente.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:14)</summary><video src="../videos/media/lab-08-11.mp4#t=158.8,233.0" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> fuente de luz (un solo rayo), lente de acrílico semicilíndrica, disco óptico graduado, lupa (lente convergente), calculadora.</p>
     <figure class="lab-fig"><img src="media/lab10-refraccion.webp" alt="Foto del disco óptico graduado con la lente semicilíndrica y el rayo refractado" loading="lazy"><figcaption>Medición de los ángulos de refracción (página 55).</figcaption></figure>
     <h4>Qué se hace</h4>
@@ -642,6 +670,7 @@ ul.qs li { margin-bottom: 4px; }
   <div class="sheet">
     <h3>Lab 11 · Interferencia y difracción (virtual) <span class="prio must">SÍ O SÍ</span></h3>
     <p class="obj"><b>Objetivo:</b> comprobar la naturaleza ondulatoria de la luz, analizar interferencia y difracción, calcular la longitud de onda de un láser y la posición de máximos y mínimos.</p>
+    <details class="vid-lab"><summary>▶ Video de esta práctica (1:00)</summary><video src="../videos/media/lab-08-11.mp4#t=233.0,292.9" controls preload="none" playsinline></video></details>
     <p><b>Materiales:</b> simulador "Interferencia de ondas" de PhET (secciones Ondas, Interferencia, Difracción, Ranuras) y el de redes de difracción de ophysics.com.</p>
     <h4>Qué se hace</h4>
     <ol class="steps">

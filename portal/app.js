@@ -250,6 +250,8 @@
 
     if (u.guia) h += '<div class="sec card" style="border-color:var(--ok)"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="eyebrow">Guía propia</div><h2 style="margin:4px 0 0">Estudiá esta unidad desde la guía</h2><p class="muted" style="margin:4px 0 0">Teoría con fórmulas explicadas, ejercicios reales con resolución, ficha de lab y checks.</p></div><a class="btn pri" href="#/guia/' + u.guia.split("/")[1] + '">Abrir guía →</a></div></div>';
 
+    if (u.video) h += '<div class="sec card"><h3><span class="ic">▶</span>Video resumen de la unidad</h3>' + (Array.isArray(u.video) ? u.video : [u.video]).map(function (v) { var b = url("guia-de-estudio/videos/media/" + v.slug); return '<p class="muted" style="margin:6px 0 8px">' + esc(v.texto) + '</p><video src="' + b + '.mp4" poster="' + b + '.jpg" controls preload="none" playsinline style="display:block;width:100%;background:#12252b;border-radius:10px;' + (v.ancho ? "" : "max-width:400px;") + 'max-height:80vh"></video>'; }).join("") + '</div>';
+
     h += '<div class="sec grid g2">';
     // teoría
     h += '<div class="card col"><h3><span class="ic">①</span>Teoría</h3>';
