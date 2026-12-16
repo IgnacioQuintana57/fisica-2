@@ -20,4 +20,4 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 
 El formato de las Unidades I y II (teoría desarrollada con citas de las clases, 3 ejercicios resueltos al principio de cada práctico y todos los prácticos al final) está documentado en [esqueleto/README.md](esqueleto/README.md), con plantillas, el script que arma la página (`build_unit.py`) y el de verificación (`check_page.cjs`). Las fuentes de cada unidad quedan en `unidad-XX/fuentes/`.
 
-- Ayuda memoria para el coloquio (imprimible): `ayuda-memoria/papelito-1.html` y `.pdf` (torque/galvanómetro/motor, Poynting, energía y fuerza en el capacitor).
+- Ayuda memoria para el coloquio (imprimible, una hoja A4 por tema): `ayuda-memoria/bloque-1.pdf`, `bloque-2.pdf`, `bloque-3.pdf` y `todos.pdf`. Se arma con `python3 guia-de-estudio/ayuda-memoria/fuentes/gen.py` (los temas están en `fuentes/bloqueN.py`) y el PDF con Playwright. `papelito-1.html` tiene las tres hojas dibujadas a mano (3.4, 7.3, 11.5).

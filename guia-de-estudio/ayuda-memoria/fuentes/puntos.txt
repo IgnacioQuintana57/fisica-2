@@ -41,5 +41,7 @@
 12.2.- Reflexión y refracción en una superficie plana. Reflexión en una superficie esférica. Refracción en una superficie esférica.  
 12.3.- Lentes delgadas. Lentes convergentes. Lentes divergentes. Ecuación del fabricante de lentes. Métodos gráficos.  
 12.4.- Interferencia. Experiencia de Young. Intensidad en los patrones de interferencia. Interferencia en películas delgadas y cuñas. Anillos de Newton. Interferómetro de Michelson.  
-12.5.- Difracción. Abertura única y aberturas múltiples. Intensidad en el patrón de una sola ranura y ranuras múltiples. Red de Difracción.  loque 1: Electrostática y Circuitos Básicos 2.3.- Gradiente de potencial. Derivada direccional y operador Nabla como herramientas para el gradiente de potencial. Aplicaciones para el cálculo del campo en: carga puntual, anillo de carga, línea de ca
+12.5.- Difracción. Abertura única y aberturas múltiples. Intensidad en el patrón de una sola ranura y ranuras múltiples. Red de Difracción.
 12.6.- Polarización de la luz. Diversos medios para polarizar la luz. Analizadores. Fotoelasticidad.  
+5.3.- Circuito RC: carga y descarga del capacitor. Constante de tiempo. Energía en el proceso de carga (del programa; no figura en los modelos de coloquio).
+9.3.- Circuitos magnéticos. Ley de Hopkinson (del programa; no figura en los modelos de coloquio).

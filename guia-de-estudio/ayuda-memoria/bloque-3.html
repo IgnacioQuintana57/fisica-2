@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda memoria · Bloque 3 · Alterna, ondas EM y óptica (U9 a U12)</title>
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+  :root { --ink:#1b1b1f; --mute:#5b5f6a; --line:#c9ccd3; --acc:#1f4fa8; --e:#1f6fd1; --b:#c8392b; --s:#1d8a4a; --bg:#fff; --soft:#f3f5f9; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#e9ebef; color:var(--ink); font:10.5pt/1.34 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .page { width:210mm; min-height:297mm; margin:12px auto; background:var(--bg); padding:9mm 10mm 8mm; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  header.h { display:flex; align-items:baseline; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:3px; margin-bottom:6px; gap:8px; }
+  header.h h1 { font-size:14pt; margin:0; letter-spacing:-.2px; }
+  header.h .meta { font-size:8.5pt; color:var(--mute); text-align:right; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:6mm; }
+  h2 { font-size:10.5pt; margin:5px 0 3px; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); }
+  ol.check { list-style:none; counter-reset:c; padding:0; margin:0; }
+  ol.check > li { counter-increment:c; position:relative; padding:2px 0 2px 38px; border-bottom:1px dotted var(--line); }
+  ol.check > li::before { content:"☐ " counter(c) "."; position:absolute; left:0; top:2px; font-weight:700; color:var(--acc); }
+  ol.check li b { color:var(--ink); }
+  .say { font-style:italic; color:var(--mute); }
+  .eq { background:var(--soft); border-left:3px solid var(--acc); padding:2px 6px; margin:4px 0; font-size:10.5pt; }
+  .eq mjx-container[display="true"] { margin:2px 0 !important; }
+  figure { margin:2px 0 4px; text-align:center; }
+  figure > svg { width:100%; height:auto; max-height:52mm; }
+  figcaption { font-size:8.3pt; color:var(--mute); margin-top:1px; }
+  ul.qa { padding-left:14px; margin:0; }
+  ul.qa li { margin:1px 0; }
+  ul.qa li b { color:var(--acc); }
+  .trap { border:1.5px solid var(--b); border-radius:4px; padding:3px 6px; margin-top:5px; font-size:9.3pt; }
+  .trap b { color:var(--b); }
+  .tip { font-size:8.6pt; color:var(--mute); border-top:1px solid var(--line); margin-top:5px; padding-top:3px; }
+  @media print {
+    html, body { background:#fff; }
+    .page { margin:0; box-shadow:none; page-break-after:always; break-after:page; }
+    .page:last-child { page-break-after:auto; break-after:auto; }
+    @page { size:A4; margin:0; }
+  }
+  @media screen and (max-width:820px) {
+    .page { width:auto; min-height:0; margin:0 0 12px; padding:16px; }
+    .grid { grid-template-columns:1fr; }
+  }
+</style><style>
+  .grid { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+  .eqs .eq { text-align:center; }
+  .prog { font-size:8.3pt; color:var(--mute); margin:0 0 4px; line-height:1.25; }
+  .fils { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+  .fils img { width:100%; border:1px solid var(--line); border-radius:3px; }
+  .figcap { font-size:7.8pt; color:var(--mute); text-align:center; margin:1px 0 3px; }
+  .cover h1 { font-size:20pt; margin:0 0 6px; }
+  .cover ol { columns:2; font-size:10pt; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <h1>Ayuda memoria · Bloque 3 · Alterna, ondas EM y óptica (U9 a U12)</h1>
+  <p>Una hoja por tema del coloquio. En cada una: <b>guion</b> para desarrollarlo (tachá ☐ a medida que lo decís), <b>dibujo</b>, <b>ecuaciones</b>, <b>si me preguntan</b> (respuestas cortas para los temas que no desarrolles) y la <b>trampa</b> típica.</p>
+  <p class="tip">En los 10 minutos del coloquio: elegí el tema a desarrollar, copiá a tu hoja los dibujos y las ecuaciones, y seguí el guion. Para los otros dos, mirá "Si me preguntan".</p>
+  <ol><li><b>9.1</b> Campos magnéticos en los medios materiales. Permeabilidad magnética. Clasificación de los </li><li><b>9.2</b> Sustancias ferromagnéticas. Curvas características. Ciclo de histéresis. Energía del ciclo</li><li><b>9.3</b> Circuitos magnéticos. Ley de Hopkinson (del programa; no figura en los modelos de coloquio</li><li><b>9.4</b> Cuerpos magnetizados. Los tres vectores magnéticos en un imán permanente. Concepto de polo</li><li><b>10.1</b> Números complejos y fasores. Forma exponencial de un complejo. Fuente de corriente alterna</li><li><b>10.2</b> Circuitos en corriente alterna: circuitos resistivos; circuitos inductivos; circuitos capa</li><li><b>10.3</b> Circuito RLC en serie. Impedancia serie. Diagrama fasorial de tensiones y corriente. Circu</li><li><b>10.4</b> Potencia y energía en corriente alterna. Diferentes tipos. Casos particulares.</li><li><b>11.1</b> Movimiento ondulatorio. Ondas periódicas. Ondas armónicas. Descripción matemática de una o</li><li><b>11.2</b> Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral.</li><li><b>11.3</b> Ecuaciones de Maxwell en forma diferencial.</li><li><b>11.4</b> Ondas electromagnéticas. Cálculo de la velocidad de una onda plana. Índice de refracción.</li><li><b>11.5</b> Energía transportada por las ondas electromagnéticas. Vector de Poynting. Aplicaciones.</li><li><b>12.1</b> Naturaleza de la luz. Reflexión y refracción, Ley de Snell, índice de refracción. Reflexió</li><li><b>12.2</b> Reflexión y refracción en una superficie plana. Reflexión en una superficie esférica. Refr</li><li><b>12.3</b> Lentes delgadas. Lentes convergentes. Lentes divergentes. Ecuación del fabricante de lente</li><li><b>12.4</b> Interferencia. Experiencia de Young. Intensidad en los patrones de interferencia. Interfer</li><li><b>12.5</b> Difracción. Abertura única y aberturas múltiples. Intensidad en el patrón de una sola ranu</li><li><b>12.6</b> Polarización de la luz. Diversos medios para polarizar la luz. Analizadores. Fotoelasticid</li></ol>
+</section><section class="page">
+  <header class="h">
+    <h1>9.1 · Campos magnéticos en medios materiales. Magnetización, excitación, susceptibilidad. Modelos dia, para y ferro</h1>
+    <div class="meta">Unidad IX · coloquio 7/42<br>guía: unidad-09</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Campos magnéticos en los medios materiales. Permeabilidad magnética. Clasificación de los materiales. Vector Magnetización. Corrientes magnetizantes. Vector Excitación magnética, Susceptibilidad magnética. Relación entre los tres vectores magnéticos. Modelos para explicar el Paramagnetismo, Diamagnetismo y Ferromagnetismo.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Toroide:</b> en vacío \(B_0 = \frac{\mu_0NI}{2\pi R_m}\); con núcleo \(B = k_mB_0\), \(\mu = k_m\mu_0\).</li><li><b>Clasificación:</b> dia (\(k_m\) apenas &lt; 1), para (apenas &gt; 1), ferro (≫ 1 y depende de \(B_0\)).</li><li><b>Ampère:</b> corrientes magnetizantes (amperianas) dentro del material.</li><li><b>Magnetización:</b> \(\vec M = \sum d\vec m/dV\) [A/m]; en el toroide \(M = I_mN/l\), \(\oint\vec M\cdot d\vec l = NI_m\).</li><li><b>Ampère con todas las corrientes:</b> \(\oint\vec B\cdot d\vec l = \mu_0(NI + NI_m)\).</li><li>Pasar \(M\) al otro lado → <b>excitación</b> \(\vec H = \vec B/\mu_0 - \vec M\); \(\oint\vec H\cdot d\vec l = NI\) (solo conducción).</li><li><b>Relación:</b> \(\vec B = \mu_0(\vec H + \vec M)\).</li><li><b>Susceptibilidad:</b> \(\chi_r = M/H\); \(B = B_0(1 + \chi_r)\), \(k_m = 1 + \chi_r\).</li><li><b>Diamagnetismo:</b> sin momento propio; Lorentz cambia la velocidad de los electrones → momento opuesto. \(\chi_r &lt; 0\).</li><li><b>Paramagnetismo:</b> dipolos propios desordenados por la temperatura; se alinean un poco. \(\chi\propto1/T\).</li><li><b>Ferromagnetismo:</b> dominios alineados; crecen con el campo; no lineal, saturación, histéresis.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-09/media/filminas/f301.webp" alt="filmina 301"><img class="fil" src="../unidad-09/media/filminas/f306.webp" alt="filmina 306"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿De qué depende H?</b> Solo de las corrientes de conducción.</li><li><b>¿M opuesto a H en qué material?</b> Diamagnético.</li><li><b>¿Por qué el paramagnetismo depende de T?</b> La agitación térmica desordena los dipolos.</li><li><b>¿Qué es un dominio?</b> Región con todos los momentos alineados.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ B = k_mB_0 \qquad \vec H = \frac{\vec B}{\mu_0} - \vec M \qquad \oint\vec H\cdot d\vec l = NI \qquad \vec B = \mu_0(\vec H + \vec M) \]</div><div class="eq">\[ \chi_r = \frac MH \qquad k_m = 1 + \chi_r = \frac{\mu}{\mu_0} \qquad H_{\text{toroide}} = \frac{NI}{2\pi R_m} \]</div></div>
+  <div class="trap"><b>Trampa:</b> \(H\) se mide en A·v/m, \(B\) en T, \(M\) en A/m: no confundir.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>9.2 · Sustancias ferromagnéticas. Curvas características. Ciclo de histéresis. Energía del ciclo</h1>
+    <div class="meta">Unidad IX · coloquio 2/42<br>guía: unidad-09</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Sustancias ferromagnéticas. Curvas características. Ciclo de histéresis. Energía del ciclo.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Anillo de Rowland</b> desmagnetizado; se sube la corriente y se mide \(B(H)\).</li><li><b>Primera imanación:</b> no lineal; \(\mu = B/H\) con un máximo (tangente desde el origen).</li><li><b>Saturación:</b> todos los dominios alineados, \(M\) constante; B crece solo con \(\mu_0H\).</li><li><b>Bajando la corriente</b>, B no vuelve por el mismo camino.</li><li><b>Remanencia:</b> con \(H = 0\) queda \(B_r = \mu_0M\): el material quedó imantado (memoria).</li><li><b>Coercitividad:</b> hay que invertir hasta \(-H_c\) para anular B.</li><li><b>Ciclo de histéresis</b> completo: para un mismo H, varios B según la historia.</li><li><b>Energía del ciclo:</b> \(\oint H\,dB\) = área, en J/m³ por ciclo; se disipa como calor (más Foucault).</li><li>Duros (ciclo ancho) para imanes; blandos (angosto) para transformadores y motores.</li><li><b>Desmagnetizar:</b> alterna decreciente, o calentar por encima de la temperatura de Curie.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-09/media/filminas/f310.webp" alt="filmina 310"><img class="fil" src="../unidad-09/media/filminas/f312.webp" alt="filmina 312"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué es la remanencia?</b> El B que queda con H = 0.</li><li><b>¿Y la coercitividad?</b> La H inversa necesaria para anular B.</li><li><b>¿Qué material para un transformador?</b> Blando: ciclo angosto, poca pérdida.</li><li><b>¿Qué pasa por encima de la temperatura de Curie?</b> Pasa a paramagnético.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ B_r = \mu_0M \ (H = 0) \qquad B = 0 \text{ con } H = -H_c \]</div><div class="eq">\[ w = \oint H\,dB = \text{área}\ [\text{J/m}^3] \qquad P_{\text{hist}} = w\,V\,f \]</div></div>
+  <div class="trap"><b>Trampa:</b> El área del ciclo es energía <b>perdida</b> por ciclo y por volumen, no almacenada.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>9.3 · Circuitos magnéticos. Ley de Hopkinson</h1>
+    <div class="meta">Unidad IX · coloquio 2/42<br>guía: unidad-09</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Circuitos magnéticos. Ley de Hopkinson (del programa; no figura en los modelos de coloquio).</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Circuito magnético:</b> el camino cerrado de las líneas de B (el núcleo).</li><li>Ampère para H: \(\oint\vec H\cdot d\vec l = NI\) (fuerza magnetomotriz).</li><li>\(\Phi = BS = \mu HS\) → \(H = \frac{\Phi}{\mu S}\).</li><li>Reemplazar: \(\Phi\oint\frac{dl}{\mu S} = NI\).</li><li><b>Reluctancia:</b> \(\mathcal R = \oint\frac{dl}{\mu S}\) [A·v/Wb].</li><li><b>Hopkinson:</b> \(\Phi = NI/\mathcal R\) (ley de Ohm magnética).</li><li>Analogía: fmm ↔ fem, Φ ↔ I, \(\mathcal R\) ↔ R, μ ↔ conductividad.</li><li><b>Serie</b> (hierro + entrehierro): se suman; <b>paralelo</b>: se suman las inversas.</li><li><b>Entrehierro:</b> un milímetro de aire pesa más que todo el hierro.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-09/media/filminas/f317.webp" alt="filmina 317"><img class="fil" src="../unidad-09/media/filminas/f319.webp" alt="filmina 319"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Hopkinson da B?</b> No, da el flujo Φ.</li><li><b>¿Qué tramo domina la reluctancia?</b> El de aire.</li><li><b>¿fmm depende de N²?</b> No, de N·I.</li><li><b>¿Por qué hace falta saber el punto del ciclo?</b> μ del ferro depende de H.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \oint\vec H\cdot d\vec l = NI \qquad \Phi = \frac{NI}{\mathcal R} \qquad \mathcal R = \oint\frac{dl}{\mu S} = \frac{l}{\mu S} \]</div><div class="eq">\[ \mathcal R = \frac{1}{\mu_0S}\Big(\frac{l - l_0}{\mu_r} + l_0\Big)\ \ (\text{con entrehierro}) \qquad L = \frac{N^2}{\mathcal R} \]</div></div>
+  <div class="trap"><b>Trampa:</b> En paralelo, la <b>inversa</b> de la equivalente es la suma de las inversas.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>9.4 · Cuerpos magnetizados. Los tres vectores en un imán permanente. Polos. Campo desmagnetizante</h1>
+    <div class="meta">Unidad IX · coloquio 1/42<br>guía: unidad-09</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Cuerpos magnetizados. Los tres vectores magnéticos en un imán permanente. Concepto de polos o masas magnéticas. Campo desmagnetizante.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Barra imantada</b> uniforme, sin corrientes de conducción.</li><li><b>B:</b> líneas cerradas (\(\oint\vec B\cdot d\vec S = 0\)); adentro de S a N, afuera de N a S. Como un solenoide con \(I_m\).</li><li><b>\(\mu_0\vec M\):</b> solo dentro del material, de S a N.</li><li><b>\(\mu_0\vec H = \vec B - \mu_0\vec M\):</b> afuera coincide con B.</li><li><b>Adentro:</b> como \(\oint\vec H\cdot d\vec l = 0\) y afuera H va a favor del recorrido, adentro tiene que ir en contra: \(\mu_0M &gt; B\), H de N a S.</li><li>Es el <b>campo desmagnetizante</b>: tiende a desimantar la barra.</li><li>Las líneas de H <b>no son cerradas</b>: nacen en N y mueren en S, como E en las cargas.</li><li>De ahí el concepto de <b>polos o masas magnéticas</b> (fuentes de H).</li><li><b>Cierre:</b> por eso los imanes se guardan con una pieza de hierro uniendo los polos.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-09/media/filminas/f313.webp" alt="filmina 313"><img class="fil" src="../unidad-09/media/filminas/f314.webp" alt="filmina 314"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿B, H y M tienen el mismo sentido adentro?</b> No: H es opuesto (desmagnetizante).</li><li><b>¿Hay corrientes de conducción en un imán?</b> No, solo de magnetización.</li><li><b>¿Las líneas de H son cerradas?</b> No: nacen en N y mueren en S.</li><li><b>¿Y las de B?</b> Sí, siempre.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \vec B = \mu_0(\vec H + \vec M) \qquad \oint\vec H\cdot d\vec l = 0 \qquad \oint\vec B\cdot d\vec S = 0 \]</div><div class="eq">\[ \text{adentro: } \mu_0|\vec M| > |\vec B|,\ \vec H\ \text{opuesto a }\vec B \qquad \text{afuera: } \vec B = \mu_0\vec H \]</div></div>
+  <div class="trap"><b>Trampa:</b> Afuera \(\vec B\) y \(\vec H\) son paralelos; adentro, no.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>10.1 · Números complejos y fasores. Forma exponencial. Fuente de corriente alterna</h1>
+    <div class="meta">Unidad X · coloquio 1/42<br>guía: unidad-10</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Números complejos y fasores. Forma exponencial de un complejo. Fuente de corriente alterna: representaciones de la misma.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Complejos:</b> \(Z = a + jb\) (binómica) \(= |Z|e^{j\varphi}\) (exponencial, Euler) \(= |Z|\angle\varphi\).</li><li>\(|Z| = \sqrt{a^2 + b^2}\), \(\varphi = \operatorname{arctg}(b/a)\). Se usa \(j\) para no confundir con \(i\).</li><li><b>Fasor:</b> vector de largo igual a la amplitud que gira con \(\omega\); la proyección es el valor instantáneo.</li><li>Multiplicar por \(j\): girar 90° adelante. Derivar \(e^{j\omega t}\) = multiplicar por \(j\omega\).</li><li><b>Diagrama fasorial:</b> todos los fasores en \(t = 0\); los ángulos entre ellos no cambian.</li><li><b>Generador:</b> espira que gira en B: \(\varepsilon = NBS\omega\operatorname{sen}\omega t\).</li><li><b>Representaciones:</b> \(v = V\cos(\omega t + \varphi)\), fasor, complejo.</li><li><b>Valor medio</b> = 0; <b>eficaz</b> \(V/\sqrt2\): la continua que da el mismo calor.</li><li>Red: 220 V eficaces, 311 V máximo, 50 Hz, \(T = 20\) ms, \(\omega = 314\) rad/s.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-10/media/filminas/f378.webp" alt="filmina 378"><img class="fil" src="../unidad-10/media/filminas/f381.webp" alt="filmina 381"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué es un fasor?</b> Un vector giratorio que representa una senoide.</li><li><b>¿Para qué sirven?</b> Las ecuaciones diferenciales se vuelven álgebra.</li><li><b>¿Qué significa el eficaz?</b> La continua que disipa el mismo calor en R.</li><li><b>¿Cuál es el valor medio?</b> Cero.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ Z = a + jb = |Z|e^{j\varphi} = |Z|(\cos\varphi + j\operatorname{sen}\varphi) \]</div><div class="eq">\[ v = V\cos(\omega t + \varphi) \qquad V_{\text{ef}} = \frac{V}{\sqrt2} \qquad \omega = 2\pi f \]</div></div>
+  <div class="trap"><b>Trampa:</b> 220 V es el eficaz, no el máximo.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>10.2 · Circuitos en alterna: resistivo, inductivo y capacitivo. Reactancias</h1>
+    <div class="meta">Unidad X · coloquio 5/42<br>guía: unidad-10</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Circuitos en corriente alterna: circuitos resistivos; circuitos inductivos; circuitos capacitivos. Reactancia inductiva y capacitiva.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li>Se toma \(i = I\cos\omega t\).</li><li><b>Resistor:</b> \(v_R = IR\cos\omega t\): en fase. R no depende de f.</li><li><b>Inductor:</b> \(v_L = L\,di/dt = I\omega L\cos(\omega t + 90°)\): la tensión <b>adelanta</b> 90°.</li><li><b>Reactancia inductiva</b> \(X_L = \omega L\) [Ω]; crece con f; en continua es un cable.</li><li><b>Capacitor:</b> \(q = \int i\,dt\) → \(v_C = \frac{I}{\omega C}\cos(\omega t - 90°)\): la tensión <b>atrasa</b> 90°.</li><li><b>Reactancia capacitiva</b> \(X_C = 1/\omega C\); baja con f; en continua es un abierto.</li><li>Amplitudes: \(V_R = IR\), \(V_L = IX_L\), \(V_C = IX_C\).</li><li>Complejos: \(j\omega L\) y \(-j/\omega C\).</li><li>Gráficos de \(v\) e \(i\) en el tiempo y diagramas fasoriales de los tres.</li><li><b>Potencia media:</b> solo en R; en L y C es cero.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-10/media/filminas/f383.webp" alt="filmina 383"><img class="fil" src="../unidad-10/media/filminas/f384.webp" alt="filmina 384"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué pasa con L en continua?</b> X_L = 0: es un cable.</li><li><b>¿Y con C?</b> X_C infinita: abierto.</li><li><b>¿En cuál la tensión adelanta?</b> En el inductor (ELI).</li><li><b>¿Cómo varía X_C con f?</b> Inversamente.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ X_L = \omega L \qquad X_C = \frac{1}{\omega C} \qquad V_R = IR \qquad V_L = IX_L \qquad V_C = IX_C \]</div><div class="eq">\[ \vec X_L = j\omega L \qquad \vec X_C = -\frac{j}{\omega C} \]</div></div>
+  <div class="trap"><b>Trampa:</b> ELI the ICE man: en L la tensión va antes; en C, la corriente.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>10.3 · RLC serie y paralelo. Impedancia y admitancia. Diagramas fasoriales. Resonancia</h1>
+    <div class="meta">Unidad X · coloquio 3/42<br>guía: unidad-10</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Circuito RLC en serie. Impedancia serie. Diagrama fasorial de tensiones y corriente. Circuito RLC en paralelo. Admitancia paralela. Diagrama fasorial de corrientes y tensión. Generalización. Resonancia.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li>Hipótesis: ideales, régimen permanente.</li><li><b>Serie:</b> misma corriente; \(\vec Z = R + j(X_L - X_C)\).</li><li>Triángulo de impedancia: \(|Z| = \sqrt{R^2 + (X_L - X_C)^2}\), \(\varphi = \operatorname{arctg}\frac{X_L - X_C}{R}\); \(I = V/|Z|\).</li><li><b>Diagrama de tensiones:</b> I en el eje; \(V_R\) en fase, \(V_L\) arriba, \(V_C\) abajo; suma = V de la fuente.</li><li>Inductivo (\(\varphi &gt; 0\)) o capacitivo (\(\varphi &lt; 0\)).</li><li><b>Paralelo:</b> misma tensión; \(\vec Y = 1/\vec Z = G + j(\omega C - 1/\omega L)\) [S].</li><li>Diagrama de corrientes: \(I_R\) en fase, \(I_C\) adelante, \(I_L\) atrás.</li><li><b>Generalización:</b> impedancias en serie y admitancias en paralelo se suman.</li><li><b>Resonancia:</b> \(X_L = X_C\) → \(\omega_0 = 1/\sqrt{LC}\).</li><li>Serie: Z = R mínima, I máxima, en fase. Paralelo: I mínima. Aplicación: sintonía de radio.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-10/media/filminas/f388.webp" alt="filmina 388"><img class="fil" src="../unidad-10/media/filminas/f392.webp" alt="filmina 392"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Las tensiones suman la de la fuente?</b> Como fasores sí; como números no.</li><li><b>¿Puede V_L ser mayor que la fuente?</b> Sí.</li><li><b>¿Qué pasa en resonancia serie?</b> Z = R, corriente máxima, en fase.</li><li><b>¿Y en paralelo?</b> Corriente de la fuente mínima.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ |Z| = \sqrt{R^2 + (X_L - X_C)^2} \qquad \varphi = \operatorname{arctg}\frac{X_L - X_C}{R} \qquad I = \frac{V}{|Z|} \]</div><div class="eq">\[ \vec Y = G + j\Big(\omega C - \frac{1}{\omega L}\Big) \qquad \omega_0 = \frac{1}{\sqrt{LC}} \qquad V^2 = V_R^2 + (V_L - V_C)^2 \]</div></div>
+  <div class="trap"><b>Trampa:</b> En paralelo la resonancia da corriente <b>mínima</b>, no máxima.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>10.4 · Potencia y energía en corriente alterna. Tipos. Casos particulares</h1>
+    <div class="meta">Unidad X · coloquio 1/42<br>guía: unidad-10</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Potencia y energía en corriente alterna. Diferentes tipos. Casos particulares.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Instantánea:</b> \(p = vi\).</li><li>Con \(i = I\cos\omega t\), \(v = V\cos(\omega t + \varphi)\): promedios \(\overline{\cos^2} = \frac12\), \(\overline{\cos\operatorname{sen}} = 0\).</li><li><b>Media:</b> \(P = \frac12VI\cos\varphi = V_{ef}I_{ef}\cos\varphi\).</li><li><b>R pura:</b> \(\varphi = 0\), \(P = V_{ef}I_{ef} = I_{ef}^2R\), p siempre positiva.</li><li><b>L o C puros:</b> \(\varphi = \pm90°\), p alterna de signo, \(P = 0\): guardan y devuelven.</li><li><b>Factor de potencia:</b> \(\cos\varphi = R/|Z|\).</li><li><b>Triángulo:</b> \(P\) [W], \(Q = VI\operatorname{sen}\varphi\) [VAR], \(S = VI\) [VA], \(S^2 = P^2 + Q^2\).</li><li>Corrección con capacitores (motores inductivos): menos corriente para la misma potencia útil.</li><li><b>Energía:</b> \(E = Pt\), kWh.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-10/media/filminas/f416.webp" alt="filmina 416"><img class="fil" src="../unidad-10/media/filminas/f417.webp" alt="filmina 417"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Un inductor consume potencia?</b> No en promedio.</li><li><b>¿Por qué conviene cos φ ≈ 1?</b> Menos corriente y menos pérdidas en las líneas.</li><li><b>¿Qué es la potencia reactiva?</b> La que va y vuelve entre fuente y L o C.</li><li><b>¿Quién consume en un RLC?</b> Solo R.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ P = V_{ef}I_{ef}\cos\varphi = I_{ef}^2R \qquad \cos\varphi = \frac{R}{|Z|} \]</div><div class="eq">\[ P = VI\cos\varphi\ [\text{W}] \qquad Q = VI\operatorname{sen}\varphi\ [\text{VAR}] \qquad S = VI\ [\text{VA}] \]</div></div>
+  <div class="trap"><b>Trampa:</b> \(P = I_{ef}^2R\) usa solo la R, no la impedancia.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>11.1 · Movimiento ondulatorio. Ondas armónicas, doble periodicidad. Velocidad en una cuerda. D'Alembert. Estacionarias</h1>
+    <div class="meta">Unidad XI · coloquio 1/42<br>guía: unidad-11</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Movimiento ondulatorio. Ondas periódicas. Ondas armónicas. Descripción matemática de una onda, ecuación de doble periodicidad. Cálculo de la velocidad de propagación en ondas transversales. Ecuación diferencial de onda (o de D'Alembert). Ondas estacionarias. Interferencia. Resonancia</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Onda:</b> perturbación que se propaga; viaja la energía, no la materia. Mecánicas y EM; transversales y longitudinales.</li><li><b>Frente de onda</b>: puntos en igual fase; rayos perpendiculares.</li><li><b>Armónica:</b> \(y = A\operatorname{sen}(kx - \omega t)\), \(k = 2\pi/\lambda\), \(\omega = 2\pi f\).</li><li><b>Doble periodicidad:</b> se repite cada \(\lambda\) en el espacio y cada \(T\) en el tiempo.</li><li>\(v = \lambda f = \omega/k\); \(kx + \omega t\) viaja hacia −x.</li><li><b>Cuerda:</b> impulso y cantidad de movimiento de un tramo → \(v = \sqrt{F/\mu}\).</li><li><b>D'Alembert:</b> derivando dos veces: \(\frac{\partial^2y}{\partial x^2} = \frac1{v^2}\frac{\partial^2y}{\partial t^2}\); la cumple cualquier \(f(x \mp vt)\).</li><li><b>Superposición e interferencia:</b> la ecuación es lineal.</li><li><b>Estacionaria:</b> \(2A\operatorname{sen}kx\cos\omega t\); nodos cada \(\lambda/2\).</li><li><b>Resonancia:</b> cuerda fija \(L = n\lambda/2\) → \(f_n = nv/2L\).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-11/media/filminas/f323.webp" alt="filmina 323"><img class="fil" src="../unidad-11/media/filminas/f325.webp" alt="filmina 325"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué se propaga?</b> La perturbación y la energía.</li><li><b>¿Qué es la doble periodicidad?</b> Periódica en x (λ) y en t (T).</li><li><b>¿Por qué una estacionaria no viaja?</b> Es la suma de dos ondas opuestas: cada punto oscila en su lugar.</li><li><b>¿De dónde sale v en la cuerda?</b> De la tensión y la masa por longitud.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ y = A\operatorname{sen}(kx - \omega t) \qquad v = \lambda f = \frac{\omega}{k} \qquad v = \sqrt{\frac F\mu} \]</div><div class="eq">\[ \frac{\partial^2y}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2y}{\partial t^2} \qquad y_{\text{est}} = 2A\operatorname{sen}kx\cos\omega t \qquad f_n = \frac{nv}{2L} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Los nodos están cada \(\lambda/2\), no cada \(\lambda\).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>11.2 · Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral</h1>
+    <div class="meta">Unidad XI · coloquio 10/42<br>guía: unidad-11</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Arranque:</b> cuatro leyes sueltas; faltaba que un E variable cree B.</li><li><b>Capacitor cargándose:</b> Ampère con superficie plana da \(\mu_0i_C\); con una abombada entre las placas da 0. Contradicción.</li><li>\(q = CV = \varepsilon_0EA = \varepsilon_0\Phi_E\) → \(i_C = \varepsilon_0\,d\Phi_E/dt\).</li><li><b>Maxwell:</b> \(i_D = \varepsilon_0\,d\Phi_E/dt\); Ampère-Maxwell \(\oint\vec B\cdot d\vec l = \mu_0(i_C + i_D)\).</li><li><b>B entre placas:</b> \(\frac{\mu_0}{2\pi}\frac{r}{R^2}i_C\) adentro (lineal), \(\mu_0i_C/2\pi r\) afuera. La \(i_D\) es fuente de B.</li><li><b>Gauss E:</b> \(\oint\vec E\cdot d\vec S = q/\varepsilon_0\): las cargas son fuentes de E.</li><li><b>Gauss B:</b> \(\oint\vec B\cdot d\vec S = 0\): no hay monopolos, líneas cerradas.</li><li><b>Faraday:</b> \(\oint\vec E\cdot d\vec l = -d\Phi_B/dt\): B variable crea E no conservativo.</li><li><b>Ampère-Maxwell:</b> corrientes y E variable crean B.</li><li><b>Cierre:</b> con Lorentz, todo el electromagnetismo; en el vacío predicen ondas.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-11/media/filminas/f326.webp" alt="filmina 326"><img class="fil" src="../unidad-11/media/filminas/f328.webp" alt="filmina 328"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿La i_D es un movimiento de cargas?</b> No: es un E que cambia.</li><li><b>¿Qué agregó Maxwell?</b> El término μ₀ε₀ dΦ_E/dt.</li><li><b>¿Por qué el flujo de B es cero?</b> No hay monopolos.</li><li><b>¿El E inducido es conservativo?</b> No.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ i_D = \varepsilon_0\frac{d\Phi_E}{dt} \qquad \oint\vec E\cdot d\vec S = \frac{q}{\varepsilon_0} \qquad \oint\vec B\cdot d\vec S = 0 \]</div><div class="eq">\[ \oint\vec E\cdot d\vec l = -\frac{d\Phi_B}{dt} \qquad \oint\vec B\cdot d\vec l = \mu_0i_C + \mu_0\varepsilon_0\frac{d\Phi_E}{dt} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Superficie cerrada (Gauss) contra curva cerrada (Faraday, Ampère): decir cuál es cada integral.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>11.3 · Ecuaciones de Maxwell en forma diferencial</h1>
+    <div class="meta">Unidad XI · coloquio 7/42<br>guía: unidad-11</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Ecuaciones de Maxwell en forma diferencial.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Para qué:</b> la ley en cada punto.</li><li><b>Teorema de Gauss:</b> \(\oint_S\vec F\cdot d\vec S = \iiint\nabla\cdot\vec F\,dV\). <b>Stokes:</b> \(\oint_C\vec F\cdot d\vec l = \iint(\nabla\times\vec F)\cdot d\vec S\).</li><li><b>Cubito:</b> flujo neto en x = \((E_{x2} - E_{x1})dy\,dz = \frac{\partial E_x}{\partial x}dv\).</li><li>Sumar las tres direcciones: divergencia; Gauss con \(\rho = dq/dv\) → \(\nabla\cdot\vec E = \rho/\varepsilon_0\).</li><li>Interpretación: fuente (+) o sumidero (−).</li><li>\(\nabla\cdot\vec B = 0\).</li><li><b>Rectangulito</b> en Ampère-Maxwell: \(\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z} = \mu_0J_x + \mu_0\varepsilon_0\frac{\partial E_x}{\partial t}\) → rotor.</li><li>\(\nabla\times\vec B = \mu_0(\vec J + \varepsilon_0\partial\vec E/\partial t)\); \(\nabla\times\vec E = -\partial\vec B/\partial t\).</li><li><b>Vacío:</b> simetría entre E y B → ondas (11.4).</li><li>Anexo: nabla, gradiente, divergencia, rotor, laplaciano.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-11/media/filminas/f332.webp" alt="filmina 332"><img class="fil" src="../unidad-11/media/filminas/f346.webp" alt="filmina 346"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué mide la divergencia?</b> Flujo saliente por unidad de volumen.</li><li><b>¿Y el rotor?</b> Circulación por unidad de área: cuánto gira el campo.</li><li><b>¿Qué teorema para las leyes de Gauss?</b> El de Gauss (divergencia).</li><li><b>¿Divergencia es vector o escalar?</b> Escalar; el rotor es vector.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0} \qquad \nabla\cdot\vec B = 0 \qquad \nabla\times\vec E = -\frac{\partial\vec B}{\partial t} \qquad \nabla\times\vec B = \mu_0\Big(\vec J + \varepsilon_0\frac{\partial\vec E}{\partial t}\Big) \]</div><div class="eq">\[ \oint_S\vec F\cdot d\vec S = \iiint_V\nabla\cdot\vec F\,dV \qquad \oint_C\vec F\cdot d\vec l = \iint_S(\nabla\times\vec F)\cdot d\vec S \]</div></div>
+  <div class="trap"><b>Trampa:</b> Divergencia ↔ superficies cerradas; rotor ↔ curvas cerradas.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>11.4 · Ondas electromagnéticas. Velocidad de una onda plana. Índice de refracción</h1>
+    <div class="meta">Unidad XI · coloquio 3/42<br>guía: unidad-11</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Ondas electromagnéticas. Cálculo de la velocidad de una onda plana. Índice de refracción.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Vacío:</b> \(\rho = 0\), \(\vec J = 0\).</li><li>Rotor de Faraday: \(\nabla\times(\nabla\times\vec E) = -\partial_t(\nabla\times\vec B)\).</li><li>Reemplazar Ampère-Maxwell: \(= -\mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2\).</li><li>Identidad con \(\nabla\cdot\vec E = 0\): \(\nabla^2\vec E = \mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2\). Igual con B.</li><li>Comparar con D'Alembert: \(c = 1/\sqrt{\mu_0\varepsilon_0} = 3\times10^8\) m/s → la luz es una onda EM.</li><li><b>Onda plana</b> \(E_y\), \(B_z\): con Faraday, \(B_M = E_M/c\).</li><li>En fase, perpendiculares entre sí y a la propagación (\(\vec E\times\vec B\)). Transversal.</li><li><b>Medio:</b> \(v = 1/\sqrt{\mu\varepsilon} = c/n\), \(n = \sqrt{K_mK}\approx\sqrt K\).</li><li>La frecuencia no cambia; \(\lambda = \lambda_0/n\).</li><li><b>Espectro:</b> radio, microondas, IR, visible (400–700 nm), UV, X, gamma.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-11/media/filminas/f349.webp" alt="filmina 349"><img class="fil" src="../unidad-11/media/filminas/f354.webp" alt="filmina 354"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Necesitan medio?</b> No.</li><li><b>¿Qué relación hay entre E y B?</b> E = cB, en fase, perpendiculares.</li><li><b>¿Qué cambia al entrar al vidrio?</b> v y λ; no la frecuencia.</li><li><b>¿Por qué Maxwell dijo que la luz es EM?</b> Su velocidad calculada coincidía con la de la luz.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \nabla^2\vec E = \mu_0\varepsilon_0\frac{\partial^2\vec E}{\partial t^2} \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \qquad E = cB \]</div><div class="eq">\[ v = \frac{1}{\sqrt{\mu\varepsilon}} = \frac cn \qquad n = \sqrt{K_mK} \qquad \lambda = \frac{\lambda_0}{n} \]</div></div>
+  <div class="trap"><b>Trampa:</b> B es muy chico comparado con E en números (divide por \(3\times10^8\)), pero lleva la misma energía.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>11.5 · Energía en una onda electromagnética. Vector de Poynting</h1>
+    <div class="meta">Unidad XI · punto 11.5 · 5/42<br>guía: unidad-11 · Tema 3</div>
+  </header>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check">
+        <li><b>Arranque:</b> de Maxwell en el vacío sale la ecuación de onda con \(c = 1/\sqrt{\mu_0\varepsilon_0}\). <span class="say">"La onda EM transporta energía sin necesitar un medio."</span></li>
+        <li><b>Onda plana armónica:</b> \(E_y = E_M\operatorname{sen}(kx - \omega t)\), \(B_z = B_M\operatorname{sen}(kx - \omega t)\): <b>en fase</b>, perpendiculares entre sí y a la propagación, con \(E = cB\) (sale de Faraday).</li>
+        <li><b>Densidad de energía:</b> eléctrica \(\frac12\varepsilon_0E^2\) (capacitor, U3) + magnética \(\frac{B^2}{2\mu_0}\) (inductor, U8).</li>
+        <li>Con \(B = E/c\) y \(c^2 = 1/\mu_0\varepsilon_0\): \(u_B = u_E\) → <b>mitad y mitad</b> → \(u = \varepsilon_0E^2 = B^2/\mu_0\).</li>
+        <li><b>Cilindro:</b> área \(A\), largo \(c\,dt\): la energía que cruza \(A\) en \(dt\) es \(dU = u\,A\,c\,dt\).</li>
+        <li>Por unidad de área y de tiempo: \(S = \frac{dU}{A\,dt} = uc = \varepsilon_0cE^2 = \frac{EB}{\mu_0}\) [W/m²].</li>
+        <li><b>Vector de Poynting</b> (1884): \(\vec S = \frac1{\mu_0}\vec E\times\vec B\), apunta en la <b>dirección de propagación</b>.</li>
+        <li><b>Armónica:</b> \(S = \frac{E_MB_M}{\mu_0}\operatorname{sen}^2(kx - \omega t)\): doble periodicidad, entre 0 y el máximo, nunca negativo.</li>
+        <li><b>Intensidad</b> = valor medio de \(S\) (\(\overline{\operatorname{sen}^2} = \frac12\)): \(I = \frac{E_MB_M}{2\mu_0} = \frac{E_M^2}{2\mu_0c}\).</li>
+        <li>Fuente isótropa: \(I = \frac{P}{4\pi r^2}\) (se reparte en una esfera). Sol fuera de la atmósfera: <b>1,4 kW/m²</b>.</li>
+        <li><b>Aplicación:</b> también lleva cantidad de movimiento → presión de radiación \(I/c\) (absorbe) o \(2I/c\) (refleja): 4,7 y 9,4 µPa con el sol. Velas solares.</li>
+        <li><b>Cierre:</b> la energía del sol que llega a la Tierra viaja así; antenas, comunicaciones.</li>
+      </ol>
+      <h2>Ecuaciones</h2>
+      <div class="eq">\[ u = \tfrac12\varepsilon_0E^2 + \frac{B^2}{2\mu_0} = \varepsilon_0E^2 \qquad E = cB \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \]</div>
+      <div class="eq">\[ \vec S = \frac{\vec E\times\vec B}{\mu_0} \qquad I = \overline S = \frac{E_MB_M}{2\mu_0} = \frac{P}{4\pi r^2} \qquad p = \frac Ic,\ \frac{2I}c \]</div>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 330 190" font-family="Segoe UI, Arial" font-size="11">
+          <defs>
+            <marker id="k2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1f"/></marker>
+            <marker id="g2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d8a4a"/></marker>
+          </defs>
+          <!-- axes: x to right, y up, z oblique down-left -->
+          <line x1="40" y1="100" x2="320" y2="100" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="312" y="115">x</text>
+          <line x1="40" y1="100" x2="40" y2="12" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="46" y="16">y</text>
+          <line x1="40" y1="100" x2="8" y2="140" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="2" y="136">z</text>
+          <!-- E wave in xy plane (vertical) -->
+          <path id="ew" d="M40.0,100.0 L43.0,93.0 L46.0,86.1 L49.0,79.6 L52.0,73.5 L55.0,68.2 L58.0,63.6 L61.0,59.9 L64.0,57.2 L67.0,55.6 L70.0,55.0 L73.0,55.6 L76.0,57.2 L79.0,59.9 L82.0,63.6 L85.0,68.2 L88.0,73.5 L91.0,79.6 L94.0,86.1 L97.0,93.0 L100.0,100.0 L103.0,107.0 L106.0,113.9 L109.0,120.4 L112.0,126.5 L115.0,131.8 L118.0,136.4 L121.0,140.1 L124.0,142.8 L127.0,144.4 L130.0,145.0 L133.0,144.4 L136.0,142.8 L139.0,140.1 L142.0,136.4 L145.0,131.8 L148.0,126.5 L151.0,120.4 L154.0,113.9 L157.0,107.0 L160.0,100.0 L163.0,93.0 L166.0,86.1 L169.0,79.6 L172.0,73.5 L175.0,68.2 L178.0,63.6 L181.0,59.9 L184.0,57.2 L187.0,55.6 L190.0,55.0 L193.0,55.6 L196.0,57.2 L199.0,59.9 L202.0,63.6 L205.0,68.2 L208.0,73.5 L211.0,79.6 L214.0,86.1 L217.0,93.0 L220.0,100.0 L223.0,107.0 L226.0,113.9 L229.0,120.4 L232.0,126.5 L235.0,131.8 L238.0,136.4 L241.0,140.1 L244.0,142.8 L247.0,144.4 L250.0,145.0 L253.0,144.4 L256.0,142.8 L259.0,140.1 L262.0,136.4 L265.0,131.8 L268.0,126.5 L271.0,120.4 L274.0,113.9 L277.0,107.0 L280.0,100.0" fill="none" stroke="#1f6fd1" stroke-width="2.2"/>
+          <g stroke="#1f6fd1" stroke-width="1" opacity=".45"><line x1="55" y1="100" x2="55" y2="68.2"/><line x1="70" y1="100" x2="70" y2="55.0"/><line x1="85" y1="100" x2="85" y2="68.2"/><line x1="100" y1="100" x2="100" y2="100.0"/><line x1="115" y1="100" x2="115" y2="131.8"/><line x1="130" y1="100" x2="130" y2="145.0"/><line x1="145" y1="100" x2="145" y2="131.8"/><line x1="160" y1="100" x2="160" y2="100.0"/><line x1="175" y1="100" x2="175" y2="68.2"/><line x1="190" y1="100" x2="190" y2="55.0"/><line x1="205" y1="100" x2="205" y2="68.2"/><line x1="220" y1="100" x2="220" y2="100.0"/><line x1="235" y1="100" x2="235" y2="131.8"/><line x1="250" y1="100" x2="250" y2="145.0"/><line x1="265" y1="100" x2="265" y2="131.8"/><line x1="280" y1="100" x2="280" y2="100.0"/></g>
+          <text x="66" y="40" fill="#1f6fd1" font-weight="700">E (y)</text>
+          <!-- B wave in xz plane: z drawn oblique (dx=-0.8 per unit, dy=+1) -->
+          <path d="M40.0,100.0 L39.7,104.8 L39.5,109.4 L39.5,113.8 L39.7,117.9 L40.2,121.5 L41.1,124.6 L42.4,127.1 L44.1,128.9 L46.4,130.0 L49.1,130.4 L52.4,130.0 L56.1,128.9 L60.4,127.1 L65.1,124.6 L70.2,121.5 L75.7,117.9 L81.5,113.8 L87.5,109.4 L93.7,104.8 L100.0,100.0 L106.3,95.2 L112.5,90.6 L118.5,86.2 L124.3,82.1 L129.8,78.5 L134.9,75.4 L139.6,72.9 L143.9,71.1 L147.6,70.0 L150.9,69.6 L153.6,70.0 L155.9,71.1 L157.6,72.9 L158.9,75.4 L159.8,78.5 L160.3,82.1 L160.5,86.2 L160.5,90.6 L160.3,95.2 L160.0,100.0 L159.7,104.8 L159.5,109.4 L159.5,113.8 L159.7,117.9 L160.2,121.5 L161.1,124.6 L162.4,127.1 L164.1,128.9 L166.4,130.0 L169.1,130.4 L172.4,130.0 L176.1,128.9 L180.4,127.1 L185.1,124.6 L190.2,121.5 L195.7,117.9 L201.5,113.8 L207.5,109.4 L213.7,104.8 L220.0,100.0 L226.3,95.2 L232.5,90.6 L238.5,86.2 L244.3,82.1 L249.8,78.5 L254.9,75.4 L259.6,72.9 L263.9,71.1 L267.6,70.0 L270.9,69.6 L273.6,70.0 L275.9,71.1 L277.6,72.9 L278.9,75.4 L279.8,78.5 L280.3,82.1 L280.5,86.2 L280.5,90.6 L280.3,95.2 L280.0,100.0" fill="none" stroke="#c8392b" stroke-width="2.2"/>
+          <g stroke="#c8392b" stroke-width="1" opacity=".45"><line x1="55" y1="100" x2="40.2" y2="121.5"/><line x1="70" y1="100" x2="49.1" y2="130.4"/><line x1="85" y1="100" x2="70.2" y2="121.5"/><line x1="100" y1="100" x2="100.0" y2="100.0"/><line x1="115" y1="100" x2="129.8" y2="78.5"/><line x1="130" y1="100" x2="150.9" y2="69.6"/><line x1="145" y1="100" x2="159.8" y2="78.5"/><line x1="160" y1="100" x2="160.0" y2="100.0"/><line x1="175" y1="100" x2="160.2" y2="121.5"/><line x1="190" y1="100" x2="169.1" y2="130.4"/><line x1="205" y1="100" x2="190.2" y2="121.5"/><line x1="220" y1="100" x2="220.0" y2="100.0"/><line x1="235" y1="100" x2="249.8" y2="78.5"/><line x1="250" y1="100" x2="270.9" y2="69.6"/><line x1="265" y1="100" x2="279.8" y2="78.5"/><line x1="280" y1="100" x2="280.0" y2="100.0"/></g>
+          <text x="20" y="160" fill="#c8392b" font-weight="700">B (z)</text>
+          <!-- S -->
+          <line x1="200" y1="175" x2="300" y2="175" stroke="#1d8a4a" stroke-width="3" marker-end="url(#g2)"/>
+          <text x="210" y="168" fill="#1d8a4a" font-weight="700">S = E×B/μ₀ , c</text>
+        </svg>
+        <figcaption>E y B en fase y perpendiculares; \(\vec S\) va hacia donde viaja la onda (\(\hat\jmath\times\hat k = \hat\imath\)).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 120" font-family="Segoe UI, Arial" font-size="11">
+          <defs><marker id="g3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d8a4a"/></marker></defs>
+          <ellipse cx="90" cy="60" rx="16" ry="38" fill="#cfe0f6" stroke="#1f4fa8"/>
+          <path d="M90,22 H230 M90,98 H230" stroke="#1f4fa8"/>
+          <path d="M230,22 A16,38 0 0 1 230,98" fill="none" stroke="#1f4fa8"/>
+          <path d="M230,22 A16,38 0 0 0 230,98" fill="none" stroke="#1f4fa8" stroke-dasharray="3 3"/>
+          <text x="78" y="64" font-weight="700">A</text>
+          <line x1="90" y1="110" x2="230" y2="110" stroke="#5b5f6a"/><text x="140" y="120" fill="#5b5f6a">c · dt</text>
+          <line x1="20" y1="60" x2="70" y2="60" stroke="#1d8a4a" stroke-width="2.5" marker-end="url(#g3)"/>
+          <text x="128" y="50">dU = u·A·c·dt</text><text x="128" y="66">S = dU/(A·dt) = u·c</text>
+          <text x="250" y="50" fill="#5b5f6a">u = ε₀E²</text>
+        </svg>
+        <figcaption>En \(dt\) cruza el área toda la energía del cilindro de largo \(c\,dt\).</figcaption>
+      </figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa">
+        <li><b>¿Qué es S y unidades?</b> Potencia por unidad de área que transporta la onda [W/m²].</li>
+        <li><b>¿Cómo se reparte la energía?</b> Mitad en E y mitad en B (\(u_E = u_B\)).</li>
+        <li><b>¿Por qué el ½ en la intensidad?</b> Es el promedio de \(\operatorname{sen}^2\) en un ciclo.</li>
+        <li><b>¿Por qué baja con \(1/r^2\)?</b> La misma potencia se reparte en una esfera de área \(4\pi r^2\).</li>
+        <li><b>¿Lleva cantidad de movimiento?</b> Sí, \(S/c\) por unidad de área y tiempo → presión de radiación.</li>
+        <li><b>Números:</b> \(\mu_0c \approx 377\ \Omega\) → \(I = E_M^2/754\). Sol: \(E_M \approx 1\) kV/m, \(B_M \approx 3{,}4\) µT.</li>
+      </ul>
+      <div class="trap"><b>Trampa:</b> \(I\) usa las <b>amplitudes</b> \(E_M, B_M\) con el ½; \(S\) instantáneo no lleva ½. Reflejar <b>duplica</b> la presión, no la anula.</div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.1 · Naturaleza de la luz. Reflexión y refracción. Snell. Índice. Reflexión total. Dispersión</h1>
+    <div class="meta">Unidad XII · coloquio 1/42 (nuevo)<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Naturaleza de la luz. Reflexión y refracción, Ley de Snell, índice de refracción. Reflexión interna total. Dispersión.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Naturaleza:</b> onda EM (Maxwell); óptica geométrica cuando los objetos son ≫ λ: rayos.</li><li><b>Reflexión:</b> \(\theta_r = \theta_a\), en el mismo plano.</li><li><b>Refracción, Snell:</b> \(n_a\operatorname{sen}\theta_a = n_b\operatorname{sen}\theta_b\); ángulos desde la normal.</li><li><b>Índice:</b> \(n = c/v\ge1\). A mayor n, el rayo se acerca a la normal.</li><li>La frecuencia no cambia; \(\lambda = \lambda_0/n\).</li><li><b>Reflexión total:</b> del medio de mayor índice al de menor, \(\operatorname{sen}\theta_c = n_b/n_a\); más allá, todo se refleja.</li><li>Aplicaciones: fibra óptica, prismas, diamantes. Lab 10: acrílico ≈ 1,49, \(\theta_c\approx42°\).</li><li><b>Dispersión:</b> n depende de λ (mayor para el violeta): el prisma separa colores, arco iris.</li></ol>
+    </div>
+    <div>
+      <figure><svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+<defs><marker id="s1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8392b"/></marker></defs>
+<rect x="0" y="75" width="160" height="75" fill="#dbe8fa"/><line x1="0" y1="75" x2="160" y2="75" stroke="#1b1b1f"/>
+<line x1="80" y1="5" x2="80" y2="145" stroke="#5b5f6a" stroke-dasharray="3 3"/>
+<line x1="30" y1="15" x2="78" y2="73" stroke="#c8392b" stroke-width="2" marker-end="url(#s1)"/>
+<line x1="80" y1="75" x2="130" y2="15" stroke="#c8392b" stroke-width="1.2" opacity=".6" marker-end="url(#s1)"/>
+<line x1="80" y1="75" x2="108" y2="145" stroke="#c8392b" stroke-width="2" marker-end="url(#s1)"/>
+<text x="54" y="44">θa</text><text x="104" y="44">θr</text><text x="88" y="118">θb</text>
+<text x="4" y="70">na (aire)</text><text x="4" y="92">nb > na</text>
+<rect x="170" y="0" width="160" height="75" fill="#dbe8fa"/><line x1="170" y1="75" x2="330" y2="75" stroke="#1b1b1f"/>
+<line x1="250" y1="5" x2="250" y2="145" stroke="#5b5f6a" stroke-dasharray="3 3"/>
+<line x1="200" y1="15" x2="248" y2="73" stroke="#1f4fa8" stroke-width="2" marker-end="url(#s1)"/>
+<line x1="250" y1="75" x2="320" y2="77" stroke="#1f4fa8" stroke-width="2"/>
+<line x1="180" y1="5" x2="249" y2="74" stroke="#1d8a4a" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="250" y1="75" x2="318" y2="7" stroke="#1d8a4a" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="176" y="68">vidrio (na)</text><text x="256" y="92">aire</text><text x="256" y="68">sale rasante: θc</text>
+<text x="176" y="140">θ > θc: reflexión total</text>
+</svg><figcaption>Izq.: reflexión y Snell. Der.: ángulo crítico y reflexión total (del medio de mayor índice al de menor).</figcaption></figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Puede haber reflexión total del aire al agua?</b> No, solo del agua al aire.</li><li><b>¿Qué color se desvía más en un prisma?</b> El violeta.</li><li><b>¿Cómo midieron n en el Lab 10?</b> Con Snell y varios ángulos.</li><li><b>¿n puede ser menor que 1?</b> No (para la luz visible en medios comunes).</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \theta_r = \theta_a \qquad n_a\operatorname{sen}\theta_a = n_b\operatorname{sen}\theta_b \qquad n = \frac cv \]</div><div class="eq">\[ \operatorname{sen}\theta_c = \frac{n_b}{n_a}\ (n_a > n_b) \qquad \lambda = \frac{\lambda_0}{n} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Los ángulos se miden desde la <b>normal</b>, no desde la superficie.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.2 · Reflexión y refracción en superficies planas y esféricas. Espejos</h1>
+    <div class="meta">Unidad XII · coloquio 1/42 (nuevo)<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Reflexión y refracción en una superficie plana. Reflexión en una superficie esférica. Refracción en una superficie esférica.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Espejo plano:</b> imagen virtual, derecha, del mismo tamaño, simétrica.</li><li><b>Espejo esférico:</b> \(\frac1s + \frac1{s'} = \frac1f\), \(f = R/2\); aumento \(m = -s'/s\).</li><li>Signos: \(s'\) positivo = imagen real; f positivo en el cóncavo.</li><li><b>Rayos principales:</b> paralelo → por F; por F → paralelo; por C → vuelve sobre sí.</li><li><b>Cóncavo:</b> objeto más allá de C → real, invertida, menor; entre F y C → real, mayor; dentro de F → virtual, derecha, mayor.</li><li><b>Convexo:</b> siempre virtual, derecha y menor (retrovisor).</li><li><b>Refracción en superficie plana:</b> profundidad aparente \(s' = s\,n_b/n_a\).</li><li><b>Superficie esférica:</b> \(\frac{n_a}{s} + \frac{n_b}{s'} = \frac{n_b - n_a}{R}\).</li></ol>
+    </div>
+    <div>
+      <figure><svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+<line x1="5" y1="80" x2="325" y2="80" stroke="#5b5f6a"/>
+<path d="M300,10 Q280,80 300,150" fill="none" stroke="#1b1b1f" stroke-width="3"/>
+<circle cx="200" cy="80" r="3" fill="#1b1b1f"/><text x="194" y="96">F</text>
+<circle cx="110" cy="80" r="3" fill="#1b1b1f"/><text x="104" y="96">C</text>
+<line x1="40" y1="80" x2="40" y2="45" stroke="#1d8a4a" stroke-width="3"/><text x="30" y="40">objeto</text>
+<line x1="40" y1="45" x2="291" y2="45" stroke="#c8392b"/><line x1="291" y1="45" x2="120" y2="111" stroke="#c8392b"/>
+<line x1="40" y1="45" x2="290" y2="99.7" stroke="#1f6fd1"/><line x1="290" y1="99.7" x2="60" y2="99.7" stroke="#1f6fd1"/>
+<line x1="149" y1="80" x2="149" y2="99.7" stroke="#1d8a4a" stroke-width="3"/><text x="120" y="130">imagen real, invertida, menor</text>
+</svg><figcaption>Espejo cóncavo, objeto más allá de C: paralelo → sale por F; por F → sale paralelo.</figcaption></figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué espejo usan los retrovisores?</b> Convexo: imagen chica y mayor campo visual.</li><li><b>¿Cuándo un cóncavo da imagen virtual?</b> Con el objeto dentro del foco.</li><li><b>¿Qué indica m negativo?</b> Imagen invertida.</li><li><b>¿Por qué el fondo de una pileta parece más cerca?</b> Refracción en la superficie plana.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \frac1s + \frac1{s'} = \frac1f \qquad f = \frac R2 \qquad m = -\frac{s'}{s} \]</div><div class="eq">\[ \frac{n_a}{s} + \frac{n_b}{s'} = \frac{n_b - n_a}{R} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Revisar signos: imagen real ↔ \(s'\) positiva, invertida ↔ \(m\) negativo.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.3 · Lentes delgadas. Convergentes y divergentes. Fabricante de lentes. Métodos gráficos</h1>
+    <div class="meta">Unidad XII · coloquio 1/42 (nuevo)<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Lentes delgadas. Lentes convergentes. Lentes divergentes. Ecuación del fabricante de lentes. Métodos gráficos.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Lente delgada:</b> \(\frac1s + \frac1{s'} = \frac1f\), \(m = -s'/s\), potencia \(P = 1/f\) [D].</li><li><b>Convergente</b> (más gruesa al centro, f &gt; 0) y <b>divergente</b> (f &lt; 0).</li><li><b>Fabricante:</b> \(\frac1f = (n - 1)\big(\frac1{R_1} - \frac1{R_2}\big)\).</li><li><b>Rayos principales:</b> paralelo → sale por F'; por el centro → no se desvía; por F → sale paralelo.</li><li><b>Convergente:</b> más allá de 2f → real, invertida, menor; entre f y 2f → real, invertida, mayor (proyector); dentro de f → virtual, derecha, mayor (lupa).</li><li><b>Divergente:</b> siempre virtual, derecha, menor.</li><li><b>Lab 10:</b> se mide s y s' con la lupa y se calcula f y P.</li><li>Sistemas de dos lentes: la imagen de la primera es el objeto de la segunda; aumentos se multiplican.</li></ol>
+    </div>
+    <div>
+      <figure><svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+<line x1="5" y1="80" x2="325" y2="80" stroke="#5b5f6a"/>
+<path d="M165,15 Q180,80 165,145 Q150,80 165,15 Z" fill="#cfe0f6" stroke="#1f4fa8"/>
+<circle cx="105" cy="80" r="3" fill="#1b1b1f"/><text x="99" y="96">F</text><circle cx="225" cy="80" r="3" fill="#1b1b1f"/><text x="221" y="96">F'</text>
+<line x1="60" y1="80" x2="60" y2="45" stroke="#1d8a4a" stroke-width="3"/><text x="40" y="40">objeto (s)</text>
+<line x1="60" y1="45" x2="165" y2="45" stroke="#c8392b"/><line x1="165" y1="45" x2="305" y2="126.7" stroke="#c8392b"/>
+<line x1="60" y1="45" x2="305" y2="126.7" stroke="#1f6fd1"/>
+<line x1="60" y1="45" x2="165" y2="126.7" stroke="#1d8a4a" stroke-dasharray="4 2"/><line x1="165" y1="126.7" x2="305" y2="126.7" stroke="#1d8a4a" stroke-dasharray="4 2"/>
+<line x1="305" y1="80" x2="305" y2="126.7" stroke="#1b1b1f" stroke-width="3"/><text x="150" y="146">imagen real, invertida, mayor</text>
+</svg><figcaption>Lente convergente con el objeto entre f y 2f: los tres rayos principales (paralelo → F', por el centro sin desviarse, por F → paralelo).</figcaption></figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Cuándo una convergente da imagen virtual?</b> Con el objeto dentro de f (lupa).</li><li><b>¿Dar vuelta una lente delgada cambia f?</b> No.</li><li><b>¿Qué son las dioptrías?</b> 1/f en metros.</li><li><b>¿Una divergente puede dar imagen real?</b> No (con objeto real).</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \frac1s + \frac1{s'} = \frac1f \qquad m = -\frac{s'}{s} \qquad P = \frac1f\ [\text{D}] \]</div><div class="eq">\[ \frac1f = (n - 1)\Big(\frac{1}{R_1} - \frac{1}{R_2}\Big) \]</div></div>
+  <div class="trap"><b>Trampa:</b> «Más allá del foco» no alcanza para decir «mayor»: solo entre f y 2f.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.4 · Interferencia. Young. Intensidad. Películas delgadas y cuñas. Anillos de Newton. Michelson</h1>
+    <div class="meta">Unidad XII · coloquio 3/42<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Interferencia. Experiencia de Young. Intensidad en los patrones de interferencia. Interferencia en películas delgadas y cuñas. Anillos de Newton. Interferómetro de Michelson.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Superposición</b>; <b>fuentes coherentes</b>: misma f y fase constante.</li><li>Constructiva \(r_2 - r_1 = m\lambda\); destructiva \((m + \frac12)\lambda\).</li><li><b>Young:</b> dos ranuras separadas d, pantalla lejos: \(d\operatorname{sen}\theta = m\lambda\) (brillantes).</li><li>\(y_m = Rm\lambda/d\), separación \(\lambda R/d\). Primera medición de λ. Lab 11.</li><li><b>Intensidad</b> con fasores: \(I = I_0\cos^2(\phi/2)\), \(\phi = \frac{2\pi}{\lambda}d\operatorname{sen}\theta\); \(I_0\) = 4 veces una fuente.</li><li><b>Películas delgadas:</b> camino extra \(2t\) adentro (\(\lambda/n\)); medio ciclo de desfase al reflejar en un medio de mayor n.</li><li>Jabón en aire: constructiva \(2nt = (m + \frac12)\lambda\). Cuña de aire: franja oscura donde se tocan.</li><li><b>Antirreflejo:</b> capa de \(\lambda/4n\).</li><li><b>Anillos de Newton:</b> lente sobre vidrio; controla superficies.</li><li><b>Michelson:</b> mover el espejo λ/2 corre una franja; no hay éter.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-12/media/filminas/f429.webp" alt="filmina 429"><img class="fil" src="../unidad-12/media/filminas/f440.webp" alt="filmina 440"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué dos lamparitas no interfieren?</b> No son coherentes.</li><li><b>¿Qué pasa si las ranuras se acercan?</b> Las franjas se separan.</li><li><b>¿Por qué una película gruesa no da colores?</b> Las reflexiones dejan de ser coherentes.</li><li><b>¿Se destruye energía en las oscuras?</b> No, se redistribuye.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ d\operatorname{sen}\theta = m\lambda \qquad y_m = \frac{Rm\lambda}{d} \qquad I = I_0\cos^2\frac{\phi}{2} \qquad \phi = \frac{2\pi}{\lambda}(r_2 - r_1) \]</div><div class="eq">\[ 2nt = \big(m + \tfrac12\big)\lambda\ \ (\text{película en aire, constructiva}) \qquad \Delta L = m\frac{\lambda}{2} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Olvidar el desfase de medio ciclo en la reflexión invierte las condiciones.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.5 · Difracción. Abertura única y múltiples. Intensidad. Red de difracción</h1>
+    <div class="meta">Unidad XII · coloquio 1/42<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Difracción. Abertura única y aberturas múltiples. Intensidad en el patrón de una sola ranura y ranuras múltiples. Red de Difracción.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Difracción:</b> la luz se abre al pasar por aberturas del orden de λ; interferencia de las fuentes de Huygens.</li><li>Fresnel (cercano) y Fraunhofer (lejano).</li><li><b>Una ranura:</b> mitades que se cancelan de a pares: \(a\operatorname{sen}\theta = m\lambda\) (mínimos, m ≠ 0).</li><li>Más angosta la ranura, más ancho el patrón; el central mide el doble.</li><li><b>Intensidad:</b> fasores en arco: \(I = I_0\big[\frac{\operatorname{sen}(\beta/2)}{\beta/2}\big]^2\); laterales 4,7 %, 1,6 %.</li><li>Circular: \(1{,}22\lambda\) (disco de Airy; resolución).</li><li><b>Dos ranuras finitas:</b> Young modulado por la envolvente de una ranura.</li><li><b>N ranuras:</b> máximos en \(d\operatorname{sen}\theta = m\lambda\), más finos e intensos; \(N - 1\) mínimos entre ellos.</li><li><b>Red:</b> miles de ranuras, \(d = 1/\)(líneas por m); el rojo se desvía más. Espectrógrafos, CD.</li><li>Poder de resolución \(R = \lambda/\Delta\lambda = Nm\).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-12/media/filminas/f453.webp" alt="filmina 453"><img class="fil" src="../unidad-12/media/filminas/f462.webp" alt="filmina 462"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué pasa al achicar la ranura?</b> El patrón se ensancha.</li><li><b>¿Diferencia entre Young y red?</b> La red da máximos mucho más finos.</li><li><b>¿Qué color se desvía más en una red?</b> El rojo.</li><li><b>¿Por qué no se ven franjas de difracción a diario?</b> Las aberturas son mucho mayores que λ.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ a\operatorname{sen}\theta = m\lambda\ (m\ne0) \qquad I = I_0\Big[\frac{\operatorname{sen}(\beta/2)}{\beta/2}\Big]^2 \qquad \beta = \frac{2\pi}{\lambda}a\operatorname{sen}\theta \]</div><div class="eq">\[ d\operatorname{sen}\theta = m\lambda\ (\text{red}) \qquad R = \frac{\lambda}{\Delta\lambda} = Nm \qquad a\operatorname{sen}\theta_1 = 1{,}22\lambda\ (\text{circular}) \]</div></div>
+  <div class="trap"><b>Trampa:</b> En una ranura \(a\operatorname{sen}\theta = m\lambda\) da <b>mínimos</b>; en Young y la red, máximos.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>12.6 · Polarización de la luz. Medios para polarizar. Analizadores. Fotoelasticidad</h1>
+    <div class="meta">Unidad XII · coloquio 1/42<br>guía: unidad-12</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Polarización de la luz. Diversos medios para polarizar la luz. Analizadores. Fotoelasticidad.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Solo las transversales</b> se polarizan. Polarizada: \(\vec E\) siempre en la misma dirección.</li><li>Luz natural: no polarizada.</li><li><b>Polarizador</b> (polaroid, Land): deja pasar la componente paralela al eje; con no polarizada sale \(I_0/2\).</li><li><b>Analizador + Malus:</b> \(I = I_{\max}\cos^2\phi\); cruzados: nada.</li><li>Tres polarizadores (0°, 45°, 90°): pasa \(I_0/8\).</li><li><b>Reflexión, Brewster:</b> \(\operatorname{tg}\theta_p = n_b/n_a\); reflejado y refractado a 90°; el reflejado sale polarizado.</li><li>Anteojos polarizados cortan reflejos.</li><li><b>Otros medios:</b> birrefringencia (calcita), dispersión (cielo).</li><li><b>Circular y elíptica:</b> dos componentes desfasadas un cuarto de ciclo.</li><li><b>Fotoelasticidad:</b> plásticos birrefringentes bajo esfuerzo; franjas de colores entre polarizadores.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-12/media/filminas/f468.webp" alt="filmina 468"><img class="fil" src="../unidad-12/media/filminas/f470.webp" alt="filmina 470"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿El sonido se polariza?</b> No: es longitudinal.</li><li><b>¿Malus vale para luz natural?</b> No: pasa la mitad.</li><li><b>¿Para qué sirve Brewster?</b> Obtener luz polarizada por reflexión.</li><li><b>¿Qué muestra la fotoelasticidad?</b> La distribución de esfuerzos.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ I = I_{\max}\cos^2\phi \qquad I_{\text{no pol}} \to \tfrac12I_0 \]</div><div class="eq">\[ \operatorname{tg}\theta_p = \frac{n_b}{n_a} \qquad \theta_p + \theta_b = 90° \qquad \operatorname{sen}\theta_c = \frac{1}{\operatorname{tg}\theta_p} \]</div></div>
+  <div class="trap"><b>Trampa:</b> El \(\phi\) de Malus es entre la polarización que llega y el eje del analizador.</div>
+</section>
+</body>
+</html>
