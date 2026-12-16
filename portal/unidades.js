@@ -97,6 +97,7 @@ window.UNIDADES = [
   },
   {
     n: "9", titulo: "Propiedades magnéticas de la materia", bloque: 3, romano: ["IX"],
+    video: { slug: "unidad-09", texto: "Clase completa: B, H y M, los tres materiales, histéresis, Hopkinson e imanes · 11:02", ancho: true },
     puntos: ["9.1 M, H, B (7/42)", "9.2 Histéresis", "9.3 Hopkinson", "9.4 Imanes"],
     guia: "guia-de-estudio/unidad-09/index.html",
     clases: ["07-clases-grabadas/transcripciones/09_PropiedadesMagneticas.md"],
