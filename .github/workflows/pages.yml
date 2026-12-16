@@ -33,5 +33,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub a veces tarda unos segundos en listar el paquete recién subido ("Found 0 artifact(s)")
+      - run: sleep 30
       - id: deployment
         uses: actions/deploy-pages@v4
