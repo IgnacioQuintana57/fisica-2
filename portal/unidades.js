@@ -19,6 +19,7 @@ window.UNIDADES = [
   },
   {
     n: "2", titulo: "Potencial y energía del campo eléctrico", bloque: 1, romano: ["II"],
+    video: { slug: "unidad-02", texto: "Potencial, equipotenciales y gradiente · 3:18" },
     puntos: ["2.1 Diferencia de potencial", "2.2 Equipotenciales", "2.3 Gradiente (3/42)"],
     guia: "guia-de-estudio/unidad-01-02/index.html",
     podcast: ["guia-de-estudio/unidad-01-02/media/podcast/tema-4-potencial.mp3", "guia-de-estudio/unidad-01-02/media/podcast/tema-5-gradiente.mp3"],
@@ -52,6 +53,7 @@ window.UNIDADES = [
   },
   {
     n: "5", titulo: "Circuitos eléctricos", bloque: 2, romano: ["V"],
+    video: { slug: "unidad-05", texto: "Kirchhoff, instrumentos de medición y circuito RC · 3:20" },
     puntos: ["5.1 Kirchhoff", "5.2 Instrumentos (6/42)", "5.3 Circuito RC"],
     guia: "guia-de-estudio/unidad-05/index.html",
     clases: ["07-clases-grabadas/transcripciones/05_CircuitosCC.md"],
@@ -62,6 +64,7 @@ window.UNIDADES = [
   },
   {
     n: "6", titulo: "Campo magnético", bloque: 2, romano: ["VI"],
+    video: { slug: "unidad-06", texto: "Biot–Savart, solenoide y ley de Ampère · 3:08" },
     puntos: ["6.1 Biot-Savart", "6.2 Solenoide", "6.3 Ampère"],
     guia: "guia-de-estudio/unidad-06/index.html",
     clases: ["07-clases-grabadas/transcripciones/06_CampoMagnetico.md"],
@@ -72,6 +75,7 @@ window.UNIDADES = [
   },
   {
     n: "7", titulo: "Interacción magnética", bloque: 2, romano: ["VII"],
+    video: { slug: "unidad-07", texto: "Lorentz, fuerza sobre conductores, torque, galvanómetro y motor · 4:34" },
     puntos: ["7.1 Lorentz (10/42)", "7.2 Fuerza sobre conductores", "7.3 Torque y momento magnético"],
     guia: "guia-de-estudio/unidad-07/index.html",
     clases: ["07-clases-grabadas/transcripciones/07_InteraccionMagnetica.md"],
@@ -82,6 +86,7 @@ window.UNIDADES = [
   },
   {
     n: "8", titulo: "Inducción electromagnética", bloque: 2, romano: ["VIII"],
+    video: { slug: "unidad-08", texto: "Faraday–Lenz, fem de movimiento, inductancia y RL · 3:45" },
     puntos: ["8.1 Faraday-Lenz", "8.2 fem por movimiento", "8.3 Campos inducidos", "8.4 Inductancia", "8.5 Energía", "8.6 RL"],
     guia: "guia-de-estudio/unidad-08/index.html",
     clases: ["07-clases-grabadas/transcripciones/08_InduccionElectromagnetica.md"],
@@ -111,6 +116,7 @@ window.UNIDADES = [
   },
   {
     n: "11", titulo: "Ondas, ecuaciones de Maxwell y ondas EM", bloque: 3, romano: ["X"],
+    video: { slug: "unidad-11", texto: "Maxwell integral y diferencial, ondas EM y Poynting · 5:05" },
     puntos: ["11.1 Ecuación de onda", "11.2 Maxwell integral (10/42)", "11.3 Maxwell diferencial (7/42)", "11.4 Poynting (5/42)"],
     guia: "guia-de-estudio/unidad-11/index.html",
     clases: ["07-clases-grabadas/transcripciones/10a_TeoriaOndulatoria_1.md", "07-clases-grabadas/transcripciones/10b_TeoriaOndulatoria_2.md"],
