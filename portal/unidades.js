@@ -43,6 +43,7 @@ window.UNIDADES = [
   },
   {
     n: "4", titulo: "Corriente eléctrica", bloque: 1, romano: ["IV"],
+    video: { slug: "unidad-04", texto: "Corriente, resistencia, fem, Ohm generalizada y Joule · 2:46" },
     puntos: ["4.1 Corriente y resistividad", "4.2 fem y Ohm generalizada (3/42)", "4.3 Joule"],
     guia: "guia-de-estudio/unidad-04/index.html",
     clases: ["07-clases-grabadas/transcripciones/04_CorrienteElectrica.md"],
@@ -107,6 +108,7 @@ window.UNIDADES = [
   },
   {
     n: "10", titulo: "Corriente alterna", bloque: 3, romano: ["XI"],
+    video: { slug: "unidad-10", texto: "Clase completa: fasores, R, L y C, RLC, resonancia y potencia · 9:50", ancho: true },
     puntos: ["10.1 Fasores", "10.2 R, L, C y reactancias (5/42)", "10.3 RLC y resonancia", "10.4 Potencia"],
     guia: "guia-de-estudio/unidad-10/index.html",
     clases: ["07-clases-grabadas/transcripciones/11_CorrienteAlterna.md"],
@@ -128,6 +130,7 @@ window.UNIDADES = [
   },
   {
     n: "12", titulo: "Óptica", bloque: 3, romano: ["XII"],
+    video: { slug: "unidad-12", texto: "Clase completa: rayos, espejos, lentes, interferencia, difracción y polarización · 12:28", ancho: true },
     puntos: ["12.1–12.3 Óptica geométrica (nuevo)", "12.4 Interferencia", "12.5 Difracción", "12.6 Polarización"],
     guia: "guia-de-estudio/unidad-12/index.html",
     clases: ["07-clases-grabadas/transcripciones/12a_FisicaOndulatoria_1.md", "07-clases-grabadas/transcripciones/12b_FisicaOndulatoria_2.md"],
