@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de fórmulas</title>
+<script>
+window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root { --ink: #111827; --muted: #4b5563; --line: #c7cdd8; --head: #1e3a8a; --tint: #eef2fb; --bg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e5e7eb; --muted: #9ca3af; --line: #374151; --head: #93c5fd; --tint: #1f2937; --bg: #111418; } }
+:root[data-theme="dark"] { --ink: #e5e7eb; --muted: #9ca3af; --line: #374151; --head: #93c5fd; --tint: #1f2937; --bg: #111418; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 10pt/1.32 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.page { width: 210mm; min-height: 297mm; margin: 0 auto 16px; padding: 9mm 9mm 8mm; background: var(--bg); }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--head); padding-bottom: 3px; margin-bottom: 5px; }
+.top h1 { font-size: 13pt; margin: 0; color: var(--head); }
+.top span { font-size: 8.5pt; color: var(--muted); }
+.cols { column-count: 2; column-gap: 6mm; column-fill: auto; height: 266mm; }
+.blk { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px 5px; margin: 0 0 4.5px; }
+.blk h2 { font-size: 10.5pt; margin: 0 0 2px; color: var(--head); }
+.blk h2 small { font-weight: 500; color: var(--muted); font-size: 8.5pt; }
+.f { margin: 2px 0; display: flex; flex-wrap: wrap; gap: 1px 14px; align-items: center; }
+.f > span { white-space: nowrap; }
+.f mjx-container { margin: 0 !important; }
+.leg { font-size: 8.5pt; color: var(--muted); margin: 2px 0 0; line-height: 1.25; }
+.tip { background: var(--tint); border-radius: 4px; padding: 2px 5px; margin: 3px 0 0; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 2px 0; }
+td, th { border: 1px solid var(--line); padding: 1px 4px; text-align: center; }
+th { background: var(--tint); }
+ul { margin: 2px 0; padding-left: 15px; }
+li { margin: 1px 0; }
+@media screen and (max-width: 820px) {
+  .page { width: auto; min-height: 0; padding: 12px 16px; }
+  .cols { column-count: 1; height: auto; }
+  .f { overflow-x: auto; overflow-y: hidden; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  :root { --ink: #000; --muted: #333; --line: #9aa3b2; --head: #1e3a8a; --tint: #eef2fb; --bg: #fff; }
+  .page { margin: 0; height: 297mm; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= CARILLA 1 ======================= -->
+<div class="page">
+  <div class="top"><h1>Física II · Fórmulas para el práctico — 1: electricidad y circuitos</h1><span>examen libre · FCEFyN</span></div>
+  <div class="cols">
+
+  <div class="blk">
+    <h2>Constantes y prefijos</h2>
+    <div class="f"><span>\(k = \dfrac{1}{4\pi\varepsilon_0} = 8{,}99\times10^{9}\ \tfrac{\text{N m}^2}{\text{C}^2}\)</span><span>\(\varepsilon_0 = 8{,}85\times10^{-12}\ \tfrac{\text{C}^2}{\text{N m}^2}\)</span><span>\(\mu_0 = 4\pi\times10^{-7}\ \tfrac{\text{T m}}{\text{A}}\)</span></div>
+    <div class="f"><span>\(e = 1{,}6\times10^{-19}\ \text{C}\)</span><span>\(m_e = 9{,}1\times10^{-31}\ \text{kg}\)</span><span>\(m_p = 1{,}67\times10^{-27}\ \text{kg}\)</span><span>\(g = 9{,}8\ \tfrac{\text{m}}{\text{s}^2}\)</span></div>
+    <div class="f"><span>\(\tfrac{\mu_0}{2\pi} = 2\times10^{-7}\)</span><span>\(\tfrac{\mu_0}{4\pi} = 10^{-7}\)</span><span>\(1\ \text{eV} = 1{,}6\times10^{-19}\ \text{J}\)</span><span>\(c = 1/\sqrt{\mu_0\varepsilon_0} = 3\times10^8\ \tfrac{\text{m}}{\text{s}}\)</span></div>
+    <p class="leg">p = 10⁻¹² · n = 10⁻⁹ · µ = 10⁻⁶ · m = 10⁻³ · k = 10³ · M = 10⁶ · 1 cm² = 10⁻⁴ m² · 1 mm = 10⁻³ m · 1 h = 3600 s · 1 kWh = 3,6 MJ</p>
+  </div>
+
+  <div class="blk">
+    <h2>P1 · Cargas puntuales <small>campo, fuerza, potencial</small></h2>
+    <div class="f"><span>\(\vec r = P - \text{(posición de } Q)\)</span><span>\(r = |\vec r| = \sqrt{x^2+y^2+z^2}\)</span></div>
+    <div class="f"><span>\(\vec E = k\,\dfrac{Q}{r^3}\,\vec r\)</span><span>\(|\vec E| = k\,\dfrac{|Q|}{r^2}\)</span><span>\(\vec E_{tot} = \textstyle\sum \vec E_i\)</span></div>
+    <div class="f"><span>\(\vec F_{12} = k\,\dfrac{Q_1Q_2}{r_{12}^3}\,\vec r_{12}\ \ (\vec r_{12}\text{: de 1 a 2})\)</span><span>\(\vec F = q\,\vec E\)</span></div>
+    <div class="f"><span>\(V = k\,\dfrac{Q}{r}\ \text{(escalar, con signo)}\)</span><span>\(U = k\,\dfrac{Q_1Q_2}{r}\)</span><span>\(W_{ext} = \Delta U = q\,\Delta V\)</span></div>
+    <div class="f"><span>\(\text{campo uniforme: } \Delta V = -E\,d\)</span><span>\(E_x = -\dfrac{dV}{dx}\)</span><span>\(\text{equilibrio: } \tan\varphi = \dfrac{qE}{mg}\)</span></div>
+    <p class="leg">Q, q: cargas con signo [C] · r: distancia [m] · E [N/C = V/m] · V [V] · U, W [J]. El signo de Q decide el sentido: negativa → E apunta hacia la carga.</p>
+  </div>
+
+  <div class="blk">
+    <h2>P2 · Capacitores y dieléctricos</h2>
+    <div class="f"><span>\(C_0 = \dfrac{\varepsilon_0 S}{d}\)</span><span>\(Q = C\,\Delta V\)</span><span>\(E = \dfrac{\Delta V}{d}\)</span><span>\(C' = K\,C_0\)</span></div>
+    <div class="f"><span>\(U = \tfrac12 C\,\Delta V^2 = \dfrac{Q^2}{2C} = \tfrac12 Q\,\Delta V\)</span><span>\(u = \tfrac12\varepsilon_0 E^2\)</span></div>
+    <div class="f"><span>\(\text{serie: } \dfrac1{C} = \dfrac1{C_1}+\dfrac1{C_2}\)</span><span>\(\text{paralelo: } C = C_1 + C_2\)</span></div>
+    <table><tr><th>se mete K…</th><th>C</th><th>Q</th><th>ΔV</th><th>U</th></tr>
+      <tr><td>fuente <b>conectada</b></td><td>×K</td><td>×K</td><td>=</td><td>×K</td></tr>
+      <tr><td><b>desconectada</b></td><td>×K</td><td>=</td><td>÷K</td><td>÷K</td></tr></table>
+    <div class="f"><span>\(\text{partícula entre placas: } |q|\,\Delta V = \tfrac12 m v^2\)</span><span>\(v = \sqrt{2|q|\Delta V/m}\)</span></div>
+    <p class="leg">S: área de una placa [m²] · d: separación [m] · K: constante dieléctrica · C [F] · u: energía por m³ [J/m³].</p>
+  </div>
+
+  <div class="blk">
+    <h2>P3 · Corriente y resistencia <small>alambre de cobre</small></h2>
+    <div class="f"><span>\(I = \dfrac{dq}{dt}\)</span><span>\(J = \dfrac{I}{A}\)</span><span>\(R = \rho\,\dfrac{L}{A}\)</span><span>\(A = \pi r^2 = \dfrac{\pi d^2}{4}\)</span></div>
+    <div class="f"><span>\(\text{volumen} = \dfrac{m}{\delta} = L\,A\)</span><span>\(R_T = R_{20}\,[1 + \alpha\,(T - 20\,°\text{C})]\)</span></div>
+    <p class="leg">ρ [Ω·m] (cobre 1,72×10⁻⁸) · δ: densidad [kg/m³] (cobre 8890; el enunciado dice 8.89) · α [1/°C] (cobre 0,00393) · d: diámetro → r = d/2.</p>
+  </div>
+
+  <div class="blk">
+    <h2>P5 · Circuitos de continua</h2>
+    <div class="f"><span>\(V = IR\)</span><span>\(\textstyle\sum I_{entran} = \sum I_{salen}\)</span><span>\(\text{malla: } \sum\varepsilon = \sum IR\)</span></div>
+    <div class="f"><span>\(R_s = R_1 + R_2\)</span><span>\(\dfrac1{R_p} = \dfrac1{R_1} + \dfrac1{R_2}\ \Big(R_p = \dfrac{R_1R_2}{R_1+R_2}\Big)\)</span></div>
+    <div class="f"><span>\(P = VI = I^2R = \dfrac{V^2}{R}\)</span><span>\(W = P\,t\)</span><span>\(\text{fuente real: } V_{bornes} = \varepsilon - Ir\)</span></div>
+    <div class="f"><span>\(\text{Wheatstone equilibrado: } R_1R_x = R_2R_3\)</span><span>\((I_G = 0)\)</span></div>
+    <div class="f"><span>\(\text{nudos (2 nudos, } V_B = 0\text{): } \textstyle\sum_i \dfrac{V_i - V_A}{R_i} = 0\)</span></div>
+    <ul class="leg">
+      <li>Raya larga = borne +. Fuente recorrida de − a +: suma ε; resistencia a favor de I: resta IR.</li>
+      <li>Corriente negativa = el sentido real es el opuesto al elegido. Control: potencia entregada = disipada.</li>
+      <li>Fuente con la corriente entrando por el + = se está cargando (recibe ε·I).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>P4 · Circuito RC</h2>
+    <div class="f"><span>\(\tau = R\,C\)</span><span>\(\text{carga: } q = C\varepsilon\,(1 - e^{-t/\tau})\)</span><span>\(V_C = \varepsilon\,(1 - e^{-t/\tau})\)</span><span>\(i = \dfrac{\varepsilon}{R}\,e^{-t/\tau}\)</span></div>
+    <div class="f"><span>\(\text{descarga: } q = Q_0\,e^{-t/\tau}\)</span><span>\(V_C = V_0\,e^{-t/\tau}\)</span><span>\(i = \dfrac{V_0}{R}\,e^{-t/\tau}\)</span><span>\(t = -\tau\ln\!\Big(\dfrac{q}{Q_0}\Big)\)</span></div>
+    <table><tr><th>quedó / llegó</th><th>50 %</th><th>37 % / 63 %</th><th>20 % (perdió 80 %)</th><th>10 % / 90 %</th><th>1 %</th></tr>
+      <tr><td>t =</td><td>0,69 τ</td><td>τ</td><td>1,61 τ</td><td>2,30 τ</td><td>4,6 τ</td></tr></table>
+    <ul class="leg">
+      <li><b>R = resistencia total de la malla por donde pasa la corriente en ese momento</b>: la τ de carga y la de descarga suelen ser distintas.</li>
+      <li>"Hasta el régimen" = carga completa: Q = Cε, i = 0. Energía final ½Cε²; la fuente entregó Cε² (la mitad se disipa).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>Vectores</h2>
+    <div class="f"><span>\(\hat\imath\times\hat\jmath = \hat k\)</span><span>\(\hat\jmath\times\hat k = \hat\imath\)</span><span>\(\hat k\times\hat\imath = \hat\jmath\)</span><span>\((\text{al revés: } -)\)</span><span>\(\hat\imath\times\hat\imath = 0\)</span></div>
+    <div class="f"><span>\(\vec a\times\vec b = (a_yb_z - a_zb_y,\ a_zb_x - a_xb_z,\ a_xb_y - a_yb_x)\)</span><span>\(|\vec a\times\vec b| = ab\operatorname{sen}\theta\)</span></div>
+    <p class="leg">⊙ = saliente (+k̂) · ⊗ = entrante (−k̂) · ángulo de un vector: tan θ = E_y/E_x, mirando el cuadrante.</p>
+  </div>
+
+  </div>
+</div>
+
+<!-- ======================= CARILLA 2 ======================= -->
+<div class="page">
+  <div class="top"><h1>Física II · Fórmulas para el práctico — 2: magnetismo e inducción</h1><span>examen libre · FCEFyN</span></div>
+  <div class="cols">
+
+  <div class="blk">
+    <h2>P6 · Campo magnético de corrientes</h2>
+    <div class="f"><span>\(\text{recto largo: } B = \dfrac{\mu_0 I}{2\pi r}\)</span><span>\(\text{vector: } \vec B = \dfrac{\mu_0 I}{2\pi r}\,(\hat u_I\times\hat r)\)</span></div>
+    <div class="f"><span>\(\text{tramo finito: } B = \dfrac{\mu_0 I}{4\pi a}\,(\operatorname{sen}\theta_1 + \operatorname{sen}\theta_2)\)</span><span>\(\text{cuadrado de lado } 2a\text{, centro: } B = 4\cdot\dfrac{\mu_0 I}{4\pi a}\sqrt2\)</span></div>
+    <div class="f"><span>\(\text{espira, centro: } B = \dfrac{\mu_0 N I}{2R}\)</span><span>\(\text{arco de ángulo } \phi\text{: } B = \dfrac{\mu_0 I\,\phi}{4\pi R}\)</span><span>\(\text{eje: } B = \dfrac{\mu_0 I R^2}{2(R^2+x^2)^{3/2}}\)</span></div>
+    <div class="f"><span>\(\text{solenoide: } B = \mu_0\,n\,I\ \ (n = N/L)\)</span><span>\(\text{toroide: } B = \dfrac{\mu_0 N I}{2\pi r}\ \ (a \lt r \lt b;\ \text{afuera } 0)\)</span></div>
+    <div class="f"><span>\(\text{Ampère: } \oint\vec B\cdot d\vec l = \mu_0 I_{enc}\)</span><span>\(\text{carga que gira: } I = q\,f = \dfrac{q\,\omega}{2\pi}\)</span></div>
+    <ul class="leg">
+      <li>Mano derecha: pulgar = I, dedos = B. ⊙ gira antihorario, ⊗ horario. \(\hat r\): del cable al punto, perpendicular al cable.</li>
+      <li><b>B = 0 entre dos rectos:</b> \(\dfrac{I_1}{x} = \dfrac{I_2}{d - x}\) si van en el mismo sentido (entre los dos); \(\dfrac{I_1}{x} = \dfrac{I_2}{x \pm d}\) si son opuestos (afuera, del lado de la menor).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>Materiales magnéticos</h2>
+    <div class="f"><span>\(H = nI\ \ (\text{solo corrientes libres})\)</span><span>\(M = \chi H\)</span><span>\(B = \mu_0(H + M) = \mu_0(1+\chi)H = \mu_0\mu_r H\)</span></div>
+    <p class="leg">H, M [A/m] · χ: susceptibilidad (dia &lt; 0, para &gt; 0 chica, ferro ≫ 1) · μ_r = 1 + χ.</p>
+  </div>
+
+  <div class="blk">
+    <h2>P7 · Partícula en E y B</h2>
+    <div class="f"><span>\(\vec F = q\,(\vec E + \vec v\times\vec B)\)</span><span>\(F_m = |q|\,vB\operatorname{sen}\theta\)</span><span>\(q\,\Delta V = \tfrac12 mv^2\)</span></div>
+    <div class="f"><span>\(r = \dfrac{mv}{|q|B}\)</span><span>\(\omega = \dfrac{|q|B}{m}\)</span><span>\(T = \dfrac{2\pi m}{|q|B}\ (\text{no depende de } v)\)</span><span>\(K = \tfrac12 mv^2\)</span></div>
+    <div class="f"><span>\(\text{selector (no se desvía): } E = vB,\ \ \vec E = -\vec v\times\vec B\)</span><span>\(\text{espectrómetro: } D = 2r = \dfrac{2mv}{|q|B}\)</span></div>
+    <ul class="leg">
+      <li>Electrón: q = −e → la fuerza es opuesta a la de una carga +. Un electrón acelerado llega a la placa <b>+</b>: \(\Delta V_{AB} = V_A - V_B \lt 0\).</li>
+      <li>La fuerza magnética apunta al centro de la circunferencia y no cambia la rapidez.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>P9 / P10 · Fuerza sobre conductores y espiras</h2>
+    <div class="f"><span>\(\vec F = I\,\vec L\times\vec B\)</span><span>\(F = ILB\operatorname{sen}\alpha\)</span><span>\(\dfrac{F}{l} = \dfrac{\mu_0 I_1 I_2}{2\pi d}\)</span></div>
+    <div class="f"><span>\(\vec\mu = N I \vec A\)</span><span>\(\vec\tau = \vec\mu\times\vec B\)</span><span>\(\tau = \mu B\operatorname{sen}\varphi\)</span><span>\(U = -\vec\mu\cdot\vec B\)</span></div>
+    <ul class="leg">
+      <li>Paralelas en el <b>mismo sentido se atraen</b>; opuestas se repelen.</li>
+      <li>μ: perpendicular a la espira, mano derecha con la corriente. En el plano xy: horaria → −k̂, antihoraria → +k̂.</li>
+      <li>φ: ángulo entre μ y B. B paralelo al plano de la espira → φ = 90° (τ máx). "Espira a 30° de B" → φ = 60°.</li>
+      <li>Circunferencia c: r = c/2π, A = πr². Espira cerrada en B uniforme: F neta = 0 (solo torque).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>P8 · Inducción (Faraday-Lenz)</h2>
+    <div class="f"><span>\(\Phi = \vec B\cdot\vec A = BA\cos\theta\)</span><span>\(\varepsilon = -N\,\dfrac{d\Phi}{dt}\)</span><span>\(\varepsilon_{media} = N\,\dfrac{|\Delta\Phi|}{\Delta t}\)</span><span>\(I = \dfrac{\varepsilon}{R}\)</span></div>
+    <div class="f"><span>\(B(t)\text{ variable: } \varepsilon = NA\,\dfrac{dB}{dt}\)</span><span>\(\text{barra / lado que entra: } \varepsilon = BLv,\ \ F = BIL\)</span></div>
+    <div class="f"><span>\(\text{espira que gira: } \varepsilon = NBA\omega\operatorname{sen}\omega t\)</span><span>\(\oint\vec E\cdot d\vec l = -\dfrac{d\Phi}{dt}\)</span></div>
+    <div class="f"><span>\(L = \dfrac{N\Phi}{I}\)</span><span>\(\varepsilon = -L\dfrac{di}{dt}\)</span><span>\(L_{sol} = \mu_0 n^2 A\,l\)</span><span>\(U = \tfrac12 LI^2\)</span><span>\(\text{RL: } \tau = \dfrac{L}{R}\)</span></div>
+    <ul class="leg">
+      <li><b>Lenz:</b> flujo que crece → B inducido opuesto a B; flujo que baja → B inducido igual. Después mano derecha para el sentido de I.</li>
+      <li>θ: ángulo entre B y la <b>normal</b>. Si el flujo no cambia (espira entera adentro o afuera), ε = 0.</li>
+      <li>Para mover a v constante hay que empujar con F = BIL en el sentido de v (la fuerza magnética frena).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>P11 · Corriente alterna</h2>
+    <div class="f"><span>\(\omega = 2\pi f\)</span><span>\(X_L = \omega L\)</span><span>\(X_C = \dfrac{1}{\omega C}\)</span><span>\(Z = \sqrt{R^2 + (X_L - X_C)^2}\)</span></div>
+    <div class="f"><span>\(I_{ef} = \dfrac{V_{ef}}{Z}\)</span><span>\(V_{máx} = \sqrt2\,V_{ef}\)</span><span>\(\tan\phi = \dfrac{X_L - X_C}{R}\)</span><span>\(P = V_{ef}I_{ef}\cos\phi\)</span><span>\(\omega_0 = \dfrac{1}{\sqrt{LC}}\)</span></div>
+    <ul class="leg">
+      <li>R: V e I en fase · L: I atrasa 90° · C: I adelanta 90°.</li>
+      <li>En continua (f = 0): bobina ideal = cortocircuito; capacitor = abierto (I = 0 después de cargarse).</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2>Checklist antes de entregar</h2>
+    <ul class="leg" style="font-size:9pt;color:var(--ink)">
+      <li>Unidades en SI (cm → m, µF → F, mA → A, h → s).</li>
+      <li>Resultado como <b>vector</b> cuando lo piden (î, ĵ, k̂), con módulo y dibujo.</li>
+      <li>Sentidos: corriente, B, fuerza, polaridad de las placas.</li>
+      <li>Orden de magnitud razonable y signo con sentido físico.</li>
+    </ul>
+  </div>
+
+  </div>
+</div>
+
+</body>
+</html>

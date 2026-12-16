@@ -1,0 +1,1490 @@
+<title>Física II · Práctico de examen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cuaderno cuadriculado de la facu — una columna de lectura, barra de secciones fija, cajas de "pizarrón" para videos y problemas */
+:root {
+  --bg: #f6f8fb;
+  --grid: #e3e9f2;
+  --paper: #ffffff;
+  --ink: #17233a;
+  --muted: #5a6780;
+  --line: #d4dcea;
+  --accent: #1f5fd6;      /* campo E */
+  --accent-soft: #e4ecfc;
+  --pos: #c8372d;          /* carga + */
+  --neg: #1f5fd6;          /* carga − */
+  --ok: #1d7a46;
+  --ok-soft: #e3f4ea;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --hot: #b45309;
+  --hot-soft: #fdf0dd;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+    --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+    --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1522; --grid: #182235; --paper: #151d2e; --ink: #e6ecf7; --muted: #9aa8c1; --line: #26324a;
+  --accent: #7aa7ff; --accent-soft: #1b2a4a; --pos: #ff8a7f; --neg: #7aa7ff;
+  --ok: #6fd39b; --ok-soft: #15301f; --bad: #ff8f86; --bad-soft: #3a1a18; --hot: #f5b25c; --hot-soft: #3a2a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 36px 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 8px 0 12px; text-wrap: balance; }
+h1 .q { color: var(--accent); }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 26px 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 62ch; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs a { flex: none; font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+nav.tabs a:hover { border-color: var(--accent); color: var(--accent); }
+
+section.block { padding-block: 34px 8px; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head .tag { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+.sheet > h3:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12.5px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); }
+.chip b { color: var(--accent); }
+.chip.hot { background: var(--hot-soft); }
+.chip.hot b { color: var(--hot); }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.overview .sheet { margin: 0; }
+.overview h3 { margin: 0 0 8px; font-size: 16px; }
+.overview ul { margin: 0; padding-left: 18px; font-size: 15px; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+
+.formula { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; overflow-x: auto; }
+.formula mjx-container { margin: 4px 0 !important; }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 10px 0; }
+.key { border-left: 3px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+
+.watch { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 13px; margin: 8px 0 12px; }
+.watch a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent); }
+.watch a::before { content: "▶"; font-size: 10px; }
+.watch a:hover { background: var(--accent-soft); }
+
+figure.clip { margin: 14px 0 16px; background: var(--ink); border-radius: 10px; overflow: hidden; }
+figure.clip video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16/9; background: #000; }
+figure.clip figcaption { font-family: var(--f-mono); font-size: 12.5px; color: var(--bg); padding: 8px 12px; }
+
+.tbl { overflow-x: auto; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+
+svg.plot text { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+svg.plot .ax { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg.plot .c1 { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+svg.plot .c2 { stroke: var(--pos); stroke-width: 2.5; fill: none; }
+svg.plot .dash { stroke: var(--line); stroke-dasharray: 4 4; fill: none; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+
+.problem img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); margin: 6px 0 12px; }
+.src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--paper); }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--f-mono); color: var(--accent); width: 14px; }
+details[open] > summary::before { content: "−"; }
+details .inner { padding: 0 14px 12px; overflow-x: auto; }
+details.hint > summary { color: var(--hot); }
+details.hint > summary::before { color: var(--hot); }
+.answer { font-family: var(--f-mono); font-size: 14px; background: var(--ok-soft); border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+
+ol.steps { padding-left: 20px; margin: 6px 0; }
+ol.steps li { margin-bottom: 6px; }
+
+.quiz-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.quiz-item:last-child { border-bottom: 0; }
+.quiz-item .btns { display: flex; gap: 6px; }
+.quiz-item button { font-family: var(--f-mono); font-weight: 600; font-size: 14px; width: 42px; height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.quiz-item button:hover { border-color: var(--accent); }
+.quiz-item button.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.quiz-item button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.quiz-item .fb { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+.quiz-item .fb b.r { color: var(--ok); }
+.quiz-item .fb b.w { color: var(--bad); }
+.score { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+
+.outline { counter-reset: o; list-style: none; padding: 0; margin: 8px 0; }
+.outline li { counter-increment: o; position: relative; padding-left: 34px; margin-bottom: 8px; }
+.outline li::before { content: counter(o); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--f-mono); font-size: 12px; display: grid; place-items: center; font-weight: 600; }
+
+.lab-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 16px; font-size: 15.5px; }
+.lab-grid dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
+.lab-grid dd { margin: 0; }
+@media (max-width: 560px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid dd { margin-bottom: 8px; } }
+
+.prog { padding: 6px 0; }
+.pitem { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.pitem:last-child { border-bottom: 0; }
+.pitem:hover { background: var(--accent-soft); }
+.pitem .pc { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.pitem .pt { font-size: 15.5px; }
+.pitem .pf { font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); white-space: nowrap; }
+.pitem .pf.hot { background: var(--hot-soft); color: var(--hot); }
+.pitem .pf.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 560px) { .pitem { grid-template-columns: 38px minmax(0, 1fr); } .pitem .pf { grid-column: 2; justify-self: start; } }
+.deriv { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.deriv > b:first-child { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); display: block; margin-bottom: 6px; }
+[id^="t-"] { scroll-margin-top: 64px; }
+
+footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+.vlist { list-style: none; padding: 0; margin: 0; }
+.vlist li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vlist li:first-child { border-top: 0; }
+.vlist li > a { font-weight: 600; }
+.vlist .seen { margin-left: auto; }
+.vlist .moms { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 12px; }
+.vlist .moms a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.vlist .moms a:hover { border-color: var(--accent); }
+.vlist .moms a.tr { border-style: dashed; }
+.slides { margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.slides figcaption { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.slides .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.slides .sl { flex: none; width: 200px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; position: relative; scroll-snap-align: start; overflow: hidden; }
+.slides .sl:hover, .slides .sl:focus-visible { border-color: var(--accent); }
+.slides .sl img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.slides .sl span { position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.slides .seen-row { margin-top: 8px; }
+#lb { position: fixed; inset: 0; background: rgba(10,12,20,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+#lb.open { display: flex; }
+#lb img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
+#lb .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; color: #fff; font-family: var(--f-mono); font-size: 13px; }
+#lb button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+#lb .x { position: absolute; top: 12px; right: 12px; }
+.tema > .sec-head h2 { font-size: 1.6em; }
+.part { margin: 18px 0 30px; }
+.part-h { font-family: var(--f-mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; }
+.part-h span { font-weight: 400; color: var(--muted); }
+.part > .sheet + .sheet { margin-top: 18px; }
+.symbols { margin: -4px 0 14px; font-size: 14px; }
+.symbols summary { cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; display: inline-block; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+.symbols summary::-webkit-details-marker { display: none; }
+.symbols[open] summary { color: var(--accent); border-color: var(--accent); }
+.symbols dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.symbols dt { font-weight: 600; text-align: right; }
+.symbols dd { margin: 0; color: var(--ink); }
+.problem .enun { margin: 10px 0; }
+.problem a.pg { display: block; margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.problem a.pg img { display: block; width: 100%; height: auto; }
+summary .own { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.subpart { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin: 26px 0 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.problem.mini { padding-top: 14px; padding-bottom: 12px; }
+.problem.mini h3 { font-size: 16px; margin-bottom: 6px; }
+.problem .res-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.problem .pages { display: grid; gap: 10px; }
+@media (min-width: 900px) { .problem .pages { grid-template-columns: 1fr 1fr; } }
+.podcast { margin: 0 0 18px; padding: 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--paper); }
+.podcast figcaption { font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
+.podcast .pd { color: var(--muted); font-size: 13.5px; }
+.podcast audio { width: 100%; }
+.podcast .dl { display: inline-block; margin-top: 8px; font-family: var(--f-mono); font-size: 12.5px; }
+.podcast .seen-row { margin-top: 8px; }
+/* checks de avance */
+.seen { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; margin: 0 0 0 8px; cursor: pointer; vertical-align: middle; user-select: none; background: var(--paper); white-space: nowrap; }
+.seen input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; margin: 0; display: grid; place-content: center; cursor: pointer; }
+.seen input:checked { background: var(--ok); border-color: var(--ok); }
+.seen input:checked::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.seen:has(input:checked) { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.seen:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seen-row { margin: 10px 0 0; }
+.done-mark { color: var(--ok); font-weight: 700; margin-left: 4px; }
+#avance { flex: none; margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 6px 4px 6px 10px; white-space: nowrap; }
+#avance b { color: var(--ok); }
+#avance-box { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+#avance-box .bar { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; margin: 8px 0 6px; }
+#avance-box .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+/* teoría desarrollada (Unidad I) */
+mjx-container[jax="SVG"]:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+h4 { font-family: var(--f-display); font-weight: 600; font-size: 16.5px; margin: 26px 0 8px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.sheet > h3 + .lead2 + h4, .lead2 + blockquote + h4 { border-top: 0; padding-top: 0; }
+.lead2 { font-size: 17.5px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 6px 0 14px; }
+blockquote.clase { margin: 14px 0 16px; padding: 10px 14px 10px 16px; border-left: 4px solid var(--hot); background: var(--hot-soft); border-radius: 0 8px 8px 0; font-size: 15.5px; }
+blockquote.clase .q-h { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hot); margin-bottom: 4px; }
+blockquote.clase p { margin: 0 0 6px; font-style: italic; }
+blockquote.clase footer { padding: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+blockquote.clase footer a { text-decoration: none; border: 1px solid var(--hot); color: var(--hot); border-radius: 6px; padding: 2px 8px; }
+.ex { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap { background: var(--bad-soft); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.trap b:first-child { color: var(--bad); }
+.problem.feat { border-color: var(--accent); }
+.feat-tag { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+.problem.feat h3 { margin-top: 0; }
+.more-link { font-size: 15px; background: var(--paper); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 14px; }
+.part.todos { margin-top: 26px; }
+.part.todos .part-h a { font-weight: 400; }
+
+/* Filminas en grande dentro de la teoría (esqueleto/add_filminas.py) */
+.fil { margin: 14px 0 16px; }
+.fil-g { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.fil-g.multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.fil .sl { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; position: relative; }
+.fil .sl:hover, .fil .sl:focus-visible { border-color: var(--accent); }
+.fil .sl img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+.fil .sl span { position: absolute; left: 6px; bottom: 6px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.6); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.fil figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fil figcaption b { color: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+@media print { .fil { break-inside: avoid; } .fil-g.multi { grid-template-columns: 1fr 1fr; } .fil .sl img { max-height: 70mm; } .fil .sl span { display: none; } }
+
+/* Prioridades SÍ O SÍ / Para tener en cuenta (U4 en adelante) */
+.prio { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.prio.must { background: var(--hot); color: #fff; }
+.prio.read { color: var(--muted); border: 1px dashed var(--line); font-weight: 400; margin-left: 0; margin-right: 6px; }
+h4 .prio.read { margin-left: 6px; margin-right: 0; }
+.prio-box { border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
+.prio-box.must { background: var(--hot-soft); border-left: 4px solid var(--hot); }
+.prio-box.read { background: var(--accent-soft); border-left: 4px dashed var(--muted); }
+.prio-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prio-tab td, .prio-tab th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.prio-tab th { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) {
+  .prio-tab, .prio-tab tbody, .prio-tab tr, .prio-tab td { display: block; width: auto; }
+  .prio-tab tr:first-child { display: none; }
+  .prio-tab tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .prio-tab td { border: 0; padding: 3px 0; }
+  .prio-tab td:nth-child(2)::before { content: "SÍ O SÍ · "; color: var(--hot); font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+  .prio-tab td:nth-child(3)::before { content: "Para tener en cuenta · "; color: var(--muted); font-family: var(--f-mono); font-size: 12px; }
+}
+@media print { .prio.must { color: #000; border: 1.5px solid #000; background: none; } .prio-box { border: 1px solid #999; } }
+
+.exam-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.exam-list .sheet { margin: 0; }
+.exam-list h3 { font-size: 16px; margin: 0 0 6px; }
+.exam-list ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+.exam-list li { margin: 2px 0; }
+.tipo-tab td:first-child { white-space: nowrap; }
+details.res > summary { color: var(--ok, #2e7d32); }
+.feat .pg img { max-height: 460px; object-fit: contain; }
+.otro-img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
+.hoja-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.formula { overflow-x: auto; overflow-y: hidden; }
+.formula.fwrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; align-items: center; }
+.formula.fwrap .fpart { white-space: nowrap; }
+@media (max-width: 640px) { mjx-container:not([display]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; } }
+.hoja-cta .btn { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-weight: 600; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Física II · Libre · Práctico de examen</div>
+    <h1>Práctico: <span class="q">todos los parciales y finales, resueltos</span></h1>
+    <p class="lead">Los 46 problemas de los parciales y finales que hay en el repo (2020 a 2026), ordenados por los 11 tipos que se repiten (P1 a P11). Cada tipo arranca con la receta y las fórmulas; cada problema tiene el enunciado original, una pista, el resultado solo y la resolución paso a paso. Para imprimir y llevar: la <a href="hoja-formulas.html">hoja de fórmulas</a> (2 carillas A4).</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#mapa">Cómo usarla</a>
+    <a href="#examenes">Por examen</a>
+    <a href="#p1">P1</a>
+    <a href="#p2">P2</a>
+    <a href="#p3">P3</a>
+    <a href="#p4">P4</a>
+    <a href="#p5">P5</a>
+    <a href="#p6">P6</a>
+    <a href="#p7">P7</a>
+    <a href="#p8">P8</a>
+    <a href="#p9">P9</a>
+    <a href="#p10">P10</a>
+    <a href="#p11">P11</a>
+    <a href="#otros">Otras comisiones</a>
+    <span id="avance" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="mapa">
+  <div class="sec-head"><h2>Cómo usar esta guía</h2><span class="tag">empezá por acá</span></div>
+  <div class="prio-box must"><b>El práctico son 5 problemas</b> y siempre salen de estos tipos. En el 1er bloque (unidades I a V) casi seguro hay P1 cargas, P2 o P3, P4 RC y P5 Kirchhoff; en el 2º (VI a IX) P6 campo de corrientes, P7 partícula, P8 Faraday y P10 torque. Si tenés poco tiempo: leé la receta de cada tipo y hacé <b>el primer problema</b> de cada uno sin mirar la resolución.</div>
+  <div class="sheet">
+    <table class="prio-tab tipo-tab"><tr><th>Tipo</th><th>Cuándo salió</th><th>Problemas</th></tr><tr><td><a href="#p1"><b>P1 Cargas puntuales</b></a></td><td>8 veces: está en casi todos los 1º parciales y finales</td><td>7</td></tr><tr><td><a href="#p2"><b>P2 Capacitores</b></a></td><td>5 veces: finales 2020 (v1 y v2) y 1er parcial 2025</td><td>3</td></tr><tr><td><a href="#p3"><b>P3 Alambre de cobre</b></a></td><td>3 veces: finales 2020 (libre y regular) y 1er parcial 2025</td><td>2</td></tr><tr><td><a href="#p4"><b>P4 Circuito RC</b></a></td><td>7 veces: 1er parcial 2023 y 2025, final 2022 y las 3 versiones del final de septiembre 2020</td><td>6</td></tr><tr><td><a href="#p5"><b>P5 Kirchhoff</b></a></td><td>7 veces: 1er parcial 2023 y 2025, finales 2020, 2022, sep. 2020 y 2º parcial 2026</td><td>6</td></tr><tr><td><a href="#p6"><b>P6 Campo B de corrientes</b></a></td><td>11 problemas: está en todos los 2º parciales y finales</td><td>10</td></tr><tr><td><a href="#p7"><b>P7 Partícula en E y B</b></a></td><td>5 veces: 2º parcial 2025, 1er parcial 2023 y las versiones del final de sep. 2020</td><td>3</td></tr><tr><td><a href="#p8"><b>P8 Faraday</b></a></td><td>3 veces: 2º parcial 2025, 2º parcial 2026 y final 2020 v1</td><td>3</td></tr><tr><td><a href="#p9"><b>P9 Fuerza entre conductores</b></a></td><td>2 veces: 2º parcial 2025 y final de sep. 2020 (ese está en P6)</td><td>1</td></tr><tr><td><a href="#p10"><b>P10 Torque sobre espira</b></a></td><td>4 veces: finales 2020 (libre y regular), 2º parcial 2025 y 2026</td><td>4</td></tr><tr><td><a href="#p11"><b>P11 Alterna</b></a></td><td>1 vez: final libre 2020</td><td>1</td></tr></table>
+    <p class="note" style="margin-top:10px">Cómo practicar: tapá la resolución, hacé el problema, abrí <b>“Ver solo el resultado”</b> para controlar, y recién si no te dio abrí el paso a paso. Marcá 👁 / ✍ en el índice de la izquierda del portal. Los problemas que ya estaban en las guías de cada unidad tienen el link a la resolución larga.</p>
+    <p class="note">Constantes: \(k = 8{,}99\times10^9\) N·m²/C² · \(\varepsilon_0 = 8{,}85\times10^{-12}\) C²/N·m² · \(\mu_0 = 4\pi\times10^{-7}\) T·m/A · \(e = 1{,}6\times10^{-19}\) C · \(m_e = 9{,}1\times10^{-31}\) kg · \(m_p = 1{,}67\times10^{-27}\) kg · \(g = 9{,}8\) m/s².</p>
+  </div>
+  <div class="sheet hoja-cta">
+    <div style="flex:1;min-width:220px"><h3 class="nocheck" style="margin:0">Hoja de fórmulas para imprimir</h3><p class="src" style="margin:4px 0 0">Dos carillas A4 con todas las ecuaciones que hacen falta para estos problemas, constantes y unidades.</p></div>
+    <a class="btn" href="hoja-formulas.html" target="_blank" rel="noopener">Abrir hoja ↗</a> <a class="btn" href="hoja-formulas.pdf" target="_blank" rel="noopener">PDF A4 ↗</a>
+  </div>
+</section>
+
+<section class="block" id="examenes">
+  <div class="sec-head"><h2>Simulacro: los exámenes completos</h2><span class="tag">2 horas con reloj</span></div>
+  <p class="lead">Elegí un examen, poné 2 horas y hacé los problemas en orden desde estos links (cada uno te lleva al problema dentro de su tipo).</p>
+  <div class="exam-list"><div class="sheet"><h3 class="nocheck">1er parcial práctico 2025</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a></p><ol><li><a href="#p1-2025">P1 cargas</a> <span class="src">· P1</span></li><li><a href="#p2-2025">P2 placas</a> <span class="src">· P2</span></li><li><a href="#p3-2025">P3 cobre</a> <span class="src">· P3</span></li><li><a href="#p4-2025">P4 RC</a> <span class="src">· P4</span></li><li><a href="#p5-2025">P5 Kirchhoff</a> <span class="src">· P5</span></li></ol></div><div class="sheet"><h3 class="nocheck">1er parcial práctico 2023 (reparcializado)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a></p><ol><li><a href="#p1-2023">P1 fuerza</a> <span class="src">· P1</span></li><li><a href="#p4-2023">P2 RC</a> <span class="src">· P4</span></li><li><a href="#p5-2023">P3 Kirchhoff</a> <span class="src">· P5</span></li><li><a href="#p7-2023">P4 electrón</a> <span class="src">· P7</span></li><li><a href="#p6-2023">P5 B de 2 cables</a> <span class="src">· P6</span></li></ol></div><div class="sheet"><h3 class="nocheck">2º parcial práctico 2025</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a></p><ol><li><a href="#p6-2025">P1 B de 2 cables</a> <span class="src">· P6</span></li><li><a href="#p7-2025">P2 selector</a> <span class="src">· P7</span></li><li><a href="#p8-2025">P3 Faraday</a> <span class="src">· P8</span></li><li><a href="#p9-2025">P4 fuerza entre cables</a> <span class="src">· P9</span></li><li><a href="#p10-2025">P5 torque</a> <span class="src">· P10</span></li></ol></div><div class="sheet"><h3 class="nocheck">2º parcial práctico mayo 2026</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a></p><ol><li><a href="#p5-2026">P1 mallas</a> <span class="src">· P5</span></li><li><a href="#p6-2026sq">P2 espira cuadrada</a> <span class="src">· P6</span></li><li><a href="#p6-2026tor">P3 toroide</a> <span class="src">· P6</span></li><li><a href="#p10-2026">P4 torque</a> <span class="src">· P10</span></li><li><a href="#p8-2026">P5 espira que gira</a> <span class="src">· P8</span></li></ol></div><div class="sheet"><h3 class="nocheck">Final libre 2020 (versión 2)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a></p><ol><li><a href="#p1-libre">P2 cargas</a> <span class="src">· P1</span></li><li><a href="#p2-libre">P3 capacitor</a> <span class="src">· P2</span></li><li><a href="#p3-libre">P4 cobre</a> <span class="src">· P3</span></li><li><a href="#p10-libre">P5 torque</a> <span class="src">· P10</span></li><li><a href="#p11-libre">P6 alterna</a> <span class="src">· P11</span></li></ol></div><div class="sheet"><h3 class="nocheck">Final regular 2020 (versión 2)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-regular.jpg" target="_blank" rel="noopener">Final regular 2020 (versión 2)</a></p><ol><li><a href="#p1-regular">P2 cargas</a> <span class="src">· P1</span></li><li><a href="#p2-libre">P3 capacitor (igual al libre)</a> <span class="src">· P2</span></li><li><a href="#p3-libre">P4 cobre (igual al libre)</a> <span class="src">· P3</span></li><li><a href="#p10-regular">P5 torque</a> <span class="src">· P10</span></li></ol></div><div class="sheet"><h3 class="nocheck">Final 2020 (versión 1)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a></p><ol><li><a href="#p1-v1">P2 carga + campo uniforme</a> <span class="src">· P1</span></li><li><a href="#p2-v1">P3 capacitor conectado</a> <span class="src">· P2</span></li><li><a href="#p5-v1">P4 serie-paralelo</a> <span class="src">· P5</span></li><li><a href="#p8-v1">P5 espira que atraviesa B</a> <span class="src">· P8</span></li><li><a href="#p6-v1sol">P6 solenoides</a> <span class="src">· P6</span></li></ol></div><div class="sheet"><h3 class="nocheck">Final de septiembre 2020 (4 versiones)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a></p><ol><li><a href="#p6-s09v1">v1/v3 P1 dos cables</a> <span class="src">· P6</span></li><li><a href="#p7-s09">P2 selector</a> <span class="src">· P7</span></li><li><a href="#p4-s09v1">v1 P3 RC</a> <span class="src">· P4</span></li><li><a href="#p6-s09v2">v2 P1 B = 0</a> <span class="src">· P6</span></li><li><a href="#p6-s09v2b">v2 P2 carga girando</a> <span class="src">· P6</span></li><li><a href="#p4-s09v2">v2 P3 RC</a> <span class="src">· P4</span></li><li><a href="#p5-s09v3">v3 P3 mallas</a> <span class="src">· P5</span></li><li><a href="#p6-s09v4">v4 P1 B en 3D</a> <span class="src">· P6</span></li><li><a href="#p4-s09v4">v4 P2 RC</a> <span class="src">· P4</span></li></ol></div><div class="sheet"><h3 class="nocheck">Final 24/11/2022 (1er turno)</h3><p class="src" style="margin:0 0 6px"><a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">Final 24/11/2022, 1er turno (fotos de Celeste, pág. 10)</a></p><ol><li><a href="#p1-2022">P1 fuerza y energía</a> <span class="src">· P1</span></li><li><a href="#p1-esfera">P2 esfera colgada</a> <span class="src">· P1</span></li><li><a href="#p5-2022">P3 Wheatstone</a> <span class="src">· P5</span></li><li><a href="#p4-2022">P4 RC</a> <span class="src">· P4</span></li></ol></div></div>
+</section>
+
+<section class="block tema" id="p1">
+  <div class="sec-head"><h2>P1 · Cargas puntuales: campo, fuerza, potencial y energía</h2><span class="tag">8 veces: está en casi todos los 1º parciales y finales</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    
+<p class="lead2">Siempre lo mismo: dibujar las cargas en los ejes, armar el vector que va <b>desde la carga hasta el punto</b>, y sumar componente a componente.</p>
+<ol class="steps">
+<li><b>Vector distancia.</b> \(\vec r = P - Q_i\) (punto menos posición de la carga). Su módulo \(r\).</li>
+<li><b>Campo de cada carga</b> como vector: \(\vec E_i = k\,Q_i\,\vec r/r^3\). El signo de \(Q\) va adentro: si es negativa, el campo apunta hacia la carga.</li>
+<li><b>Superposición:</b> sumar \(\hat\imath\), \(\hat\jmath\), \(\hat k\) por separado. Módulo con Pitágoras y, si piden el dibujo, el ángulo con \(\tan\theta = E_y/E_x\) (mirar el cuadrante).</li>
+<li><b>Potencial</b> (escalar, sin vectores): \(V = \sum kQ_i/r_i\), con signo.</li>
+<li><b>Fuerza</b> de 1 sobre 2: el vector va de 1 a 2. <b>Energía mutua</b> \(U = kQ_1Q_2/r\).</li>
+</ol>
+<div class="formula fwrap"><span class="fpart">\(\displaystyle \vec E = k\,\frac{Q}{r^3}\,\vec r\)</span><span class="fpart">\(\displaystyle V = k\,\frac{Q}{r}\)</span><span class="fpart">\(\displaystyle \vec F_{12} = k\,\frac{Q_1Q_2}{r^3}\,\vec r_{12}\)</span><span class="fpart">\(\displaystyle U = k\,\frac{Q_1Q_2}{r}\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(k = 1/4\pi\varepsilon_0 = 8{,}99\times10^9\) N·m²/C²</li><li>\(Q\): carga que crea el campo [C], con su signo</li><li>\(\vec r\): vector desde la carga hasta el punto [m]; \(r\) su módulo</li><li>\(\vec r_{12}\): vector desde \(Q_1\) hasta \(Q_2\)</li><li>\(V\): potencial [V]; \(U\): energía potencial del par [J]</li></ul></div></details>
+<p class="trap">Error típico: usar \(kQ/r^2\) y después "ponerle la dirección a ojo". Con \(\vec r/r^3\) la dirección y el signo salen solos.</p>
+  </div>
+  <div class="sheet problem feat" id="p1-libre">
+    <div class="feat-tag">P1 Cargas puntuales · problema 1 de 7</div>
+    <h3>Final libre 2020 · Q₁ = +50 µC y Q₂ = −30 µC, campo en P(3, 2, 0)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a>, V2 T2 P2 · resolución larga en la guía de la <a href="../unidad-01-02/index.html">Unidades I–II</a></p>
+    <a class="pg" href="media/ex/libre-p2.webp" target="_blank" rel="noopener"><img src="media/ex/libre-p2.webp" alt="Enunciado: Final libre 2020 · Q₁ = +50 µC y Q₂ = −30 µC, campo en P(3, 2, 0)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">P está justo arriba de \(Q_1\) y justo a la derecha de \(Q_2\): cada campo sale sobre un solo eje.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}12\times10^5\,\hat\jmath)\) N/C · \(|\vec E_P| \approx 1{,}16\times10^5\) N/C</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Desde Q₁:</b> \(\vec r_1 = (3,2,0) - (3,0,0) = (0,2,0)\), \(r_1 = 2\) m. \(\vec E_1 = \dfrac{8{,}99\times10^9\cdot50\times10^{-6}}{2^2}\,\hat\jmath = 1{,}124\times10^5\,\hat\jmath\) N/C (hacia arriba: \(Q_1\) es positiva).</li><li><b>Desde Q₂:</b> \(\vec r_2 = (3,2,0)-(0,2,0) = (3,0,0)\), \(r_2 = 3\) m. \(\vec E_2 = \dfrac{8{,}99\times10^9\cdot(-30\times10^{-6})}{3^2}\,\hat\imath = -2{,}996\times10^4\,\hat\imath\) N/C (apunta hacia \(Q_2\), que es negativa).</li><li><b>Suma:</b> \(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}12\times10^5\,\hat\jmath)\) N/C.</li><li><b>Módulo y dibujo:</b> \(|\vec E_P| = \sqrt{(3{,}0\times10^4)^2 + (1{,}12\times10^5)^2} = 1{,}16\times10^5\) N/C. Apunta arriba y un poco a la izquierda (2º cuadrante), a 105° del eje +x.</li></ol>
+      <div class="answer">\(\vec E_P = (-3{,}0\times10^4\,\hat\imath + 1{,}12\times10^5\,\hat\jmath)\) N/C · \(|\vec E_P| \approx 1{,}16\times10^5\) N/C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-regular">
+    <div class="feat-tag">P1 Cargas puntuales · problema 2 de 7</div>
+    <h3>Final regular 2020 · Q₁ = +20 µC y Q₂ = +30 µC, campo en P(2, 3, 0)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-regular.jpg" target="_blank" rel="noopener">Final regular 2020 (versión 2)</a>, V2 T1 P2</p>
+    <a class="pg" href="media/ex/regular-p2.webp" target="_blank" rel="noopener"><img src="media/ex/regular-p2.webp" alt="Enunciado: Final regular 2020 · Q₁ = +20 µC y Q₂ = +30 µC, campo en P(2, 3, 0)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Igual que el del libre: P está arriba de Q₁ y a la derecha de Q₂.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec E_P = (6{,}74\,\hat\imath + 2{,}00\,\hat\jmath)\times10^4\) N/C · \(|\vec E_P| \approx 7{,}03\times10^4\) N/C</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Desde Q₁</b> en (2, 0, 0): \(\vec r_1 = (0,3,0)\), \(r_1 = 3\) m. \(\vec E_1 = \dfrac{k\cdot20\times10^{-6}}{9}\,\hat\jmath = 2{,}00\times10^4\,\hat\jmath\) N/C.</li><li><b>Desde Q₂</b> en (0, 3, 0): \(\vec r_2 = (2,0,0)\), \(r_2 = 2\) m. \(\vec E_2 = \dfrac{k\cdot30\times10^{-6}}{4}\,\hat\imath = 6{,}74\times10^4\,\hat\imath\) N/C.</li><li><b>Suma y módulo:</b> \(\vec E_P = (6{,}74\times10^4\,\hat\imath + 2{,}00\times10^4\,\hat\jmath)\) N/C; \(|\vec E_P| = 7{,}03\times10^4\) N/C, a 16,5° sobre el eje +x (las dos positivas: el campo se aleja de las dos).</li></ol>
+      <div class="answer">\(\vec E_P = (6{,}74\,\hat\imath + 2{,}00\,\hat\jmath)\times10^4\) N/C · \(|\vec E_P| \approx 7{,}03\times10^4\) N/C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-2025">
+    <div class="feat-tag">P1 Cargas puntuales · problema 3 de 7</div>
+    <h3>1er parcial 2025 · campo en el origen y potencial en P(3, 0, 0)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 1 · resolución larga en la guía de la <a href="../unidad-01-02/index.html">Unidades I–II</a></p>
+    <a class="pg" href="media/ex/p1-2025-1.webp" target="_blank" rel="noopener"><img src="media/ex/p1-2025-1.webp" alt="Enunciado: 1er parcial 2025 · campo en el origen y potencial en P(3, 0, 0)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Para el campo en el origen, el vector va de cada carga al origen: \(\vec r = -\,\)posición de la carga.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C · \(|\vec E_0| \approx 9{,}2\times10^4\) N/C · \(V_P \approx -57{,}3\) kV</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Q₁ = +20 µC en (0, 3, 0):</b> \(\vec r_1 = (0,-3,0)\), \(r_1 = 3\). \(\vec E_1 = k\cdot20\times10^{-6}\,(0,-3,0)/27 = -2{,}00\times10^4\,\hat\jmath\) N/C.</li><li><b>Q₂ = −40 µC en (0, 0, 2):</b> \(\vec r_2 = (0,0,-2)\), \(r_2 = 2\). \(\vec E_2 = k(-40\times10^{-6})(0,0,-2)/8 = +8{,}99\times10^4\,\hat k\) N/C (hacia Q₂).</li><li><b>a)</b> \(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C, \(|\vec E_0| = 9{,}2\times10^4\) N/C.</li><li><b>b) Potencial en P(3, 0, 0):</b> \(r_1 = \sqrt{3^2+3^2} = 4{,}24\) m, \(r_2 = \sqrt{3^2+2^2} = 3{,}61\) m. \(V_P = k\left(\dfrac{20\times10^{-6}}{4{,}24} - \dfrac{40\times10^{-6}}{3{,}61}\right) = -5{,}73\times10^4\) V.</li></ol>
+      <div class="answer">\(\vec E_0 = (-2{,}0\times10^4\,\hat\jmath + 9{,}0\times10^4\,\hat k)\) N/C · \(|\vec E_0| \approx 9{,}2\times10^4\) N/C · \(V_P \approx -57{,}3\) kV</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-2023">
+    <div class="feat-tag">P1 Cargas puntuales · problema 4 de 7</div>
+    <h3>1er parcial 2023 · fuerza que Q₁ = +20 µC ejerce sobre Q₂ = −40 µC</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a>, Problema 1</p>
+    <a class="pg" href="media/ex/r23-1.webp" target="_blank" rel="noopener"><img src="media/ex/r23-1.webp" alt="Enunciado: 1er parcial 2023 · fuerza que Q₁ = +20 µC ejerce sobre Q₂ = −40 µC" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">\(\vec F_{12}\) usa el vector que va <b>de Q₁ a Q₂</b>. Las cargas tienen la misma z: el vector queda en el plano.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec F_{12} = (-0{,}46\,\hat\imath - 0{,}31\,\hat\jmath)\) N · \(|\vec F_{12}| \approx 0{,}55\) N</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Vector de 1 a 2:</b> \(\vec r_{12} = (3,2,2) - (0,0,2) = (3,2,0)\) m, \(r = \sqrt{13} = 3{,}61\) m, \(r^3 = 46{,}9\) m³.</li><li><b>Fuerza:</b> \(\vec F_{12} = \dfrac{8{,}99\times10^9\cdot(20\times10^{-6})(-40\times10^{-6})}{46{,}9}\,(3,2,0) = -0{,}153\,(3,2,0)\) N.</li><li><b>a)</b> \(\vec F_{12} = (-0{,}460\,\hat\imath - 0{,}307\,\hat\jmath)\) N: apunta de Q₂ hacia Q₁ (se atraen, signos opuestos ✓).</li><li><b>b)</b> \(|\vec F_{12}| = kQ_1|Q_2|/r^2 = 0{,}553\) N.</li></ol>
+      <div class="answer">\(\vec F_{12} = (-0{,}46\,\hat\imath - 0{,}31\,\hat\jmath)\) N · \(|\vec F_{12}| \approx 0{,}55\) N</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-2022">
+    <div class="feat-tag">P1 Cargas puntuales · problema 5 de 7</div>
+    <h3>Final 2022 · fuerza de Q₂ sobre Q₁ y energía mutua</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">Final 24/11/2022, 1er turno (fotos de Celeste, pág. 10)</a>, Problema 1</p>
+    <a class="pg" href="media/ex/f22-1.webp" target="_blank" rel="noopener"><img src="media/ex/f22-1.webp" alt="Enunciado: Final 2022 · fuerza de Q₂ sobre Q₁ y energía mutua" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">La fuerza sobre Q₁ usa el vector de Q₂ a Q₁. La energía mutua es un escalar con signo.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec F_{21} = (0{,}21\,\hat\imath + 0{,}21\,\hat\jmath)\) N, \(|F| \approx 0{,}30\) N · \(U \approx -1{,}27\) J</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Vector de Q₂ a Q₁:</b> \(\vec r_{21} = (0,0) - (3,3) = (-3,-3)\) m, \(r = \sqrt{18} = 4{,}24\) m, \(r^3 = 76{,}4\) m³.</li><li><b>a)</b> \(\vec F_{21} = \dfrac{k(-20\times10^{-6})(30\times10^{-6})}{76{,}4}(-3,-3) = (0{,}212\,\hat\imath + 0{,}212\,\hat\jmath)\) N; \(|\vec F| = 0{,}30\) N, apunta hacia Q₂ (atracción).</li><li><b>b)</b> \(U = \dfrac{kQ_1Q_2}{r} = \dfrac{8{,}99\times10^9(-20\times10^{-6})(30\times10^{-6})}{4{,}24} = -1{,}27\) J (negativa: el sistema está ligado).</li><li><b>Ojo:</b> en la foto el alumno puso \(F = 1{,}27\) N y está tachado: es el valor de \(U\) en joules, no la fuerza.</li></ol>
+      <div class="answer">\(\vec F_{21} = (0{,}21\,\hat\imath + 0{,}21\,\hat\jmath)\) N, \(|F| \approx 0{,}30\) N · \(U \approx -1{,}27\) J</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-v1">
+    <div class="feat-tag">P1 Cargas puntuales · problema 6 de 7</div>
+    <h3>Final 2020 v1 · carga de −50 µC dentro de un campo uniforme de 10⁵ N/C</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a>, V1 T2 P2</p>
+    <a class="pg" href="media/ex/v1-p2.webp" target="_blank" rel="noopener"><img src="media/ex/v1-p2.webp" alt="Enunciado: Final 2020 v1 · carga de −50 µC dentro de un campo uniforme de 10⁵ N/C" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">El campo uniforme se suma como vector constante. Para el trabajo, sobre Q solo actúa el campo externo (su propio campo no la empuja).</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec E_P = (1{,}0\,\hat\imath - 1{,}12\,\hat\jmath)\times10^5\) N/C · \(|\vec E_P| \approx 1{,}5\times10^5\) N/C · \(W_{ext} = +10\) J</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Campo de Q en P(0, 2, 0):</b> \(\vec r = (0,2,0)\), \(\vec E_Q = \dfrac{k(-50\times10^{-6})}{4}\,\hat\jmath = -1{,}12\times10^5\,\hat\jmath\) N/C.</li><li><b>c) Resultante:</b> \(\vec E_P = \vec E_0 + \vec E_Q = (1{,}0\times10^5\,\hat\imath - 1{,}12\times10^5\,\hat\jmath)\) N/C (abajo a la derecha).</li><li><b>d)</b> \(|\vec E_P| = 1{,}50\times10^5\) N/C.</li><li><b>e) Trabajo externo</b> para llevar Q de (0, 0, 0) a (2, 0, 0) sin acelerarla: \(W_{ext} = \Delta U = Q\,\Delta V\), con \(\Delta V = -E_0\,\Delta x = -10^5\cdot2 = -2\times10^5\) V. \(W_{ext} = (-50\times10^{-6})(-2\times10^5) = +10\) J.</li><li><b>Control:</b> el campo empuja a la carga negativa hacia −x con \(F = 5\) N; para llevarla 2 m hacia +x hay que hacer \(5\cdot2 = 10\) J ✓.</li></ol>
+      <div class="answer">\(\vec E_P = (1{,}0\,\hat\imath - 1{,}12\,\hat\jmath)\times10^5\) N/C · \(|\vec E_P| \approx 1{,}5\times10^5\) N/C · \(W_{ext} = +10\) J</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p1-esfera">
+    <div class="feat-tag">P1 Cargas puntuales · problema 7 de 7</div>
+    <h3>Final 2022 · esfera de 20 g colgada en un campo de 10 000 N/C</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">Final 24/11/2022, 1er turno (fotos de Celeste, pág. 10)</a>, Problema 2</p>
+    <a class="pg" href="media/ex/f22-2.webp" target="_blank" rel="noopener"><img src="media/ex/f22-2.webp" alt="Enunciado: Final 2022 · esfera de 20 g colgada en un campo de 10 000 N/C" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Tensión cero quiere decir que la fuerza eléctrica sostiene todo el peso.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(q = -1{,}96\times10^{-5}\) C · \(\varphi = 45°\)</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a) Campo hacia abajo y T = 0:</b> la fuerza eléctrica tiene que apuntar hacia arriba, al revés que \(\vec E\): la carga es <b>negativa</b>. \(|q|E = mg \Rightarrow |q| = \dfrac{0{,}020\cdot9{,}8}{10^4} = 1{,}96\times10^{-5}\) C.</li><li><b>b) Campo horizontal hacia la izquierda:</b> sobre la carga negativa la fuerza va hacia la derecha, \(F = |q|E = mg = 0{,}196\) N. Equilibrio: \(\tan\varphi = F/mg = 1 \Rightarrow \varphi = 45°\).</li></ol>
+      <div class="answer">\(q = -1{,}96\times10^{-5}\) C · \(\varphi = 45°\)</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p2">
+  <div class="sec-head"><h2>P2 · Capacitor plano, dieléctrico y partícula entre placas</h2><span class="tag">5 veces: finales 2020 (v1 y v2) y 1er parcial 2025</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    
+<p class="lead2">La pregunta clave: <b>¿la fuente sigue conectada?</b> Conectada → \(\Delta V\) fijo. Desconectada → \(Q\) fijo.</p>
+<div class="formula fwrap"><span class="fpart">\(\displaystyle C_0 = \frac{\varepsilon_0 S}{d}\)</span><span class="fpart">\(\displaystyle Q = C\,\Delta V\)</span><span class="fpart">\(\displaystyle C' = K\,C_0\)</span><span class="fpart">\(\displaystyle U = \tfrac12 C\,\Delta V^2 = \frac{Q^2}{2C}\)</span><span class="fpart">\(\displaystyle q\,\Delta V = \tfrac12 m v^2\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\varepsilon_0 = 8{,}85\times10^{-12}\) C²/N·m²</li><li>\(S\): área de cada placa [m²] (1 cm² = 10⁻⁴ m²); \(d\): separación [m]</li><li>\(C\): capacidad [F] (pF = 10⁻¹²); \(Q\): carga de cada placa [C]; \(\Delta V\): tensión entre placas [V]</li><li>\(K\) (o \(K_e\), \(\kappa\)): constante dieléctrica, sin unidad; \(U\): energía almacenada [J]</li><li>\(q, m, v\): carga, masa y rapidez de la partícula que se acelera entre las placas</li></ul></div></details>
+<table class="prio-tab"><tr><th>Se mete un dieléctrico…</th><th>C</th><th>Q</th><th>ΔV</th><th>U</th></tr>
+<tr><td>con la fuente <b>conectada</b></td><td>×K</td><td>×K</td><td>igual</td><td>×K</td></tr>
+<tr><td>con la fuente <b>desconectada</b></td><td>×K</td><td>igual</td><td>÷K</td><td>÷K</td></tr></table>
+  </div>
+  <div class="sheet problem feat" id="p2-libre">
+    <div class="feat-tag">P2 Capacitores · problema 1 de 3</div>
+    <h3>Finales 2020 · capacitor de 20 cm² y 2 mm, se desconecta y se mete K = 3,5</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a>, V2 T1 P3 (igual en el regular) · resolución larga en la guía de la <a href="../unidad-03/index.html">Unidad III</a></p>
+    <a class="pg" href="media/ex/libre-p3.webp" target="_blank" rel="noopener"><img src="media/ex/libre-p3.webp" alt="Enunciado: Finales 2020 · capacitor de 20 cm² y 2 mm, se desconecta y se mete K = 3,5" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Después de desconectar, la carga queda atrapada en las placas.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(C_0 = 8{,}85\) pF · \(Q_0 = 177\) pC · \(C' = 31\) pF · \(Q' = 177\) pC · \(\Delta V' = 5{,}71\) V</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(C_0 = \dfrac{8{,}85\times10^{-12}\cdot20\times10^{-4}}{2\times10^{-3}} = 8{,}85\times10^{-12}\) F \(= 8{,}85\) pF.</li><li><b>b)</b> \(Q_0 = C_0\,\Delta V = 8{,}85\times10^{-12}\cdot20 = 1{,}77\times10^{-10}\) C \(= 177\) pC.</li><li><b>c)</b> \(C' = K C_0 = 3{,}5\cdot8{,}85 = 31{,}0\) pF.</li><li><b>d)</b> Desconectado: \(Q' = Q_0 = 177\) pC.</li><li><b>e)</b> \(\Delta V' = Q'/C' = \Delta V/K = 20/3{,}5 = 5{,}71\) V.</li></ol>
+      <div class="answer">\(C_0 = 8{,}85\) pF · \(Q_0 = 177\) pC · \(C' = 31\) pF · \(Q' = 177\) pC · \(\Delta V' = 5{,}71\) V</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p2-v1">
+    <div class="feat-tag">P2 Capacitores · problema 2 de 3</div>
+    <h3>Final 2020 v1 · capacitor de 200 cm² y 1 mm, se mete K = 3,5 con la fuente conectada</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a>, V1 T2 P3</p>
+    <a class="pg" href="media/ex/v1-p3.webp" target="_blank" rel="noopener"><img src="media/ex/v1-p3.webp" alt="Enunciado: Final 2020 v1 · capacitor de 200 cm² y 1 mm, se mete K = 3,5 con la fuente conectada" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Acá es al revés que en el anterior: con la fuente conectada la tensión queda en 20 V y aumenta la carga.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(C_0 = 177\) pF · \(Q_0 = 3{,}54\) nC · \(C' = 620\) pF · \(Q' = 12{,}4\) nC · \(U = 1{,}24\times10^{-7}\) J</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(C_0 = \dfrac{8{,}85\times10^{-12}\cdot200\times10^{-4}}{10^{-3}} = 1{,}77\times10^{-10}\) F \(= 177\) pF.</li><li><b>b)</b> Si todavía no se conectó, \(Q = 0\). Conectado a 20 V: \(Q_0 = C_0\cdot20 = 3{,}54\times10^{-9}\) C \(= 3{,}54\) nC (+ en la placa del borne +, − en la otra).</li><li><b>c)</b> \(C' = 3{,}5\cdot177 = 620\) pF.</li><li><b>d)</b> Conectado: \(\Delta V = 20\) V, \(Q' = C'\Delta V = 6{,}20\times10^{-10}\cdot20 = 1{,}24\times10^{-8}\) C \(= 12{,}4\) nC.</li><li><b>e)</b> \(U = \tfrac12C'\Delta V^2 = \tfrac12\cdot6{,}20\times10^{-10}\cdot400 = 1{,}24\times10^{-7}\) J.</li></ol>
+      <div class="answer">\(C_0 = 177\) pF · \(Q_0 = 3{,}54\) nC · \(C' = 620\) pF · \(Q' = 12{,}4\) nC · \(U = 1{,}24\times10^{-7}\) J</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p2-2025">
+    <div class="feat-tag">P2 Capacitores · problema 3 de 3</div>
+    <h3>1er parcial 2025 · placas de 100 cm² a 3 mm con 100 pC, y un protón que se suelta</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 2 · resolución larga en la guía de la <a href="../unidad-01-02/index.html">Unidades I–II</a></p>
+    <a class="pg" href="media/ex/p1-2025-2.webp" target="_blank" rel="noopener"><img src="media/ex/p1-2025-2.webp" alt="Enunciado: 1er parcial 2025 · placas de 100 cm² a 3 mm con 100 pC, y un protón que se suelta" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero C con la geometría; después ΔV = Q/C. Para el protón, conservación de la energía.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(|\Delta V| \approx 3{,}39\) V · \(v \approx 2{,}55\times10^4\) m/s</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Capacidad:</b> \(C = \dfrac{8{,}85\times10^{-12}\cdot100\times10^{-4}}{3\times10^{-3}} = 2{,}95\times10^{-11}\) F.</li><li><b>a)</b> \(|\Delta V| = Q/C = \dfrac{100\times10^{-12}}{2{,}95\times10^{-11}} = 3{,}39\) V.</li><li><b>b)</b> El protón cae de la placa + a la −: \(e\,\Delta V = \tfrac12 m v^2 \Rightarrow v = \sqrt{\dfrac{2\cdot1{,}6\times10^{-19}\cdot3{,}39}{1{,}67\times10^{-27}}} = 2{,}55\times10^4\) m/s.</li></ol>
+      <div class="answer">\(|\Delta V| \approx 3{,}39\) V · \(v \approx 2{,}55\times10^4\) m/s</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p3">
+  <div class="sec-head"><h2>P3 · Alambre de cobre: R a partir de la geometría y R(T)</h2><span class="tag">3 veces: finales 2020 (libre y regular) y 1er parcial 2025</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle R = \rho\,\frac{L}{A}\)</span><span class="fpart">\(\displaystyle A = \frac{\pi d^2}{4}\)</span><span class="fpart">\(\displaystyle V_{ol} = \frac{m}{\delta} = L\,A\)</span><span class="fpart">\(\displaystyle R_T = R_{20}\,[1 + \alpha\,(T - 20\,°C)]\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\rho\): resistividad [Ω·m] (cobre \(1{,}72\times10^{-8}\))</li><li>\(L\): largo [m]; \(A\): sección [m²]; \(d\): diámetro [m] (1 mm = 10⁻³ m)</li><li>\(m\): masa [kg]; \(\delta\): densidad [kg/m³] (cobre 8890)</li><li>\(\alpha\): coeficiente de temperatura [1/°C] (cobre 0,00393); \(R_{20}\): resistencia a 20 °C</li></ul></div></details>
+<p class="trap">Las dos erratas de los enunciados: "δ = 8.89 kg/m³" es 8890 kg/m³, y "ρ = 17,24×10⁻⁹ Ω/m" es Ω·m. Cuidado con el diámetro: el radio es la mitad.</p>
+  </div>
+  <div class="sheet problem feat" id="p3-libre">
+    <div class="feat-tag">P3 Alambre de cobre · problema 1 de 2</div>
+    <h3>Finales 2020 · 500 g de cobre en un alambre de 0,1 mm, R a 100 °C</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a>, V2 T2 P4 (igual en el regular) · resolución larga en la guía de la <a href="../unidad-04/index.html">Unidad IV</a></p>
+    <a class="pg" href="media/ex/libre-p4.webp" target="_blank" rel="noopener"><img src="media/ex/libre-p4.webp" alt="Enunciado: Finales 2020 · 500 g de cobre en un alambre de 0,1 mm, R a 100 °C" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Con la masa y la densidad sacás el volumen; con el volumen y la sección, el largo.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(L \approx 7{,}16\) km · \(R_{20} \approx 15{,}7\) kΩ · \(R_{100} \approx 20{,}6\) kΩ</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Volumen:</b> \(V_{ol} = 0{,}5/8890 = 5{,}62\times10^{-5}\) m³.</li><li><b>Sección:</b> \(A = \pi(0{,}05\times10^{-3})^2 = 7{,}85\times10^{-9}\) m². <b>Largo:</b> \(L = V_{ol}/A = 7{,}16\times10^3\) m (¡7 km de alambre!).</li><li><b>R a 20 °C:</b> \(R_{20} = \dfrac{1{,}72\times10^{-8}\cdot7161}{7{,}85\times10^{-9}} = 1{,}57\times10^4\) Ω.</li><li><b>R a 100 °C:</b> \(R_{100} = 15\,683\,[1 + 0{,}00393\cdot80] = 15\,683\cdot1{,}314 = 2{,}06\times10^4\) Ω.</li></ol>
+      <div class="answer">\(L \approx 7{,}16\) km · \(R_{20} \approx 15{,}7\) kΩ · \(R_{100} \approx 20{,}6\) kΩ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p3-2025">
+    <div class="feat-tag">P3 Alambre de cobre · problema 2 de 2</div>
+    <h3>1er parcial 2025 · cable de 1 mm con 15 Ω a 20 °C</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 3 · resolución larga en la guía de la <a href="../unidad-04/index.html">Unidad IV</a></p>
+    <a class="pg" href="media/ex/p1-2025-3.webp" target="_blank" rel="noopener"><img src="media/ex/p1-2025-3.webp" alt="Enunciado: 1er parcial 2025 · cable de 1 mm con 15 Ω a 20 °C" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Despejá L de R = ρL/A.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(L \approx 683\) m · \(R_{150} \approx 22{,}7\) Ω</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Sección:</b> \(A = \pi(0{,}5\times10^{-3})^2 = 7{,}85\times10^{-7}\) m².</li><li><b>a)</b> \(L = \dfrac{RA}{\rho} = \dfrac{15\cdot7{,}85\times10^{-7}}{17{,}24\times10^{-9}} = 683\) m.</li><li><b>b)</b> \(R_{150} = 15\,[1 + 0{,}00393\cdot130] = 15\cdot1{,}511 = 22{,}7\) Ω.</li></ol>
+      <div class="answer">\(L \approx 683\) m · \(R_{150} \approx 22{,}7\) Ω</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p4">
+  <div class="sec-head"><h2>P4 · Circuito RC: carga, descarga y llaves</h2><span class="tag">7 veces: 1er parcial 2023 y 2025, final 2022 y las 3 versiones del final de septiembre 2020</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    
+<p class="lead2">Antes de cualquier cuenta, mirar <b>qué resistencias quedan en la malla</b> con cada posición de la llave: la τ de carga y la de descarga casi nunca son la misma.</p>
+<div class="formula fwrap"><span class="fpart">\(\displaystyle \tau = R\,C\)</span><span class="fpart">\(\displaystyle \text{carga: } q(t) = C\varepsilon\,(1 - e^{-t/\tau})\)</span><span class="fpart">\(\displaystyle \text{descarga: } q(t) = Q_0\,e^{-t/\tau}\)</span><span class="fpart">\(\displaystyle i(t) = \frac{V_0}{R}\,e^{-t/\tau}\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\tau\): constante de tiempo [s] (Ω·F = s)</li><li>\(R\): resistencia <b>total de la malla</b> por donde pasa la corriente en ese momento [Ω]</li><li>\(C\): capacidad [F] (mF = 10⁻³, µF = 10⁻⁶)</li><li>\(\varepsilon\): fem de la fuente [V]; \(Q_0, V_0\): carga y tensión del capacitor al empezar la descarga</li><li>\(V_C = q/C\): tensión en el capacitor</li></ul></div></details>
+<ul>
+<li>"Hasta el régimen" = carga completa: \(Q = C\varepsilon\) (R no importa).</li>
+<li>Perder el 80 % = queda 20 %: \(t = \tau\ln 5\). Perder la mitad: \(t = \tau\ln2\). Llegar al 90 %: \(t = \tau\ln 10\).</li>
+<li>Control rápido: en \(t = \tau\) queda el 37 % (descarga) o se llegó al 63 % (carga).</li>
+</ul>
+  </div>
+  <div class="sheet problem feat" id="p4-2025">
+    <div class="feat-tag">P4 Circuito RC · problema 1 de 6</div>
+    <h3>1er parcial 2025 · RC con L1 y L2 (24 V, 2 kΩ, 3 kΩ, 50 mF), carga a los 60 s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 4 · resolución larga en la guía de la <a href="../unidad-05/index.html">Unidad V</a></p>
+    <a class="pg" href="media/ex/p1-2025-4.webp" target="_blank" rel="noopener"><img src="media/ex/p1-2025-4.webp" alt="Enunciado: 1er parcial 2025 · RC con L1 y L2 (24 V, 2 kΩ, 3 kΩ, 50 mF), carga a los 60 s" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Con L2 cerrada y L1 abierta, el capacitor se descarga por R1 y R2 en serie.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(Q = 1{,}2\) C · \(q(60\text{ s}) \approx 0{,}94\) C</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> En régimen: \(Q = C\,\Delta V = 0{,}05\cdot24 = 1{,}2\) C. La placa unida (por R1) al borne + queda positiva. La carga tarda \(\tau = R_1C = 100\) s.</li><li><b>Descarga:</b> malla C – R1 – L2 – R2: \(\tau' = (R_1+R_2)C = 5000\cdot0{,}05 = 250\) s.</li><li><b>b)</b> \(q(60) = 1{,}2\,e^{-60/250} = 1{,}2\cdot0{,}787 = 0{,}944\) C.</li><li><b>Control:</b> 60 s es menos que τ', así que queda más del 37 % ✓.</li></ol>
+      <div class="answer">\(Q = 1{,}2\) C · \(q(60\text{ s}) \approx 0{,}94\) C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p4-2023">
+    <div class="feat-tag">P4 Circuito RC · problema 2 de 6</div>
+    <h3>1er parcial 2023 · el mismo RC, carga a los 0,5 s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a>, Problema 2</p>
+    <a class="pg" href="media/ex/r23-2.webp" target="_blank" rel="noopener"><img src="media/ex/r23-2.webp" alt="Enunciado: 1er parcial 2023 · el mismo RC, carga a los 0,5 s" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Es el mismo circuito del 2025. Compará 0,5 s con τ' = 250 s.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(Q = 1{,}2\) C · \(q(0{,}5\text{ s}) \approx 1{,}198\) C</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(Q = C\,\Delta V = 0{,}05\cdot24 = 1{,}2\) C.</li><li><b>b)</b> Descarga por \(R_1 + R_2\): \(\tau' = 250\) s. \(q(0{,}5) = 1{,}2\,e^{-0{,}5/250} = 1{,}2\cdot0{,}998 = 1{,}198\) C.</li><li><b>Lectura:</b> 0,5 s es nada frente a 250 s: casi no se descargó (perdió el 0,2 %).</li></ol>
+      <div class="answer">\(Q = 1{,}2\) C · \(q(0{,}5\text{ s}) \approx 1{,}198\) C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p4-2022">
+    <div class="feat-tag">P4 Circuito RC · problema 3 de 6</div>
+    <h3>Final 2022 · RC con i1 e i2 (30 V, 100 Ω, 200 Ω, 7500 µF)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">Final 24/11/2022, 1er turno (fotos de Celeste, pág. 10)</a>, Problema 4</p>
+    <a class="pg" href="media/ex/f22-4.webp" target="_blank" rel="noopener"><img src="media/ex/f22-4.webp" alt="Enunciado: Final 2022 · RC con i1 e i2 (30 V, 100 Ω, 200 Ω, 7500 µF)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mirá el dibujo: i1 cierra la malla fuente – R1 – C – R2. i2 está entre R1 y C, así que al cerrarla el capacitor se descarga solo por R2.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(q(4\text{ s}) \approx 0{,}187\) C · \(t_{50\%} \approx 1{,}04\) s</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Carga</b> (i1 cerrada): la corriente pasa por \(R_1\) y \(R_2\): \(\tau = 300\cdot7{,}5\times10^{-3} = 2{,}25\) s. Carga final \(C\varepsilon = 0{,}225\) C.</li><li><b>a)</b> \(q(4) = 0{,}225\,(1 - e^{-4/2{,}25}) = 0{,}225\cdot0{,}831 = 0{,}187\) C.</li><li><b>Descarga</b> (i1 abierta, i2 cerrada): malla C – R2 – i2: \(\tau' = R_2C = 200\cdot7{,}5\times10^{-3} = 1{,}5\) s.</li><li><b>b)</b> Perder el 50 %: \(e^{-t/\tau'} = 0{,}5 \Rightarrow t = \tau'\ln2 = 1{,}04\) s.</li></ol>
+      <p class="note">Si se lee que la descarga pasa también por R1, daría τ' = 2,25 s y t = 1,56 s. En la foto el alumno puso 0,4 C en a) y está mal.</p><div class="answer">\(q(4\text{ s}) \approx 0{,}187\) C · \(t_{50\%} \approx 1{,}04\) s</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p4-s09v1">
+    <div class="feat-tag">P4 Circuito RC · problema 4 de 6</div>
+    <h3>Final sep. 2020 v1 · llave S en 1 (18 V, R1 = 4,7 kΩ, C = 4800 µF) y en 2 (R2 + R3)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 1 · P3</p>
+    <a class="pg" href="media/ex/s1-3.webp" target="_blank" rel="noopener"><img src="media/ex/s1-3.webp" alt="Enunciado: Final sep. 2020 v1 · llave S en 1 (18 V, R1 = 4,7 kΩ, C = 4800 µF) y en 2 (R2 + R3)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">En 1 se carga por R1 pero no llega al régimen: hay que usar la exponencial. En 2 se descarga por R2 + R3.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(V = 2{,}24\) V, \(Q = 10{,}8\) mC · \(t = 45{,}6\) s · \(i \approx 0{,}34\) mA</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Carga:</b> \(\tau_1 = R_1C = 4700\cdot4{,}8\times10^{-3} = 22{,}6\) s.</li><li><b>a)</b> \(V_C(3) = 18\,(1 - e^{-3/22{,}6}) = 2{,}24\) V; \(Q = CV = 4{,}8\times10^{-3}\cdot2{,}24 = 1{,}08\times10^{-2}\) C.</li><li><b>Descarga:</b> \(\tau_2 = (R_2+R_3)C = 5900\cdot4{,}8\times10^{-3} = 28{,}3\) s.</li><li><b>b)</b> Pierde el 80 %: \(e^{-t/\tau_2} = 0{,}2 \Rightarrow t = \tau_2\ln5 = 45{,}6\) s.</li><li><b>c)</b> \(i(3) = \dfrac{V_0}{R_2+R_3}\,e^{-3/28{,}3} = \dfrac{2{,}24}{5900}\cdot0{,}90 = 3{,}4\times10^{-4}\) A.</li></ol>
+      <div class="answer">\(V = 2{,}24\) V, \(Q = 10{,}8\) mC · \(t = 45{,}6\) s · \(i \approx 0{,}34\) mA</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p4-s09v4">
+    <div class="feat-tag">P4 Circuito RC · problema 5 de 6</div>
+    <h3>Final sep. 2020 v4 · el mismo con 12 V, R1 = 5 kΩ, C = 5000 µF, R2 = 4 kΩ, R3 = 2 kΩ</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 4 · P2</p>
+    <a class="pg" href="media/ex/s4-2.webp" target="_blank" rel="noopener"><img src="media/ex/s4-2.webp" alt="Enunciado: Final sep. 2020 v4 · el mismo con 12 V, R1 = 5 kΩ, C = 5000 µF, R2 = 4 kΩ, R3 = 2 kΩ" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismo método que la versión 1.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(V = 1{,}36\) V, \(Q = 6{,}8\) mC · \(t = 48{,}3\) s · \(i \approx 0{,}20\) mA</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Carga:</b> \(\tau_1 = 5000\cdot5\times10^{-3} = 25\) s. <b>a)</b> \(V_C(3) = 12(1 - e^{-0{,}12}) = 1{,}36\) V; \(Q = 5\times10^{-3}\cdot1{,}36 = 6{,}8\times10^{-3}\) C.</li><li><b>Descarga:</b> \(\tau_2 = 6000\cdot5\times10^{-3} = 30\) s. <b>b)</b> \(t = 30\ln5 = 48{,}3\) s.</li><li><b>c)</b> \(i(3) = \dfrac{1{,}36}{6000}\,e^{-0{,}1} = 2{,}0\times10^{-4}\) A.</li></ol>
+      <div class="answer">\(V = 1{,}36\) V, \(Q = 6{,}8\) mC · \(t = 48{,}3\) s · \(i \approx 0{,}20\) mA</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p4-s09v2">
+    <div class="feat-tag">P4 Circuito RC · problema 6 de 6</div>
+    <h3>Final sep. 2020 v2 · 20 V, R = 10 kΩ, C = 5000 µF, a los 2 s y 1 s después</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 2 · P3</p>
+    <a class="pg" href="media/ex/s2-3.webp" target="_blank" rel="noopener"><img src="media/ex/s2-3.webp" alt="Enunciado: Final sep. 2020 v2 · 20 V, R = 10 kΩ, C = 5000 µF, a los 2 s y 1 s después" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">R está en la rama común: carga y descarga pasan por la misma R.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(V_C \approx 0{,}78\) V · \(i \approx 77\ \mu\)A</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>τ:</b> \(RC = 10^4\cdot5\times10^{-3} = 50\) s (igual para carga y descarga).</li><li><b>a)</b> \(V_C(2) = 20(1 - e^{-2/50}) = 0{,}784\) V.</li><li><b>b)</b> En la posición 2 se descarga: \(i(1) = \dfrac{0{,}784}{10^4}e^{-1/50} = 7{,}7\times10^{-5}\) A \(= 77\ \mu\)A, en sentido contrario al de la carga.</li></ol>
+      <div class="answer">\(V_C \approx 0{,}78\) V · \(i \approx 77\ \mu\)A</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p5">
+  <div class="sec-head"><h2>P5 · Kirchhoff, circuitos resistivos y energía</h2><span class="tag">7 veces: 1er parcial 2023 y 2025, finales 2020, 2022, sep. 2020 y 2º parcial 2026</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    
+<ol class="steps">
+<li><b>Simplificar</b> lo que esté en serie o en paralelo (sin fuentes en el medio).</li>
+<li><b>Polaridades:</b> raya larga = borne +. Elegir un sentido para cada corriente de rama (si da negativa, iba al revés).</li>
+<li><b>Nudos:</b> \(\sum I_{entran} = \sum I_{salen}\). Con 2 nudos conviene el <b>método de nudos</b>: una sola incógnita \(V_A\).</li>
+<li><b>Mallas:</b> \(\sum\varepsilon = \sum IR\) recorriendo la malla; fuente de − a + suma, resistencia a favor de la corriente resta.</li>
+<li><b>Energía:</b> \(W = P\,t = I^2R\,t\) con t en segundos (1 h = 3600 s; 1 kWh = 3,6 MJ).</li>
+</ol><div class="formula fwrap"><span class="fpart">\(\displaystyle \sum I = 0\)</span><span class="fpart">\(\displaystyle \sum \varepsilon = \sum I R\)</span><span class="fpart">\(\displaystyle R_s = R_1 + R_2\)</span><span class="fpart">\(\displaystyle \frac{1}{R_p} = \frac1{R_1} + \frac1{R_2}\)</span><span class="fpart">\(\displaystyle P = VI = I^2R\)</span><span class="fpart">\(\displaystyle W = P\,t\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(I\): corriente de cada rama [A]; \(\varepsilon\): fem [V]; \(R\): resistencia [Ω]</li><li>\(R_s, R_p\): equivalente en serie y en paralelo</li><li>\(P\): potencia [W]; \(W\): energía [J]; \(t\): tiempo [s]</li></ul></div></details>
+<p class="note">Puente de Wheatstone equilibrado (el galvanómetro marca cero): \(R_1R_x = R_2R_3\) (los productos "en cruz"), y la rama del galvanómetro se puede sacar.</p>
+  </div>
+  <div class="sheet problem feat" id="p5-2025">
+    <div class="feat-tag">P5 Kirchhoff · problema 1 de 6</div>
+    <h3>1er parcial 2025 · 50 V, 30 V y 10 V: corriente en la de 4 Ω y energía en 1,5 h</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/1er-parcial-practico.jpg" target="_blank" rel="noopener">1er parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 5 · resolución larga en la guía de la <a href="../unidad-05/index.html">Unidad V</a></p>
+    <a class="pg" href="media/ex/p1-2025-5.webp" target="_blank" rel="noopener"><img src="media/ex/p1-2025-5.webp" alt="Enunciado: 1er parcial 2025 · 50 V, 30 V y 10 V: corriente en la de 4 Ω y energía en 1,5 h" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">La rama del medio tiene solo la fuente de 30 V: fija la tensión entre los dos nudos. Cada malla lateral sale sola.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(I = 5\) A por la de 4 Ω · \(W = 540\) kJ (0,15 kWh)</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Polaridades:</b> las tres fuentes con el + arriba (la de 50 V con el + hacia el nudo de arriba T). Corrientes: \(I_1\) sube por la rama izquierda, \(I_2\) sube por la de 30 V, \(I_3\) baja por la rama derecha.</li><li><b>Malla derecha</b> (sube por 30 V, baja por 4 Ω y la de 10 V): \(30 - 4I_3 - 10 = 0 \Rightarrow I_3 = 5\) A.</li><li><b>Malla izquierda:</b> \(50 - (10+3)I_1 - 30 = 0 \Rightarrow I_1 = 1{,}54\) A; nudo: \(I_2 = I_3 - I_1 = 3{,}46\) A.</li><li><b>a)</b> 5 A por la de 4 Ω, del nudo de arriba hacia la fuente de 10 V (entra por su +: la está cargando).</li><li><b>b)</b> \(P = I^2R = 25\cdot4 = 100\) W; \(W = 100\cdot5400 = 5{,}4\times10^5\) J.</li></ol>
+      <div class="answer">\(I = 5\) A por la de 4 Ω · \(W = 540\) kJ (0,15 kWh)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p5-2023">
+    <div class="feat-tag">P5 Kirchhoff · problema 2 de 6</div>
+    <h3>1er parcial 2023 · el mismo circuito, energía en 5 horas</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a>, Problema 3</p>
+    <a class="pg" href="media/ex/r23-3.webp" target="_blank" rel="noopener"><img src="media/ex/r23-3.webp" alt="Enunciado: 1er parcial 2023 · el mismo circuito, energía en 5 horas" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismo circuito que el de 2025: solo cambia el tiempo.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(I = 5\) A · \(W = 1{,}8\) MJ</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> Igual que el de 2025: \(I = (30 - 10)/4 = 5\) A.</li><li><b>b)</b> \(W = 25\cdot4\cdot5\cdot3600 = 1{,}8\times10^6\) J \(= 0{,}5\) kWh.</li></ol>
+      <div class="answer">\(I = 5\) A · \(W = 1{,}8\) MJ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p5-v1">
+    <div class="feat-tag">P5 Kirchhoff · problema 3 de 6</div>
+    <h3>Final 2020 v1 · R1 = 10 Ω en serie con R2 = 20 Ω ∥ R3 = 40 Ω, a 20 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a>, V1 T2 P4 · resolución larga en la guía de la <a href="../unidad-05/index.html">Unidad V</a></p>
+    <a class="pg" href="media/ex/v1-p4.webp" target="_blank" rel="noopener"><img src="media/ex/v1-p4.webp" alt="Enunciado: Final 2020 v1 · R1 = 10 Ω en serie con R2 = 20 Ω ∥ R3 = 40 Ω, a 20 V" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">"Capacidad equivalente" es una errata: es la resistencia equivalente.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(R_{eq} \approx 23{,}3\) Ω · \(I \approx 0{,}857\) A · \(W \approx 123\) kJ</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>b)</b> \(R_{23} = \dfrac{20\cdot40}{60} = 13{,}3\) Ω; \(R_{eq} = 10 + 13{,}3 = 23{,}3\) Ω.</li><li><b>c)</b> \(I = 20/23{,}3 = 0{,}857\) A.</li><li><b>d)</b> \(P = 20\cdot0{,}857 = 17{,}1\) W; \(W = 17{,}1\cdot7200 = 1{,}23\times10^5\) J.</li></ol>
+      <div class="answer">\(R_{eq} \approx 23{,}3\) Ω · \(I \approx 0{,}857\) A · \(W \approx 123\) kJ</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p5-2026">
+    <div class="feat-tag">P5 Kirchhoff · problema 4 de 6</div>
+    <h3>2º parcial 2026 · −110 V y 120 V, llave S1 cerrada y abierta</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a>, Problema 1</p>
+    <a class="pg" href="media/ex/p26-1.webp" target="_blank" rel="noopener"><img src="media/ex/p26-1.webp" alt="Enunciado: 2º parcial 2026 · −110 V y 120 V, llave S1 cerrada y abierta" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero simplificar: 30 Ω y 0,5 Ω en serie (30,5 Ω); las dos de 200 Ω en paralelo (100 Ω). Queda un circuito de dos mallas con la rama de 100 Ω en el medio.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">S1 cerrada: \(I_1 = 8{,}46\) A, \(I_2 = 7{,}40\) A, \(I_3 = 1{,}06\) A (\(V_A = -105{,}8\) V) · S1 abierta: \(I_1 = I_2 = 7{,}42\) A, \(I_3 = 0\)</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Simplificación:</b> \(R_1 = 0{,}5\) Ω; \(R_{23} = 30 + 0{,}5 = 30{,}5\) Ω; \(R_{45} = 200\parallel200 = 100\) Ω (rama de S1). Los bornes de arriba de las fuentes están a \(V_1 = -110\) V y \(V_2 = +120\) V respecto de abajo (masa).</li><li><b>Mallas</b> (horarias, \(I_a\) izquierda, \(I_b\) derecha): \(-110 - 0{,}5I_a - 100(I_a - I_b) = 0\) y \(-100(I_b - I_a) - 30{,}5I_b - 120 = 0\).</li><li><b>a) S1 cerrada:</b> \(I_a = -8{,}46\) A, \(I_b = -7{,}40\) A. Por la rama del medio: \(I_a - I_b = -1{,}06\) A (sube 1,06 A, 0,53 A por cada 200 Ω). Con nudos da lo mismo: \(V_A = \dfrac{-110/0{,}5 + 120/30{,}5}{1/0{,}5 + 1/30{,}5 + 1/100} = -105{,}8\) V.</li><li><b>Lectura:</b> 8,46 A van del nudo A hacia la fuente de −110 V (por R1), 7,40 A llegan a A desde la de 120 V y 1,06 A suben por la rama del medio.</li><li><b>b) S1 abierta:</b> queda una sola malla: \(-110 - 31I - 120 = 0 \Rightarrow I = -7{,}42\) A: circulan 7,42 A en sentido antihorario por las dos ramas de los costados; por la del medio, 0.</li></ol>
+      <p class="note">Coincide con la resolución a mano que está en el mismo PDF (págs. 1–2).</p><div class="answer">S1 cerrada: \(I_1 = 8{,}46\) A, \(I_2 = 7{,}40\) A, \(I_3 = 1{,}06\) A (\(V_A = -105{,}8\) V) · S1 abierta: \(I_1 = I_2 = 7{,}42\) A, \(I_3 = 0\)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p5-s09v3">
+    <div class="feat-tag">P5 Kirchhoff · problema 5 de 6</div>
+    <h3>Final sep. 2020 v3 · tres mallas con 6 V, 12 V y 8 V</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 3 · P3</p>
+    <a class="pg" href="media/ex/s3-3.webp" target="_blank" rel="noopener"><img src="media/ex/s3-3.webp" alt="Enunciado: Final sep. 2020 v3 · tres mallas con 6 V, 12 V y 8 V" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay solo dos nudos (arriba al medio y toda la línea de abajo). La de 40 Ω en diagonal queda en paralelo con 10 Ω + 30 Ω, y 15 Ω ∥ 20 Ω.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(I_1 \approx 0{,}17\) A · \(I_2 \approx -0{,}43\) A · \(I_3 \approx -0{,}25\) A</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Simplificar:</b> \(40\parallel(10+30) = 20\) Ω; \(15\parallel20 = 8{,}57\) Ω. Ramas entre los dos nudos: izquierda \(18 + 20 = 38\) Ω con 6 V; medio \(12 + 15 = 27\) Ω con 12 V; derecha \(8{,}57 + 25 = 33{,}6\) Ω con 8 V.</li><li><b>Polaridades leídas del dibujo</b> (raya larga = +): 6 V con el + arriba, 12 V con el + abajo, 8 V con el + a la derecha.</li><li><b>Mallas horarias</b> (\(I_1\) izquierda, \(I_3\) derecha; \(I_2 = I_3 - I_1\) sube por el medio): \(6 + 12 = 65I_1 - 27I_3\) y \(-12 - 8 = 60{,}6I_3 - 27I_1\).</li><li><b>Resultado:</b> \(I_1 = 0{,}172\) A, \(I_3 = -0{,}254\) A, \(I_2 = -0{,}425\) A. Los negativos dicen que \(I_2\) en realidad baja por el medio e \(I_3\) sube por la de 25 Ω.</li><li><b>Control con nudos:</b> \(V_{arriba} = -0{,}52\) V y \(\dfrac{6 - V}{38} + \dfrac{-12 - V}{27} = \dfrac{V - 8}{33{,}6}\) ✓.</li></ol>
+      <p class="note">La foto está borrosa: si alguna polaridad está al revés, el método es el mismo y cambia el signo de esa fem.</p><div class="answer">\(I_1 \approx 0{,}17\) A · \(I_2 \approx -0{,}43\) A · \(I_3 \approx -0{,}25\) A</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p5-2022">
+    <div class="feat-tag">P5 Kirchhoff · problema 6 de 6</div>
+    <h3>Final 2022 · puente de Wheatstone equilibrado (175, 250 y 400 Ω)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">Final 24/11/2022, 1er turno (fotos de Celeste, pág. 10)</a>, Problema 3</p>
+    <a class="pg" href="media/ex/f22-3.webp" target="_blank" rel="noopener"><img src="media/ex/f22-3.webp" alt="Enunciado: Final 2022 · puente de Wheatstone equilibrado (175, 250 y 400 Ω)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Equilibrado: no pasa corriente por el galvanómetro y se puede sacar. Quedan dos ramas en paralelo.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(R_x \approx 571\) Ω · \(W \approx 1{,}03\) MJ</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(R_1R_x = R_2R_3 \Rightarrow R_x = \dfrac{250\cdot400}{175} = 571\) Ω.</li><li><b>Req:</b> ramas \(R_1 + R_3 = 575\) Ω y \(R_2 + R_x = 821\) Ω en paralelo: \(R_{eq} = 338\) Ω.</li><li><b>b)</b> \(P = \varepsilon^2/R_{eq} = 220^2/338 = 143\) W; \(W = 143\cdot7200 = 1{,}03\times10^6\) J (0,29 kWh).</li></ol>
+      <div class="answer">\(R_x \approx 571\) Ω · \(W \approx 1{,}03\) MJ</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p6">
+  <div class="sec-head"><h2>P6 · Campo magnético de corrientes (rectas, espiras, toroide, solenoide)</h2><span class="tag">11 problemas: está en todos los 2º parciales y finales</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    
+<p class="lead2">Para cada conductor: módulo con la fórmula, dirección con la <b>regla de la mano derecha</b> (pulgar = corriente, dedos = B). En vectores: \(\hat B = \hat u_I \times \hat r\).</p>
+<div class="formula fwrap"><span class="fpart">\(\displaystyle B_{recto} = \frac{\mu_0 I}{2\pi r}\)</span><span class="fpart">\(\displaystyle B_{espira,\,centro} = \frac{\mu_0 I}{2R}\)</span><span class="fpart">\(\displaystyle B_{lado} = \frac{\mu_0 I}{4\pi a}(\operatorname{sen}\theta_1 + \operatorname{sen}\theta_2)\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\mu_0 = 4\pi\times10^{-7}\) T·m/A (así \(\mu_0/2\pi = 2\times10^{-7}\))</li><li>\(I\): corriente [A]; \(r\): distancia perpendicular al conductor [m]</li><li>\(R\): radio de la espira; \(a\): distancia del punto al tramo recto; \(\theta_{1,2}\): ángulos a los extremos del tramo</li></ul></div></details><div class="formula fwrap"><span class="fpart">\(\displaystyle B_{toroide} = \frac{\mu_0 N I}{2\pi r}\)</span><span class="fpart">\(\displaystyle B_{solenoide} = \mu_0\,n\,I\)</span><span class="fpart">\(\displaystyle H = nI\)</span><span class="fpart">\(\displaystyle M = \chi H\)</span><span class="fpart">\(\displaystyle B = \mu_0(H + M) = \mu_0(1+\chi)H\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(N\): número de vueltas; \(n = N/L\): vueltas por metro</li><li>\(H\): excitación magnética [A/m]; \(M\): magnetización [A/m]; \(\chi\): susceptibilidad (sin unidad)</li></ul></div></details>
+<ul><li><b>Punto donde se anula</b> entre dos rectos: corrientes <b>iguales</b> de sentido → entre los dos; <b>opuestas</b> → afuera, del lado de la menor. Igualar \(I_1/x = I_2/(d \mp x)\).</li>
+<li>⊙ saliente: B gira antihorario; ⊗ entrante: horario.</li></ul>
+  </div>
+  <div class="sheet problem feat" id="p6-2025">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 1 de 10</div>
+    <h3>2º parcial 2025 · I1 = 3 A ⊗ en el origen e I2 = 5 A ⊙ en (0, 2, 0); B en P(0, −1, 0)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 1 · resolución larga en la guía de la <a href="../unidad-06/index.html">Unidad VI</a></p>
+    <a class="pg" href="media/ex/p2-2025-1.webp" target="_blank" rel="noopener"><img src="media/ex/p2-2025-1.webp" alt="Enunciado: 2º parcial 2025 · I1 = 3 A ⊗ en el origen e I2 = 5 A ⊙ en (0, 2, 0); B en P(0, −1, 0)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">P está a 1 m de I1 y a 3 m de I2, del mismo lado de los dos.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(|\vec B_P| = 2{,}67\times10^{-7}\) T (sentido de B₁) · \(I_1 = 1{,}67\) A</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Módulos:</b> \(B_1 = 2\times10^{-7}\cdot3/1 = 6{,}0\times10^{-7}\) T; \(B_2 = 2\times10^{-7}\cdot5/3 = 3{,}33\times10^{-7}\) T.</li><li><b>Sentidos:</b> como las corrientes son opuestas y P está del mismo lado de las dos, los campos son opuestos (perpendiculares a la recta de los cables).</li><li><b>a)</b> \(B_P = 6{,}0 - 3{,}33 = 2{,}67\times10^{-7}\) T, con el sentido de \(\vec B_1\). Con los ejes del enunciado: \(\vec B_P = -2{,}67\times10^{-7}\,\hat\imath\) T.</li><li><b>b)</b> Para que se anule: \(I_1/1 = 5/3 \Rightarrow I_1 = 1{,}67\) A.</li></ol>
+      <div class="answer">\(|\vec B_P| = 2{,}67\times10^{-7}\) T (sentido de B₁) · \(I_1 = 1{,}67\) A</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-var">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 2 de 10</div>
+    <h3>Variante 2025 · I2 en (2, 0, 0) y P(−1, 0, 0)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">variante del 2º parcial 2025 (fotos de Celeste, pág. 3)</a>, Problema 1 (variante)</p>
+    <a class="pg" href="media/ex/cel-var-1.webp" target="_blank" rel="noopener"><img src="media/ex/cel-var-1.webp" alt="Enunciado: Variante 2025 · I2 en (2, 0, 0) y P(−1, 0, 0)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismas distancias (1 m y 3 m): mismos números, otra dirección.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec B_P = 2{,}67\times10^{-7}\,\hat\jmath\) T · \(I_1 = 1{,}67\) A</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>I1 ⊗:</b> \(\hat u = -\hat k\), \(\hat r = -\hat\imath\): \(\hat B_1 = (-\hat k)\times(-\hat\imath) = +\hat\jmath\); \(B_1 = 6{,}0\times10^{-7}\) T.</li><li><b>I2 ⊙:</b> \(\hat u = +\hat k\), \(\hat r = -\hat\imath\): \(\hat B_2 = \hat k\times(-\hat\imath) = -\hat\jmath\); \(B_2 = 3{,}33\times10^{-7}\) T.</li><li><b>a)</b> \(\vec B_P = 2{,}67\times10^{-7}\,\hat\jmath\) T. <b>b)</b> \(I_1 = 1{,}67\) A (la foto tiene las dos bien).</li></ol>
+      <div class="answer">\(\vec B_P = 2{,}67\times10^{-7}\,\hat\jmath\) T · \(I_1 = 1{,}67\) A</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-2023">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 3 de 10</div>
+    <h3>1er parcial 2023 · I1 = 10 A ⊙ en (3, 0) cm e I2 = 5 A ⊗ en (0, −1) cm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a>, Problema 5</p>
+    <a class="pg" href="media/ex/r23-5.webp" target="_blank" rel="noopener"><img src="media/ex/r23-5.webp" alt="Enunciado: 1er parcial 2023 · I1 = 10 A ⊙ en (3, 0) cm e I2 = 5 A ⊗ en (0, −1) cm" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Cada campo sale sobre un eje: I1 está sobre el eje x e I2 sobre el y.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec B_0 = (1{,}0\,\hat\imath - 0{,}67\,\hat\jmath)\times10^{-4}\) T, \(|B| \approx 1{,}2\times10^{-4}\) T · I2 en (1,5; 0) cm</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>I1:</b> \(B_1 = 2\times10^{-7}\cdot10/0{,}03 = 6{,}67\times10^{-5}\) T. Saliente, el origen está a su izquierda: \(\hat k\times(-\hat\imath) = -\hat\jmath\).</li><li><b>I2:</b> \(B_2 = 2\times10^{-7}\cdot5/0{,}01 = 1{,}0\times10^{-4}\) T. Entrante, el origen está arriba: \((-\hat k)\times\hat\jmath = +\hat\imath\).</li><li><b>a)</b> \(\vec B_0 = (1{,}0\times10^{-4}\,\hat\imath - 6{,}67\times10^{-5}\,\hat\jmath)\) T; \(|\vec B_0| = 1{,}20\times10^{-4}\) T.</li><li><b>b)</b> I2 tiene que dar \(+6{,}67\times10^{-5}\,\hat\jmath\): distancia \(r = 2\times10^{-7}\cdot5/6{,}67\times10^{-5} = 0{,}015\) m, y (entrante) el origen tiene que quedar a su izquierda: I2 en <b>(1,5; 0) cm</b>, entre el origen e I1.</li></ol>
+      <div class="answer">\(\vec B_0 = (1{,}0\,\hat\imath - 0{,}67\,\hat\jmath)\times10^{-4}\) T, \(|B| \approx 1{,}2\times10^{-4}\) T · I2 en (1,5; 0) cm</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-s09v2">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 4 de 10</div>
+    <h3>Final sep. 2020 v2 · 6 A y 4 A en el mismo sentido, a 40 cm: dónde B = 0</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 2 · P1</p>
+    <a class="pg" href="media/ex/s2-1.webp" target="_blank" rel="noopener"><img src="media/ex/s2-1.webp" alt="Enunciado: Final sep. 2020 v2 · 6 A y 4 A en el mismo sentido, a 40 cm: dónde B = 0" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Mismo sentido → el cero está entre los dos, más cerca del de menor corriente.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">Recta a 24 cm del de 6 A (16 cm del de 4 A)</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li>\(\dfrac{6}{x} = \dfrac{4}{0{,}4 - x} \Rightarrow 6(0{,}4 - x) = 4x \Rightarrow x = 0{,}24\) m.</li><li>Es una <b>recta paralela</b> a los cables, en su plano, a 24 cm del de 6 A (16 cm del de 4 A). Fuera de ese plano no se anula.</li></ol>
+      <div class="answer">Recta a 24 cm del de 6 A (16 cm del de 4 A)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-s09v1">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 5 de 10</div>
+    <h3>Final sep. 2020 · dos cables ⊙ de 25 A: B en P, fuerza sobre una carga y fuerza por metro</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 1 · P1 (igual en la 3) · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/s1-1.webp" target="_blank" rel="noopener"><img src="media/ex/s1-1.webp" alt="Enunciado: Final sep. 2020 · dos cables ⊙ de 25 A: B en P, fuerza sobre una carga y fuerza por metro" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Poné el cable de arriba en el origen, el de abajo en (0, −10) cm y P en (10, 0) cm.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec B_P = (-2{,}5\,\hat\imath + 7{,}5\,\hat\jmath)\times10^{-5}\) T · \(|F| \approx 1{,}9\times10^{-17}\) N · \(F/l = 1{,}25\times10^{-3}\) N/m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Cable de arriba:</b> \(r = 0{,}1\) m, \(B = 5{,}0\times10^{-5}\) T; P a la derecha de un saliente: \(+\hat\jmath\).</li><li><b>Cable de abajo:</b> \(\vec r = (0{,}1;\,0{,}1)\), \(r = 0{,}141\) m, \(B = 3{,}54\times10^{-5}\) T; dirección \(\hat k\times(\hat\imath+\hat\jmath)/\sqrt2 = (-\hat\imath + \hat\jmath)/\sqrt2\): \((-2{,}5\,\hat\imath + 2{,}5\,\hat\jmath)\times10^{-5}\) T.</li><li><b>a)</b> \(\vec B_P = (-2{,}5\,\hat\imath + 7{,}5\,\hat\jmath)\times10^{-5}\) T, \(|B| = 7{,}9\times10^{-5}\) T.</li><li><b>b)</b> \(\vec F = e\,\vec v\times\vec B\), \(\vec v = 1{,}5\times10^6\,\hat k\): \(\vec F = (-1{,}8\,\hat\imath - 0{,}6\,\hat\jmath)\times10^{-17}\) N, \(|F| = 1{,}9\times10^{-17}\) N.</li><li><b>c)</b> \(F/l = \dfrac{\mu_0 I^2}{2\pi d} = \dfrac{2\times10^{-7}\cdot625}{0{,}1} = 1{,}25\times10^{-3}\) N/m, de atracción (mismo sentido): el de abajo es tirado hacia arriba.</li></ol>
+      <div class="answer">\(\vec B_P = (-2{,}5\,\hat\imath + 7{,}5\,\hat\jmath)\times10^{-5}\) T · \(|F| \approx 1{,}9\times10^{-17}\) N · \(F/l = 1{,}25\times10^{-3}\) N/m</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-s09v4">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 6 de 10</div>
+    <h3>Final sep. 2020 v4 · 5 A por el eje x (hacia −x) y 3 A por el eje y: B en (2, 0, 2) m</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 4 · P1</p>
+    <a class="pg" href="media/ex/s4-1.webp" target="_blank" rel="noopener"><img src="media/ex/s4-1.webp" alt="Enunciado: Final sep. 2020 v4 · 5 A por el eje x (hacia −x) y 3 A por el eje y: B en (2, 0, 2) m" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Para cada cable, \(\vec r\) es el vector perpendicular desde el eje hasta el punto: para el eje x es (0, 0, 2); para el eje y es (2, 0, 2).</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec B = (1{,}5\,\hat\imath + 5\,\hat\jmath - 1{,}5\,\hat k)\times10^{-7}\) T · \(|B| \approx 5{,}4\times10^{-7}\) T</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Cable en x</b> (\(\hat u = -\hat\imath\)): \(\vec r = (0,0,2)\), \(r = 2\) m, \(B = 2\times10^{-7}\cdot5/2 = 5\times10^{-7}\) T; dirección \((-\hat\imath)\times\hat k = +\hat\jmath\).</li><li><b>Cable en y</b> (\(\hat u = \hat\jmath\)): \(\vec r = (2,0,2)\), \(r = 2{,}83\) m, \(B = 2{,}12\times10^{-7}\) T; dirección \(\hat\jmath\times(\hat\imath + \hat k)/\sqrt2 = (\hat\imath - \hat k)/\sqrt2\): \((1{,}5\,\hat\imath - 1{,}5\,\hat k)\times10^{-7}\) T.</li><li><b>Total:</b> \(\vec B = (1{,}5\,\hat\imath + 5{,}0\,\hat\jmath - 1{,}5\,\hat k)\times10^{-7}\) T, \(|B| = 5{,}4\times10^{-7}\) T.</li></ol>
+      <div class="answer">\(\vec B = (1{,}5\,\hat\imath + 5\,\hat\jmath - 1{,}5\,\hat k)\times10^{-7}\) T · \(|B| \approx 5{,}4\times10^{-7}\) T</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-2026sq">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 7 de 10</div>
+    <h3>2º parcial 2026 · espira cuadrada de 2 cm con 15 A: B en el centro (Biot-Savart)</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a>, Problema 2 · resolución larga en la guía de la <a href="../unidad-06/index.html">Unidad VI</a></p>
+    <a class="pg" href="media/ex/p26-2.webp" target="_blank" rel="noopener"><img src="media/ex/p26-2.webp" alt="Enunciado: 2º parcial 2026 · espira cuadrada de 2 cm con 15 A: B en el centro (Biot-Savart)" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Cada lado es un tramo recto finito visto desde su punto medio a 1 cm, con ángulos de 45°.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(B \approx 8{,}5\times10^{-4}\) T, saliente</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Un lado:</b> \(a = 0{,}01\) m, \(\theta_1 = \theta_2 = 45°\): \(B_{lado} = \dfrac{10^{-7}\cdot15}{0{,}01}(2\operatorname{sen}45°) = 2{,}12\times10^{-4}\) T.</li><li><b>Cuatro lados</b> (todos suman en el mismo sentido): \(B = 4\cdot2{,}12\times10^{-4} = 8{,}5\times10^{-4}\) T.</li><li><b>Sentido:</b> con la corriente antihoraria del dibujo, saliente (\(+\hat k\)).</li></ol>
+      <div class="answer">\(B \approx 8{,}5\times10^{-4}\) T, saliente</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-2026tor">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 8 de 10</div>
+    <h3>2º parcial 2026 · toroide de 200 espiras (11 y 13 cm) con 15 A</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a>, Problema 3 · resolución larga en la guía de la <a href="../unidad-06/index.html">Unidad VI</a></p>
+    <a class="pg" href="media/ex/p26-3.webp" target="_blank" rel="noopener"><img src="media/ex/p26-3.webp" alt="Enunciado: 2º parcial 2026 · toroide de 200 espiras (11 y 13 cm) con 15 A" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Ampère con una circunferencia de radio r: \(B\,2\pi r = \mu_0 I_{enc}\).</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(B = 5\) mT en el radio medio · \(B = 0\) adentro del hueco</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> Radio medio \(r = 0{,}12\) m; \(I_{enc} = NI\): \(B = \dfrac{\mu_0NI}{2\pi r} = \dfrac{2\times10^{-7}\cdot200\cdot15}{0{,}12} = 5{,}0\times10^{-3}\) T.</li><li><b>b)</b> Para \(r < 11\) cm la circunferencia no encierra corriente: \(B = 0\).</li></ol>
+      <div class="answer">\(B = 5\) mT en el radio medio · \(B = 0\) adentro del hueco</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-s09v2b">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 9 de 10</div>
+    <h3>Final sep. 2020 v2 · carga de 4 µC girando a 15 rpm en un círculo de 40 cm</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versión 2 · P2</p>
+    <a class="pg" href="media/ex/s2-2.webp" target="_blank" rel="noopener"><img src="media/ex/s2-2.webp" alt="Enunciado: Final sep. 2020 v2 · carga de 4 µC girando a 15 rpm en un círculo de 40 cm" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Una carga que da vueltas es una corriente: carga por segundo que pasa por un punto.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(B \approx 3{,}1\times10^{-12}\) T</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Corriente:</b> \(f = 15/60 = 0{,}25\) Hz; \(I = qf = 4\times10^{-6}\cdot0{,}25 = 1{,}0\times10^{-6}\) A.</li><li><b>Centro de la espira:</b> \(R = 0{,}2\) m, \(B = \dfrac{\mu_0 I}{2R} = \dfrac{4\pi\times10^{-7}\cdot10^{-6}}{0{,}4} = 3{,}1\times10^{-12}\) T, perpendicular al plano.</li></ol>
+      <div class="answer">\(B \approx 3{,}1\times10^{-12}\) T</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p6-v1sol">
+    <div class="feat-tag">P6 Campo B de corrientes · problema 10 de 10</div>
+    <h3>Final 2020 v1 · solenoides de 1000 vueltas y 0,5 m con 2 A, sin núcleo y con χ = 500</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a>, V1 T1 P6 · resolución larga en la guía de la <a href="../unidad-09/index.html">Unidad IX</a></p>
+    <a class="pg" href="media/ex/v1-p6.webp" target="_blank" rel="noopener"><img src="media/ex/v1-p6.webp" alt="Enunciado: Final 2020 v1 · solenoides de 1000 vueltas y 0,5 m con 2 A, sin núcleo y con χ = 500" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">H depende solo de las corrientes de conducción: es el mismo en los dos.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(H = 4000\) A/m (los dos) · vacío: \(B = 5\) mT, \(M = 0\) · núcleo: \(M = 2\times10^6\) A/m, \(B \approx 2{,}5\) T</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>H (los dos):</b> \(n = 1000/0{,}5 = 2000\) m⁻¹; \(H = nI = 4000\) A/m.</li><li><b>Sin núcleo:</b> \(M = 0\); \(B = \mu_0H = 5{,}0\times10^{-3}\) T.</li><li><b>Con núcleo:</b> \(M = \chi H = 2{,}0\times10^6\) A/m; \(B = \mu_0(1+\chi)H = 2{,}52\) T.</li><li><b>Dibujo:</b> los tres vectores sobre el eje del solenoide, mismo sentido (regla de la mano derecha con la corriente).</li></ol>
+      <div class="answer">\(H = 4000\) A/m (los dos) · vacío: \(B = 5\) mT, \(M = 0\) · núcleo: \(M = 2\times10^6\) A/m, \(B \approx 2{,}5\) T</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p7">
+  <div class="sec-head"><h2>P7 · Partícula cargada en E y B: aceleración, selector y radio</h2><span class="tag">5 veces: 2º parcial 2025, 1er parcial 2023 y las versiones del final de sep. 2020</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle q\,\Delta V = \tfrac12 m v^2\)</span><span class="fpart">\(\displaystyle \vec F = q(\vec E + \vec v\times\vec B)\)</span><span class="fpart">\(\displaystyle \text{sin desviarse: } E = vB\)</span><span class="fpart">\(\displaystyle r = \frac{mv}{|q|B}\)</span><span class="fpart">\(\displaystyle T = \frac{2\pi m}{|q|B}\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(q\): carga con signo (electrón \(-1{,}6\times10^{-19}\) C); \(m\): masa [kg] (electrón \(9{,}1\times10^{-31}\))</li><li>\(\Delta V\): tensión que la acelera [V]; 1 eV = \(1{,}6\times10^{-19}\) J</li><li>\(\vec E\) [N/C = V/m]; \(\vec B\) [T]; \(\vec v\) [m/s]</li><li>\(r\): radio de la órbita [m]; \(T\): período [s], no depende de v</li></ul></div></details>
+<ul><li>Un electrón que gana energía va de menor a mayor potencial: la placa de llegada es la <b>+</b>.</li>
+<li>Selector: \(\vec E = -\vec v\times\vec B\) (para cualquier signo de carga).</li>
+<li>Sentido de giro: \(\vec F = q\,\vec v\times\vec B\) apunta al centro. Para el electrón, al revés que para una carga +.</li></ul>
+  </div>
+  <div class="sheet problem feat" id="p7-2025">
+    <div class="feat-tag">P7 Partícula en E y B · problema 1 de 3</div>
+    <h3>2º parcial 2025 · electrón de 350 eV que entra en B = 0,2 T: E para que no se desvíe</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 2 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/p2-2025-2.webp" target="_blank" rel="noopener"><img src="media/ex/p2-2025-2.webp" alt="Enunciado: 2º parcial 2025 · electrón de 350 eV que entra en B = 0,2 T: E para que no se desvíe" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Primero la rapidez con la energía; después E = vB y la dirección con E = −v × B.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\Delta V_{AB} = -350\) V · \(\vec E = -2{,}22\times10^6\,\hat\jmath\) N/C</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> El electrón gana 350 eV yendo de A a B: \(\Delta V_{AB} = V_A - V_B = -350\) V (A negativa, B positiva).</li><li><b>Rapidez:</b> \(v = \sqrt{2\cdot350\cdot1{,}6\times10^{-19}/9{,}1\times10^{-31}} = 1{,}11\times10^7\) m/s.</li><li><b>b)</b> \(E = vB = 1{,}11\times10^7\cdot0{,}2 = 2{,}22\times10^6\) N/C. Con \(\vec v = v\,\hat\imath\) y \(\vec B = -B\,\hat k\): \(\vec v\times\vec B = vB\,\hat\jmath\), entonces \(\vec E = -2{,}22\times10^6\,\hat\jmath\) N/C (hacia abajo).</li><li><b>Control:</b> fuerza eléctrica sobre el electrón \(-e\vec E\) hacia arriba; magnética \(-e\,\vec v\times\vec B\) hacia abajo ✓.</li></ol>
+      <div class="answer">\(\Delta V_{AB} = -350\) V · \(\vec E = -2{,}22\times10^6\,\hat\jmath\) N/C</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p7-2023">
+    <div class="feat-tag">P7 Partícula en E y B · problema 2 de 3</div>
+    <h3>1er parcial 2023 · electrón de 350 eV en B = 2 T: trayectoria y fuerza</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2023-2c-1er-parcial-practico-reparcializado.pdf" target="_blank" rel="noopener">1er parcial práctico 2023 (reparcializado)</a>, Problema 4</p>
+    <a class="pg" href="media/ex/r23-4.webp" target="_blank" rel="noopener"><img src="media/ex/r23-4.webp" alt="Enunciado: 1er parcial 2023 · electrón de 350 eV en B = 2 T: trayectoria y fuerza" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Sin campo eléctrico, la fuerza magnética es siempre perpendicular a la velocidad: movimiento circular.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\Delta V = 350\) V · \(F \approx 3{,}55\times10^{-12}\) N, circunferencia de \(r \approx 32\ \mu\)m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> Igual que el 2025: \(\Delta V = 350\) V, placa B positiva.</li><li><b>Fuerza:</b> \(F = evB = 1{,}6\times10^{-19}\cdot1{,}11\times10^7\cdot2 = 3{,}55\times10^{-12}\) N (mismo módulo en toda la trayectoria).</li><li><b>Radio:</b> \(r = \dfrac{mv}{eB} = \dfrac{9{,}1\times10^{-31}\cdot1{,}11\times10^7}{1{,}6\times10^{-19}\cdot2} = 3{,}2\times10^{-5}\) m.</li><li><b>Dibujo:</b> entra hacia la derecha con B entrante: \(-e(\hat\imath\times(-\hat k)) = -e\,\hat\jmath\): la fuerza apunta hacia abajo. Describe media circunferencia hacia abajo (sentido horario) y en cada punto la fuerza apunta al centro.</li></ol>
+      <div class="answer">\(\Delta V = 350\) V · \(F \approx 3{,}55\times10^{-12}\) N, circunferencia de \(r \approx 32\ \mu\)m</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p7-s09">
+    <div class="feat-tag">P7 Partícula en E y B · problema 3 de 3</div>
+    <h3>Final sep. 2020 · haz de electrones con B = 0,4 T y v = 2×10⁵ m/s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-09-final-problemas.pdf" target="_blank" rel="noopener">Final de septiembre 2020 (4 versiones)</a>, Versiones 1, 3 y 4 · P2/P3 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/s1-2.webp" target="_blank" rel="noopener"><img src="media/ex/s1-2.webp" alt="Enunciado: Final sep. 2020 · haz de electrones con B = 0,4 T y v = 2×10⁵ m/s" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">En la versión 4 dice 2×10⁻⁵ m/s: es una errata, es 2×10⁵.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(E = 8\times10^4\) V/m · \(r \approx 2{,}8\times10^{-6}\) m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Selector:</b> \(E = vB = 2\times10^5\cdot0{,}4 = 8\times10^4\) V/m, perpendicular a v y a B.</li><li><b>Sin E:</b> \(r = \dfrac{mv}{eB} = \dfrac{9{,}1\times10^{-31}\cdot2\times10^5}{1{,}6\times10^{-19}\cdot0{,}4} = 2{,}8\times10^{-6}\) m.</li><li><b>Esquema:</b> por ejemplo \(\vec v = v\hat\imath\), \(\vec B = B\hat k\) → \(\vec E = -\vec v\times\vec B = vB\,\hat\jmath\).</li></ol>
+      <div class="answer">\(E = 8\times10^4\) V/m · \(r \approx 2{,}8\times10^{-6}\) m</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p8">
+  <div class="sec-head"><h2>P8 · Inducción: Faraday-Lenz</h2><span class="tag">3 veces: 2º parcial 2025, 2º parcial 2026 y final 2020 v1</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle \Phi = B\,A\cos\theta\)</span><span class="fpart">\(\displaystyle \varepsilon = -N\frac{d\Phi}{dt}\)</span><span class="fpart">\(\displaystyle \varepsilon_{media} = N\frac{|\Delta\Phi|}{\Delta t}\)</span><span class="fpart">\(\displaystyle \varepsilon = B\,L\,v\)</span><span class="fpart">\(\displaystyle I = \frac{\varepsilon}{R}\)</span><span class="fpart">\(\displaystyle F = B\,I\,L\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\Phi\): flujo [Wb = T·m²]; \(A\): área de una espira [m²]; \(\theta\): ángulo entre \(\vec B\) y la normal de la espira</li><li>\(N\): número de espiras; \(\varepsilon\): fem inducida [V]</li><li>\(L\): largo del lado que corta las líneas; \(v\): rapidez [m/s]</li><li>\(R\): resistencia del bobinado [Ω]; \(F\): fuerza magnética sobre el lado que está en el campo</li></ul></div></details>
+<p class="key">Lenz: la corriente inducida crea un campo que se opone al <b>cambio</b> del flujo. Flujo que crece → B inducido al revés que B; flujo que baja → B inducido igual que B. Después, mano derecha para el sentido de la corriente.</p>
+  </div>
+  <div class="sheet problem feat" id="p8-2025">
+    <div class="feat-tag">P8 Faraday · problema 1 de 3</div>
+    <h3>2º parcial 2025 · 100 espiras de 20 cm en B = (4t² + 5t + 7) T hacia −x</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 3 · resolución larga en la guía de la <a href="../unidad-08/index.html">Unidad VIII</a></p>
+    <a class="pg" href="media/ex/p2-2025-3.webp" target="_blank" rel="noopener"><img src="media/ex/p2-2025-3.webp" alt="Enunciado: 2º parcial 2025 · 100 espiras de 20 cm en B = (4t² + 5t + 7) T hacia −x" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">La espira está en el plano yz: su normal es x y B es paralelo a la normal (θ = 0).</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(|\varepsilon| \approx 1{,}07\times10^3\) V · \(I \approx 214\) A, antihoraria vista desde +x</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Área:</b> \(A = \pi(0{,}2)^2 = 0{,}126\) m².</li><li><b>a)</b> \(\dfrac{dB}{dt} = 8t + 5 = 85\) T/s en \(t = 10\) s; \(|\varepsilon| = NA\dfrac{dB}{dt} = 100\cdot0{,}126\cdot85 = 1{,}07\times10^3\) V.</li><li><b>b)</b> \(I = 1068/5 = 214\) A.</li><li><b>Sentido:</b> el flujo hacia −x crece; la corriente crea B hacia +x: <b>antihoraria vista desde +x</b> (mirando desde la punta del eje x).</li></ol>
+      <div class="answer">\(|\varepsilon| \approx 1{,}07\times10^3\) V · \(I \approx 214\) A, antihoraria vista desde +x</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p8-2026">
+    <div class="feat-tag">P8 Faraday · problema 2 de 3</div>
+    <h3>2º parcial 2026 · espira de 6 × 4 cm que gira 90° en 5 ms en B = 1,2 T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a>, Problema 5</p>
+    <a class="pg" href="media/ex/p26-5.webp" target="_blank" rel="noopener"><img src="media/ex/p26-5.webp" alt="Enunciado: 2º parcial 2026 · espira de 6 × 4 cm que gira 90° en 5 ms en B = 1,2 T" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">En una posición el flujo es máximo (B perpendicular a la espira) y en la otra es cero. La fem media es ΔΦ/Δt.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\Phi_{máx} = 2{,}88\times10^{-3}\) Wb y \(\Phi = 0\) · \(\varepsilon_{media} = 0{,}576\) V · \(I = 5{,}76\) A</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(A = 0{,}06\cdot0{,}04 = 2{,}4\times10^{-3}\) m². Posición con B perpendicular a la espira: \(\Phi = BA = 1{,}2\cdot2{,}4\times10^{-3} = 2{,}88\times10^{-3}\) Wb. Posición con B paralelo a la espira: \(\Phi = 0\).</li><li><b>b) Fórmula:</b> \(\Phi(\theta) = BA\cos\theta\), \(\varepsilon = -\dfrac{d\Phi}{dt} = BA\,\omega\operatorname{sen}\theta\), con \(\omega = \dfrac{\pi/2}{0{,}005} = 314\) rad/s.</li><li><b>fem media:</b> \(\varepsilon = \dfrac{|\Delta\Phi|}{\Delta t} = \dfrac{2{,}88\times10^{-3}}{5\times10^{-3}} = 0{,}576\) V (la máxima sería \(BA\omega = 0{,}90\) V).</li><li><b>Corriente:</b> \(I = 0{,}576/0{,}1 = 5{,}76\) A. Sentido (Lenz): mientras el flujo baja, la corriente circula de modo que su campo tenga el mismo sentido que \(\vec B\) a través de la espira.</li></ol>
+      <p class="note">Coincide con la resolución a mano del mismo PDF (pág. 4). Cuál de las dos posiciones es θ = 0° depende de cómo se lea el dibujo; los valores son esos dos.</p><div class="answer">\(\Phi_{máx} = 2{,}88\times10^{-3}\) Wb y \(\Phi = 0\) · \(\varepsilon_{media} = 0{,}576\) V · \(I = 5{,}76\) A</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p8-v1">
+    <div class="feat-tag">P8 Faraday · problema 3 de 3</div>
+    <h3>Final 2020 v1 · espira cuadrada de 20 cm que atraviesa B = 1,5 T a 4 m/s</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2020-pablo/06.jpg" target="_blank" rel="noopener">Final 2020 (versión 1)</a>, V1 T2 P5</p>
+    <a class="pg" href="media/ex/v1-p5.webp" target="_blank" rel="noopener"><img src="media/ex/v1-p5.webp" alt="Enunciado: Final 2020 v1 · espira cuadrada de 20 cm que atraviesa B = 1,5 T a 4 m/s" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Hay fem solo mientras cambia el flujo: cuando la espira está entrando o saliendo de la zona con campo.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">fem solo en 2 y 4: \(\varepsilon = 1{,}2\) V, \(I = 0{,}6\) A · \(F_{ext} = 0{,}18\) N hacia +x</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>c) Dónde hay fem:</b> en 1 y 5 (afuera) y en 3 (toda adentro) el flujo no cambia: \(\varepsilon = 0\). En 2 (entrando) y 4 (saliendo): \(\varepsilon = BLv = 1{,}5\cdot0{,}2\cdot4 = 1{,}2\) V.</li><li><b>Corriente:</b> \(I = 1{,}2/2 = 0{,}6\) A. En 2 el flujo saliente crece → corriente horaria; en 4 baja → antihoraria.</li><li><b>d) Fuerza:</b> sobre el lado que está en el campo, \(F = BIL = 1{,}5\cdot0{,}6\cdot0{,}2 = 0{,}18\) N, frena la espira. Para mantener v constante hay que empujar con 0,18 N hacia +x (sentido de \(\vec v\)) en las posiciones 2 y 4.</li></ol>
+      <div class="answer">fem solo en 2 y 4: \(\varepsilon = 1{,}2\) V, \(I = 0{,}6\) A · \(F_{ext} = 0{,}18\) N hacia +x</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p9">
+  <div class="sec-head"><h2>P9 · Fuerza entre conductores paralelos</h2><span class="tag">2 veces: 2º parcial 2025 y final de sep. 2020 (ese está en P6)</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle \frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d}\)</span><span class="fpart">\(\displaystyle \vec F = I\,\vec l\times\vec B\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(F/l\): fuerza por unidad de longitud [N/m]; \(I_1, I_2\): corrientes [A]; \(d\): distancia entre los cables [m]</li><li>\(\vec l\): vector largo del conductor, en el sentido de la corriente</li></ul></div></details>
+<p class="key">Mismo sentido → se atraen. Sentidos opuestos → se repelen. La fuerza sobre 1 y sobre 2 es la misma (acción y reacción).</p>
+  </div>
+  <div class="sheet problem feat" id="p9-2025">
+    <div class="feat-tag">P9 Fuerza entre conductores · problema 1 de 1</div>
+    <h3>2º parcial 2025 · I1 = 10 A e I2 = 7 A a 40 cm: dónde B = 0 y fuerza por metro</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 4 · resolución larga en la guía de la <a href="../unidad-06/index.html">Unidad VI</a></p>
+    <a class="pg" href="media/ex/p2-2025-4.webp" target="_blank" rel="noopener"><img src="media/ex/p2-2025-4.webp" alt="Enunciado: 2º parcial 2025 · I1 = 10 A e I2 = 7 A a 40 cm: dónde B = 0 y fuerza por metro" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">En el dibujo las dos corrientes van hacia la derecha.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(x \approx 0{,}235\) m del conductor 1 · \(F/l = 3{,}5\times10^{-5}\) N/m, de atracción</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> Mismo sentido → el cero está entre los dos: \(\dfrac{10}{x} = \dfrac{7}{0{,}4 - x} \Rightarrow x = \dfrac{4}{17} = 0{,}235\) m del conductor 1.</li><li><b>b)</b> \(F/l = \dfrac{2\times10^{-7}\cdot10\cdot7}{0{,}4} = 3{,}5\times10^{-5}\) N/m, de atracción: sobre 1 hacia 2 y sobre 2 hacia 1.</li><li><b>Ojo:</b> en la foto el alumno puso 1,33 m en a) y está mal: es el resultado de suponer que las corrientes son opuestas.</li></ol>
+      <div class="answer">\(x \approx 0{,}235\) m del conductor 1 · \(F/l = 3{,}5\times10^{-5}\) N/m, de atracción</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p10">
+  <div class="sec-head"><h2>P10 · Momento magnético, torque y fuerza sobre espiras</h2><span class="tag">4 veces: finales 2020 (libre y regular), 2º parcial 2025 y 2026</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle \vec\mu = N\,I\,\vec A\)</span><span class="fpart">\(\displaystyle \vec\tau = \vec\mu\times\vec B\)</span><span class="fpart">\(\displaystyle \tau = \mu B\operatorname{sen}\varphi\)</span><span class="fpart">\(\displaystyle F_{lado} = I\,L\,B\operatorname{sen}\alpha\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(\vec\mu\): momento magnético [A·m²], perpendicular a la espira, sentido con la mano derecha (dedos = corriente)</li><li>\(N\): espiras; \(I\): corriente [A]; \(A\): área de una espira [m²]</li><li>\(\vec\tau\): torque [N·m]; \(\varphi\): ángulo entre \(\vec\mu\) y \(\vec B\)</li><li>\(\alpha\): ángulo entre el lado y \(\vec B\)</li></ul></div></details>
+<ul><li>Espira en el plano xy recorrida en sentido <b>horario</b> (mirando desde +z): \(\vec\mu = -\mu\hat k\). Antihoraria: \(+\hat k\).</li>
+<li>B paralelo al plano de la espira → \(\varphi = 90°\) → torque máximo. Si dan "espira a 30° del campo", \(\varphi = 60°\).</li>
+<li>Circunferencia \(c\): \(r = c/2\pi\), \(A = c^2/4\pi\).</li></ul>
+  </div>
+  <div class="sheet problem feat" id="p10-2025">
+    <div class="feat-tag">P10 Torque sobre espira · problema 1 de 4</div>
+    <h3>2º parcial 2025 · espira de 2 cm de circunferencia, 17 mA, B = 0,8 T paralelo al plano</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/lazarte-maglione-2025/2do-parcial-practico.jpg" target="_blank" rel="noopener">2º parcial práctico 2025 (Lazarte-Maglione)</a>, Problema 5 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/p2-2025-5.webp" target="_blank" rel="noopener"><img src="media/ex/p2-2025-5.webp" alt="Enunciado: 2º parcial 2025 · espira de 2 cm de circunferencia, 17 mA, B = 0,8 T paralelo al plano" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">2 cm es la circunferencia, no el radio.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\mu \approx 5{,}4\times10^{-7}\) A·m² · \(\tau \approx 4{,}3\times10^{-7}\) N·m (máximo)</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Área:</b> \(r = 0{,}02/2\pi = 3{,}18\times10^{-3}\) m; \(A = \pi r^2 = 3{,}18\times10^{-5}\) m².</li><li><b>a)</b> \(\mu = IA = 0{,}017\cdot3{,}18\times10^{-5} = 5{,}4\times10^{-7}\) A·m², perpendicular a la espira (por ejemplo \(+\hat k\) si la espira está en xy y gira antihoraria).</li><li><b>b)</b> B paralelo al plano → perpendicular a \(\vec\mu\): \(\tau = \mu B = 5{,}4\times10^{-7}\cdot0{,}8 = 4{,}3\times10^{-7}\) N·m. Con \(\vec B = 0{,}8\,\hat\jmath\): \(\vec\tau = \mu B(\hat k\times\hat\jmath) = -4{,}3\times10^{-7}\,\hat\imath\) N·m.</li><li><b>Ojo:</b> en la foto le tacharon las respuestas por no darlas como vectores.</li></ol>
+      <div class="answer">\(\mu \approx 5{,}4\times10^{-7}\) A·m² · \(\tau \approx 4{,}3\times10^{-7}\) N·m (máximo)</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p10-libre">
+    <div class="feat-tag">P10 Torque sobre espira · problema 2 de 4</div>
+    <h3>Final libre 2020 · bobinado rectangular de 100 espiras, 2 A, en B = 3,5 T según y</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a>, V2 T1 P5 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/libre-p5.webp" target="_blank" rel="noopener"><img src="media/ex/libre-p5.webp" alt="Enunciado: Final libre 2020 · bobinado rectangular de 100 espiras, 2 A, en B = 3,5 T según y" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Medí el rectángulo en el gráfico: de x = 1 a 5 cm y de y = 1 a 3 cm.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec\mu = -0{,}16\,\hat k\) A·m² · \(\vec\tau = 0{,}56\,\hat\imath\) N·m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>Área:</b> \(A = 0{,}04\cdot0{,}02 = 8\times10^{-4}\) m².</li><li><b>a)</b> \(\mu = NIA = 100\cdot2\cdot8\times10^{-4} = 0{,}16\) A·m². La corriente gira en sentido horario: \(\vec\mu = -0{,}16\,\hat k\) A·m² (entrante).</li><li><b>b)</b> \(\vec\tau = \vec\mu\times\vec B = (-0{,}16\,\hat k)\times(3{,}5\,\hat\jmath) = +0{,}56\,\hat\imath\) N·m.</li></ol>
+      <div class="answer">\(\vec\mu = -0{,}16\,\hat k\) A·m² · \(\vec\tau = 0{,}56\,\hat\imath\) N·m</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p10-regular">
+    <div class="feat-tag">P10 Torque sobre espira · problema 3 de 4</div>
+    <h3>Final regular 2020 · bobina circular de 100 espiras de 30 cm, 2 A, B = 1,5 T según y</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-regular.jpg" target="_blank" rel="noopener">Final regular 2020 (versión 2)</a>, V2 T2 P5 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/regular-p5.webp" target="_blank" rel="noopener"><img src="media/ex/regular-p5.webp" alt="Enunciado: Final regular 2020 · bobina circular de 100 espiras de 30 cm, 2 A, B = 1,5 T según y" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">La corriente baja por el lado derecho: sentido horario.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(\vec\mu = -56{,}5\,\hat k\) A·m² · \(\vec\tau = 84{,}8\,\hat\imath\) N·m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> \(\mu = NI\pi R^2 = 100\cdot2\cdot\pi\cdot0{,}09 = 56{,}5\) A·m²; horaria → \(\vec\mu = -56{,}5\,\hat k\) A·m².</li><li><b>b)</b> \(\vec\tau = (-56{,}5\,\hat k)\times(1{,}5\,\hat\jmath) = +84{,}8\,\hat\imath\) N·m.</li></ol>
+      <div class="answer">\(\vec\mu = -56{,}5\,\hat k\) A·m² · \(\vec\tau = 84{,}8\,\hat\imath\) N·m</div>
+    </div></details>
+  </div>
+  <div class="sheet problem feat" id="p10-2026">
+    <div class="feat-tag">P10 Torque sobre espira · problema 4 de 4</div>
+    <h3>2º parcial 2026 · espira de 6 × 4 cm con 10 A a 30° de B = 0,8 T</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/2026-05-2do-parcial-practico.pdf" target="_blank" rel="noopener">2º parcial práctico mayo 2026 (Bovina)</a>, Problema 4 · resolución larga en la guía de la <a href="../unidad-07/index.html">Unidad VII</a></p>
+    <a class="pg" href="media/ex/p26-4.webp" target="_blank" rel="noopener"><img src="media/ex/p26-4.webp" alt="Enunciado: 2º parcial 2026 · espira de 6 × 4 cm con 10 A a 30° de B = 0,8 T" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Los lados a quedan perpendiculares a B; los lados b reciben fuerzas que se anulan.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">\(F = 0{,}48\) N en cada lado a · \(\mu = 0{,}024\) A·m² · \(\tau \approx 1{,}7\times10^{-2}\) N·m</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>a)</b> En cada lado a: \(F = IaB = 10\cdot0{,}06\cdot0{,}8 = 0{,}48\) N, iguales y opuestas en los dos lados (forman una cupla).</li><li><b>b)</b> \(\mu = IA = 10\cdot0{,}06\cdot0{,}04 = 0{,}024\) A·m².</li><li><b>Torque:</b> la espira está a 30° de B, así que \(\vec\mu\) está a 60°: \(\tau = \mu B\operatorname{sen}60° = 0{,}024\cdot0{,}8\cdot0{,}866 = 1{,}66\times10^{-2}\) N·m. Mismo resultado con la cupla: \(F\cdot b\cos30°\).</li></ol>
+      <div class="answer">\(F = 0{,}48\) N en cada lado a · \(\mu = 0{,}024\) A·m² · \(\tau \approx 1{,}7\times10^{-2}\) N·m</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block tema" id="p11">
+  <div class="sec-head"><h2>P11 · Corriente alterna: R, L y C por separado</h2><span class="tag">1 vez: final libre 2020</span></div>
+  <div class="sheet receta">
+    <h3 class="nocheck">Receta y fórmulas</h3>
+    <div class="formula fwrap"><span class="fpart">\(\displaystyle \omega = 2\pi f\)</span><span class="fpart">\(\displaystyle X_L = \omega L\)</span><span class="fpart">\(\displaystyle X_C = \frac{1}{\omega C}\)</span><span class="fpart">\(\displaystyle Z = \sqrt{R^2 + (X_L - X_C)^2}\)</span><span class="fpart">\(\displaystyle I_{ef} = \frac{V_{ef}}{Z}\)</span></div><details class="symbols"><summary>¿Qué es cada letra?</summary><div class="inner"><ul><li>\(f\): frecuencia [Hz]; \(\omega\): pulsación [rad/s]</li><li>\(X_L, X_C\): reactancias inductiva y capacitiva [Ω]; \(L\) [H], \(C\) [F]</li><li>\(Z\): impedancia [Ω]; \(V_{ef}, I_{ef}\): valores eficaces (\(V_{máx} = \sqrt2V_{ef}\))</li></ul></div></details>
+<p class="key">En continua (\(f = 0\)): la bobina ideal es un cortocircuito (\(X_L = 0\)) y el capacitor un circuito abierto (\(X_C \to \infty\)): pasa corriente solo mientras se carga.</p>
+  </div>
+  <div class="sheet problem feat" id="p11-libre">
+    <div class="feat-tag">P11 Alterna · problema 1 de 1</div>
+    <h3>Final libre 2020 · R = 100 Ω, L = 50 mH y C = 100 µF, cada uno a 220 V y 50 Hz</h3>
+    <p class="src">Fuente: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/finales/2020-final-libre.jpg" target="_blank" rel="noopener">Final libre 2020 (versión 2)</a>, V2 T1 P6 · resolución larga en la guía de la <a href="../unidad-10/index.html">Unidad X</a></p>
+    <a class="pg" href="media/ex/libre-p6.webp" target="_blank" rel="noopener"><img src="media/ex/libre-p6.webp" alt="Enunciado: Final libre 2020 · R = 100 Ω, L = 50 mH y C = 100 µF, cada uno a 220 V y 50 Hz" loading="lazy"></a>
+    <details class="hint"><summary>Pista</summary><div class="inner">Cada circuito tiene un solo elemento: Z es R, X_L o X_C.</div></details>
+    <details class="res"><summary>Ver solo el resultado</summary><div class="inner"><div class="answer">R: 100 Ω, 2,2 A · L: 15,7 Ω, 14 A · C: 31,8 Ω, 6,9 A · en continua: 2,2 A, cortocircuito, 0</div></div></details>
+    <details><summary>Resolución paso a paso</summary><div class="inner">
+      <ol class="steps"><li><b>ω</b> \(= 2\pi\cdot50 = 314\) rad/s.</li><li><b>R:</b> \(Z = 100\) Ω, \(I = 2{,}2\) A (en fase).</li><li><b>L:</b> \(X_L = 314\cdot0{,}05 = 15{,}7\) Ω, \(I = 14{,}0\) A (atrasa 90°).</li><li><b>C:</b> \(X_C = 1/(314\cdot10^{-4}) = 31{,}8\) Ω, \(I = 6{,}9\) A (adelanta 90°).</li><li><b>b) Con 220 V de continua:</b> R → 2,2 A igual; L → cortocircuito (solo la limita la protección de la fuente); C → pico de carga y después 0.</li></ol>
+      <div class="answer">R: 100 Ω, 2,2 A · L: 15,7 Ω, 14 A · C: 31,8 Ω, 6,9 A · en continua: 2,2 A, cortocircuito, 0</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block" id="otros">
+  <div class="sec-head"><h2>Otras comisiones y años</h2><span class="tag">extra, si sobra tiempo</span></div>
+  <p class="lead">Parciales de otras comisiones (2014, 2020, 2024). Tienen otro estilo (más literales o con otra geometría), pero los temas son los mismos. Van con las respuestas cortas.</p>
+  <div class="sheet problem feat" id="o-2014">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>2º parcial práctico 2014 · tema B (Maglione)</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2014-2p-tema-b.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2014-2p-tema-b.webp" alt="2º parcial práctico 2014 · tema B (Maglione)" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>I.</b> 8 Ω + (16 ∥ (10 + 6)) = 16 Ω entre A y B, en paralelo con 14 Ω: 7,47 Ω. \(R_{eq} = 4 + 12 + 7{,}47 = 23{,}5\) Ω, \(I = 1{,}70\) A. 1) \(P_{16} = 2{,}53\) W. 2) \(V_{AB} = 12{,}7\) V.</li><li><b>II.</b> (con \(R = 8\times10^6\) Ω) 3) \(Q_{máx} = C\varepsilon = 60\ \mu\)C, \(I_{máx} = \varepsilon/R = 1{,}5\ \mu\)A. 4) \(P(t) = \dfrac{\varepsilon^2}{R}e^{-t/RC}\); de la energía total \(C\varepsilon^2\), la mitad queda en C y la mitad se disipa en R.</li><li><b>III.</b> (O a 0,5 m de I1 y de I2, I3 a 1 m; I1 baja, I2 e I3 suben) 5) los tres campos salen del plano: \(B = 2\times10^{-7}(3/0{,}5 + 5/0{,}5 + 5/1) = 4{,}2\times10^{-6}\) T. 6) Sobre 2: 1 la repele (3×10⁻⁶ N/m) y 3 la atrae (10⁻⁵ N/m), las dos hacia 3: \(1{,}3\times10^{-5}\) N/m.</li><li><b>IV.</b> 7) \(D = 2(r_a - r_b) = \dfrac{2v(m_a - m_b)}{qB}\). 8) Una carga negativa gira hacia el otro lado; la fuerza siempre apunta al centro.</li><li><b>V.</b> 9) \(\varepsilon = \pi r^2\,dB/dt = \pi\cdot0{,}01\cdot0{,}1 = 3{,}1\times10^{-3}\) V. 10) \(I = 1{,}6\) mA, antihoraria vista por el lector (refuerza el campo que disminuye).</li></ul></div></details>
+  </div>
+  <div class="sheet problem feat" id="o-2024">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>1er parcial 2024 · comisión 1.5, tema X (problemas literales)</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/blob/main/03-parciales/practicos/fotos-parciales-practicos-celeste.pdf" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2024-1p-tema-x.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2024-1p-tema-x.webp" alt="1er parcial 2024 · comisión 1.5, tema X (problemas literales)" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>P1.</b> \(q_2 = \dfrac{q_1 d^2}{2\sqrt2\,l^2}\), del mismo signo que \(q_1\) (la componente horizontal de la fuerza de \(q_1\) lleva \(\cos45°\)).</li><li><b>P3.</b> \(C_{eq} = C_1/2\) (según la corrección de la foto).</li><li><b>P2 y P4:</b> sin resolución verificada; son de otra comisión y con otro estilo (literal).</li></ul></div></details>
+  </div>
+  <div class="sheet problem feat" id="o-2020a">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>2º parcial 2020 · grupo 3.1</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/03-parciales/practicos/2020-pablo" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2020-2p-grupo31.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2020-2p-grupo31.webp" alt="2º parcial 2020 · grupo 3.1" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>1.</b> Recto: \(\mu_0I/2\pi R = 1{,}56\times10^{-2}\) T; espira: \(\mu_0I/2R = 4{,}90\times10^{-2}\) T; los dos entrantes: \(B = 6{,}5\times10^{-2}\) T, entrante.</li><li><b>2.</b> \(r = mv/|q|B = 1{,}2\times10^5\) m; con q negativa gira hacia abajo (horario). Con 3B hace falta 3v = \(6\times10^7\) m/s. El cuarto de vuelta \(T/4 = \pi m/2|q|B\) no depende de v: tarda más con el campo más chico (9,4 ms contra 3,1 ms).</li><li><b>3.</b> Si las dos barras bajan con v: AC corta las líneas, \(\varepsilon = BLv = 7{,}8\) V, A a mayor potencial; DF se mueve a lo largo de sí misma: \(\varepsilon = 0\).</li></ul></div></details>
+  </div>
+  <div class="sheet problem feat" id="o-2020b">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>2º parcial 2020 · comisión 3.4, tema 1</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/03-parciales/practicos/2020-pablo" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2020-2p-com34-t1.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2020-2p-com34-t1.webp" alt="2º parcial 2020 · comisión 3.4, tema 1" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>1.</b> \(F = qvB = 6{,}8\times10^{-14}\) N (las dos); \(r_1 = 0{,}110\) m, \(r_2 = 0{,}147\) m; giran para lados opuestos: separación \(2r_1 + 2r_2 + 1\) cm \(= 0{,}525\) m.</li><li><b>2.</b> AB: \(F = 15\cdot0{,}2\cdot2{,}5\operatorname{sen}45° = 5{,}3\) N (entrante); BD: \(15\cdot0{,}283\cdot2{,}5 = 10{,}6\) N (saliente); A→C total: 0 (el tramo equivalente AC es paralelo a B).</li><li><b>3.</b> \(I = 30/5 = 6\) A; \(T = mg = 0{,}98\) N sin corriente y 1,48 N con corriente; \(B = \Delta T/IL = 0{,}5/(6\cdot0{,}1) = 0{,}83\) T, perpendicular al plano de la espira y con el sentido que hace que \(I\vec l\times\vec B\) apunte hacia abajo en AB.</li></ul></div></details>
+  </div>
+  <div class="sheet problem feat" id="o-2020c">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>2º parcial 2020 · comisión 3.4, tema 3</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/03-parciales/practicos/2020-pablo" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2020-2p-com34-t3.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2020-2p-com34-t3.webp" alt="2º parcial 2020 · comisión 3.4, tema 3" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>1.</b> Igual que el problema 2 del tema 1 (alambre en Z).</li><li><b>2a.</b> \(B_1 = \mu_0I_1/2\pi L = 6{,}7\times10^{-5}\) T. La b) depende de la geometría del arco: sin resolución verificada.</li><li><b>3.</b> \(B = \mu_0 n i = 7{,}5\times10^{-2}\operatorname{sen}(50\pi t)\) T; el flujo es solo por la sección del solenoide: \(\Phi = 2{,}1\times10^{-4}\operatorname{sen}(50\pi t)\) Wb; \(\varepsilon = -3{,}3\times10^{-2}\cos(50\pi t)\) V.</li></ul></div></details>
+  </div>
+  <div class="sheet problem feat" id="o-2020d">
+    <div class="feat-tag">Otra comisión · para practicar de más</div>
+    <h3>2º parcial 2020 · problemas literales (plano inclinado, cargas que se cruzan, cuadrado de corrientes)</h3>
+    <p class="src">Archivo original: <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/03-parciales/practicos/2020-pablo" target="_blank" rel="noopener">03-parciales</a></p>
+    <details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2020-2p-com-a-p1.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2020-2p-com-a-p1.webp" alt="2º parcial 2020 · problemas literales (plano inclinado, cargas que se cruzan, cuadrado de corrientes)" loading="lazy"></a></div></details><details><summary>Ver el enunciado completo</summary><div class="inner"><a href="media/otros/2020-2p-com-a-p2.webp" target="_blank" rel="noopener"><img class="otro-img" src="media/otros/2020-2p-com-a-p2.webp" alt="2º parcial 2020 · problemas literales (plano inclinado, cargas que se cruzan, cuadrado de corrientes)" loading="lazy"></a></div></details>
+    <details class="res"><summary>Respuestas</summary><div class="inner"><ul><li><b>1.</b> B vertical: \(ILB\cos\theta = Mg\operatorname{sen}\theta \Rightarrow I = \dfrac{Mg\tan\theta}{LB}\). Con B al revés, la corriente al revés. Con B horizontal ⟂ al alambre la fuerza es vertical: \(I = Mg/LB\).</li><li><b>2.</b> \(F_e = kq_1q_2/r^2\), \(F_m = \dfrac{\mu_0 q_1q_2v^2}{4\pi r^2}\); \(F_m/F_e = v^2/c^2 \ll 1\): domina la eléctrica.</li><li><b>3.</b> a) todas ⊗: \(B = 0\); b) diagonales iguales: \(B = 0\); c) dos ⊗ arriba y dos ⊙ abajo: \(B = 2\mu_0I/\pi L\), paralelo a las filas. Circulación: a) \(4\mu_0I\), b) 0, c) 0.</li><li><b>Problema 2 (dos conductores, I y 4I):</b> corrientes del mismo sentido; B = 0 en una recta a \(d/5\) del de menor corriente. \(F/l = \dfrac{\mu_0\,4I^2}{2\pi d}\), de atracción. \(\oint\vec B\cdot d\vec l = 5\mu_0I\).</li></ul></div></details>
+  </div>
+</section>
+
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Filmina ampliada"><button type="button" class="x" aria-label="Cerrar">✕</button><img alt=""><div class="bar"><button type="button" class="prev" aria-label="Anterior">←</button><span class="n"></span><button type="button" class="next" aria-label="Siguiente">→</button></div></div>
+<script>
+(function(){
+  const all=[...new Set([...document.querySelectorAll('.slides .sl, .fil .sl')].map(b=>+b.dataset.n))].sort((a,b)=>a-b);
+  const lb=document.getElementById('lb'), img=lb.querySelector('img'), n=lb.querySelector('.n');
+  let cur=0, last=null;
+  const show=i=>{cur=Math.max(0,Math.min(all.length-1,i));const p=all[cur];img.src='media/filminas/f'+String(p).padStart(3,'0')+'.webp';img.alt='Filmina '+p;n.textContent='Filmina '+p+' · '+(cur+1)+'/'+all.length;};
+  document.querySelectorAll('.slides .sl, .fil .sl').forEach(b=>b.addEventListener('click',()=>{last=b;show(all.indexOf(+b.dataset.n));lb.classList.add('open');lb.querySelector('.x').focus();}));
+  const close=()=>{lb.classList.remove('open');last&&last.focus();};
+  lb.querySelector('.x').onclick=close; lb.querySelector('.prev').onclick=()=>show(cur-1); lb.querySelector('.next').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  let x0=null; img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+})();
+</script>
+<footer>
+  <div class="wrap">Guía armada con los parciales y finales de <a href="https://github.com/IgnacioQuintana57/fisica-2/tree/main/03-parciales" target="_blank" rel="noopener">03-parciales</a>. Las resoluciones son nuestras salvo donde se indica; las cuentas están verificadas con Python (<code>fuentes/calculos.py</code>). Hoja de fórmulas para imprimir: <a href="hoja-formulas.html">hoja-formulas.html</a> · <a href="hoja-formulas.pdf">PDF</a>.</div>
+</footer>
+
+<script>
+/* ---------- checks de avance: se guardan en la base del artifact (colección "visto") ---------- */
+(function () {
+  const LS = "fisica2-practico-visto";
+  const state = {};            // key -> true
+  let db = null, col = null;
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const items = [];             // {key, input, label}
+  const used = {};
+  function makeCheck(key, text, title) {
+    if (used[key]) key += "-" + (++used[key]); else used[key] = 1;
+    const lab = document.createElement("label");
+    lab.className = "seen";
+    const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("aria-label", text + ": " + title);
+    lab.appendChild(inp); lab.appendChild(document.createTextNode(text));
+    inp.addEventListener("change", () => toggle(key, inp.checked));
+    items.push({ key, input: inp, title });
+    return lab;
+  }
+  const headText = el => (el.cloneNode(true).textContent || "").replace(/\s+/g, " ").trim();
+
+  // h3 de teoría, lab, práctico y coloquio
+  const sect = { teoria: ["t", "Visto"], lab: ["l", "Ficha estudiada"], practico: ["p", "Resuelto"], coloquio: ["c", "Lo practiqué"] };
+  const sel = id => id === "coloquio" ? "#coloquio" : '.part[data-part="' + id + '"]';
+  Object.entries(sect).forEach(([id, [pre, txt]]) => {
+    document.querySelectorAll(sel(id) + " h3:not(.nocheck)").forEach(h => {
+      const t = headText(h);
+      if (/^para seguir practicando/i.test(t)) return;
+      h.appendChild(makeCheck(pre + "-" + slug(t), txt, t));
+    });
+  });
+  // demostraciones
+  document.querySelectorAll(".deriv").forEach(d => {
+    const b = d.querySelector("b"); const t = b ? headText(b) : "demostracion";
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("d-" + slug(t), "Lo entendí", t));
+    d.appendChild(row);
+  });
+  // fragmentos de video
+  document.querySelectorAll("figure.clip").forEach(f => {
+    const v = f.querySelector("video source, video"); const src = v && (v.getAttribute("src") || "");
+    const name = (src.split("/").pop() || "clip").replace(/\.\w+$/, "");
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("v-" + slug(name), "Video visto", name));
+    f.appendChild(row);
+  });
+
+  // podcast
+  document.querySelectorAll("figure.podcast").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("a-" + f.dataset.k, "Escuchado", "podcast " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // filminas
+  document.querySelectorAll("figure.slides").forEach(f => {
+    const row = document.createElement("div"); row.className = "seen-row";
+    row.appendChild(makeCheck("f-" + f.dataset.k, "Filminas vistas", "filminas " + f.dataset.k));
+    f.appendChild(row);
+  });
+
+  // clases grabadas
+  document.querySelectorAll("#clases li[data-k]").forEach(li => {
+    li.insertBefore(makeCheck("k-" + li.dataset.k, "Vista", li.dataset.t || li.dataset.k), li.querySelector(".moms"));
+  });
+
+  // marca ✓ en el programa (cuando el tema destino está tildado)
+  const progLinks = [...document.querySelectorAll("#programa a.pitem")];
+  function keyForTarget(id) {
+    const el = document.getElementById(id); if (!el) return null;
+    const h = el.tagName === "H3" ? el : el.querySelector("h3");
+    const inp = h && h.querySelector(".seen input");
+    const it = items.find(i => i.input === inp); return it ? it.key : null;
+  }
+
+  // caja de avance arriba de la teoría
+  const box = document.createElement("div");
+  box.className = "sheet"; box.id = "avance-box";
+  box.innerHTML = '<b style="color:var(--ink)">Tu avance en esta guía</b><div class="bar"><i></i></div><span class="txt"></span>';
+  const prog = document.getElementById("programa"); prog && prog.after(box);
+
+  function render() {
+    items.forEach(i => { i.input.checked = !!state[i.key]; });
+    const n = items.filter(i => state[i.key]).length;
+    const pct = items.length ? Math.round(100 * n / items.length) : 0;
+    document.getElementById("avance").innerHTML = "<b>" + n + "</b>/" + items.length + " ✓";
+    box.querySelector(".bar i").style.width = pct + "%";
+    const by = (pre) => { const a = items.filter(i => i.key.startsWith(pre)); return a.filter(i => state[i.key]).length + "/" + a.length; };
+    box.querySelector(".txt").textContent = pct + "% · teoría " + by("t-") + " · demostraciones " + by("d-") +
+      " · podcast " + by("a-") + " · videos " + by("v-") + " · filminas " + by("f-") + " · lab " + by("l-") + " · problemas " + by("p-") + " · coloquio " + by("c-") + " · clases " + by("k-") +
+      (db ? "" : " · (guardado solo en este navegador)");
+    progLinks.forEach(a => {
+      const k = keyForTarget((a.getAttribute("href") || "").slice(1));
+      let m = a.querySelector(".done-mark");
+      if (k && state[k]) { if (!m) { m = document.createElement("span"); m.className = "done-mark"; m.textContent = "✓"; (a.querySelector(".pt") || a).appendChild(m); } }
+      else if (m) m.remove();
+    });
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+  render();
+
+  async function toggle(key, on) {
+    if (on) state[key] = true; else delete state[key];
+    saveLocal(); render();
+    if (!col) return;
+    try {
+      if (on) await col.doc(key).set({ done: true, at: new Date().toISOString() });
+      else await col.doc(key).delete();
+    } catch (e) { console.warn("no se pudo guardar", e); }
+  }
+
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use("db");
+      if (!db) { render(); return; }
+      col = db.collection("visto");
+      const timer = setTimeout(() => {}, 10000);
+      col.onSnapshot(snap => {
+        clearTimeout(timer);
+        const docs = snap.docs || snap;
+        Object.keys(state).forEach(k => delete state[k]);
+        docs.forEach(d => { const v = typeof d.data === "function" ? d.data() : d.data; if (v && v.done) state[d.id] = true; });
+        saveLocal(); render();
+      }, err => { clearTimeout(timer); console.warn(err); });
+    } catch (e) { console.warn(e); db = null; col = null; render(); }
+  })();
+})();
+</script>
+
+<!--IMPRIMIR-->
+<style id="imprimir-css">
+/* ---------- Imprimir / PDF A4 (esqueleto/imprimir.html, se inserta con add_print.py) ---------- */
+.print-btn { flex: none; font-family: var(--f-mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.print-btn:hover { filter: brightness(1.1); }
+#imprimir-dlg { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); font-family: var(--f-body); }
+#imprimir-dlg::backdrop { background: rgba(10, 16, 30, .45); }
+#imprimir-dlg form { padding: 18px 20px 16px; }
+#imprimir-dlg h2 { font-size: 21px; margin: 0 0 4px; }
+#imprimir-dlg .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px 10px; }
+#imprimir-dlg legend { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+#imprimir-dlg label { display: flex; gap: 8px; align-items: baseline; font-size: 15px; padding: 3px 0; cursor: pointer; }
+#imprimir-dlg .cols { columns: 2 170px; column-gap: 14px; }
+#imprimir-dlg .cols label { break-inside: avoid; }
+#imprimir-dlg .mini { font-family: var(--f-mono); font-size: 12px; display: flex; gap: 10px; margin-top: 4px; }
+#imprimir-dlg .mini button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+#imprimir-dlg .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+#imprimir-dlg .acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+#imprimir-dlg .acts .st { flex: 1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 120px; }
+#imprimir-dlg .acts button { font-family: var(--f-mono); font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+#imprimir-dlg .acts button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#imprimir-dlg .acts button:disabled { opacity: .6; cursor: wait; }
+.p-only { display: none; }
+
+@page { size: A4 portrait; margin: 15mm 13mm 16mm; }
+
+@media print {
+  html:root, html:root[data-theme] {
+    --bg: #fff; --grid: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #c9d1de;
+    --accent: #1f4fb0; --accent-soft: #eaf0fc; --pos: #b42318; --neg: #1f4fb0;
+    --ok: #17663a; --ok-soft: #e8f5ee; --bad: #a3221b; --bad-soft: #fcebea; --hot: #9a4a07; --hot-soft: #fdf3e4;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { font-size: 13.5px; line-height: 1.45; }
+  body::before { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+
+  /* lo que en papel no sirve */
+  nav.tabs, #avance-box, .seen, .seen-row, figure.podcast, figure.clip, audio, video, .watch, #lb, .lb,
+  .print-btn, #imprimir-dlg, .more-link, body > footer, .quiz-item .btns, .p-excl, .p-hide { display: none !important; }
+  html:not(.p-filminas) figure.slides { display: none !important; }
+  .p-only { display: block; }
+
+  /* resoluciones escaneadas (imágenes dentro de los desplegables): fuera; el texto queda */
+  details img, details a.pg, details .pages, details .strip { display: none !important; }
+  details.p-solo-img { display: none !important; }
+  .p-ref { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; }
+  html.p-no-hints details.hint { display: none !important; }
+  html.p-no-res details.p-res, html.p-no-res .answer, html.p-no-res .p-ref { display: none !important; }
+
+  /* desplegables abiertos y sin caja */
+  details { border: 0 !important; background: none !important; margin: 6px 0 !important; border-radius: 0; }
+  details > summary { padding: 0 0 2px !important; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: default; }
+  details > summary::before { content: none !important; }
+  details .inner { padding: 0 0 0 10px !important; border-left: 2px solid var(--line); overflow: visible !important; }
+  details.hint > summary { color: var(--hot); }
+  .symbols summary { border: 0 !important; padding: 0 !important; display: block !important; }
+  .symbols dl { margin: 2px 0 !important; padding: 4px 0 4px 10px !important; border: 0 !important; border-left: 2px solid var(--line) !important; border-radius: 0 !important; gap: 2px 12px !important; background: none !important; }
+
+  /* tipografía para A4 */
+  header.top { padding: 0 0 4mm !important; }
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 21px !important; }
+  h3 { font-size: 16.5px !important; margin-top: 14px !important; }
+  h4 { font-size: 14.5px !important; margin-top: 14px !important; padding-top: 8px !important; }
+  .lead2, blockquote.clase, .ex, .trap, .note, .key, .lab-grid, table, .more-link, li { font-size: 13px !important; }
+  .lead2 { font-size: 14px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  section.block { padding: 0 !important; margin: 0 0 6mm; }
+  .sec-head { margin-bottom: 6px; }
+  .sheet { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 10px !important; background: none !important; box-shadow: none !important; }
+  .sheet.problem { border: 1px solid var(--line) !important; border-radius: 6px !important; padding: 8px 10px !important; }
+  .sheet.problem.feat { border-color: var(--accent) !important; }
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .overview .sheet { border: 1px solid var(--line) !important; padding: 8px !important; border-radius: 6px !important; }
+
+  /* saltos de página */
+  section.tema, #repaso, #coloquio, #todos-practicos { break-before: page; }
+  #todos-practicos .part.todos ~ .part.todos { break-before: page; }
+  h2, h3, h4, .part-h, .feat-tag, summary, .sec-head { break-after: avoid; }
+  .formula, blockquote, figure, img, a.pg, .ex, .trap, .key, .lead2, details.symbols, details.hint, tr, .answer,
+  .problem.mini, .quiz-item, .outline li, ol.steps li, .lab-grid dd { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* fórmulas: sin barras de scroll */
+  .formula, .tbl, mjx-container { overflow: visible !important; max-width: none !important; }
+
+  /* imágenes de enunciados */
+  .problem img, a.pg img { width: auto !important; max-width: 100% !important; max-height: 115mm; margin: 4px 0 6px !important; object-fit: contain; border: 0 !important; }
+  .pages { display: block !important; }
+  .pages a.pg { display: block; text-align: center; margin: 0 0 4mm; }
+  .pages a.pg img { display: inline-block !important; max-width: 150mm !important; max-height: 228mm !important; border: 1px solid var(--line) !important; }
+
+  /* filminas (si se eligen): miniaturas en grilla */
+  figure.slides .strip { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; overflow: visible !important; }
+  figure.slides .sl { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  figure.slides .sl img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+  .quiz-item { grid-template-columns: 1fr !important; padding: 6px 0 !important; }
+}
+</style>
+<script>
+/* ---------- Imprimir / PDF A4: elegís qué secciones, se abren los desplegables, se sacan las resoluciones escaneadas ---------- */
+(function () {
+  if (window.__imprimir) return; window.__imprimir = true;
+  var LS = "fisica2-imprimir-" + location.pathname.replace(/[^a-z0-9]+/gi, "-");
+  var OFF = { clases: 1, "mas-practica": 1 };      // vienen destildadas: son listas de links
+  var NUNCA = { "todos-practicos": 1 };             // en papel van solo los 3 resueltos de cada tema; el resto se ve en la compu
+  var sections = [].slice.call(document.querySelectorAll("main section.block[id]")).filter(function (s) { return !NUNCA[s.id]; });
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  // botón en la barra de secciones (o arriba de todo si la página no tiene barra)
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "print-btn"; btn.textContent = "🖨️ PDF A4";
+  btn.title = "Imprimir o guardar como PDF (A4)";
+  var bar = document.querySelector("nav.tabs .wrap");
+  if (bar) bar.insertBefore(btn, bar.firstChild);
+  else { btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:20"; document.body.appendChild(btn); }
+
+  var dlg = document.createElement("dialog"); dlg.id = "imprimir-dlg";
+  var secHtml = sections.map(function (s) {
+    var h = s.querySelector(".sec-head h2, h2"); var name = h ? h.textContent.replace(/\s+/g, " ").trim() : s.id;
+    var on = s.id in (saved.sec || {}) ? saved.sec[s.id] : !OFF[s.id];
+    return '<label><input type="checkbox" name="sec" value="' + s.id + '"' + (on ? " checked" : "") + '> ' + name.replace(/</g, "&lt;") + '</label>';
+  }).join("");
+  var opt = function (k, def) { return (k in saved ? saved[k] : def) ? " checked" : ""; };
+  dlg.innerHTML = '<form method="dialog">' +
+    '<h2>Imprimir / PDF A4</h2><p class="sub">Los desplegables salen abiertos y las resoluciones escaneadas no se imprimen (quedan en la guía digital). Los enunciados con imagen sí. Del práctico van solo los ejercicios resueltos de cada tema; la lista completa queda para la compu.</p>' +
+    '<fieldset><legend>Secciones</legend><div class="cols">' + secHtml + '</div><div class="mini"><button type="button" data-all="1">todas</button><button type="button" data-all="0">ninguna</button></div></fieldset>' +
+    '<fieldset><legend>Incluir</legend>' +
+    '<label><input type="checkbox" name="res"' + opt("res", true) + '> Resoluciones paso a paso escritas y resultados</label>' +
+    '<label><input type="checkbox" name="hints"' + opt("hints", true) + '> Pistas</label>' +
+    '<label><input type="checkbox" name="fil"' + opt("fil", false) + '> Filminas (miniaturas)</label></fieldset>' +
+    '<p class="tip">En el diálogo de impresión elegí <b>Guardar como PDF</b> (o tu impresora), tamaño <b>A4</b> y activá <b>Gráficos de fondo</b> para que salgan los recuadros de color.</p>' +
+    '<div class="acts"><span class="st"></span><button type="button" value="cancel" class="no">Cancelar</button><button type="button" class="go">Imprimir</button></div></form>';
+  document.body.appendChild(dlg);
+  var st = dlg.querySelector(".st"), go = dlg.querySelector(".go");
+  dlg.querySelectorAll("[data-all]").forEach(function (b) {
+    b.onclick = function () { var v = b.dataset.all === "1"; dlg.querySelectorAll('input[name="sec"]').forEach(function (i) { i.checked = v; }); };
+  });
+  dlg.querySelector(".no").onclick = function () { dlg.close(); };
+
+  function open() {
+    if (window.self !== window.top) {           // dentro del portal o de un visor: imprimir en pestaña propia
+      var w = null; try { w = window.open(location.href.split("#")[0] + "#imprimir", "_blank"); } catch (e) {}
+      if (w) return;
+    }
+    st.textContent = ""; go.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  btn.addEventListener("click", open);
+
+  // ---- preparar la página para papel y deshacer después ----
+  var undo = [];
+  function mark(el, cls) { el.classList.add(cls); undo.push(function () { el.classList.remove(cls); }); }
+  function add(node, ref, before) { ref.parentNode.insertBefore(node, before ? ref : ref.nextSibling); undo.push(function () { node.remove(); }); }
+  function restore() { while (undo.length) undo.pop()(); }
+
+  function prepare(o) {
+    restore();
+    var root = document.documentElement;
+    mark(root, "imprimiendo");
+    if (!o.res) mark(root, "p-no-res");
+    if (!o.hints) mark(root, "p-no-hints");
+    if (o.fil) mark(root, "p-filminas");
+    sections.forEach(function (s) { if (o.sec.indexOf(s.id) < 0) mark(s, "p-excl"); });
+    Object.keys(NUNCA).forEach(function (id) { var s = document.getElementById(id); if (s) mark(s, "p-excl"); });
+    document.querySelectorAll("details").forEach(function (d) {
+      var sum = d.querySelector("summary"), label = sum ? sum.textContent : "";
+      if (/resoluci/i.test(label)) mark(d, "p-res");
+      if (!d.open) { d.open = true; undo.push(function () { d.open = false; }); }
+      if (!d.querySelector("img")) return;
+      var inner = d.cloneNode(true);
+      inner.querySelectorAll("summary, img, a.pg, .pages, .src").forEach(function (x) { x.remove(); });
+      var txt = inner.textContent.replace(/\s+/g, " ").trim();
+      var note = document.createElement("p"); note.className = "p-only p-ref";
+      if (txt.length < 30) {                     // solo fotos: se saca entero y queda una línea de referencia
+        mark(d, "p-solo-img");
+        note.textContent = "↳ " + (label.trim() || "Resolución") + ": escaneada, en la guía digital.";
+        add(note, d, false);
+      } else {                                   // texto propio + foto: queda el texto y una línea por la foto
+        d.querySelectorAll("a.pg, .pages").forEach(function (pg) {
+          if (pg.parentNode.closest(".pages")) return;
+          var prev = pg.previousElementSibling;
+          if (prev && (prev.matches("a.pg, .pages") || prev.classList.contains("p-ref"))) return;   // varias fotos seguidas: una sola línea
+          if (prev && prev.classList.contains("src") && /:\s*$/.test(prev.textContent)) mark(prev, "p-hide");
+          var n = note.cloneNode(); n.textContent = "↳ " + (prev && /:\s*$/.test(prev.textContent) ? prev.textContent.replace(/:\s*$/, "") : "Resolución escaneada") + ": en la guía digital.";
+          add(n, pg, true);
+        });
+      }
+    });
+    // encabezado de cada hoja con el título de la guía (Chrome 131+)
+    var css = document.createElement("style");
+    css.textContent = '@page { @top-left { content: "Física II · ' + title.replace(/["\\]/g, "").replace(/\s+/g, " ").trim() + '"; font: 9pt sans-serif; color: #6b7280; } @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #6b7280; } }';
+    add(css, document.head.lastChild, false);
+    // las imágenes con loading="lazy" que nunca se vieron no salen en el PDF: cargarlas antes
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { return i.offsetParent !== null || getComputedStyle(i).display !== "none"; })
+      .filter(function (i) { return !i.closest(".p-excl, details, html:not(.p-filminas) figure.slides"); });
+    var done = 0;
+    return Promise.all(imgs.map(function (i) {
+      i.loading = "eager";
+      var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+      return p.then(function () { done++; st.textContent = "Cargando imágenes " + done + "/" + imgs.length; });
+    })).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 150); }); }); });
+  }
+
+  function read() {
+    var f = dlg.querySelector("form");
+    var o = { sec: [].slice.call(f.querySelectorAll('input[name="sec"]:checked')).map(function (i) { return i.value; }),
+      res: f.res.checked, hints: f.hints.checked, fil: f.fil.checked };
+    var s = { res: o.res, hints: o.hints, fil: o.fil, sec: {} };
+    f.querySelectorAll('input[name="sec"]').forEach(function (i) { s.sec[i.value] = i.checked; });
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {}
+    return o;
+  }
+
+  go.onclick = function () {
+    var o = read();
+    if (!o.sec.length) { st.textContent = "Elegí al menos una sección"; return; }
+    go.disabled = true; st.textContent = "Preparando…";
+    prepare(o).then(function () {
+      dlg.close();
+      setTimeout(function () { window.print(); }, 50);
+    });
+  };
+  window.addEventListener("afterprint", function () { if (document.documentElement.classList.contains("imprimiendo")) setTimeout(restore, 300); });
+  // Ctrl+P sin pasar por el botón: imprime con la última configuración
+  window.addEventListener("beforeprint", function () {
+    if (!document.documentElement.classList.contains("imprimiendo")) { prepare(read()); }
+  });
+  // para generar el PDF sin diálogo (portal/pdf o pruebas): window.__prepararImpresion({...})
+  window.__prepararImpresion = function (o) {
+    o = o || {}; var base = read();
+    return prepare({ sec: o.sec || base.sec, res: o.res !== undefined ? o.res : base.res, hints: o.hints !== undefined ? o.hints : base.hints, fil: !!o.fil });
+  };
+  if (location.hash === "#imprimir") setTimeout(open, 300);
+})();
+</script>
+<!--/IMPRIMIR-->

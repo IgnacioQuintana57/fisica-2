@@ -14,6 +14,7 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 - Unidad VII: en el portal (`unidad-07/index.html`). Se arma con `python3 guia-de-estudio/unidad-07/fuentes/gen_pagina.py`.
 - Unidad VI: en el portal (`unidad-06/index.html`). Se arma con `python3 guia-de-estudio/unidad-06/fuentes/gen_pagina.py`; la ficha del Lab 9 toma las figuras de `laboratorio/media/`.
 - Unidad V: en el portal (`unidad-05/index.html`). Se arma con `python3 guia-de-estudio/unidad-05/fuentes/gen_pagina.py`; reusa el CSS de prioridades de la Unidad IV.
+- **Práctico de examen**: todos los parciales y finales del repo resueltos, por tipo de problema (P1–P11), en el portal (`practico-examenes/index.html`), más la hoja de fórmulas para imprimir (`practico-examenes/hoja-formulas.pdf`, 2 carillas A4). Se arma con `python3 guia-de-estudio/practico-examenes/fuentes/gen_pagina.py`.
 - Unidad IV: en el portal (`unidad-04/index.html`). Se arma con `python3 guia-de-estudio/unidad-04/fuentes/gen_pagina.py`. Desde esta unidad cada punto va marcado **SÍ O SÍ** o **Para tener en cuenta** (clases `.prio` y `.prio-box`, el CSS está en su `gen_pagina.py`).
 
 ## Esqueleto para las próximas unidades
