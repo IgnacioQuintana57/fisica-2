@@ -277,3 +277,13 @@ details.fold .inner { padding: 0 8px 8px; }
 .gidx .tg.p.on { border-color: var(--ok); background: var(--ok-soft); }
 .gidx-ley { margin: 6px 6px 0; font-size: 11.5px; color: var(--muted); }
 @media (max-width: 1180px) and (min-width: 861px) { .gidx .tg { width: 25px; height: 25px; } }
+
+/* videos propios */
+.vprop { display: block; width: 100%; max-width: 400px; max-height: 80vh; aspect-ratio: 9 / 16; background: #12252b; border-radius: 10px; }
+.vprop.ancho { max-width: none; aspect-ratio: 16 / 9; }
+.vgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.vgrid.ancho { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.vcard { padding: 12px; min-width: 0; }
+.vcard .vprop { max-width: none; }
+.vcard p { font-size: 14px; margin: 4px 0 8px; }
+@media (max-width: 620px) { .vgrid:not(.ancho) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vcard { padding: 8px; } }

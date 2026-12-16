@@ -98,7 +98,8 @@ window.UNIDADES = [
   },
   {
     n: "9", titulo: "Propiedades magnéticas de la materia", bloque: 3, romano: ["IX"],
-    video: { slug: "unidad-09", texto: "Clase completa: B, H y M, los tres materiales, histéresis, Hopkinson e imanes · 11:02", ancho: true },
+    video: [{ slug: "unidad-09-corto", texto: "B, H y M, los tres materiales, histéresis y Hopkinson · 3:47" },
+      { slug: "unidad-09", texto: "Clase completa: B, H y M, los tres materiales, histéresis, Hopkinson e imanes · 11:02", ancho: true }],
     puntos: ["9.1 M, H, B (7/42)", "9.2 Histéresis", "9.3 Hopkinson", "9.4 Imanes"],
     guia: "guia-de-estudio/unidad-09/index.html",
     clases: ["07-clases-grabadas/transcripciones/09_PropiedadesMagneticas.md"],
@@ -108,7 +109,8 @@ window.UNIDADES = [
   },
   {
     n: "10", titulo: "Corriente alterna", bloque: 3, romano: ["XI"],
-    video: { slug: "unidad-10", texto: "Clase completa: fasores, R, L y C, RLC, resonancia y potencia · 9:50", ancho: true },
+    video: [{ slug: "unidad-10-corto", texto: "Fasores, R, L y C, RLC, resonancia y potencia · 3:34" },
+      { slug: "unidad-10", texto: "Clase completa: fasores, R, L y C, RLC, resonancia y potencia · 9:50", ancho: true }],
     puntos: ["10.1 Fasores", "10.2 R, L, C y reactancias (5/42)", "10.3 RLC y resonancia", "10.4 Potencia"],
     guia: "guia-de-estudio/unidad-10/index.html",
     clases: ["07-clases-grabadas/transcripciones/11_CorrienteAlterna.md"],
@@ -164,3 +166,10 @@ window.GENERAL = {
   ],
   programa: "00-programa/programa-fisica-2-plan-2005.pdf"
 };
+
+// Videos de laboratorio (se ven en "Videos cortos" y en guia-de-estudio/laboratorio).
+window.VIDEOS_LAB = [
+  { slug: "lab-01-02", titulo: "Labs 1 y 2", texto: "Electrostática y capacitores · 4:43" },
+  { slug: "lab-03-07", titulo: "Labs 3 a 7", texto: "Ohm, Kirchhoff, Wheatstone, potenciométrico y RC · 6:14" },
+  { slug: "lab-08-11", titulo: "Labs 8 a 11", texto: "Faraday, galvanómetro de tangentes, refracción e interferencia · 5:37" }
+];

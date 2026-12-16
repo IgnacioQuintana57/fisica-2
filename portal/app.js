@@ -250,7 +250,7 @@
 
     if (u.guia) h += '<div class="sec card" style="border-color:var(--ok)"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="eyebrow">Guía propia</div><h2 style="margin:4px 0 0">Estudiá esta unidad desde la guía</h2><p class="muted" style="margin:4px 0 0">Teoría con fórmulas explicadas, ejercicios reales con resolución, ficha de lab y checks.</p></div><a class="btn pri" href="#/guia/' + u.guia.split("/")[1] + '">Abrir guía →</a></div></div>';
 
-    if (u.video) h += '<div class="sec card"><h3><span class="ic">▶</span>Video resumen de la unidad</h3>' + (Array.isArray(u.video) ? u.video : [u.video]).map(function (v) { var b = url("guia-de-estudio/videos/media/" + v.slug); return '<p class="muted" style="margin:6px 0 8px">' + esc(v.texto) + '</p><video src="' + b + '.mp4" poster="' + b + '.jpg" controls preload="none" playsinline style="display:block;width:100%;background:#12252b;border-radius:10px;' + (v.ancho ? "" : "max-width:400px;") + 'max-height:80vh"></video>'; }).join("") + '</div>';
+    if (u.video) h += '<div class="sec card"><h3><span class="ic">▶</span>Video resumen de la unidad</h3>' + [].concat(u.video).map(function (v) { return '<p class="muted" style="margin:10px 0 8px">' + esc(v.texto) + '</p>' + videoPropio(v); }).join("") + '<p style="margin:12px 0 0"><a class="btn" href="#/cortos">Todos los videos cortos →</a></p></div>';
 
     h += '<div class="sec grid g2">';
     // teoría
@@ -293,6 +293,26 @@
     }).join("") + '</div>';
     page(h);
   }
+
+  // ---------- videos cortos (propios, guia-de-estudio/videos/media) ----------
+  function videoPropio(v) {
+    var b = url("guia-de-estudio/videos/media/" + v.slug);
+    return '<video class="vprop' + (v.ancho ? " ancho" : "") + '" src="' + b + '.mp4" poster="' + b + '.jpg" controls preload="none" playsinline></video>';
+  }
+  function vCortos() {
+    setCrumbs([["Videos cortos"]]);
+    var cortos = [], clases = [];
+    UNIDADES.forEach(function (u) { [].concat(u.video || []).forEach(function (v) { (v.ancho ? clases : cortos).push({ u: u, v: v }); }); });
+    var card = function (x) {
+      return '<div class="card vcard">' + videoPropio(x.v) + '<div class="eyebrow" style="margin-top:10px">' + (x.u ? "Unidad " + esc(x.u.n) : "Laboratorio") + '</div><b>' + esc(x.u ? x.u.titulo : x.v.titulo) + '</b><p class="muted">' + esc(x.v.texto) + '</p><a href="' + (x.u ? "#/unidad/" + x.u.n : "#/guia/laboratorio") + '">' + (x.u ? "Ir a la unidad →" : "Ir a las fichas →") + '</a></div>';
+    };
+    page('<h1>Videos cortos</h1><p class="muted">Todos los videos de repaso en un solo lugar. Lo que aparece en el papelito <b>«Decilo así»</b> es para decirlo o escribirlo tal cual.</p>' +
+      '<div class="sec"><h2>Laboratorio</h2><div class="vgrid">' + VIDEOS_LAB.map(function (v) { return card({ v: v }); }).join("") + '</div></div>' +
+      '<div class="sec"><h2>Unidades · resumen corto</h2><div class="vgrid">' + cortos.map(card).join("") + '</div></div>' +
+      '<div class="sec"><h2>Clases completas</h2><p class="muted">Más largas y explicadas desde cero, en formato horizontal.</p><div class="vgrid ancho">' + clases.map(card).join("") + '</div></div>');
+  }
+  // al darle play a un video se pausan los otros
+  document.addEventListener("play", function (e) { document.querySelectorAll("video.vprop").forEach(function (v) { if (v !== e.target) v.pause(); }); }, true);
 
   function vAudios() {
     setCrumbs([["Audios"]]);
@@ -714,6 +734,7 @@
     }
     else if (path.indexOf("unidad/") === 0) vUnidad(path.slice(7));
     else if (path === "clases") vClases();
+    else if (path === "cortos") vCortos();
     else if (path === "audios") vAudios();
     else if (path === "examen") vExamen();
     else if (path === "archivos") vArchivos(qs.get("q"));
