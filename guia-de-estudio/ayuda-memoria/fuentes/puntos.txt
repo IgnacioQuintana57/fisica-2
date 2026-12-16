@@ -1,0 +1,45 @@
+1.1.- Carga eléctrica. Ley de Coulomb. 
+1.2.- Campo eléctrico. Cálculos de campos de cargas puntuales, dipolos, hilos, anillos, discos y placas cargadas. Líneas de campo. Dipolos eléctricos. 
+1.3.- Flujo del campo eléctrico. Ley integral de Gauss. Aplicaciones al cálculo de campos eléctricos producidos por: esfera conductora, carga lineal, plano aislante, plano conductor, entre láminas conductoras paralelas, esfera con carga volumétrica distribuida. Forma diferencial de la Ley de Gauss. Relación de Gauss. 
+2.1.- Trabajo y diferencia de potencial en el campo eléctrico. Cálculo del potencial en distribuciones: a) discretas: cargas puntuales y dipolo; b) continuas: esfera conductora, línea de carga, anillo de carga, planos cargados. 
+2.2.- Superficies equipotenciales. Superficies equipotenciales y líneas de campo. Representación del campo y de superficies equipotenciales en diversas configuraciones. 
+2.3.- Gradiente de potencial. Derivada direccional y operador Nabla como herramientas para el gradiente de potencial. Aplicaciones para el cálculo del campo en: carga puntual, anillo de carga, línea de carga y planos cargados. 
+3.1.- Conductores en campos eléctricos. Inducción electrostática. El generador electrostático. 
+3.2.- Dieléctricos. Coeficiente dieléctrico. Teoría molecular. Campo de Ruptura. Polarización. Susceptibilidad. Desplazamiento. Relación entre los tres vectores eléctricos (E, P y D). Integral de Gauss para Desplazamiento. 
+3.3.- Capacidad y capacitores. Cálculo de capacitores planos, esféricos y cilíndricos. Conexión de capacitores. 
+3.4.- Energía almacenada en un capacitor. Densidad de energía. Fuerzas de interacción en el interior de un capacitor plano. 
+4.1.- Intensidad de corriente eléctrica. Modelo clásico de la conducción eléctrica. Resistividad. Resistencia eléctrica y Ley de Ohm. Variación de la resistencia con la temperatura. 
+4.2.- Fuerza electromotriz y Ley de Ohm Generalizada. Diagrama de potencial en un circuito. 
+4.3.- Energía y Potencia eléctrica en corriente continua. Efecto Joule. 
+5.1.- Conexiones de generadores y resistencias en serie y en paralelo. Circuitos mixtos. Reglas de Kirchhoff. Resolución de redes eléctricas por el Método de Kirchhoff. 
+5.2.- Instrumentos de medición eléctrica: galvanómetro D'Arsonval, amperímetro y voltímetro. Ampliación de escala. Circuitos de medición: Óhmetro, Potenciómetro. Puente de Wheatstone. 
+6.1.- Campo magnético de una carga en movimiento. Campo magnético de un elemento de corriente (Ley elemental del campo). Líneas de campo magnético. Aplicaciones: conductor recto, espira circular, campo en el eje de una bobina circular. 
+6.2.- Campo magnético de un solenoide: su cálculo a partir de la Ley elemental del campo. Solenoide corto. 
+6.3.- Ley de Ampere. Aplicaciones: campo en el interior de un conductor, solenoide largo y toroide. 
+7.1.- Fuerza magnética sobre cargas en movimiento (Fuerza de Lorentz). Líneas de campo y Flujo magnético. Movimiento de partículas cargadas en campos eléctricos y magnéticos. Aplicaciones: Selector de velocidad; Experimento de J. J. Thomson; Espectrómetro de masa; Efecto Hall. 
+7.2.- Fuerza sobre un conductor con corriente. Fuerza entre conductores paralelos con corriente. Definición del Ampere (histórica y actual). 
+7.3.- Momento de fuerza (ó Torque) sobre una espira con corriente. Momento magnético. Trabajo electromagnético. Aplicaciones: galvanómetro, motor de corriente continua. 
+8.1.- Ley de Inducción de Faraday-Lenz. Fuerza electromotriz inducida. Aplicaciones a espira fija y rotante. 
+8.2.- Fuerza electromotriz inducida por movimiento en un conductor recto, en traslación, en rotación. Aplicación: varilla recta y disco de Faraday. 
+8.3.- Campos eléctricos inducidos. Campos eléctricos no electrostáticos. Corrientes de Foucault (o parásitas). 
+8.4.- Mutuainducción. Aplicación a solenoide y bobina y a dos bobinas toroidales. Autoinducción. Aplicación a solenoide y toroide. 
+8.5.- Energía y densidad de energía en el campo magnético. 
+8.6.- Circuito con resistencia e inductancia en serie. Cierre y apertura. Constante de tiempo, gráficos. 
+9.1.- Campos magnéticos en los medios materiales. Permeabilidad magnética. Clasificación de los materiales. Vector Magnetización. Corrientes magnetizantes. Vector Excitación magnética, Susceptibilidad magnética. Relación entre los tres vectores magnéticos. Modelos para explicar el Paramagnetismo, Diamagnetismo y Ferromagnetismo.  
+9.2.- Sustancias ferromagnéticas. Curvas características. Ciclo de histéresis. Energía del ciclo.  
+9.4.- Cuerpos magnetizados. Los tres vectores magnéticos en un imán permanente. Concepto de polos o masas magnéticas. Campo desmagnetizante.  
+10.1.- Números complejos y fasores. Forma exponencial de un complejo. Fuente de corriente alterna: representaciones de la misma.  
+10.2.- Circuitos en corriente alterna: circuitos resistivos; circuitos inductivos; circuitos capacitivos. Reactancia inductiva y capacitiva.  
+10.3.- Circuito RLC en serie. Impedancia serie. Diagrama fasorial de tensiones y corriente. Circuito RLC en paralelo. Admitancia paralela. Diagrama fasorial de corrientes y tensión. Generalización. Resonancia.  
+10.4.- Potencia y energía en corriente alterna. Diferentes tipos. Casos particulares.  
+11.1.- Movimiento ondulatorio. Ondas periódicas. Ondas armónicas. Descripción matemática de una onda, ecuación de doble periodicidad. Cálculo de la velocidad de propagación en ondas transversales. Ecuación diferencial de onda (o de D'Alembert). Ondas estacionarias. Interferencia. Resonancia  
+11.2.- Corriente de desplazamiento. Ecuaciones de Maxwell en forma integral.  
+11.3.- Ecuaciones de Maxwell en forma diferencial.  
+11.4.- Ondas electromagnéticas. Cálculo de la velocidad de una onda plana. Índice de refracción.  
+11.5.- Energía transportada por las ondas electromagnéticas. Vector de Poynting. Aplicaciones.  
+12.1.- Naturaleza de la luz. Reflexión y refracción, Ley de Snell, índice de refracción. Reflexión interna total. Dispersión.  
+12.2.- Reflexión y refracción en una superficie plana. Reflexión en una superficie esférica. Refracción en una superficie esférica.  
+12.3.- Lentes delgadas. Lentes convergentes. Lentes divergentes. Ecuación del fabricante de lentes. Métodos gráficos.  
+12.4.- Interferencia. Experiencia de Young. Intensidad en los patrones de interferencia. Interferencia en películas delgadas y cuñas. Anillos de Newton. Interferómetro de Michelson.  
+12.5.- Difracción. Abertura única y aberturas múltiples. Intensidad en el patrón de una sola ranura y ranuras múltiples. Red de Difracción.  loque 1: Electrostática y Circuitos Básicos 2.3.- Gradiente de potencial. Derivada direccional y operador Nabla como herramientas para el gradiente de potencial. Aplicaciones para el cálculo del campo en: carga puntual, anillo de carga, línea de ca
+12.6.- Polarización de la luz. Diversos medios para polarizar la luz. Analizadores. Fotoelasticidad.  

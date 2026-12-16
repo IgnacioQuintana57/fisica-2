@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda memoria · Bloque 1 · Electrostática y circuitos (U1 a U5)</title>
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+  :root { --ink:#1b1b1f; --mute:#5b5f6a; --line:#c9ccd3; --acc:#1f4fa8; --e:#1f6fd1; --b:#c8392b; --s:#1d8a4a; --bg:#fff; --soft:#f3f5f9; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#e9ebef; color:var(--ink); font:10.5pt/1.34 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .page { width:210mm; min-height:297mm; margin:12px auto; background:var(--bg); padding:9mm 10mm 8mm; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  header.h { display:flex; align-items:baseline; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:3px; margin-bottom:6px; gap:8px; }
+  header.h h1 { font-size:14pt; margin:0; letter-spacing:-.2px; }
+  header.h .meta { font-size:8.5pt; color:var(--mute); text-align:right; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:6mm; }
+  h2 { font-size:10.5pt; margin:5px 0 3px; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); }
+  ol.check { list-style:none; counter-reset:c; padding:0; margin:0; }
+  ol.check > li { counter-increment:c; position:relative; padding:2px 0 2px 38px; border-bottom:1px dotted var(--line); }
+  ol.check > li::before { content:"☐ " counter(c) "."; position:absolute; left:0; top:2px; font-weight:700; color:var(--acc); }
+  ol.check li b { color:var(--ink); }
+  .say { font-style:italic; color:var(--mute); }
+  .eq { background:var(--soft); border-left:3px solid var(--acc); padding:2px 6px; margin:4px 0; font-size:10.5pt; }
+  .eq mjx-container[display="true"] { margin:2px 0 !important; }
+  figure { margin:2px 0 4px; text-align:center; }
+  figure > svg { width:100%; height:auto; max-height:52mm; }
+  figcaption { font-size:8.3pt; color:var(--mute); margin-top:1px; }
+  ul.qa { padding-left:14px; margin:0; }
+  ul.qa li { margin:1px 0; }
+  ul.qa li b { color:var(--acc); }
+  .trap { border:1.5px solid var(--b); border-radius:4px; padding:3px 6px; margin-top:5px; font-size:9.3pt; }
+  .trap b { color:var(--b); }
+  .tip { font-size:8.6pt; color:var(--mute); border-top:1px solid var(--line); margin-top:5px; padding-top:3px; }
+  @media print {
+    html, body { background:#fff; }
+    .page { margin:0; box-shadow:none; page-break-after:always; break-after:page; }
+    .page:last-child { page-break-after:auto; break-after:auto; }
+    @page { size:A4; margin:0; }
+  }
+  @media screen and (max-width:820px) {
+    .page { width:auto; min-height:0; margin:0 0 12px; padding:16px; }
+    .grid { grid-template-columns:1fr; }
+  }
+</style><style>
+  .grid { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+  .eqs .eq { text-align:center; }
+  .prog { font-size:8.3pt; color:var(--mute); margin:0 0 4px; line-height:1.25; }
+  .fils { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+  .fils img { width:100%; border:1px solid var(--line); border-radius:3px; }
+  .figcap { font-size:7.8pt; color:var(--mute); text-align:center; margin:1px 0 3px; }
+  .cover h1 { font-size:20pt; margin:0 0 6px; }
+  .cover ol { columns:2; font-size:10pt; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <h1>Ayuda memoria · Bloque 1 · Electrostática y circuitos (U1 a U5)</h1>
+  <p>Una hoja por tema del coloquio. En cada una: <b>guion</b> para desarrollarlo (tachá ☐ a medida que lo decís), <b>dibujo</b>, <b>ecuaciones</b>, <b>si me preguntan</b> (respuestas cortas para los temas que no desarrolles) y la <b>trampa</b> típica.</p>
+  <p class="tip">En los 10 minutos del coloquio: elegí el tema a desarrollar, copiá a tu hoja los dibujos y las ecuaciones, y seguí el guion. Para los otros dos, mirá "Si me preguntan".</p>
+  <ol><li><b>1.1</b> Carga eléctrica. Ley de Coulomb.</li><li><b>1.2</b> Campo eléctrico. Cálculos de campos de cargas puntuales, dipolos, hilos, anillos, discos y</li><li><b>1.3</b> Flujo del campo eléctrico. Ley integral de Gauss. Aplicaciones al cálculo de campos eléctr</li><li><b>2.1</b> Trabajo y diferencia de potencial en el campo eléctrico. Cálculo del potencial en distribu</li><li><b>2.2</b> Superficies equipotenciales. Superficies equipotenciales y líneas de campo. Representación</li><li><b>2.3</b> Gradiente de potencial. Derivada direccional y operador Nabla como herramientas para el gr</li><li><b>3.1</b> Conductores en campos eléctricos. Inducción electrostática. El generador electrostático.</li><li><b>3.2</b> Dieléctricos. Coeficiente dieléctrico. Teoría molecular. Campo de Ruptura. Polarización. S</li><li><b>3.3</b> Capacidad y capacitores. Cálculo de capacitores planos, esféricos y cilíndricos. Conexión </li><li><b>3.4</b> Energía almacenada en un capacitor. Densidad de energía. Fuerzas de interacción en el inte</li><li><b>4.1</b> Intensidad de corriente eléctrica. Modelo clásico de la conducción eléctrica. Resistividad</li><li><b>4.2</b> Fuerza electromotriz y Ley de Ohm Generalizada. Diagrama de potencial en un circuito.</li><li><b>4.3</b> Energía y Potencia eléctrica en corriente continua. Efecto Joule.</li><li><b>5.1</b> Conexiones de generadores y resistencias en serie y en paralelo. Circuitos mixtos. Reglas </li><li><b>5.2</b> Instrumentos de medición eléctrica: galvanómetro D&#x27;Arsonval, amperímetro y voltímetro. Amp</li><li><b>5.3</b> Circuito RC. Carga y descarga. Constante de tiempo. Energía</li></ol>
+</section><section class="page">
+  <header class="h">
+    <h1>1.1 · Carga eléctrica. Ley de Coulomb</h1>
+    <div class="meta">Unidad I · coloquio 2/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Carga eléctrica. Ley de Coulomb.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Arranque:</b> la carga es una propiedad de la materia; en el átomo, protones (+) y electrones (−). Un cuerpo cargado tiene electrones de más o de menos.</li><li><b>Conservación:</b> la carga no se crea ni se destruye, se transfiere.</li><li><b>Cuantización:</b> \(q = n\,e\), \(e = 1{,}6\times10^{-19}\) C.</li><li><b>Conductores y aislantes</b>: cargas libres o ligadas.</li><li><b>Tres formas de cargar:</b> frotamiento, contacto e inducción (la varilla no toca; la carga viene de tierra).</li><li><b>Coulomb</b> (balanza de torsión): \(F = k\frac{|q_1q_2|}{r^2}\), a lo largo de la recta que las une.</li><li>Iguales se repelen, opuestas se atraen; acción y reacción (iguales y opuestas).</li><li>Constantes: \(k = 1/4\pi\varepsilon_0 \approx 9\times10^9\) N·m²/C², \(\varepsilon_0 = 8{,}85\times10^{-12}\) C²/N·m².</li><li><b>Forma vectorial:</b> \(\vec F_{12} = k\frac{q_1q_2}{r^2}\hat r_{12}\); el signo del producto da el sentido.</li><li><b>Superposición:</b> la fuerza sobre una carga es la suma vectorial de las de cada una.</li><li><b>Cierre:</b> comparación con la gravedad (misma forma \(1/r^2\), pero puede repeler y es muchísimo más intensa).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f026.webp" alt="filmina 26"><img class="fil" src="../unidad-01-02/media/filminas/f024.webp" alt="filmina 24"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué significa que la carga está cuantizada?</b> Que es siempre un múltiplo entero de \(e\).</li><li><b>¿En la inducción, de dónde sale la carga?</b> De la tierra; la varilla solo redistribuye los electrones.</li><li><b>¿Cómo se suman las fuerzas de varias cargas?</b> Vectorialmente, por componentes (superposición).</li><li><b>¿Por qué un peine frotado atrae papelitos neutros?</b> Los polariza: la carga opuesta queda más cerca y gana la atracción.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ F = k\,\frac{|q_1q_2|}{r^2} \qquad k = \frac{1}{4\pi\varepsilon_0} \qquad q = n\,e \]</div><div class="eq">\[ \vec F_{\text{sobre }q} = \sum_i k\,\frac{q\,q_i}{r_i^2}\,\hat r_i \]</div></div>
+  <div class="trap"><b>Trampa:</b> No mezclar: el signo de las cargas ya da el sentido en \(\hat r\); no lo des vuelta dos veces.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>1.2 · Campo eléctrico. Cargas puntuales, dipolo, hilo, anillo, disco, placas. Líneas de campo</h1>
+    <div class="meta">Unidad I · coloquio 3/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Campo eléctrico. Cálculos de campos de cargas puntuales, dipolos, hilos, anillos, discos y placas cargadas. Líneas de campo. Dipolos eléctricos.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Idea:</b> la carga modifica el espacio; \(\vec E = \vec F_0/q_0\) con una carga de prueba chica y positiva [N/C].</li><li><b>Carga puntual:</b> \(\vec E = k\frac{q}{r^2}\hat r\), sale de las positivas y entra a las negativas. \(\vec F = q\vec E\).</li><li><b>Método:</b> vector \(\vec r\) de la carga al punto, versor, superposición por componentes.</li><li><b>Dipolo:</b> \(\vec p = q\vec d\) (de − a +). En el eje, lejos: \(E \approx 2kp/x^3\) (cae como \(1/r^3\)).</li><li>Dipolo en campo uniforme: fuerza neta 0, par \(\vec\tau = \vec p\times\vec E\), energía \(U = -\vec p\cdot\vec E\).</li><li><b>Distribuciones:</b> \(dq = \lambda\,dl,\ \sigma\,dA,\ \rho\,dV\) y \(\vec E = \int k\frac{dq}{r^2}\hat r\); usar simetría.</li><li><b>Anillo</b> (en el eje): las \(dE_\perp\) se cancelan; \(E = \frac{kQx}{(x^2 + a^2)^{3/2}}\).</li><li><b>Hilo infinito:</b> \(E = \frac{2k\lambda}{r} = \frac{\lambda}{2\pi\varepsilon_0r}\).</li><li><b>Disco</b> con anillos: \(E = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{x^2 + R^2}}\right)\) → plano infinito \(\sigma/2\varepsilon_0\).</li><li><b>Dos placas</b> opuestas: afuera 0, entre ellas \(\sigma/\varepsilon_0\), uniforme.</li><li><b>Líneas de campo:</b> tangentes a \(\vec E\), nacen en + y mueren en −, nunca se cruzan, más juntas = campo más intenso.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f047.webp" alt="filmina 47"><img class="fil" src="../unidad-01-02/media/filminas/f057.webp" alt="filmina 57"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué la carga de prueba debe ser chica?</b> Para no modificar las cargas que crean el campo.</li><li><b>¿Pueden cruzarse dos líneas de campo?</b> No: en cada punto el campo tiene una sola dirección.</li><li><b>¿Cómo cae el campo del dipolo lejos?</b> Como \(1/r^3\): las dos cargas casi se compensan.</li><li><b>¿Por qué el plano infinito da campo uniforme?</b> No depende de la distancia: al alejarte "ves" más plano con el mismo ángulo.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \vec E = \frac{\vec F_0}{q_0} = k\frac{q}{r^2}\hat r \qquad E_{\text{anillo}} = \frac{kQx}{(x^2 + a^2)^{3/2}} \qquad E_{\text{hilo}} = \frac{\lambda}{2\pi\varepsilon_0 r} \]</div><div class="eq">\[ E_{\text{disco}} = \frac{\sigma}{2\varepsilon_0}\Big(1 - \frac{x}{\sqrt{x^2 + R^2}}\Big) \qquad E_{\text{plano}} = \frac{\sigma}{2\varepsilon_0} \qquad \vec\tau = \vec p\times\vec E \]</div></div>
+  <div class="trap"><b>Trampa:</b> \(\vec r\) va de la carga al punto. En el anillo, el campo en el centro es cero (\(x = 0\)).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>1.3 · Flujo eléctrico. Ley de Gauss y aplicaciones. Forma diferencial</h1>
+    <div class="meta">Unidad I · coloquio 6/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Flujo del campo eléctrico. Ley integral de Gauss. Aplicaciones al cálculo de campos eléctricos producidos por: esfera conductora, carga lineal, plano aislante, plano conductor, entre láminas conductoras paralelas, esfera con carga volumétrica distribuida. Forma diferencial de la Ley de Gauss. Relación de Gauss.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Flujo:</b> cuánto campo atraviesa una superficie: \(\Phi_E = \vec E\cdot\vec A = EA\cos\varphi\); en general \(\iint\vec E\cdot d\vec A\).</li><li><b>Origen:</b> carga puntual en una esfera: \(E\cdot4\pi r^2 = Q/\varepsilon_0\), no depende del radio ni de la forma.</li><li><b>Enunciado:</b> \(\oint_S\vec E\cdot d\vec A = Q_{enc}/\varepsilon_0\). Las cargas de afuera dan flujo neto cero.</li><li><b>Método:</b> simetría → gaussiana donde \(E\) es constante y paralelo (o perpendicular) a \(d\vec A\) → despejar \(E\).</li><li><b>Esfera conductora:</b> adentro \(E = 0\) (carga en la superficie); afuera \(kQ/r^2\).</li><li><b>Esfera con carga en volumen:</b> \(Q_{enc} = Q r^3/R^3\) → adentro \(E = kQr/R^3\) (lineal), afuera \(kQ/r^2\).</li><li><b>Hilo:</b> cilindro, flujo solo por el costado: \(E\,2\pi rL = \lambda L/\varepsilon_0\).</li><li><b>Plano aislante:</b> \(2EA = \sigma A/\varepsilon_0\) → \(\sigma/2\varepsilon_0\). <b>Conductor</b> (cara exterior): \(\sigma/\varepsilon_0\). <b>Dos láminas</b>: \(\sigma/\varepsilon_0\) entre ellas.</li><li><b>Forma diferencial</b> (teorema de la divergencia): \(\nabla\cdot\vec E = \rho/\varepsilon_0\).</li><li><b>Relación de Gauss / cierre:</b> la carga de un conductor en equilibrio está en la superficie; \(E = \sigma/\varepsilon_0\) justo afuera.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f064.webp" alt="filmina 64"><img class="fil" src="../unidad-01-02/media/filminas/f067.webp" alt="filmina 67"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿El E de Gauss es solo el de la carga encerrada?</b> No, es el campo total; las de afuera solo no aportan flujo neto.</li><li><b>¿Sirve Gauss para un hilo finito o un disco?</b> No para calcular E: no hay simetría suficiente.</li><li><b>¿Por qué E = 0 dentro de un conductor?</b> Si no, los electrones libres se moverían: no estaría en equilibrio.</li><li><b>¿Si el flujo es cero, E es cero?</b> No necesariamente: solo que la carga neta encerrada es cero.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \Phi_E = \oint_S \vec E\cdot d\vec A = \frac{Q_{enc}}{\varepsilon_0} \qquad \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0} \]</div><div class="eq">\[ E_{\text{hilo}} = \frac{\lambda}{2\pi\varepsilon_0r} \qquad E_{\text{plano}} = \frac{\sigma}{2\varepsilon_0} \qquad E_{\text{esfera, adentro}} = \frac{kQr}{R^3} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Plano aislante \(\sigma/2\varepsilon_0\) contra superficie de conductor \(\sigma/\varepsilon_0\): no confundir.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>2.1 · Trabajo y diferencia de potencial. Potencial de cargas puntuales, dipolo y distribuciones</h1>
+    <div class="meta">Unidad II · coloquio 2/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Trabajo y diferencia de potencial en el campo eléctrico. Cálculo del potencial en distribuciones: a) discretas: cargas puntuales y dipolo; b) continuas: esfera conductora, línea de carga, anillo de carga, planos cargados.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Fuerza conservativa:</b> el trabajo no depende del camino → existe energía potencial: \(W_{A\to B} = U_A - U_B\).</li><li><b>Analogía con la gravedad</b>: \(mgh\) ↔ \(q_0Ed\); los cuatro casos (signo de \(q\), a favor o en contra de \(\vec E\)).</li><li><b>Dos cargas:</b> \(U = kqq_0/r\) (cero en el infinito). Varias: suma por pares (energía de formación).</li><li><b>Potencial:</b> energía por unidad de carga, \(V = U/q_0\) [V = J/C]. Escalar.</li><li><b>Diferencia de potencial:</b> \(V_B - V_A = -\int_A^B\vec E\cdot d\vec l\). El campo apunta hacia donde \(V\) baja.</li><li><b>Puntual:</b> \(V = kq/r\); varias: suma de escalares con signo.</li><li><b>Dipolo:</b> \(V \approx kp\cos\theta/r^2\); cero en el plano mediador.</li><li><b>Esfera conductora:</b> \(kQ/R\) adentro (constante), \(kQ/r\) afuera.</li><li><b>Anillo:</b> \(V = kQ/\sqrt{x^2 + a^2}\). <b>Línea infinita:</b> \(V = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_0}{r}\) (referencia finita).</li><li><b>Planos:</b> \(V_a - V_b = Ed\).</li><li><b>Cierre:</b> electrón-volt, \(1\) eV \(= 1{,}6\times10^{-19}\) J; \(\Delta K = -q\Delta V\).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f078.webp" alt="filmina 78"><img class="fil" src="../unidad-01-02/media/filminas/f091.webp" alt="filmina 91"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué V es más fácil que E?</b> Es escalar: se suma sin componentes.</li><li><b>¿Una carga positiva libre hacia dónde va?</b> Hacia menor potencial (y menor energía).</li><li><b>¿Puede ser V = 0 y E ≠ 0?</b> Sí: punto medio del dipolo.</li><li><b>¿Por qué en la línea infinita no se toma cero en el infinito?</b> Porque la integral diverge (logaritmo).</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ W_{A\to B} = U_A - U_B \qquad V = \frac{U}{q_0} \qquad V_B - V_A = -\int_A^B \vec E\cdot d\vec l \]</div><div class="eq">\[ V = k\sum\frac{q_i}{r_i} \qquad V_{\text{anillo}} = \frac{kQ}{\sqrt{x^2 + a^2}} \qquad V_{\text{planos}} = Ed \]</div></div>
+  <div class="trap"><b>Trampa:</b> Potencial con \(1/r\), campo con \(1/r^2\). El potencial no tiene dirección.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>2.2 · Superficies equipotenciales y líneas de campo</h1>
+    <div class="meta">Unidad II · coloquio 2/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Superficies equipotenciales. Superficies equipotenciales y líneas de campo. Representación del campo y de superficies equipotenciales en diversas configuraciones.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Definición:</b> superficie donde \(V\) es el mismo en todos los puntos.</li><li>Mover una carga sobre ella no cuesta trabajo: \(W = q\Delta V = 0\).</li><li><b>Son perpendiculares</b> a las líneas de campo (si no, \(\vec E\) tendría componente sobre la superficie y haría trabajo).</li><li>Más juntas donde el campo es más intenso.</li><li><b>Configuraciones:</b> carga puntual (esferas), campo uniforme (planos), dipolo, dos cargas iguales, carga frente a un plano conductor.</li><li><b>Conductor en equilibrio:</b> es un volumen equipotencial; \(\vec E\) llega perpendicular a su superficie.</li><li><b>Poder de las puntas:</b> dos esferas unidas, \(kQ_1/R_1 = kQ_2/R_2\) → \(\sigma R\) constante → \(\sigma\propto1/R\): más carga y más campo en las puntas.</li><li><b>Aplicaciones:</b> pararrayos, efecto corona.</li><li><b>Cierre:</b> \(\vec E = -\nabla V\): el gradiente es perpendicular a las equipotenciales (2.3).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f099.webp" alt="filmina 99"><img class="fil" src="../unidad-01-02/media/filminas/f103.webp" alt="filmina 103"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Pueden cortarse dos equipotenciales distintas?</b> No: un punto tendría dos potenciales.</li><li><b>¿Por qué el campo es perpendicular a un conductor?</b> Si tuviera componente tangencial, las cargas se moverían.</li><li><b>¿Dónde se concentra la carga en un conductor puntiagudo?</b> En las puntas (menor radio de curvatura).</li><li><b>¿Qué forma tienen las equipotenciales lejos de cualquier distribución?</b> Esferas, como de una carga puntual.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ W_{\text{sobre la equipotencial}} = q\,\Delta V = 0 \qquad \vec E \perp \text{equipotencial} \]</div><div class="eq">\[ \frac{kQ_1}{R_1} = \frac{kQ_2}{R_2} \;\Rightarrow\; \sigma_1R_1 = \sigma_2R_2 \;\Rightarrow\; \sigma\propto\frac1R \]</div></div>
+  <div class="trap"><b>Trampa:</b> Equipotencial no quiere decir campo cero: dentro del conductor sí, pero en su superficie \(E = \sigma/\varepsilon_0\).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>2.3 · Gradiente de potencial. Operador nabla. Campo de carga puntual, anillo, línea y planos</h1>
+    <div class="meta">Unidad II · coloquio 3/42<br>guía: unidad-01-02</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Gradiente de potencial. Derivada direccional y operador Nabla como herramientas para el gradiente de potencial. Aplicaciones para el cálculo del campo en: carga puntual, anillo de carga, línea de carga y planos cargados.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>1D:</b> de \(dV = -E_x\,dx\) sale \(E_x = -dV/dx\).</li><li><b>3D:</b> derivadas parciales: \(E_x = -\partial V/\partial x\), etc.</li><li><b>Nabla:</b> \(\nabla = \hat\imath\,\partial_x + \hat\jmath\,\partial_y + \hat k\,\partial_z\); \(\vec E = -\nabla V\).</li><li><b>Derivada direccional:</b> \(dV/dl = \nabla V\cdot\hat u\); máxima en la dirección del gradiente.</li><li>El gradiente apunta hacia donde \(V\) crece más rápido; \(\vec E\), hacia donde baja. Perpendicular a las equipotenciales.</li><li><b>Puntual:</b> \(V = kq/r\) → \(E_r = -dV/dr = kq/r^2\).</li><li><b>Anillo:</b> \(V = kQ/\sqrt{x^2 + a^2}\) → \(E_x = kQx/(x^2 + a^2)^{3/2}\) (el mismo resultado que integrando).</li><li><b>Línea:</b> \(V = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_0}{r}\) → \(E = \frac{\lambda}{2\pi\varepsilon_0r}\).</li><li><b>Planos:</b> \(V\) lineal en \(x\) → \(E\) constante.</li><li><b>Ventaja:</b> se integra un escalar (V) y se deriva; más fácil que sumar vectores.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-01-02/media/filminas/f105.webp" alt="filmina 105"><img class="fil" src="../unidad-01-02/media/filminas/f106.webp" alt="filmina 106"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué indica el signo menos?</b> Que el campo apunta hacia donde el potencial disminuye.</li><li><b>¿Si V es constante en una región, qué pasa con E?</b> E = 0 (interior de un conductor).</li><li><b>¿Qué relación hay con las equipotenciales?</b> El gradiente es perpendicular a ellas.</li><li><b>¿Del V en un solo punto se puede sacar E?</b> No: hace falta V en función de la posición.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \vec E = -\nabla V = -\Big(\frac{\partial V}{\partial x}\hat\imath + \frac{\partial V}{\partial y}\hat\jmath + \frac{\partial V}{\partial z}\hat k\Big) \]</div><div class="eq">\[ \frac{dV}{dl} = \nabla V\cdot\hat u \qquad E_r = -\frac{dV}{dr} \qquad E_x^{\text{anillo}} = -\frac{\partial}{\partial x}\frac{kQ}{\sqrt{x^2 + a^2}} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Olvidar el signo menos. Control: \(\vec E\) siempre hacia potenciales menores.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>3.1 · Conductores en campos eléctricos. Inducción electrostática. Generador electrostático</h1>
+    <div class="meta">Unidad III · coloquio 2/42<br>guía: unidad-03</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Conductores en campos eléctricos. Inducción electrostática. El generador electrostático.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Conductor en un campo:</b> los electrones libres se mueven hasta anular el campo adentro: inducción.</li><li><b>Equilibrio:</b> \(E = 0\) adentro, carga neta en la superficie, \(\vec E\) perpendicular afuera con \(E = \sigma/\varepsilon_0\), todo el conductor a un mismo \(V\).</li><li>Gauss con una gaussiana justo adentro de la superficie demuestra que no hay carga en el volumen.</li><li><b>Conductor hueco:</b> sin carga en la cavidad, no hay campo ni carga en la superficie interior.</li><li><b>Experimento de Faraday (cubeta de hielo):</b> la esfera cargada entra sin tocar e induce; al tocar el fondo, toda su carga pasa al exterior.</li><li><b>Jaula de Faraday:</b> blindaje; el campo de afuera no entra (autos, ascensores, microondas).</li><li><b>Generador de Van de Graaff:</b> banda que lleva carga al interior de la esfera hueca; se va sola a la superficie exterior, sin límite salvo la ruptura del aire.</li><li>Límite: \(V_{\max} = E_{\text{ruptura}}\,R\) (aire ≈ 3 MV/m).</li><li><b>Cierre:</b> poder de las puntas (\(\sigma\propto1/R\)), pararrayos.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-03/media/filminas/f111.webp" alt="filmina 111"><img class="fil" src="../unidad-03/media/filminas/f113.webp" alt="filmina 113"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué la carga se va a la superficie?</b> Gauss: si E = 0 adentro, la carga encerrada en cualquier gaussiana interior es 0.</li><li><b>¿Por qué el Van de Graaff carga desde adentro?</b> Dentro del hueco E = 0: la carga entregada siempre pasa al exterior.</li><li><b>¿Te protege un auto de un rayo?</b> Sí, la carrocería es una jaula de Faraday.</li><li><b>¿Qué limita la tensión del generador?</b> La rigidez dieléctrica del aire (chispas).</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \vec E_{\text{interior}} = 0 \qquad E_{\text{superficie}} = \frac{\sigma}{\varepsilon_0} \qquad V = \text{cte en todo el conductor} \]</div><div class="eq">\[ V_{\max} = E_{\text{ruptura}}\,R \qquad (E_{\text{ruptura, aire}} \approx 3\times10^6\ \text{V/m}) \]</div></div>
+  <div class="trap"><b>Trampa:</b> En la inducción la carga total del conductor no cambia; solo se separa (salvo que se conecte a tierra).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>3.2 · Dieléctricos. Teoría molecular. Ruptura. Polarización, susceptibilidad, desplazamiento. Gauss para D</h1>
+    <div class="meta">Unidad III · coloquio 9/42<br>guía: unidad-03</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Dieléctricos. Coeficiente dieléctrico. Teoría molecular. Campo de Ruptura. Polarización. Susceptibilidad. Desplazamiento. Relación entre los tres vectores eléctricos (E, P y D). Integral de Gauss para Desplazamiento.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Para qué:</b> separar placas, aumentar \(C\), aumentar la tensión máxima.</li><li><b>Experimento de Faraday</b> (desconectado, Q fija): la tensión baja: \(V = V_0/K\), \(C = KC_0\).</li><li><b>Por qué baja el campo:</b> carga inducida en las caras: \(\sigma_i = \sigma(1 - 1/K)\); \(E = E_0/K\).</li><li><b>Molecular:</b> polares (se orientan) y no polares (dipolo inducido). Las cargas inducidas están ligadas.</li><li><b>Permitividad:</b> \(\varepsilon = K\varepsilon_0\); todas las fórmulas del vacío con \(\varepsilon\).</li><li><b>Desconectado o conectado:</b> Q fija → V y U bajan; V fija → Q y U suben (K veces).</li><li><b>Ruptura:</b> rigidez dieléctrica, el campo máximo antes de que conduzca.</li><li><b>Polarización</b> \(\vec P\) = momento dipolar por volumen; \(|P| = \sigma_i\). Susceptibilidad: \(\vec P = \varepsilon_0\chi_e\vec E\), \(K = 1 + \chi_e\).</li><li><b>Gauss con dieléctrico:</b> \(\oint\varepsilon_0\vec E\cdot d\vec A = q - q_i\) → \(\oint(\varepsilon_0\vec E + \vec P)\cdot d\vec A = q_{\text{libre}}\).</li><li><b>Desplazamiento:</b> \(\vec D = \varepsilon_0\vec E + \vec P = \varepsilon\vec E\); \(\oint\vec D\cdot d\vec A = q_{\text{libre}}\). En el capacitor \(D = \sigma\).</li><li><b>Cierre:</b> D depende solo de las cargas libres; E, de todas; P, del material.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-03/media/filminas/f129.webp" alt="filmina 129"><img class="fil" src="../unidad-03/media/filminas/f138.webp" alt="filmina 138"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué es K?</b> Cuántas veces aumenta C (o baja E con Q fija). Sin unidades, ≥ 1.</li><li><b>¿Las cargas inducidas pueden sacarse?</b> No, son ligadas; el dieléctrico sigue neutro.</li><li><b>¿Qué pasa con U al meter el dieléctrico desconectado?</b> Baja (÷K): el dieléctrico es atraído hacia adentro.</li><li><b>¿Qué mide la rigidez dieléctrica?</b> El campo máximo que soporta sin conducir.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ C = KC_0 \qquad E = \frac{E_0}{K} \qquad \sigma_i = \sigma\Big(1 - \frac1K\Big) \qquad \varepsilon = K\varepsilon_0 \]</div><div class="eq">\[ \vec D = \varepsilon_0\vec E + \vec P = \varepsilon\vec E \qquad \vec P = \varepsilon_0\chi_e\vec E \qquad \oint\vec D\cdot d\vec A = q_{\text{libre}} \]</div></div>
+  <div class="trap"><b>Trampa:</b> \(\vec D\) solo depende de las cargas libres, pero eso no quiere decir que sea «el campo sin dieléctrico» en cualquier geometría: vale con simetría.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>3.3 · Capacidad. Capacitores plano, esférico y cilíndrico. Conexión de capacitores</h1>
+    <div class="meta">Unidad III · coloquio 1/42<br>guía: unidad-03</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Capacidad y capacitores. Cálculo de capacitores planos, esféricos y cilíndricos. Conexión de capacitores.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Capacitor:</b> dos conductores con cargas \(+Q\) y \(-Q\). \(C = Q/V\) [F]; depende solo de la geometría.</li><li><b>Método:</b> suponer \(Q\) → Gauss da \(E\) → integrar \(V\) → \(C = Q/V\).</li><li><b>Plano:</b> \(E = \sigma/\varepsilon_0\), \(V = Ed\), \(C = \varepsilon_0A/d\).</li><li><b>Esférico:</b> \(V = kQ\frac{r_b - r_a}{r_ar_b}\), \(C = 4\pi\varepsilon_0\frac{r_ar_b}{r_b - r_a}\).</li><li><b>Cilíndrico:</b> \(V = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_b}{r_a}\), \(C/L = \frac{2\pi\varepsilon_0}{\ln(r_b/r_a)}\) (cable coaxial).</li><li><b>Serie:</b> misma \(Q\), las tensiones se suman: \(1/C_{eq} = \sum 1/C_i\) (menor que el menor).</li><li><b>Paralelo:</b> misma \(V\), las cargas se suman: \(C_{eq} = \sum C_i\).</li><li><b>Redes mixtas:</b> reducir paso a paso y volver para atrás con \(Q\) y \(V\) de cada uno.</li><li><b>Cierre:</b> esfera aislada \(C = 4\pi\varepsilon_0R\); con dieléctrico \(C = KC_0\).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-03/media/filminas/f116.webp" alt="filmina 116"><img class="fil" src="../unidad-03/media/filminas/f121.webp" alt="filmina 121"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿C depende de la carga?</b> No, solo de la geometría y del dieléctrico.</li><li><b>¿En serie qué es igual?</b> La carga (por conservación entre placas internas).</li><li><b>¿Cómo aumentar C?</b> Más área, menos distancia, dieléctrico.</li><li><b>¿1 F es mucho?</b> Sí: un plano de 1 F con 1 mm tendría 100 km².</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ C = \frac QV \qquad C_{\text{plano}} = \frac{\varepsilon_0A}{d} \qquad C_{\text{esf}} = 4\pi\varepsilon_0\frac{r_ar_b}{r_b - r_a} \qquad \frac CL = \frac{2\pi\varepsilon_0}{\ln(r_b/r_a)} \]</div><div class="eq">\[ \text{serie: }\frac1{C_{eq}} = \sum\frac1{C_i} \qquad \text{paralelo: } C_{eq} = \sum C_i \]</div></div>
+  <div class="trap"><b>Trampa:</b> Las fórmulas de serie y paralelo son al revés que las de resistencias.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>3.4 · Capacitor: energía almacenada, densidad de energía y fuerza entre las placas</h1>
+    <div class="meta">Unidad III · punto 3.4<br>guía: unidad-03 · Tema 3</div>
+  </header>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check">
+        <li><b>Arranque:</b> <span class="say">"Cargar un capacitor cuesta trabajo: cada carga nueva es rechazada por la que ya está. Ese trabajo queda guardado."</span></li>
+        <li>La tensión <b>no es constante</b> mientras carga: con carga \(q\), \(v = q/C\).</li>
+        <li>Llevar \(dq\) de la placa − a la +: \(dW = v\,dq = \frac qC\,dq\).</li>
+        <li>Integrar de 0 a \(Q\): \(W = \frac{Q^2}{2C} = \frac12CV^2 = \frac12QV\). <b>El ½</b> = área del triángulo \(v(q)\): en promedio se cargó a media tensión.</li>
+        <li>Cuál usar: \(Q\) fija (desconectado) → \(Q^2/2C\); \(V\) fija (batería) → \(\frac12CV^2\). Analogía resorte: \(\frac12\frac1C Q^2 \leftrightarrow \frac12kx^2\).</li>
+        <li><b>¿Dónde está la energía?</b> En el <b>campo</b> entre las placas, volumen \(Ad\).</li>
+        <li>Plano: \(\frac12CV^2\) con \(C = \varepsilon_0A/d\) y \(V = Ed\) → \(U = \frac12\varepsilon_0E^2(Ad)\) → \(u = \frac12\varepsilon_0E^2\) [J/m³]. Vale para cualquier campo; \(U = \int u\,dV\).</li>
+        <li>Con dieléctrico: \(u = \frac12\varepsilon E^2 = \frac12K\varepsilon_0E^2\). El vacío con campo tiene energía.</li>
+        <li><b>Fuerza entre placas</b> (se atraen). Directo: cada placa siente solo el campo de la <b>otra</b>, \(\sigma/2\varepsilon_0\) → \(F = Q\frac{\sigma}{2\varepsilon_0} = \frac{Q^2}{2\varepsilon_0A}\).</li>
+        <li><b>Trabajos virtuales</b> (Q fija): \(U(x) = \frac{Q^2x}{2\varepsilon_0A}\) → \(F = -\frac{dU}{dx} = -\frac{Q^2}{2\varepsilon_0A}\) (atracción, no depende de \(x\)).</li>
+        <li><b>Presión electrostática:</b> \(F/A = \frac12\varepsilon_0E^2 = u\) (N/m² = J/m³).</li>
+        <li><b>Cierre:</b> qué cambia al separar placas (tabla) y aplicaciones: flash, desfibrilador.</li>
+      </ol>
+      <h2>Ecuaciones</h2>
+      <div class="eq">\[ U = \frac{Q^2}{2C} = \frac12CV^2 = \frac12QV \qquad u = \frac12\varepsilon_0E^2 \qquad U = u\,A\,d \]</div>
+      <div class="eq">\[ F = \frac{Q^2}{2\varepsilon_0A} = \frac12\varepsilon_0E^2A = uA \qquad F = -\frac{dU}{dx}\Big|_{Q} \]</div>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+          <defs>
+            <marker id="b4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1f6fd1"/></marker>
+            <marker id="k4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1f"/></marker>
+          </defs>
+          <rect x="30" y="35" width="170" height="70" fill="#dbe8fa"/>
+          <rect x="30" y="28" width="170" height="7" fill="#c8392b"/><rect x="30" y="105" width="170" height="7" fill="#1f4fa8"/>
+          <text x="206" y="36" fill="#c8392b" font-weight="700">+Q</text><text x="206" y="112" fill="#1f4fa8" font-weight="700">−Q</text>
+          <g stroke="#1f6fd1" stroke-width="1.3" marker-end="url(#b4)">
+            <line x1="50" y1="38" x2="50" y2="100"/><line x1="85" y1="38" x2="85" y2="100"/><line x1="120" y1="38" x2="120" y2="100"/><line x1="155" y1="38" x2="155" y2="100"/><line x1="185" y1="38" x2="185" y2="100"/>
+          </g>
+          <text x="92" y="74" fill="#1f4fa8" font-weight="700">E = σ/ε₀</text>
+                    <line x1="16" y1="35" x2="16" y2="105" stroke="#5b5f6a"/><text x="4" y="74" fill="#5b5f6a">d</text>
+          <text x="90" y="20" fill="#5b5f6a">área A</text>
+          <!-- force arrows -->
+          <line x1="115" y1="12" x2="115" y2="26" stroke="#1b1b1f" stroke-width="2" marker-end="url(#k4)"/>
+          <line x1="115" y1="140" x2="115" y2="116" stroke="#1b1b1f" stroke-width="2" marker-end="url(#k4)"/>
+          <text x="122" y="145" font-weight="700">F (se atraen)</text>
+          <text x="232" y="44">u = ½ε₀E²</text><text x="232" y="60">volumen = A·d</text><text x="232" y="76">U = u·A·d</text>
+          <text x="232" y="98" font-weight="700">F/A = u</text>
+        </svg>
+        <figcaption>La energía está en el campo entre las placas; la presión que las une es igual a \(u\).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 118" font-family="Segoe UI, Arial" font-size="11">
+          <defs><marker id="k5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1b1b1f"/></marker></defs>
+          <line x1="20" y1="100" x2="160" y2="100" stroke="#1b1b1f" marker-end="url(#k5)"/><text x="154" y="114">q</text>
+          <line x1="20" y1="100" x2="20" y2="12" stroke="#1b1b1f" marker-end="url(#k5)"/><text x="26" y="16">v</text>
+          <path d="M20,100 L140,25 L140,100 Z" fill="#cfe0f6" stroke="#1f4fa8"/>
+          <line x1="80" y1="100" x2="80" y2="62.5" stroke="#c8392b" stroke-width="5" opacity=".6"/>
+          <text x="66" y="112" fill="#c8392b">dq</text>
+          <text x="144" y="30">V</text><text x="134" y="114">Q</text>
+          <text x="92" y="88" font-weight="700">½QV</text>
+          <!-- one-sheet field -->
+          <rect x="190" y="55" width="120" height="5" fill="#1f4fa8"/>
+          <g stroke="#1f6fd1" stroke-width="1.3" marker-end="url(#k5)">
+            <line x1="215" y1="52" x2="215" y2="25"/><line x1="285" y1="52" x2="285" y2="25"/>
+            <line x1="215" y1="63" x2="215" y2="90"/><line x1="285" y1="63" x2="285" y2="90"/>
+          </g>
+          <text x="226" y="36" fill="#1f4fa8">σ/2ε₀</text><text x="226" y="84" fill="#1f4fa8">σ/2ε₀</text>
+          <text x="190" y="108" font-size="9.5">una lámina sola: la mitad</text>
+        </svg>
+        <figcaption>Izq.: \(W\) = área bajo \(v(q)\). Der.: cada placa siente solo el campo de la otra, \(\sigma/2\varepsilon_0\).</figcaption>
+      </figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa">
+        <li><b>¿Por qué ½ y no \(QV\)?</b> Porque la tensión crece de 0 a \(V\) mientras se carga.</li>
+        <li><b>¿Dónde está la energía?</b> En el campo eléctrico, \(\frac12\varepsilon_0E^2\) por m³.</li>
+        <li><b>Separo las placas al doble:</b> desconectado → \(C\div2\), \(V\times2\), \(E\) igual, \(U\times2\) (lo pago yo). Conectado → \(Q\div2\), \(E\div2\), \(U\div2\).</li>
+        <li><b>¿La fuerza depende de \(d\)?</b> Con \(Q\) fija no: \(E\) no cambia.</li>
+        <li><b>Dieléctrico:</b> desconectado \(U\div K\); conectado \(U\times K\).</li>
+        <li><b>Conecto uno cargado con uno descargado:</b> \(Q\) se conserva, la energía baja (calor y radiación).</li>
+      </ul>
+      <div class="trap"><b>Trampa:</b> \(F \ne QE\) con \(E = \sigma/\varepsilon_0\): da el doble. La placa no siente su propio campo.</div>
+    </div>
+  </div>
+  
+</section>
+<section class="page">
+  <header class="h">
+    <h1>4.1 · Corriente. Modelo clásico de conducción. Resistividad. Resistencia y ley de Ohm. Variación con la temperatura</h1>
+    <div class="meta">Unidad IV · coloquio 1/42<br>guía: unidad-04</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Intensidad de corriente eléctrica. Modelo clásico de la conducción eléctrica. Resistividad. Resistencia eléctrica y Ley de Ohm. Variación de la resistencia con la temperatura.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Corriente:</b> carga neta que atraviesa una sección por unidad de tiempo, \(I = dQ/dt\) [A]. Sentido convencional: el de las cargas +.</li><li>Sin campo, movimiento al azar; con campo, aparece una <b>velocidad de arrastre</b> \(v_d\), muy chica (mm/s).</li><li><b>Cilindrito</b> de largo \(v_d\,dt\): \(I = nqv_dS\); densidad \(J = I/S = nqv_d\).</li><li><b>Resistividad:</b> \(\rho = E/J\) [Ω·m]; ley de Ohm microscópica \(\vec E = \rho\vec J\).</li><li><b>Resistencia:</b> con \(E = V/L\) y \(J = I/S\): \(V = IR\), \(R = \rho L/S\).</li><li><b>Óhmicos:</b> \(I(V)\) recta; no óhmicos (diodo).</li><li><b>Temperatura:</b> \(\rho = \rho_0[1 + \alpha(T - T_0)]\); en metales \(\alpha &gt; 0\), en semiconductores \(\alpha &lt; 0\). Superconductores.</li><li><b>Modelo de Drude:</b> electrones que chocan con los iones; tiempo libre medio \(\tau\): \(v_d = eE\tau/m\) → \(\rho = m/ne^2\tau\).</li><li>Al subir T, más agitación, \(\tau\) baja, \(\rho\) sube.</li><li><b>Cierre:</b> flujo radial (capas en serie, integral con logaritmo).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-04/media/filminas/f145.webp" alt="filmina 145"><img class="fil" src="../unidad-04/media/filminas/f147.webp" alt="filmina 147"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Si v_d es tan chica, por qué la luz se prende al instante?</b> El campo se establece en todo el cable casi a la velocidad de la luz.</li><li><b>¿Qué diferencia hay entre ρ y R?</b> ρ es del material; R, del objeto (forma).</li><li><b>¿Ohm es una ley universal?</b> No, vale para materiales óhmicos.</li><li><b>¿Por qué sube la resistencia de un metal con T?</b> Más choques: baja el tiempo libre medio.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ I = \frac{dQ}{dt} = nqv_dS \qquad J = nqv_d \qquad \vec E = \rho\vec J \]</div><div class="eq">\[ R = \rho\frac LS \qquad V = IR \qquad \rho = \rho_0[1 + \alpha(T - T_0)] \qquad \rho = \frac{m}{ne^2\tau} \]</div></div>
+  <div class="trap"><b>Trampa:</b> \(\alpha\) puede ser negativo (carbono, semiconductores).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>4.2 · Fuerza electromotriz. Ley de Ohm generalizada. Diagrama de potencial</h1>
+    <div class="meta">Unidad IV · coloquio 3/42<br>guía: unidad-04</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Fuerza electromotriz y Ley de Ohm Generalizada. Diagrama de potencial en un circuito.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Por qué hace falta una fem:</b> en un circuito cerrado el campo electrostático no puede mantener la corriente (\(\oint\vec E_C\cdot d\vec l = 0\)).</li><li><b>Fuente:</b> dentro actúa una fuerza no electrostática \(\vec E_n\) que lleva las cargas de − a +.</li><li><b>fem:</b> trabajo por unidad de carga de esa fuerza: \(\varepsilon = \oint\vec E_n\cdot d\vec l\) [V].</li><li><b>Ideal:</b> \(V_{ab} = \varepsilon\) con o sin corriente.</li><li><b>Real:</b> resistencia interna \(r\): \(V_{ab} = \varepsilon - Ir\) (entregando).</li><li><b>Recibiendo</b> (se carga): \(V_{ab} = \varepsilon + Ir\).</li><li><b>Ley de Ohm generalizada:</b> \(I = \frac{\sum\varepsilon}{\sum R}\) en un circuito de una malla.</li><li><b>Diagrama de potencial:</b> sube \(\varepsilon\) en la fuente, baja \(Ir\) y \(IR\); vuelve al mismo valor.</li><li><b>Medir:</b> voltímetro en paralelo, amperímetro en serie; cortocircuito \(I = \varepsilon/r\).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-04/media/filminas/f152.webp" alt="filmina 152"><img class="fil" src="../unidad-04/media/filminas/f155.webp" alt="filmina 155"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿La fem es una fuerza?</b> No: es energía por unidad de carga (voltios).</li><li><b>¿Por qué el voltímetro no mide ε con carga?</b> Porque cae Ir en la resistencia interna.</li><li><b>¿Qué pasa en cortocircuito?</b> I = ε/r, máxima; V_ab = 0.</li><li><b>¿Cuándo V_ab > ε?</b> Cuando la fuente recibe corriente (se carga).</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \varepsilon = \oint \vec E_n\cdot d\vec l \qquad V_{ab} = \varepsilon - Ir \qquad I = \frac{\varepsilon}{R + r} \]</div><div class="eq">\[ \text{carga: } V_{ab} = \varepsilon + Ir \qquad V_a + \sum(\pm\varepsilon) - \sum IR = V_a \]</div></div>
+  <div class="trap"><b>Trampa:</b> En el diagrama de potencial, recorrer en el sentido de la corriente en una R es bajar \(IR\).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>4.3 · Energía y potencia en corriente continua. Efecto Joule</h1>
+    <div class="meta">Unidad IV · coloquio 1/42<br>guía: unidad-04</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Energía y Potencia eléctrica en corriente continua. Efecto Joule.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Potencia en un elemento:</b> \(P = V_{ab}I\) [W]: energía por unidad de tiempo que entra o sale entre a y b.</li><li><b>En una resistencia:</b> \(P = I^2R = V^2/R\): se convierte en calor (efecto Joule), choques de los electrones con la red.</li><li><b>Fuente que entrega:</b> \(P = \varepsilon I - I^2r\) (potencia neta de salida).</li><li><b>Fuente que recibe:</b> \(P = \varepsilon I + I^2r\).</li><li><b>Energía:</b> \(W = Pt\); kWh = \(3{,}6\times10^6\) J.</li><li><b>Máxima transferencia:</b> \(P = \frac{\varepsilon^2R}{(R + r)^2}\); derivando, máximo con \(R = r\), \(P_{\max} = \varepsilon^2/4r\).</li><li>En máxima transferencia el rendimiento es 50 %.</li><li><b>Aplicaciones:</b> estufas, fusibles, lamparitas; pérdidas en líneas (por eso se transporta en alta tensión).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-04/media/filminas/f156.webp" alt="filmina 156"><img class="fil" src="../unidad-04/media/filminas/f159.webp" alt="filmina 159"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué se transporta en alta tensión?</b> Para la misma P, menos I y menos pérdidas I²R.</li><li><b>¿P = I²R o V²/R: cuál uso?</b> Las dos valen; depende de qué queda fijo.</li><li><b>¿Qué es un kWh?</b> Energía de 1 kW durante 1 h = 3,6 MJ.</li><li><b>¿Conviene máxima transferencia en la red eléctrica?</b> No: se pierde la mitad; se usa en señales.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ P = V_{ab}\,I \qquad P_R = I^2R = \frac{V^2}{R} \qquad P_{\text{salida}} = \varepsilon I - I^2r \]</div><div class="eq">\[ P(R) = \frac{\varepsilon^2R}{(R + r)^2} \;\Rightarrow\; R = r,\ P_{\max} = \frac{\varepsilon^2}{4r},\ \eta = 50\,\% \]</div></div>
+  <div class="trap"><b>Trampa:</b> Máxima potencia no es máximo rendimiento.</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>5.1 · Generadores y resistencias en serie y paralelo. Circuitos mixtos. Reglas de Kirchhoff</h1>
+    <div class="meta">Unidad V · coloquio 1/42<br>guía: unidad-05</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Conexiones de generadores y resistencias en serie y en paralelo. Circuitos mixtos. Reglas de Kirchhoff. Resolución de redes eléctricas por el Método de Kirchhoff.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Serie:</b> misma corriente, las caídas se suman: \(R_{eq} = \sum R_i\) (mayor que cualquiera).</li><li><b>Paralelo:</b> misma tensión, las corrientes se suman: \(1/R_{eq} = \sum 1/R_i\) (menor que cualquiera).</li><li><b>Generadores:</b> en serie se suman las fem y las r; en paralelo (iguales) misma fem y \(r/n\).</li><li><b>Mixtos:</b> reducir paso a paso y volver hacia atrás.</li><li><b>Definiciones:</b> nudo, rama, malla.</li><li><b>1ª regla (nudos):</b> \(\sum I = 0\) → conservación de la carga.</li><li><b>2ª regla (mallas):</b> \(\sum\varepsilon = \sum IR\) → conservación de la energía (campo conservativo).</li><li><b>Método:</b> corrientes con sentido arbitrario; \(N - 1\) ecuaciones de nudo y \(R - (N - 1)\) de malla.</li><li><b>Signos:</b> recorriendo, fem de − a + suma; R a favor de \(I\) resta \(IR\).</li><li>Si una corriente da negativa, el sentido real es el contrario.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-05/media/filminas/f170.webp" alt="filmina 170"><img class="fil" src="../unidad-05/media/filminas/f171.webp" alt="filmina 171"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿De qué principio sale la regla de nudos?</b> Conservación de la carga.</li><li><b>¿Y la de mallas?</b> Conservación de la energía (el campo electrostático es conservativo).</li><li><b>¿Qué pasa si elijo mal el sentido de una corriente?</b> Nada: da negativa.</li><li><b>¿Cuántas ecuaciones de nudo son independientes?</b> N − 1.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ \text{serie: } R_{eq} = \sum R_i \qquad \text{paralelo: } \frac1{R_{eq}} = \sum\frac1{R_i} \]</div><div class="eq">\[ \text{nudo: }\sum I = 0 \qquad \text{malla: }\sum\varepsilon = \sum IR \qquad \#\text{ec. de malla} = R - (N - 1) \]</div></div>
+  <div class="trap"><b>Trampa:</b> Usar las \(N\) ecuaciones de nudo da una de más (dependiente).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>5.2 · Instrumentos: galvanómetro, amperímetro, voltímetro, ampliación de escala, óhmetro, potenciómetro, Wheatstone</h1>
+    <div class="meta">Unidad V · coloquio 6/42<br>guía: unidad-05</div>
+  </header>
+  <p class="prog"><b>Programa:</b> Instrumentos de medición eléctrica: galvanómetro D'Arsonval, amperímetro y voltímetro. Ampliación de escala. Circuitos de medición: Óhmetro, Potenciómetro. Puente de Wheatstone.</p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Galvanómetro d'Arsonval:</b> bobina móvil en campo radial, resorte: \(\theta\propto I\). Datos: \(I_{fs}\) y \(R_c\).</li><li><b>Amperímetro:</b> en serie, resistencia chica. Shunt en paralelo: \(I_{fs}R_c = (I_a - I_{fs})R_{sh}\).</li><li><b>Voltímetro:</b> en paralelo, resistencia grande. R en serie: \(V = I_{fs}(R_c + R_s)\).</li><li><b>Ampliación de escala:</b> esas dos fórmulas.</li><li><b>Medir R con V y A:</b> dos conexiones; ninguna es exacta (el instrumento consume).</li><li><b>Óhmetro:</b> galvanómetro + pila + R ajustable; cero con las puntas en corto; escala invertida y no lineal.</li><li><b>Potenciómetro:</b> hilo con corriente; se compara la fem incógnita con una patrón buscando corriente cero: \(\varepsilon_2 = \varepsilon_1 L_2/L_1\). Mide fem sin consumir.</li><li><b>Puente de Wheatstone:</b> equilibrado (galvanómetro en 0): \(R_1R_4 = R_2R_3\).</li><li><b>Puente de hilo:</b> \(R_x = R_0\,x/(L - x)\).</li><li><b>Cierre:</b> métodos de cero: no dependen de la calibración del galvanómetro.</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-05/media/filminas/f175.webp" alt="filmina 175"><img class="fil" src="../unidad-05/media/filminas/f180.webp" alt="filmina 180"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Por qué el amperímetro debe tener R chica?</b> Va en serie: no debe cambiar la corriente.</li><li><b>¿Y el voltímetro grande?</b> Va en paralelo: no debe robar corriente.</li><li><b>¿Ventaja del potenciómetro?</b> Mide la fem verdadera: en el equilibrio no circula corriente.</li><li><b>¿Por qué la escala del óhmetro está invertida?</b> R = 0 da corriente máxima; R infinita, cero.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ R_{sh} = \frac{I_{fs}R_c}{I_a - I_{fs}} \qquad R_s = \frac{V}{I_{fs}} - R_c \]</div><div class="eq">\[ \text{Wheatstone: } R_4 = \frac{R_2R_3}{R_1} \qquad \text{potenciómetro: } \varepsilon_x = \varepsilon_p\frac{L_x}{L_p} \]</div></div>
+  <div class="trap"><b>Trampa:</b> Shunt en <b>paralelo</b> (amperímetro); resistencia multiplicadora en <b>serie</b> (voltímetro).</div>
+</section>
+<section class="page">
+  <header class="h">
+    <h1>5.3 · Circuito RC. Carga y descarga. Constante de tiempo. Energía</h1>
+    <div class="meta">Unidad V · coloquio no salió<br>guía: unidad-05</div>
+  </header>
+  <p class="prog"><b>Programa:</b> </p>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check"><li><b>Carga:</b> Kirchhoff \(\varepsilon - iR - q/C = 0\) con \(i = dq/dt\): ecuación diferencial.</li><li>Separar variables e integrar: \(q = C\varepsilon(1 - e^{-t/RC})\), \(i = \frac{\varepsilon}{R}e^{-t/RC}\).</li><li><b>Constante de tiempo:</b> \(\tau = RC\) [s]; en \(\tau\) la carga llega al 63 % y la corriente baja al 37 %.</li><li>Al principio el capacitor es un cable (\(i = \varepsilon/R\)); al final, un abierto.</li><li><b>Descarga:</b> \(q = Q_0e^{-t/RC}\), \(i = -\frac{Q_0}{RC}e^{-t/RC}\) (sentido contrario).</li><li><b>Medir τ:</b> tangente en el origen o el 63 %; también con \(\ln i\) en función de \(t\).</li><li><b>Energía en la carga:</b> la batería entrega \(C\varepsilon^2\); la mitad queda en el capacitor (\(\frac12C\varepsilon^2\)) y la otra mitad se disipa en R, sea cual sea R.</li><li><b>Cierre:</b> aplicaciones (flash, temporizadores, marcapasos).</li></ol>
+    </div>
+    <div>
+      <div class="fils"><img class="fil" src="../unidad-05/media/filminas/f186.webp" alt="filmina 186"><img class="fil" src="../unidad-05/media/filminas/f192.webp" alt="filmina 192"></div><p class="figcap">Filminas de la cátedra (Pérez Lucero · Lazarte).</p>
+      <h2>Si me preguntan</h2>
+      <ul class="qa"><li><b>¿Qué significa τ?</b> El tiempo en que se completa el 63 % de la carga.</li><li><b>¿Cuándo está totalmente cargado?</b> Nunca exactamente; en la práctica a los 5τ (99 %).</li><li><b>¿Cuánta energía se pierde en R?</b> La mitad de la que da la batería, siempre.</li><li><b>¿De qué depende la rapidez?</b> Solo de RC.</li></ul>
+    </div>
+  </div>
+  <h2>Ecuaciones</h2>
+  <div class="eqs"><div class="eq">\[ q = C\varepsilon\,(1 - e^{-t/RC}) \qquad i = \frac{\varepsilon}{R}\,e^{-t/RC} \qquad \tau = RC \]</div><div class="eq">\[ \text{descarga: } q = Q_0\,e^{-t/RC} \qquad W_{\text{bat}} = C\varepsilon^2 = \tfrac12C\varepsilon^2 + W_R \]</div></div>
+  <div class="trap"><b>Trampa:</b> La energía disipada no depende de R: con R chica se carga más rápido pero se pierde lo mismo.</div>
+</section>
+</body>
+</html>
