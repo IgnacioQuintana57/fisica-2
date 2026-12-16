@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda memoria · papelito de coloquio</title>
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+  :root { --ink:#1b1b1f; --mute:#5b5f6a; --line:#c9ccd3; --acc:#1f4fa8; --e:#1f6fd1; --b:#c8392b; --s:#1d8a4a; --bg:#fff; --soft:#f3f5f9; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#e9ebef; color:var(--ink); font:10.5pt/1.34 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .page { width:210mm; min-height:297mm; margin:12px auto; background:var(--bg); padding:9mm 10mm 8mm; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  header.h { display:flex; align-items:baseline; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:3px; margin-bottom:6px; gap:8px; }
+  header.h h1 { font-size:14pt; margin:0; letter-spacing:-.2px; }
+  header.h .meta { font-size:8.5pt; color:var(--mute); text-align:right; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:6mm; }
+  h2 { font-size:10.5pt; margin:5px 0 3px; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); }
+  ol.check { list-style:none; counter-reset:c; padding:0; margin:0; }
+  ol.check > li { counter-increment:c; position:relative; padding:2px 0 2px 38px; border-bottom:1px dotted var(--line); }
+  ol.check > li::before { content:"☐ " counter(c) "."; position:absolute; left:0; top:2px; font-weight:700; color:var(--acc); }
+  ol.check li b { color:var(--ink); }
+  .say { font-style:italic; color:var(--mute); }
+  .eq { background:var(--soft); border-left:3px solid var(--acc); padding:2px 6px; margin:4px 0; font-size:10.5pt; }
+  .eq mjx-container[display="true"] { margin:2px 0 !important; }
+  figure { margin:2px 0 4px; text-align:center; }
+  figure > svg { width:100%; height:auto; max-height:52mm; }
+  figcaption { font-size:8.3pt; color:var(--mute); margin-top:1px; }
+  ul.qa { padding-left:14px; margin:0; }
+  ul.qa li { margin:1px 0; }
+  ul.qa li b { color:var(--acc); }
+  .trap { border:1.5px solid var(--b); border-radius:4px; padding:3px 6px; margin-top:5px; font-size:9.3pt; }
+  .trap b { color:var(--b); }
+  .tip { font-size:8.6pt; color:var(--mute); border-top:1px solid var(--line); margin-top:5px; padding-top:3px; }
+  @media print {
+    html, body { background:#fff; }
+    .page { margin:0; box-shadow:none; page-break-after:always; break-after:page; }
+    .page:last-child { page-break-after:auto; break-after:auto; }
+    @page { size:A4; margin:0; }
+  }
+  @media screen and (max-width:820px) {
+    .page { width:auto; min-height:0; margin:0 0 12px; padding:16px; }
+    .grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 1. TORQUE ================= -->
+<section class="page">
+  <header class="h">
+    <h1>1 · Torque sobre una espira. Momento magnético. Galvanómetro y motor de CC</h1>
+    <div class="meta">Unidad VII · punto 7.3 (y 5.2)<br>guía: unidad-07 · Tema 3</div>
+  </header>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check">
+        <li><b>Arranque:</b> espira rectangular \(a\times b\), corriente \(I\), en \(\vec B\) uniforme. \(\vec F = I\,\vec l\times\vec B\) en cada lado. <span class="say">"La fuerza neta es cero, pero hay par."</span></li>
+        <li><b>Lados \(b\):</b> \(F' = IbB\cos\phi\), iguales, opuestas y <b>sobre la misma recta</b> → no hacen par.</li>
+        <li><b>Lados \(a\):</b> \(F = IaB\), iguales y opuestas pero en rectas paralelas → <b>par</b>. Brazo \(b\operatorname{sen}\phi\).</li>
+        <li>\(\tau = IaB\cdot b\operatorname{sen}\phi = ISB\operatorname{sen}\phi\). \(\phi\) = ángulo entre la <b>normal</b> y \(\vec B\).</li>
+        <li><b>Momento magnético:</b> \(\vec\mu = NI\vec S\) (mano derecha, A·m²) → \(\vec\tau = \vec\mu\times\vec B\). Vale para cualquier espira plana.</li>
+        <li><b>Casos:</b> \(\phi = 90°\) par máximo; \(\phi = 0°\) equilibrio estable; \(180°\) inestable. Tiende a alinear \(\vec\mu\) con \(\vec B\) como una brújula (dipolo).</li>
+        <li><b>Energía:</b> \(U = -\vec\mu\cdot\vec B = -\mu B\cos\phi\); darla vuelta cuesta \(2\mu B\).</li>
+        <li><b>Galvanómetro d'Arsonval:</b> partes (imán con polos curvos, núcleo de hierro, bobina móvil, resorte espiral, aguja).</li>
+        <li><b>Campo radial</b> → \(\operatorname{sen}\phi = 1\) siempre → \(\tau_m = NISB\). Resorte \(\tau_r = k\theta\). Equilibrio: \(\theta = \frac{NSB}{k}I\) → <b>escala lineal</b>.</li>
+        <li>Datos del aparato: \(I_{fs}\) y \(R_c\). Amperímetro = shunt en <b>paralelo</b>; voltímetro = R en <b>serie</b>. Solo continua.</li>
+        <li><b>Motor de CC:</b> estator (campo), rotor (bobina), escobillas y <b>conmutador</b> (anillo partido) que invierte la corriente cada media vuelta → el par empuja siempre igual.</li>
+        <li><b>Cierre:</b> al girar aparece una fem inducida que se opone (contraelectromotriz, U8). Eléctrica → mecánica.</li>
+      </ol>
+      <h2>Ecuaciones</h2>
+      <div class="eq">\[ \tau = ISB\operatorname{sen}\phi \qquad \vec\mu = NI\vec S \qquad \vec\tau = \vec\mu\times\vec B \]</div>
+      <div class="eq">\[ U = -\vec\mu\cdot\vec B \qquad NISB = k\theta \;\Rightarrow\; \theta = \frac{NSB}{k}\,I \]</div>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 330 190" font-family="Segoe UI, Arial" font-size="11">
+          <defs>
+            <marker id="aB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8392b"/></marker>
+            <marker id="aK" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1f"/></marker>
+            <marker id="aG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d8a4a"/></marker>
+          </defs>
+          <!-- B field -->
+          <g stroke="#c8392b" stroke-width="1.2" marker-end="url(#aB)" opacity=".55">
+            <line x1="10" y1="25" x2="320" y2="25"/><line x1="10" y1="170" x2="320" y2="170"/>
+          </g>
+          <text x="300" y="18" fill="#c8392b" font-weight="700">B</text>
+          <!-- loop edge-on: from (110,140) to (220,55) -->
+          <line x1="110" y1="140" x2="220" y2="55" stroke="#1b1b1f" stroke-width="3"/>
+          <text x="148" y="108" fill="#5b5f6a">b</text>
+          <!-- currents -->
+          <circle cx="220" cy="55" r="9" fill="#fff" stroke="#1b1b1f" stroke-width="1.5"/><circle cx="220" cy="55" r="2.5" fill="#1b1b1f"/>
+          <circle cx="110" cy="140" r="9" fill="#fff" stroke="#1b1b1f" stroke-width="1.5"/><path d="M104,134 L116,146 M116,134 L104,146" stroke="#1b1b1f" stroke-width="1.5"/>
+          <text x="234" y="62">I (sale)</text><text x="44" y="150">I (entra)</text>
+          <!-- forces (I out of page x B right => F up ; ⊙ × right = up? z x x = y up) -->
+          <line x1="220" y1="44" x2="220" y2="2" stroke="#1b1b1f" stroke-width="2" marker-end="url(#aK)"/>
+          <text x="226" y="12" font-weight="700">F = IaB</text>
+          <line x1="110" y1="151" x2="110" y2="186" stroke="#1b1b1f" stroke-width="2" marker-end="url(#aK)"/>
+          <text x="117" y="186" font-weight="700">F</text>
+          <!-- normal -->
+          <line x1="165" y1="97" x2="215" y2="162" stroke="#1d8a4a" stroke-width="2" marker-end="url(#aG)"/>
+          <text x="219" y="165" fill="#1d8a4a" font-weight="700">n̂ , μ</text>
+          <path d="M190,97 A25,25 0 0 1 181,118" fill="none" stroke="#1d8a4a"/>
+          <text x="193" y="118" fill="#1d8a4a">φ</text>
+          <line x1="165" y1="97" x2="205" y2="97" stroke="#1d8a4a" stroke-dasharray="3 2"/>
+          <!-- lever arm -->
+          <line x1="110" y1="140" x2="110" y2="55" stroke="#5b5f6a" stroke-dasharray="2 2"/>
+          <line x1="110" y1="55" x2="220" y2="55" stroke="#5b5f6a" stroke-dasharray="2 2"/>
+          <text x="112" y="49" fill="#5b5f6a">brazo = b·sen φ</text>
+        </svg>
+        <figcaption>Espira vista de costado: los lados \(a\) son los puntitos. Las fuerzas forman un par de brazo \(b\operatorname{sen}\phi\).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+          <defs><marker id="aR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#c8392b"/></marker></defs>
+          <!-- poles -->
+          <path d="M10,15 H70 V40 A48,48 0 0 0 70,110 V135 H10 Z" fill="#e8b4ae" stroke="#8a2a20"/>
+          <path d="M240,15 H180 V40 A48,48 0 0 1 180,110 V135 H240 Z" fill="#b9c9e8" stroke="#2a4a8a"/>
+          <text x="28" y="80" font-weight="700" font-size="16">N</text><text x="214" y="80" font-weight="700" font-size="16">S</text>
+          <circle cx="125" cy="75" r="28" fill="#d7d9de" stroke="#6b6f78"/>
+          <text x="108" y="79" fill="#3b3f48" font-size="9">hierro</text>
+          <!-- radial arrows -->
+          <g stroke="#c8392b" stroke-width="1.3" marker-end="url(#aR)">
+            <line x1="78" y1="75" x2="95" y2="75"/><line x1="83" y1="48" x2="99" y2="58"/><line x1="83" y1="102" x2="99" y2="92"/>
+            <line x1="155" y1="75" x2="171" y2="75"/><line x1="151" y1="58" x2="166" y2="48"/><line x1="151" y1="92" x2="166" y2="102"/>
+          </g>
+          <!-- coil sides -->
+          <circle cx="125" cy="40" r="6" fill="#fff" stroke="#1b1b1f" stroke-width="1.4"/><circle cx="125" cy="40" r="2" fill="#1b1b1f"/>
+          <circle cx="125" cy="110" r="6" fill="#fff" stroke="#1b1b1f" stroke-width="1.4"/><path d="M121,106 L129,114 M129,106 L121,114" stroke="#1b1b1f" stroke-width="1.3"/>
+          <line x1="125" y1="40" x2="125" y2="110" stroke="#1b1b1f" stroke-dasharray="3 2"/>
+          <!-- needle -->
+          <line x1="125" y1="75" x2="150" y2="8" stroke="#1b1b1f" stroke-width="2"/>
+          <!-- labels -->
+          <text x="252" y="32">B radial:</text><text x="252" y="45">sen φ = 1</text><text x="252" y="58">siempre</text>
+          <text x="252" y="84">τ = NISB</text><text x="252" y="97">resorte τ = kθ</text>
+          <text x="252" y="118" font-weight="700">θ ∝ I</text>
+        </svg>
+        <figcaption>Galvanómetro: polos curvos + núcleo cilíndrico → campo radial → par que no depende del ángulo.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 92" font-family="Segoe UI, Arial" font-size="11">
+          <rect x="10" y="10" width="40" height="70" fill="#e8b4ae" stroke="#8a2a20"/><text x="24" y="50" font-weight="700">N</text>
+          <rect x="170" y="10" width="40" height="70" fill="#b9c9e8" stroke="#2a4a8a"/><text x="184" y="50" font-weight="700">S</text>
+          <rect x="70" y="22" width="80" height="34" fill="none" stroke="#1b1b1f" stroke-width="2.5"/>
+          <path d="M100,56 V66 M120,56 V66" stroke="#1b1b1f" stroke-width="2"/>
+          <path d="M92,66 h14 v8 h-14 z M114,66 h14 v8 h-14 z" fill="#c9a04a" stroke="#6b5420"/>
+          <rect x="88" y="78" width="8" height="10" fill="#555"/><rect x="124" y="78" width="8" height="10" fill="#555"/>
+          <text x="222" y="22">conmutador =</text><text x="222" y="35">anillo partido</text><text x="222" y="52">escobillas rozan;</text><text x="222" y="65">invierte I cada</text><text x="222" y="78">media vuelta</text>
+        </svg>
+        <figcaption>Motor de CC: el conmutador mantiene el par siempre en el mismo sentido de giro.</figcaption>
+      </figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa">
+        <li><b>¿Fuerza neta?</b> Cero en campo uniforme; solo par.</li>
+        <li><b>¿Dirección de μ?</b> Mano derecha con la corriente; antihoraria vista desde +z → \(+\hat k\).</li>
+        <li><b>¿Por qué campo radial?</b> Para que el par no dependa del ángulo y la escala sea lineal.</li>
+        <li><b>¿Galvanómetro en alterna?</b> No: el par cambia de sentido muy rápido y la aguja queda en cero.</li>
+        <li><b>¿Sin conmutador?</b> La espira oscila alrededor del equilibrio en vez de girar.</li>
+      </ul>
+      <div class="trap"><b>Trampa:</b> \(\phi\) es entre la <b>normal</b> y \(\vec B\). "Campo paralelo al plano" → \(\phi = 90°\), par máximo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. POYNTING ================= -->
+<section class="page">
+  <header class="h">
+    <h1>2 · Energía en una onda electromagnética. Vector de Poynting</h1>
+    <div class="meta">Unidad XI · punto 11.4 (tema frecuente)<br>guía: unidad-11 · Tema 3</div>
+  </header>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check">
+        <li><b>Arranque:</b> de Maxwell en el vacío sale la ecuación de onda con \(c = 1/\sqrt{\mu_0\varepsilon_0}\). <span class="say">"La onda EM transporta energía sin necesitar un medio."</span></li>
+        <li><b>Onda plana armónica:</b> \(E_y = E_M\operatorname{sen}(kx - \omega t)\), \(B_z = B_M\operatorname{sen}(kx - \omega t)\): <b>en fase</b>, perpendiculares entre sí y a la propagación, con \(E = cB\) (sale de Faraday).</li>
+        <li><b>Densidad de energía:</b> eléctrica \(\frac12\varepsilon_0E^2\) (capacitor, U3) + magnética \(\frac{B^2}{2\mu_0}\) (inductor, U8).</li>
+        <li>Con \(B = E/c\) y \(c^2 = 1/\mu_0\varepsilon_0\): \(u_B = u_E\) → <b>mitad y mitad</b> → \(u = \varepsilon_0E^2 = B^2/\mu_0\).</li>
+        <li><b>Cilindro:</b> área \(A\), largo \(c\,dt\): la energía que cruza \(A\) en \(dt\) es \(dU = u\,A\,c\,dt\).</li>
+        <li>Por unidad de área y de tiempo: \(S = \frac{dU}{A\,dt} = uc = \varepsilon_0cE^2 = \frac{EB}{\mu_0}\) [W/m²].</li>
+        <li><b>Vector de Poynting</b> (1884): \(\vec S = \frac1{\mu_0}\vec E\times\vec B\), apunta en la <b>dirección de propagación</b>.</li>
+        <li><b>Armónica:</b> \(S = \frac{E_MB_M}{\mu_0}\operatorname{sen}^2(kx - \omega t)\): doble periodicidad, entre 0 y el máximo, nunca negativo.</li>
+        <li><b>Intensidad</b> = valor medio de \(S\) (\(\overline{\operatorname{sen}^2} = \frac12\)): \(I = \frac{E_MB_M}{2\mu_0} = \frac{E_M^2}{2\mu_0c}\).</li>
+        <li>Fuente isótropa: \(I = \frac{P}{4\pi r^2}\) (se reparte en una esfera). Sol fuera de la atmósfera: <b>1,4 kW/m²</b>.</li>
+        <li><b>Aplicación:</b> también lleva cantidad de movimiento → presión de radiación \(I/c\) (absorbe) o \(2I/c\) (refleja): 4,7 y 9,4 µPa con el sol. Velas solares.</li>
+        <li><b>Cierre:</b> la energía del sol que llega a la Tierra viaja así; antenas, comunicaciones.</li>
+      </ol>
+      <h2>Ecuaciones</h2>
+      <div class="eq">\[ u = \tfrac12\varepsilon_0E^2 + \frac{B^2}{2\mu_0} = \varepsilon_0E^2 \qquad E = cB \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \]</div>
+      <div class="eq">\[ \vec S = \frac{\vec E\times\vec B}{\mu_0} \qquad I = \overline S = \frac{E_MB_M}{2\mu_0} = \frac{P}{4\pi r^2} \qquad p = \frac Ic,\ \frac{2I}c \]</div>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 330 190" font-family="Segoe UI, Arial" font-size="11">
+          <defs>
+            <marker id="k2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1f"/></marker>
+            <marker id="g2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d8a4a"/></marker>
+          </defs>
+          <!-- axes: x to right, y up, z oblique down-left -->
+          <line x1="40" y1="100" x2="320" y2="100" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="312" y="115">x</text>
+          <line x1="40" y1="100" x2="40" y2="12" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="46" y="16">y</text>
+          <line x1="40" y1="100" x2="8" y2="140" stroke="#1b1b1f" marker-end="url(#k2)"/><text x="2" y="136">z</text>
+          <!-- E wave in xy plane (vertical) -->
+          <path id="ew" d="M40.0,100.0 L43.0,93.0 L46.0,86.1 L49.0,79.6 L52.0,73.5 L55.0,68.2 L58.0,63.6 L61.0,59.9 L64.0,57.2 L67.0,55.6 L70.0,55.0 L73.0,55.6 L76.0,57.2 L79.0,59.9 L82.0,63.6 L85.0,68.2 L88.0,73.5 L91.0,79.6 L94.0,86.1 L97.0,93.0 L100.0,100.0 L103.0,107.0 L106.0,113.9 L109.0,120.4 L112.0,126.5 L115.0,131.8 L118.0,136.4 L121.0,140.1 L124.0,142.8 L127.0,144.4 L130.0,145.0 L133.0,144.4 L136.0,142.8 L139.0,140.1 L142.0,136.4 L145.0,131.8 L148.0,126.5 L151.0,120.4 L154.0,113.9 L157.0,107.0 L160.0,100.0 L163.0,93.0 L166.0,86.1 L169.0,79.6 L172.0,73.5 L175.0,68.2 L178.0,63.6 L181.0,59.9 L184.0,57.2 L187.0,55.6 L190.0,55.0 L193.0,55.6 L196.0,57.2 L199.0,59.9 L202.0,63.6 L205.0,68.2 L208.0,73.5 L211.0,79.6 L214.0,86.1 L217.0,93.0 L220.0,100.0 L223.0,107.0 L226.0,113.9 L229.0,120.4 L232.0,126.5 L235.0,131.8 L238.0,136.4 L241.0,140.1 L244.0,142.8 L247.0,144.4 L250.0,145.0 L253.0,144.4 L256.0,142.8 L259.0,140.1 L262.0,136.4 L265.0,131.8 L268.0,126.5 L271.0,120.4 L274.0,113.9 L277.0,107.0 L280.0,100.0" fill="none" stroke="#1f6fd1" stroke-width="2.2"/>
+          <g stroke="#1f6fd1" stroke-width="1" opacity=".45"><line x1="55" y1="100" x2="55" y2="68.2"/><line x1="70" y1="100" x2="70" y2="55.0"/><line x1="85" y1="100" x2="85" y2="68.2"/><line x1="100" y1="100" x2="100" y2="100.0"/><line x1="115" y1="100" x2="115" y2="131.8"/><line x1="130" y1="100" x2="130" y2="145.0"/><line x1="145" y1="100" x2="145" y2="131.8"/><line x1="160" y1="100" x2="160" y2="100.0"/><line x1="175" y1="100" x2="175" y2="68.2"/><line x1="190" y1="100" x2="190" y2="55.0"/><line x1="205" y1="100" x2="205" y2="68.2"/><line x1="220" y1="100" x2="220" y2="100.0"/><line x1="235" y1="100" x2="235" y2="131.8"/><line x1="250" y1="100" x2="250" y2="145.0"/><line x1="265" y1="100" x2="265" y2="131.8"/><line x1="280" y1="100" x2="280" y2="100.0"/></g>
+          <text x="66" y="40" fill="#1f6fd1" font-weight="700">E (y)</text>
+          <!-- B wave in xz plane: z drawn oblique (dx=-0.8 per unit, dy=+1) -->
+          <path d="M40.0,100.0 L39.7,104.8 L39.5,109.4 L39.5,113.8 L39.7,117.9 L40.2,121.5 L41.1,124.6 L42.4,127.1 L44.1,128.9 L46.4,130.0 L49.1,130.4 L52.4,130.0 L56.1,128.9 L60.4,127.1 L65.1,124.6 L70.2,121.5 L75.7,117.9 L81.5,113.8 L87.5,109.4 L93.7,104.8 L100.0,100.0 L106.3,95.2 L112.5,90.6 L118.5,86.2 L124.3,82.1 L129.8,78.5 L134.9,75.4 L139.6,72.9 L143.9,71.1 L147.6,70.0 L150.9,69.6 L153.6,70.0 L155.9,71.1 L157.6,72.9 L158.9,75.4 L159.8,78.5 L160.3,82.1 L160.5,86.2 L160.5,90.6 L160.3,95.2 L160.0,100.0 L159.7,104.8 L159.5,109.4 L159.5,113.8 L159.7,117.9 L160.2,121.5 L161.1,124.6 L162.4,127.1 L164.1,128.9 L166.4,130.0 L169.1,130.4 L172.4,130.0 L176.1,128.9 L180.4,127.1 L185.1,124.6 L190.2,121.5 L195.7,117.9 L201.5,113.8 L207.5,109.4 L213.7,104.8 L220.0,100.0 L226.3,95.2 L232.5,90.6 L238.5,86.2 L244.3,82.1 L249.8,78.5 L254.9,75.4 L259.6,72.9 L263.9,71.1 L267.6,70.0 L270.9,69.6 L273.6,70.0 L275.9,71.1 L277.6,72.9 L278.9,75.4 L279.8,78.5 L280.3,82.1 L280.5,86.2 L280.5,90.6 L280.3,95.2 L280.0,100.0" fill="none" stroke="#c8392b" stroke-width="2.2"/>
+          <g stroke="#c8392b" stroke-width="1" opacity=".45"><line x1="55" y1="100" x2="40.2" y2="121.5"/><line x1="70" y1="100" x2="49.1" y2="130.4"/><line x1="85" y1="100" x2="70.2" y2="121.5"/><line x1="100" y1="100" x2="100.0" y2="100.0"/><line x1="115" y1="100" x2="129.8" y2="78.5"/><line x1="130" y1="100" x2="150.9" y2="69.6"/><line x1="145" y1="100" x2="159.8" y2="78.5"/><line x1="160" y1="100" x2="160.0" y2="100.0"/><line x1="175" y1="100" x2="160.2" y2="121.5"/><line x1="190" y1="100" x2="169.1" y2="130.4"/><line x1="205" y1="100" x2="190.2" y2="121.5"/><line x1="220" y1="100" x2="220.0" y2="100.0"/><line x1="235" y1="100" x2="249.8" y2="78.5"/><line x1="250" y1="100" x2="270.9" y2="69.6"/><line x1="265" y1="100" x2="279.8" y2="78.5"/><line x1="280" y1="100" x2="280.0" y2="100.0"/></g>
+          <text x="20" y="160" fill="#c8392b" font-weight="700">B (z)</text>
+          <!-- S -->
+          <line x1="200" y1="175" x2="300" y2="175" stroke="#1d8a4a" stroke-width="3" marker-end="url(#g2)"/>
+          <text x="210" y="168" fill="#1d8a4a" font-weight="700">S = E×B/μ₀ , c</text>
+        </svg>
+        <figcaption>E y B en fase y perpendiculares; \(\vec S\) va hacia donde viaja la onda (\(\hat\jmath\times\hat k = \hat\imath\)).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 120" font-family="Segoe UI, Arial" font-size="11">
+          <defs><marker id="g3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d8a4a"/></marker></defs>
+          <ellipse cx="90" cy="60" rx="16" ry="38" fill="#cfe0f6" stroke="#1f4fa8"/>
+          <path d="M90,22 H230 M90,98 H230" stroke="#1f4fa8"/>
+          <path d="M230,22 A16,38 0 0 1 230,98" fill="none" stroke="#1f4fa8"/>
+          <path d="M230,22 A16,38 0 0 0 230,98" fill="none" stroke="#1f4fa8" stroke-dasharray="3 3"/>
+          <text x="78" y="64" font-weight="700">A</text>
+          <line x1="90" y1="110" x2="230" y2="110" stroke="#5b5f6a"/><text x="140" y="120" fill="#5b5f6a">c · dt</text>
+          <line x1="20" y1="60" x2="70" y2="60" stroke="#1d8a4a" stroke-width="2.5" marker-end="url(#g3)"/>
+          <text x="128" y="50">dU = u·A·c·dt</text><text x="128" y="66">S = dU/(A·dt) = u·c</text>
+          <text x="250" y="50" fill="#5b5f6a">u = ε₀E²</text>
+        </svg>
+        <figcaption>En \(dt\) cruza el área toda la energía del cilindro de largo \(c\,dt\).</figcaption>
+      </figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa">
+        <li><b>¿Qué es S y unidades?</b> Potencia por unidad de área que transporta la onda [W/m²].</li>
+        <li><b>¿Cómo se reparte la energía?</b> Mitad en E y mitad en B (\(u_E = u_B\)).</li>
+        <li><b>¿Por qué el ½ en la intensidad?</b> Es el promedio de \(\operatorname{sen}^2\) en un ciclo.</li>
+        <li><b>¿Por qué baja con \(1/r^2\)?</b> La misma potencia se reparte en una esfera de área \(4\pi r^2\).</li>
+        <li><b>¿Lleva cantidad de movimiento?</b> Sí, \(S/c\) por unidad de área y tiempo → presión de radiación.</li>
+        <li><b>Números:</b> \(\mu_0c \approx 377\ \Omega\) → \(I = E_M^2/754\). Sol: \(E_M \approx 1\) kV/m, \(B_M \approx 3{,}4\) µT.</li>
+      </ul>
+      <div class="trap"><b>Trampa:</b> \(I\) usa las <b>amplitudes</b> \(E_M, B_M\) con el ½; \(S\) instantáneo no lleva ½. Reflejar <b>duplica</b> la presión, no la anula.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CAPACITOR ================= -->
+<section class="page">
+  <header class="h">
+    <h1>3 · Capacitor: energía almacenada, densidad de energía y fuerza entre las placas</h1>
+    <div class="meta">Unidad III · punto 3.4<br>guía: unidad-03 · Tema 3</div>
+  </header>
+  <div class="grid">
+    <div>
+      <h2>Guion para desarrollarlo</h2>
+      <ol class="check">
+        <li><b>Arranque:</b> <span class="say">"Cargar un capacitor cuesta trabajo: cada carga nueva es rechazada por la que ya está. Ese trabajo queda guardado."</span></li>
+        <li>La tensión <b>no es constante</b> mientras carga: con carga \(q\), \(v = q/C\).</li>
+        <li>Llevar \(dq\) de la placa − a la +: \(dW = v\,dq = \frac qC\,dq\).</li>
+        <li>Integrar de 0 a \(Q\): \(W = \frac{Q^2}{2C} = \frac12CV^2 = \frac12QV\). <b>El ½</b> = área del triángulo \(v(q)\): en promedio se cargó a media tensión.</li>
+        <li>Cuál usar: \(Q\) fija (desconectado) → \(Q^2/2C\); \(V\) fija (batería) → \(\frac12CV^2\). Analogía resorte: \(\frac12\frac1C Q^2 \leftrightarrow \frac12kx^2\).</li>
+        <li><b>¿Dónde está la energía?</b> En el <b>campo</b> entre las placas, volumen \(Ad\).</li>
+        <li>Plano: \(\frac12CV^2\) con \(C = \varepsilon_0A/d\) y \(V = Ed\) → \(U = \frac12\varepsilon_0E^2(Ad)\) → \(u = \frac12\varepsilon_0E^2\) [J/m³]. Vale para cualquier campo; \(U = \int u\,dV\).</li>
+        <li>Con dieléctrico: \(u = \frac12\varepsilon E^2 = \frac12K\varepsilon_0E^2\). El vacío con campo tiene energía.</li>
+        <li><b>Fuerza entre placas</b> (se atraen). Directo: cada placa siente solo el campo de la <b>otra</b>, \(\sigma/2\varepsilon_0\) → \(F = Q\frac{\sigma}{2\varepsilon_0} = \frac{Q^2}{2\varepsilon_0A}\).</li>
+        <li><b>Trabajos virtuales</b> (Q fija): \(U(x) = \frac{Q^2x}{2\varepsilon_0A}\) → \(F = -\frac{dU}{dx} = -\frac{Q^2}{2\varepsilon_0A}\) (atracción, no depende de \(x\)).</li>
+        <li><b>Presión electrostática:</b> \(F/A = \frac12\varepsilon_0E^2 = u\) (N/m² = J/m³).</li>
+        <li><b>Cierre:</b> qué cambia al separar placas (tabla) y aplicaciones: flash, desfibrilador.</li>
+      </ol>
+      <h2>Ecuaciones</h2>
+      <div class="eq">\[ U = \frac{Q^2}{2C} = \frac12CV^2 = \frac12QV \qquad u = \frac12\varepsilon_0E^2 \qquad U = u\,A\,d \]</div>
+      <div class="eq">\[ F = \frac{Q^2}{2\varepsilon_0A} = \frac12\varepsilon_0E^2A = uA \qquad F = -\frac{dU}{dx}\Big|_{Q} \]</div>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 330 150" font-family="Segoe UI, Arial" font-size="11">
+          <defs>
+            <marker id="b4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1f6fd1"/></marker>
+            <marker id="k4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1f"/></marker>
+          </defs>
+          <rect x="30" y="35" width="170" height="70" fill="#dbe8fa"/>
+          <rect x="30" y="28" width="170" height="7" fill="#c8392b"/><rect x="30" y="105" width="170" height="7" fill="#1f4fa8"/>
+          <text x="206" y="36" fill="#c8392b" font-weight="700">+Q</text><text x="206" y="112" fill="#1f4fa8" font-weight="700">−Q</text>
+          <g stroke="#1f6fd1" stroke-width="1.3" marker-end="url(#b4)">
+            <line x1="50" y1="38" x2="50" y2="100"/><line x1="85" y1="38" x2="85" y2="100"/><line x1="120" y1="38" x2="120" y2="100"/><line x1="155" y1="38" x2="155" y2="100"/><line x1="185" y1="38" x2="185" y2="100"/>
+          </g>
+          <text x="92" y="74" fill="#1f4fa8" font-weight="700">E = σ/ε₀</text>
+                    <line x1="16" y1="35" x2="16" y2="105" stroke="#5b5f6a"/><text x="4" y="74" fill="#5b5f6a">d</text>
+          <text x="90" y="20" fill="#5b5f6a">área A</text>
+          <!-- force arrows -->
+          <line x1="115" y1="12" x2="115" y2="26" stroke="#1b1b1f" stroke-width="2" marker-end="url(#k4)"/>
+          <line x1="115" y1="140" x2="115" y2="116" stroke="#1b1b1f" stroke-width="2" marker-end="url(#k4)"/>
+          <text x="122" y="145" font-weight="700">F (se atraen)</text>
+          <text x="232" y="44">u = ½ε₀E²</text><text x="232" y="60">volumen = A·d</text><text x="232" y="76">U = u·A·d</text>
+          <text x="232" y="98" font-weight="700">F/A = u</text>
+        </svg>
+        <figcaption>La energía está en el campo entre las placas; la presión que las une es igual a \(u\).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 330 118" font-family="Segoe UI, Arial" font-size="11">
+          <defs><marker id="k5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1b1b1f"/></marker></defs>
+          <line x1="20" y1="100" x2="160" y2="100" stroke="#1b1b1f" marker-end="url(#k5)"/><text x="154" y="114">q</text>
+          <line x1="20" y1="100" x2="20" y2="12" stroke="#1b1b1f" marker-end="url(#k5)"/><text x="26" y="16">v</text>
+          <path d="M20,100 L140,25 L140,100 Z" fill="#cfe0f6" stroke="#1f4fa8"/>
+          <line x1="80" y1="100" x2="80" y2="62.5" stroke="#c8392b" stroke-width="5" opacity=".6"/>
+          <text x="66" y="112" fill="#c8392b">dq</text>
+          <text x="144" y="30">V</text><text x="134" y="114">Q</text>
+          <text x="92" y="88" font-weight="700">½QV</text>
+          <!-- one-sheet field -->
+          <rect x="190" y="55" width="120" height="5" fill="#1f4fa8"/>
+          <g stroke="#1f6fd1" stroke-width="1.3" marker-end="url(#k5)">
+            <line x1="215" y1="52" x2="215" y2="25"/><line x1="285" y1="52" x2="285" y2="25"/>
+            <line x1="215" y1="63" x2="215" y2="90"/><line x1="285" y1="63" x2="285" y2="90"/>
+          </g>
+          <text x="226" y="36" fill="#1f4fa8">σ/2ε₀</text><text x="226" y="84" fill="#1f4fa8">σ/2ε₀</text>
+          <text x="190" y="108" font-size="9.5">una lámina sola: la mitad</text>
+        </svg>
+        <figcaption>Izq.: \(W\) = área bajo \(v(q)\). Der.: cada placa siente solo el campo de la otra, \(\sigma/2\varepsilon_0\).</figcaption>
+      </figure>
+      <h2>Si me preguntan</h2>
+      <ul class="qa">
+        <li><b>¿Por qué ½ y no \(QV\)?</b> Porque la tensión crece de 0 a \(V\) mientras se carga.</li>
+        <li><b>¿Dónde está la energía?</b> En el campo eléctrico, \(\frac12\varepsilon_0E^2\) por m³.</li>
+        <li><b>Separo las placas al doble:</b> desconectado → \(C\div2\), \(V\times2\), \(E\) igual, \(U\times2\) (lo pago yo). Conectado → \(Q\div2\), \(E\div2\), \(U\div2\).</li>
+        <li><b>¿La fuerza depende de \(d\)?</b> Con \(Q\) fija no: \(E\) no cambia.</li>
+        <li><b>Dieléctrico:</b> desconectado \(U\div K\); conectado \(U\times K\).</li>
+        <li><b>Conecto uno cargado con uno descargado:</b> \(Q\) se conserva, la energía baja (calor y radiación).</li>
+      </ul>
+      <div class="trap"><b>Trampa:</b> \(F \ne QE\) con \(E = \sigma/\varepsilon_0\): da el doble. La placa no siente su propio campo.</div>
+    </div>
+  </div>
+  <p class="tip">En los 10 minutos: elegí el tema a desarrollar, copiá a tu hoja los dibujos y las ecuaciones, y tachá el guion a medida que lo decís. Para los otros dos, mirá "Si me preguntan".</p>
+</section>
+
+</body>
+</html>

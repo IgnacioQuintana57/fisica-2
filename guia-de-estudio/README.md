@@ -19,3 +19,5 @@ Páginas HTML (se abren en el navegador). Versiones publicadas:
 ## Esqueleto para las próximas unidades
 
 El formato de las Unidades I y II (teoría desarrollada con citas de las clases, 3 ejercicios resueltos al principio de cada práctico y todos los prácticos al final) está documentado en [esqueleto/README.md](esqueleto/README.md), con plantillas, el script que arma la página (`build_unit.py`) y el de verificación (`check_page.cjs`). Las fuentes de cada unidad quedan en `unidad-XX/fuentes/`.
+
+- Ayuda memoria para el coloquio (imprimible): `ayuda-memoria/papelito-1.html` y `.pdf` (torque/galvanómetro/motor, Poynting, energía y fuerza en el capacitor).
