@@ -53,6 +53,7 @@ Cada dispositivo escribe solo en su carpeta de `progreso/` y el portal junta tod
 | `08-otros/` | Material suelto |
 | `guia-de-estudio/` | La guía propia tema por tema (`unidad-01-02/`) y el plan vigente al 17/12 (`plan/`) |
 | `guia-de-estudio/videos/` | Videos propios: los 11 laboratorios y un resumen por unidad. Se ven en la ficha de cada lab y en la página de cada unidad |
+| `guia-de-estudio/audios/` | Podcast de toda la materia en media hora (`fisica-2-en-media-hora.mp3`) y los guiones |
 | `portal/` | El portal de estudio (`npm start` local, o publicado en GitHub Pages) |
 | `progreso/` | Lo que fuiste tildando |
 

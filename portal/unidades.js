@@ -173,3 +173,27 @@ window.VIDEOS_LAB = [
   { slug: "lab-03-07", titulo: "Labs 3 a 7", texto: "Ohm, Kirchhoff, Wheatstone, potenciométrico y RC · 6:14" },
   { slug: "lab-08-11", titulo: "Labs 8 a 11", texto: "Faraday, galvanómetro de tangentes, refracción e interferencia · 5:37" }
 ];
+
+// Podcast de toda la materia (tarjeta en "Audios" y "Videos cortos"). caps = [segundo, título].
+window.PODCAST = {
+  path: "guia-de-estudio/audios/fisica-2-en-media-hora.mp3",
+  guion: "guia-de-estudio/audios/guiones/fisica-2-en-media-hora.md",
+  titulo: "Física 2 en media hora", dura: "29:42",
+  texto: "Las doce unidades en una charla, sin laboratorios, con más tiempo para lo que más sale en coloquios y parciales.",
+  caps: [
+    [0, "Cómo te toman y qué sale más"],
+    [61, "Unidad 1 · Campo eléctrico y Gauss"],
+    [198, "Unidad 2 · Potencial y gradiente"],
+    [267, "Unidad 3 · Dieléctricos y capacitores"],
+    [462, "Unidad 4 · Corriente y fem"],
+    [549, "Unidad 5 · Circuitos e instrumentos"],
+    [693, "Unidad 6 · Campo magnético"],
+    [780, "Unidad 7 · Fuerza de Lorentz"],
+    [969, "Unidad 8 · Inducción"],
+    [1101, "Unidad 9 · Materiales magnéticos"],
+    [1252, "Unidad 10 · Corriente alterna"],
+    [1361, "Unidad 11 · Ecuaciones de Maxwell"],
+    [1609, "Unidad 12 · Óptica"],
+    [1698, "Repaso relámpago y cierre"]
+  ]
+};

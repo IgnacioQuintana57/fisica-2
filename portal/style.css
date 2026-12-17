@@ -287,3 +287,10 @@ details.fold .inner { padding: 0 8px 8px; }
 .vcard .vprop { max-width: none; }
 .vcard p { font-size: 14px; margin: 4px 0 8px; }
 @media (max-width: 620px) { .vgrid:not(.ancho) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vcard { padding: 8px; } }
+
+/* podcast */
+.podbtn { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.podcap { display: grid; gap: 4px 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.podcap a { display: flex; gap: 10px; padding: 8px 6px; border-radius: 8px; text-decoration: none; }
+.podcap a:hover { background: var(--accent-soft); }
+.podcap span { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); min-width: 40px; padding-top: 2px; }

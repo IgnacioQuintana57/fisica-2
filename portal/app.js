@@ -93,12 +93,13 @@
 
   // ---------- reproductor fijo (sigue sonando aunque cambies de sección) ----------
   var player = $("#player"), audioEl = null, saveT = 0;
-  function play(p) {
+  function play(p, desde) {
+    if (audioEl && !player.hidden && desde != null && audioEl.getAttribute("src") === url(p)) { audioEl.currentTime = desde; audioEl.play(); return; }
     player.hidden = false;
     player.innerHTML = '<div class="pt"><span>🎧</span><b>' + esc(nice(p)) + '</b><button type="button" aria-label="Cerrar reproductor">✕</button></div><audio controls autoplay preload="metadata" src="' + url(p) + '"></audio>';
     audioEl = $("audio", player);
     var pos = (ls(LS_POS) || {})[p];
-    audioEl.addEventListener("loadedmetadata", function () { if (pos && pos < audioEl.duration - 5) audioEl.currentTime = pos; });
+    audioEl.addEventListener("loadedmetadata", function () { var t = desde != null ? desde : pos; if (t && t < audioEl.duration - 5) audioEl.currentTime = t; });
     audioEl.addEventListener("timeupdate", function () {
       if (Date.now() - saveT < 3000) return; saveT = Date.now();
       var all = ls(LS_POS) || {}; all[p] = audioEl.currentTime; ls(LS_POS, all);
@@ -109,7 +110,7 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-play]");
-    if (a) { e.preventDefault(); play(a.getAttribute("data-play")); }
+    if (a) { e.preventDefault(); var d = a.getAttribute("data-desde"); play(a.getAttribute("data-play"), d == null ? null : +d); }
   });
 
   function pushRecent(p) {
@@ -306,7 +307,7 @@
     var card = function (x) {
       return '<div class="card vcard">' + videoPropio(x.v) + '<div class="eyebrow" style="margin-top:10px">' + (x.u ? "Unidad " + esc(x.u.n) : "Laboratorio") + '</div><b>' + esc(x.u ? x.u.titulo : x.v.titulo) + '</b><p class="muted">' + esc(x.v.texto) + '</p><a href="' + (x.u ? "#/unidad/" + x.u.n : "#/guia/laboratorio") + '">' + (x.u ? "Ir a la unidad →" : "Ir a las fichas →") + '</a></div>';
     };
-    page('<h1>Videos cortos</h1><p class="muted">Todos los videos de repaso en un solo lugar. Lo que aparece en el papelito <b>«Decilo así»</b> es para decirlo o escribirlo tal cual.</p>' +
+    page('<h1>Videos cortos</h1><p class="muted">Todos los videos de repaso en un solo lugar. Lo que aparece en el papelito <b>«Decilo así»</b> es para decirlo o escribirlo tal cual.</p>' + cardPodcast() +
       '<div class="sec"><h2>Laboratorio</h2><div class="vgrid">' + VIDEOS_LAB.map(function (v) { return card({ v: v }); }).join("") + '</div></div>' +
       '<div class="sec"><h2>Unidades · resumen corto</h2><div class="vgrid">' + cortos.map(card).join("") + '</div></div>' +
       '<div class="sec"><h2>Clases completas</h2><p class="muted">Más largas y explicadas desde cero, en formato horizontal.</p><div class="vgrid ancho">' + clases.map(card).join("") + '</div></div>');
@@ -314,11 +315,20 @@
   // al darle play a un video se pausan los otros
   document.addEventListener("play", function (e) { document.querySelectorAll("video.vprop").forEach(function (v) { if (v !== e.target) v.pause(); }); }, true);
 
+  // podcast de toda la materia, con un botón por capítulo (window.PODCAST en unidades.js)
+  function cardPodcast() {
+    var P = window.PODCAST; if (!P) return "";
+    var mm = function (t) { return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); };
+    return '<div class="sec card pod"><div class="eyebrow">Podcast · ' + esc(P.dura) + '</div><h2>' + esc(P.titulo) + '</h2><p class="muted">' + esc(P.texto) + '</p>' +
+      '<div class="podbtn"><a class="btn pri" href="#" data-play="' + esc(P.path) + '">▶ Escuchar</a><a class="btn" href="' + url(P.path) + '" download>Descargar MP3</a><a class="btn" href="' + hrefFile(P.guion) + '">Leer el texto</a></div>' +
+      '<div class="lbl" style="margin:12px 0 6px">Ir directo a</div><div class="podcap">' + P.caps.map(function (c) { return '<a href="#" data-play="' + esc(P.path) + '" data-desde="' + c[0] + '"><span>' + mm(c[0]) + '</span>' + esc(c[1]) + '</a>'; }).join("") + '</div></div>';
+  }
+
   function vAudios() {
     setCrumbs([["Audios"]]);
-    var aud = FILES.filter(function (f) { return /\.(mp3|m4a|wav|ogg)$/i.test(f.path); });
+    var aud = FILES.filter(function (f) { return /\.(mp3|m4a|wav|ogg)$/i.test(f.path) && f.path !== (window.PODCAST || {}).path; });
     var pos = ls(LS_POS) || {};
-    var h = '<h1>Audios</h1><p class="muted">El podcast de cada tema, para escuchar con la guía a mano. El reproductor queda fijo abajo, así podés seguir navegando, y recuerda por dónde ibas.</p><div class="sec">';
+    var h = '<h1>Audios</h1><p class="muted">El podcast de cada tema, para escuchar con la guía a mano. El reproductor queda fijo abajo, así podés seguir navegando, y recuerda por dónde ibas.</p>' + cardPodcast() + '<div class="sec">';
     h += aud.length ? aud.map(function (f) {
       var p = pos[f.path];
       return '<div class="aud"><div class="t"><b>' + esc(nice(f.path)) + '</b><span>' + esc(dir(f.path)) + ' · ' + size(f.size) + (p ? " · ibas por el " + Math.floor(p / 60) + ":" + String(Math.floor(p % 60)).padStart(2, "0") : "") + '</span><a class="btn pri" style="margin-left:auto" href="#" data-play="' + esc(f.path) + '">▶ ' + (p ? "Seguir" : "Escuchar") + '</a></div></div>';
